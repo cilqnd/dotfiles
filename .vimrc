@@ -96,3 +96,6 @@ set splitright
 " cursor settings
 set cursorline
 set cursorcolumn
+
+" OSとクリップボード共有
+set clipboard+=unnamed,autoselect
