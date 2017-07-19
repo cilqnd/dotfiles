@@ -24,3 +24,16 @@ export PATH=$GOPATH/bin:$PATH
 # ls colors settings 
 eval $(gdircolors ~/Dev/dircolors-solarized/dircolors.ansi-dark)
 alias ls="gls --color=auto"
+
+# sqlite3
+export PATH=/usr/local/opt/sqlite/bin:$PATH
+
+# history settings
+HISTSIZE=10000 # 10000件記録
+HISTFILESIZE=10000
+HISTIGNORE=?:??:???:history:cd*:exit # 記録しないコマンド
+HISTCONTROL=ignoreboth # 記録するコマンドを重複させない。コマンドの先頭にスペースを置くことで記録しない。
+HISTTIMEFORMAT='%Y/%m/%d %H:%M:%S ' # コマンドの日時を記録
+
+# unlock screenlock
+stty stop undef # Ctrl-sで前方検索できるように
