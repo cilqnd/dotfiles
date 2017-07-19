@@ -1,7 +1,11 @@
+# brew installできるように
+sudo chown -R $USER /usr/local
+
 # create directories
 mkdir ~/Dev
 mkdir -p ~/Dev/go/src
 mkdir -p ~/.vim/colors
+mkdir -p ~/.vim/tmp/swap
 
 # install brew
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
