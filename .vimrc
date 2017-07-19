@@ -55,6 +55,9 @@ augroup END
 
 set autoindent
 
+" 保存時にvim-goでgoimports実行
+let g:go_fmt_command = "goimports"
+
 " paste settings
 set pastetoggle=<F2>
 
