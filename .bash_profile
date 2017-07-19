@@ -12,7 +12,7 @@ git_branch() {
 }
 
 # change PS1
-PS1='\w \[\033[32m\]$(git_branch)\[\033[0m\]$ '
+PS1='\w$([ \j -gt 0 ] && echo " [\j]") \[\033[32m\]$(git_branch)\[\033[0m\]$ ' # ジョブの数とgitのブランチを表示
 
 # Node
 export PATH=/usr/local/opt/node@6/bin:$PATH
