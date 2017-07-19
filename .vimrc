@@ -78,7 +78,7 @@ set writebackup
 set directory=$HOME/.vim/tmp/swap
 
 " netrw settings
-let g:netrw_list_hide = '.*\.swp$,.DS_Store,.*\.pyc$,__pycache__/'
+let g:netrw_list_hide = '.*\.swp$,.*\.swo$,.DS_Store,.*\.pyc$,__pycache__/'
 let g:netrw_liststyle=3
 let g:netrw_altv = 1
 let g:netrw_alto = 1
