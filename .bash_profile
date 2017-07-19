@@ -31,7 +31,7 @@ export PATH=/usr/local/opt/sqlite/bin:$PATH
 # history settings
 HISTSIZE=10000 # 10000件記録
 HISTFILESIZE=10000
-HISTIGNORE=?:??:???:history:cd*:exit # 記録しないコマンド
+HISTIGNORE=?:??:???:history:exit # 記録しないコマンド
 HISTCONTROL=ignoreboth # 記録するコマンドを重複させない。コマンドの先頭にスペースを置くことで記録しない。
 HISTTIMEFORMAT='%Y/%m/%d %H:%M:%S ' # コマンドの日時を記録
 
