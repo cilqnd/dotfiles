@@ -18,7 +18,7 @@ PS1='\w$([ \j -gt 0 ] && echo " [\j]") \[\033[32m\]$(git_branch)\[\033[0m\] > ' 
 export PATH=/usr/local/opt/node@6/bin:$PATH
 
 # Golang
-export GOPATH=$HOME/Dev/go
+export GOPATH=/Users/$USER/Dev/go
 export PATH=$GOPATH/bin:$PATH
 
 # ls colors settings 
