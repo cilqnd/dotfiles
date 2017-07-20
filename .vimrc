@@ -1,17 +1,28 @@
 " init
+set nocompatible
 syntax enable
+filetype off
+filetype plugin indent off
 set background=dark
 colorscheme solarized
 let g:solarized_termcolors=256
+filetype plugin indent on
 
 set wrap
-set visualbell t_vb=
+"set visualbell t_vb=
+set noerrorbells
 set ttyfast
+set ttyscroll=3
+set fileformats=unix,dos,mac
 set hidden
 set autoread
+set autowrite
 set textwidth=0
 set shortmess+=I
 set antialias
+set lazyredraw
+set completeopt=menu,menuone
+set pumheight=10
 
 " encoding settings
 set encoding=utf-8
@@ -55,8 +66,17 @@ augroup END
 
 set autoindent
 
-" 保存時にvim-goでgoimports実行
+" vim-go
 let g:go_fmt_command = "goimports"
+let g:go_autodetect_gopath = 1
+let g:go_list_type = "quickfix"
+
+let g:go_highlight_types = 1
+let g:go_highlight_fields = 1
+let g:go_highlight_functions = 1
+let g:go_highlight_methods = 1
+let g:go_highlight_extra_types = 1
+let g:go_highlight_generate_tags = 1
 
 " paste settings
 set pastetoggle=<F2>
