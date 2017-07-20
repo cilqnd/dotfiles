@@ -6,6 +6,7 @@ filetype plugin indent off
 set background=dark
 colorscheme solarized
 let g:solarized_termcolors=256
+filetype on
 filetype plugin indent on
 
 set wrap
@@ -42,6 +43,7 @@ nmap <Esc><Esc> :nohlsearch<CR><Esc>
 set number
 set relativenumber number
 
+" unlock relativenumber
 map ` :set relativenumber!<CR>
 
 " status settings
@@ -61,22 +63,35 @@ set tabstop=2
 augroup fileTypeIndent
   autocmd!
   autocmd BufNewFile,BufRead *.py setlocal tabstop=4 softtabstop=4 shiftwidth=4
-  autocmd BufNewFile,BufRead *.go setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
+  "autocmd BufNewFile,BufRead *.go setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
 augroup END
 
 set autoindent
 
-" vim-go
-let g:go_fmt_command = "goimports"
-let g:go_autodetect_gopath = 1
-let g:go_list_type = "quickfix"
+" golang
+function! GoSettings()
+  setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
+  " vim-go<Tab>を入れてくれるため*.goの場合は必要ない
+  inoremap {<Enter> {}<Left><CR><ESC><S-o>
+  inoremap [<Enter> []<Left><CR><ESC><S-o>
+  inoremap (<Enter> ()<Left><CR><ESC><S-o>
+  " vim-go"
+  let g:go_fmt_command = "goimports"
+  let g:go_autodetect_gopath = 1
+  "let g:go_list_type = "quickfix"
 
-let g:go_highlight_types = 1
-let g:go_highlight_fields = 1
-let g:go_highlight_functions = 1
-let g:go_highlight_methods = 1
-let g:go_highlight_extra_types = 1
-let g:go_highlight_generate_tags = 1
+  "let g:go_highlight_types = 1
+  "let g:go_highlight_fields = 1
+  let g:go_highlight_functions = 1
+  let g:go_highlight_methods = 1
+  "let g:go_highlight_extra_types = 1
+  let g:go_highlight_generate_tags = 1
+endfunction
+
+augroup go
+  autocmd!
+  autocmd BufNewFile,BufRead *.go call GoSettings()
+augroup END
 
 " paste settings
 set pastetoggle=<F2>
