@@ -62,6 +62,7 @@ set tabstop=2
 " indent settings
 augroup fileTypeIndent
   autocmd!
+  autocmd BufWritePre * :%s/\s\+$//ge "行末の空白を削除
   autocmd BufNewFile,BufRead *.py setlocal tabstop=4 softtabstop=4 shiftwidth=4
   "autocmd BufNewFile,BufRead *.go setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
 augroup END

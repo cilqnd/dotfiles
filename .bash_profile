@@ -31,9 +31,9 @@ export PATH=/usr/local/opt/sqlite/bin:$PATH
 # history settings
 HISTSIZE=10000 # 10000件記録
 HISTFILESIZE=10000
-HISTIGNORE=?:??:???:history:exit # 記録しないコマンド
-HISTCONTROL=ignoreboth # 記録するコマンドを重複させない。コマンドの先頭にスペースを置くことで記録しない。
+HISTIGNORE=?:??:???:history*:exit # 記録しないコマンド
 HISTTIMEFORMAT='%Y/%m/%d %H:%M:%S ' # コマンドの日時を記録
+export HISTCONTROL=ignoreboth # 記録するコマンドを重複させない。コマンドの先頭にスペースを置くことで記録しない。
 
 # unlock screenlock
 stty stop undef # Ctrl-sで前方検索できるように
