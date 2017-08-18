@@ -64,6 +64,7 @@ augroup fileTypeIndent
   autocmd!
   autocmd BufWritePre * :%s/\s\+$//ge "行末の空白を削除
   autocmd BufNewFile,BufRead *.py setlocal tabstop=4 softtabstop=4 shiftwidth=4
+  autocmd BufNewFile,BufRead *.go.y setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
   "autocmd BufNewFile,BufRead *.go setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
 augroup END
 
@@ -72,14 +73,14 @@ set autoindent
 " golang
 function! GoSettings()
   setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
-  " vim-go<Tab>を入れてくれるため*.goの場合は必要ない
+  " vim-goが<Tab>を入れてくれるため*.goの場合は必要ない
   inoremap {<Enter> {}<Left><CR><ESC><S-o>
   inoremap [<Enter> []<Left><CR><ESC><S-o>
   inoremap (<Enter> ()<Left><CR><ESC><S-o>
   " vim-go"
   let g:go_fmt_command = "goimports"
   let g:go_autodetect_gopath = 1
-  "let g:go_list_type = "quickfix"
+  let g:go_list_type = "quickfix"
 
   "let g:go_highlight_types = 1
   "let g:go_highlight_fields = 1
