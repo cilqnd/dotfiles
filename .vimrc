@@ -77,7 +77,7 @@ function! GoSettings()
   inoremap {<Enter> {}<Left><CR><ESC><S-o>
   inoremap [<Enter> []<Left><CR><ESC><S-o>
   inoremap (<Enter> ()<Left><CR><ESC><S-o>
-  " vim-go"
+  " vim-go
   let g:go_fmt_command = "goimports"
   let g:go_autodetect_gopath = 1
   let g:go_list_type = "quickfix"
@@ -123,10 +123,6 @@ let g:netrw_liststyle=3
 let g:netrw_altv = 1
 let g:netrw_alto = 1
 let g:netrw_banner = 0
-
-let g:netrw_altv = 1
-let g:netrw_alto = 1
-
 let g:netrw_bufsettings = 'cursorline noma nomod number nobl nowrap ro'
 
 " ペインの開き方
