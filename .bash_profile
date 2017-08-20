@@ -8,11 +8,11 @@ export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/sbin
 
 # display git branch
 git_branch() {
-  echo $(git branch 2>/dev/null | sed -ne "s/^\* \(.*\)$/\1/p")
+  echo $(git branch 2>/dev/null | sed -ne "s/^\* \(.*\)$/\1 /p")
 }
 
 # change PS1
-PS1='\w$([ \j -gt 0 ] && echo " [\j]") \[\033[32m\]$(git_branch)\[\033[0m\] > ' # ジョブの数とgitのブランチを表示
+PS1='\w $([ \j -gt 0 ] && echo "[\j] ")\[\033[32m\]$(git_branch)\[\033[0m\]> ' # ジョブの数とgitのブランチを表示
 
 # Node
 export PATH=/usr/local/opt/node@6/bin:$PATH
@@ -21,7 +21,7 @@ export PATH=/usr/local/opt/node@6/bin:$PATH
 export GOPATH=/Users/$USER/Dev/go
 export PATH=$GOPATH/bin:$PATH
 
-# ls colors settings 
+# ls colors settings
 eval $(gdircolors ~/Dev/dircolors-solarized/dircolors.ansi-dark)
 alias ls="gls --color=auto"
 
