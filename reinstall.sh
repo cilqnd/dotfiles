@@ -20,6 +20,7 @@ brew install sqlite3 --with-fts5 --with-icu4c --with-json1
 brew install tmux
 brew install vim --with-override-system-vi
 brew install yarn
+brew install rename
 
 # install app theme
 git clone https://github.com/altercation/vim-colors-solarized ~/Dev/vim-colors-solarized
