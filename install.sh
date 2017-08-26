@@ -101,4 +101,4 @@ ln -s ~/Dev/dotfiles/.tmux.conf ~/.tmux.conf
 ln -s ~/Dev/dotfiles/.vimrc ~/.vimrc
 
 # docs
-git clone https://example.com/user/docs.git ~/Documents
+git clone https://example.com/user/docs.git ~/Documents/docs
