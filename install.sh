@@ -10,7 +10,7 @@ mkdir -p ~/.vim/tmp/swap
 # brew
 
 ## for brew install
-#sudo chown -R $USER /usr/local
+sudo chown -R $USER /usr/local
 
 ## install brew
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"

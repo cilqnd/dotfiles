@@ -1,7 +1,7 @@
 # Installation
 
 ```
-bash -c "$(curl -L raw.githubusercontent.com/cilqnd/dotfiles/master/install.sh)"
+bash -c "$(curl -fsSL raw.githubusercontent.com/cilqnd/dotfiles/master/install.sh)"
 ```
 
 or
