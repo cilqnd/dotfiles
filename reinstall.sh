@@ -1,4 +1,4 @@
-# brew installできるように
+# to install by brew
 sudo chown -R $USER /usr/local
 
 # create directories
@@ -10,6 +10,15 @@ mkdir -p ~/.vim/tmp/swap
 # install brew
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
+# brew cask
+brew tap caskroom/cask
+brew tap Homebrew/bundle
+
+# install GUI MacOS applications
+brew cask install shiftit
+brew cask install google-chrome
+brew cask install google-japanese-ime
+
 # install packages by brew
 brew install coreutils
 brew install glide
@@ -17,6 +26,7 @@ brew install go
 brew install node@6 --without-npm
 brew install reattach-to-user-namespace
 brew install sqlite3 --with-fts5 --with-icu4c --with-json1
+brew install mysql
 brew install tmux
 brew install vim --with-override-system-vi
 brew install yarn
@@ -35,7 +45,7 @@ cp ~/Dev/vim-colors-solarized/colors/solarized.vim ~/.vim/colors
 git clone https://github.com/fatih/vim-go.git ~/.vim/pack/plugins/start/vim-go
 
 # install my dotfiles
-git clone https://cilqnd@bitbucket.org/cilqnd/dotfiles.git ~/Dev/dotfiles
+git clone https://github.com/cilqnd/dotfiles.git ~/Dev/dotfiles
 
 # create dotfiles symlinks
 ln -s ~/Dev/dotfiles/.bash_profile ~/.bash_profile
