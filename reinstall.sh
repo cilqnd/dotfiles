@@ -31,6 +31,8 @@ brew install tmux
 brew install vim --with-override-system-vi
 brew install yarn
 brew install rename
+brew install mysql
+brew install gradle
 
 # install app theme
 git clone https://github.com/altercation/vim-colors-solarized ~/Dev/vim-colors-solarized
