@@ -100,5 +100,8 @@ ln -s ~/Dev/dotfiles/.sqliterc ~/.sqliterc
 ln -s ~/Dev/dotfiles/.tmux.conf ~/.tmux.conf
 ln -s ~/Dev/dotfiles/.vimrc ~/.vimrc
 
+## reload .bash_profile
+source .bash_profile
+
 # docs
 git clone https://example.com/user/docs.git ~/Documents/docs

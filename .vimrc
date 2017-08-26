@@ -113,7 +113,7 @@ inoremap (<Enter> ()<Left><CR><ESC><S-o><Tab>
 
 " backup settings
 set backup
-set backupdir=/tmp
+set backupdir=$HOME/.vim/tmp
 set writebackup
 set directory=$HOME/.vim/tmp/swap
 
