@@ -155,9 +155,9 @@ nmap <F6> <Plug>(JavaComplete-Imports-AddMissing)
 nmap <F7> <Plug>(JavaComplete-Imports-RemoveUnused)
 
 " popup
-"highlight Pmenu ctermbg=4
-"highlight PmenuSel ctermbg=1
-"highlight PMenuSbar ctermbg=4
-hi Pmenu guibg=#666666
-hi PmenuSel guibg=#8cd0d3 guifg=#666666
-hi PmenuSbar guibg=#333333
+highlight Pmenu guibg=#666666
+highlight PmenuSel guibg=#8cd0d3 guifg=#666666
+highlight PmenuSbar guibg=#333333
+
+" insertモードでjjでコマンドモードに
+inoremap <silent> jj <ESC>
