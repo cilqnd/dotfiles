@@ -23,6 +23,7 @@ export PATH=$GOPATH/bin:$PATH
 
 # Java
 export JAVA_HOME=`/usr/libexec/java_home -v 1.8`
+
 # Maven
 export M2_HOME=/usr/local/opt/maven
 export PATH=$PATH:$M2_HOME/bin

@@ -37,9 +37,12 @@ brew cask install shiftit
 
 ## packages
 brew install coreutils
+brew install ctags
 brew install reattach-to-user-namespace
 brew install rename
 brew install tmux
+brew install tree
+brew install unrar
 
 ### editor
 brew install emacs
@@ -85,8 +88,10 @@ git clone https://github.com/tomislav/osx-terminal.app-colors-solarized ~/Dev/os
 ## copy vim theme to ~/.vim/colors
 cp ~/Dev/vim-colors-solarized/colors/solarized.vim ~/.vim/colors
 
-# install vim-go
+# vim plugin
+git clone https://github.com/artur-shaik/vim-javacomplete2.git ~/.vim/pack/plugins/start/vim-javacomplete2
 git clone https://github.com/fatih/vim-go.git ~/.vim/pack/plugins/start/vim-go
+git clone https://github.com/vim-scripts/AutoComplPop.git ~/.vim/pack/plugins/start/AutoComplPop
 
 # dotfiles
 
@@ -96,6 +101,7 @@ git clone https://github.com/cilqnd/dotfiles.git ~/Dev/dotfiles
 ## create dotfiles symlinks
 ln -s ~/Dev/dotfiles/.bash_profile ~/.bash_profile
 ln -s ~/Dev/dotfiles/.bashrc ~/.bashrc
+ln -s ~/Dev/dotfiles/.ctags ~/.ctags
 ln -s ~/Dev/dotfiles/.sqliterc ~/.sqliterc
 ln -s ~/Dev/dotfiles/.tmux.conf ~/.tmux.conf
 ln -s ~/Dev/dotfiles/.vimrc ~/.vimrc

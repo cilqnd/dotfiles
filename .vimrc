@@ -40,6 +40,7 @@ set smartcase
 nmap <Esc><Esc> :nohlsearch<CR><Esc>
 
 " ruler settings
+set ruler
 set number
 set relativenumber number
 
@@ -135,3 +136,28 @@ set cursorcolumn
 
 " OSとクリップボード共有
 set clipboard+=unnamed,autoselect
+
+" ctags
+nnoremap <C-]> g<C-]>
+nnoremap <C-h> :vsp<CR> :exe("tjump ".expand('<cword>'))<CR>
+nnoremap <C-k> :split<CR> :exe("tjump ".expand('<cword>'))<CR>
+
+" wildmenu
+set wildmenu
+set wildmode=list:full
+
+" java
+autocmd FileType java setlocal omnifunc=javacomplete#Complete
+autocmd FileType java setlocal completefunc=javacomplete#CompleteParamsInfo
+nmap <F4> <Plug>(JavaComplete-Imports-AddSmart)
+nmap <F5> <Plug>(JavaComplete-Imports-Add)
+nmap <F6> <Plug>(JavaComplete-Imports-AddMissing)
+nmap <F7> <Plug>(JavaComplete-Imports-RemoveUnused)
+
+" popup
+"highlight Pmenu ctermbg=4
+"highlight PmenuSel ctermbg=1
+"highlight PMenuSbar ctermbg=4
+hi Pmenu guibg=#666666
+hi PmenuSel guibg=#8cd0d3 guifg=#666666
+hi PmenuSbar guibg=#333333
