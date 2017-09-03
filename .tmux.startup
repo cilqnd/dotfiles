@@ -1,0 +1,3 @@
+rename-window docs
+new-window -n edit
+new-window -n CLI
