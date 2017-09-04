@@ -67,6 +67,7 @@ augroup fileTypeIndent
   autocmd BufNewFile,BufRead *.py setlocal tabstop=4 softtabstop=4 shiftwidth=4
   autocmd BufNewFile,BufRead *.go.y setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
   "autocmd BufNewFile,BufRead *.go setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
+  autocmd BufNewFile,BufRead *.java setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
 augroup END
 
 set autoindent
@@ -165,3 +166,6 @@ highlight PmenuSbar guibg=#333333
 
 " insertモードでjjでコマンドモードに
 inoremap <silent> jj <ESC>
+
+" autocomplpopでポップアップメニューが表示されているときにenterで候補を入力せずに改行
+inoremap <expr> <CR> pumvisible() ? "\<C-y>\<CR>" : "\<CR>"
