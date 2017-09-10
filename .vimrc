@@ -170,6 +170,7 @@ inoremap <silent> jj <ESC>
 " autocomplpopでポップアップメニューが表示されているときにenterで候補を入力せずに改行
 inoremap <expr> <CR> pumvisible() ? "\<C-y>\<CR>" : "\<CR>"
 
+" vim-syntastic
 set statusline+=%#warningmsg#
 set statusline+=%{SyntasticStatuslineFlag()}
 set statusline+=%*
@@ -178,3 +179,6 @@ let g:syntastic_always_populate_loc_list = 1
 let g:syntastic_auto_loc_list = 1
 let g:syntastic_check_on_open = 1
 let g:syntastic_check_on_wq = 0
+
+silent! nmap <C-w>E :SyntasticToggleMode<CR>
+silent! nmap <C-w>C :SyntasticCheck<CR>
