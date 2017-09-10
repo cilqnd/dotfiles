@@ -33,6 +33,7 @@ brew tap homebrew/php
 brew cask install docker
 brew cask install google-chrome
 brew cask install google-japanese-ime
+brew cask install libreoffice
 brew cask install shiftit
 
 ## packages
