@@ -1,4 +1,4 @@
-# create directories
+# make directories
 mkdir -p ~/Dev/go/src
 mkdir -p ~/Dev/java/
 mkdir -p ~/Dev/node/
@@ -32,6 +32,7 @@ brew tap homebrew/php
 ## GUI MacOS applications
 brew cask install docker
 brew cask install google-chrome
+brew cask install google-cloud-sdk
 brew cask install google-japanese-ime
 brew cask install libreoffice
 brew cask install shiftit

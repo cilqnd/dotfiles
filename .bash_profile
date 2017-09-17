@@ -44,3 +44,7 @@ export HISTCONTROL=ignoreboth # 記録するコマンドを重複させない。
 
 # unlock screenlock
 stty stop undef # Ctrl-sで前方検索できるように
+
+# gcloud
+source /usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/completion.bash.inc
+source /usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/path.bash.inc
