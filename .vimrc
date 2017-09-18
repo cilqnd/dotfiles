@@ -140,8 +140,8 @@ set clipboard+=unnamed,autoselect
 
 " ctags
 nnoremap <C-]> g<C-]>
-nnoremap <C-h> :vsp<CR> :exe("tjump ".expand('<cword>'))<CR>
-nnoremap <C-k> :split<CR> :exe("tjump ".expand('<cword>'))<CR>
+"nnoremap <C-h> :vsp<CR> :exe("tjump ".expand('<cword>'))<CR>
+"nnoremap <C-k> :split<CR> :exe("tjump ".expand('<cword>'))<CR>
 
 " wildmenu
 set wildmenu
@@ -182,3 +182,6 @@ let g:syntastic_check_on_wq = 0
 
 silent! nmap <C-w>E :SyntasticToggleMode<CR>
 silent! nmap <C-w>C :SyntasticCheck<CR>
+
+" インサートモードでbackspaceとctrl-hを有効化
+set backspace=indent,eol,start
