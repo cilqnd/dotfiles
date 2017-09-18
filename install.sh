@@ -62,7 +62,7 @@ brew install maven
 brew install springboot
 
 ### Node
-brew install node@6 --without-npm
+brew install node@6 # --without-npm
 brew install yarn
 
 ### PHP
@@ -93,6 +93,7 @@ cp ~/Dev/vim-colors-solarized/colors/solarized.vim ~/.vim/colors
 # vim plugin
 git clone https://github.com/artur-shaik/vim-javacomplete2.git ~/.vim/pack/plugins/start/vim-javacomplete2
 git clone https://github.com/fatih/vim-go.git ~/.vim/pack/plugins/start/vim-go
+git clone https://github.com/posva/vim-vue.git ~/.vim/pack/plugins/start/vim-vue
 git clone https://github.com/vim-scripts/AutoComplPop.git ~/.vim/pack/plugins/start/AutoComplPop
 git clone https://github.com/vim-syntastic/syntastic.git ~/.vim/pack/plugins/start/syntastic
 

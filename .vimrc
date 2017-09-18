@@ -56,17 +56,17 @@ set showcmd
 
 " tab settings
 set expandtab
+set tabstop=2
 set shiftwidth=2
 set softtabstop=2
-set tabstop=2
 
 " indent settings
 augroup fileTypeIndent
   autocmd!
   autocmd BufWritePre * :%s/\s\+$//ge "行末の空白を削除
+  autocmd BufNewFile,BufRead * setlocal expandtab tabstop=2 softtabstop=2 shiftwidth=2
   autocmd BufNewFile,BufRead *.py setlocal tabstop=4 softtabstop=4 shiftwidth=4
   autocmd BufNewFile,BufRead *.go.y setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
-  "autocmd BufNewFile,BufRead *.go setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
   autocmd BufNewFile,BufRead *.java setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
 augroup END
 
