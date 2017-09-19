@@ -137,10 +137,11 @@ inoremap <silent> jj <ESC>
 set backspace=indent,eol,start
 
 " fold settings
-"set foldmethod=marker
-"au FileType vim setlocal foldmethod=marker
-"au FileType text setlocal foldmethod=indent
-"au FileType *.md setlocal foldmethod=indent
+augroup remember_folds
+  autocmd!
+  autocmd BufWinLeave *.* mkview
+  autocmd BufWinEnter *.* silent loadview
+augroup END
 
 " plugin
 
