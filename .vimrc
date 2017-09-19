@@ -9,6 +9,8 @@ let g:solarized_termcolors=256
 filetype on
 filetype plugin indent on
 
+" default settings
+
 set wrap
 "set visualbell t_vb=
 set noerrorbells
@@ -61,6 +63,9 @@ set shiftwidth=2
 set softtabstop=2
 
 " indent settings
+
+set autoindent
+
 augroup fileTypeIndent
   autocmd!
   autocmd BufWritePre * :%s/\s\+$//ge "行末の空白を削除
@@ -70,32 +75,10 @@ augroup fileTypeIndent
   autocmd BufNewFile,BufRead *.java setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
 augroup END
 
-set autoindent
-
-" golang
-function! GoSettings()
-  setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
-  " vim-goが<Tab>を入れてくれるため*.goの場合は必要ない
-  inoremap {<Enter> {}<Left><CR><ESC><S-o>
-  inoremap [<Enter> []<Left><CR><ESC><S-o>
-  inoremap (<Enter> ()<Left><CR><ESC><S-o>
-  " vim-go
-  let g:go_fmt_command = "goimports"
-  let g:go_autodetect_gopath = 1
-  let g:go_list_type = "quickfix"
-
-  "let g:go_highlight_types = 1
-  "let g:go_highlight_fields = 1
-  let g:go_highlight_functions = 1
-  let g:go_highlight_methods = 1
-  "let g:go_highlight_extra_types = 1
-  let g:go_highlight_generate_tags = 1
-endfunction
-
-augroup go
-  autocmd!
-  autocmd BufNewFile,BufRead *.go call GoSettings()
-augroup END
+" popup
+highlight Pmenu guibg=#666666
+highlight PmenuSel guibg=#8cd0d3 guifg=#666666
+highlight PmenuSbar guibg=#333333
 
 " paste settings
 set pastetoggle=<F2>
@@ -147,25 +130,63 @@ nnoremap <C-]> g<C-]>
 set wildmenu
 set wildmode=list:full
 
-" java
-autocmd FileType java setlocal omnifunc=javacomplete#Complete
-autocmd FileType java setlocal completefunc=javacomplete#CompleteParamsInfo
-nmap <F4> <Plug>(JavaComplete-Imports-AddSmart)
-nmap <F5> <Plug>(JavaComplete-Imports-Add)
-nmap <F6> <Plug>(JavaComplete-Imports-AddMissing)
-nmap <F7> <Plug>(JavaComplete-Imports-RemoveUnused)
-imap <F4> <Plug>(JavaComplete-Imports-AddSmart)
-imap <F5> <Plug>(JavaComplete-Imports-Add)
-imap <F6> <Plug>(JavaComplete-Imports-AddMissing)
-imap <F7> <Plug>(JavaComplete-Imports-RemoveUnused)
-
-" popup
-highlight Pmenu guibg=#666666
-highlight PmenuSel guibg=#8cd0d3 guifg=#666666
-highlight PmenuSbar guibg=#333333
-
 " insertモードでjjでコマンドモードに
 inoremap <silent> jj <ESC>
+
+" インサートモードでbackspaceとctrl-hを有効化
+set backspace=indent,eol,start
+
+" fold settings
+"set foldmethod=marker
+"au FileType vim setlocal foldmethod=marker
+"au FileType text setlocal foldmethod=indent
+"au FileType *.md setlocal foldmethod=indent
+
+" plugin
+
+" golang
+function! GoSettings()
+  setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
+  " vim-goが<Tab>を入れてくれるため*.goの場合は必要ない
+  inoremap {<Enter> {}<Left><CR><ESC><S-o>
+  inoremap [<Enter> []<Left><CR><ESC><S-o>
+  inoremap (<Enter> ()<Left><CR><ESC><S-o>
+  " vim-go
+  let g:go_fmt_command = "goimports"
+  let g:go_autodetect_gopath = 1
+  let g:go_list_type = "quickfix"
+
+  "let g:go_highlight_types = 1
+  "let g:go_highlight_fields = 1
+  let g:go_highlight_functions = 1
+  let g:go_highlight_methods = 1
+  "let g:go_highlight_extra_types = 1
+  let g:go_highlight_generate_tags = 1
+endfunction
+
+augroup go
+  autocmd!
+  autocmd BufNewFile,BufRead *.go call GoSettings()
+augroup END
+
+" java
+function! JavaSettings()
+  autocmd FileType java setlocal omnifunc=javacomplete#Complete
+  autocmd FileType java setlocal completefunc=javacomplete#CompleteParamsInfo
+  nmap <F4> <Plug>(JavaComplete-Imports-AddSmart)
+  nmap <F5> <Plug>(JavaComplete-Imports-Add)
+  nmap <F6> <Plug>(JavaComplete-Imports-AddMissing)
+  nmap <F7> <Plug>(JavaComplete-Imports-RemoveUnused)
+  imap <F4> <Plug>(JavaComplete-Imports-AddSmart)
+  imap <F5> <Plug>(JavaComplete-Imports-Add)
+  imap <F6> <Plug>(JavaComplete-Imports-AddMissing)
+  imap <F7> <Plug>(JavaComplete-Imports-RemoveUnused)
+endfunction
+
+augroup java
+  autocmd!
+  autocmd BufNewFile,BufRead *.java call JavaSettings()
+augroup END
 
 " autocomplpopでポップアップメニューが表示されているときにenterで候補を入力せずに改行
 inoremap <expr> <CR> pumvisible() ? "\<C-y>\<CR>" : "\<CR>"
@@ -182,6 +203,3 @@ let g:syntastic_check_on_wq = 0
 
 silent! nmap <C-w>E :SyntasticToggleMode<CR>
 silent! nmap <C-w>C :SyntasticCheck<CR>
-
-" インサートモードでbackspaceとctrl-hを有効化
-set backspace=indent,eol,start
