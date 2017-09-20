@@ -72,7 +72,6 @@ augroup fileTypeIndent
   autocmd BufNewFile,BufRead * setlocal expandtab tabstop=2 softtabstop=2 shiftwidth=2
   autocmd BufNewFile,BufRead *.py setlocal tabstop=4 softtabstop=4 shiftwidth=4
   autocmd BufNewFile,BufRead *.go.y setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
-  autocmd BufNewFile,BufRead *.java setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
 augroup END
 
 " popup
@@ -172,8 +171,13 @@ augroup END
 
 " java
 function! JavaSettings()
+  autocmd BufNewFile,BufRead *.java setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
   autocmd FileType java setlocal omnifunc=javacomplete#Complete
   autocmd FileType java setlocal completefunc=javacomplete#CompleteParamsInfo
+  " javacomplete2が<Tab>を入れてくれるため*.javaの場合は必要ない
+  inoremap {<Enter> {}<Left><CR><ESC><S-o>
+  inoremap [<Enter> []<Left><CR><ESC><S-o>
+  inoremap (<Enter> ()<Left><CR><ESC><S-o>
   nmap <F4> <Plug>(JavaComplete-Imports-AddSmart)
   nmap <F5> <Plug>(JavaComplete-Imports-Add)
   nmap <F6> <Plug>(JavaComplete-Imports-AddMissing)
