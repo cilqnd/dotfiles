@@ -12,7 +12,7 @@ filetype plugin indent on
 " default settings
 
 set wrap
-"set visualbell t_vb=
+set visualbell t_vb=
 set noerrorbells
 set ttyfast
 set ttyscroll=3
@@ -142,6 +142,12 @@ augroup remember_folds
   autocmd BufWinLeave *.* mkview
   autocmd BufWinEnter *.* silent loadview
 augroup END
+
+" for vim help
+
+set helplang=ja,en
+
+" plugin
 
 " plugin
 
