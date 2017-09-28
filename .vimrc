@@ -52,10 +52,9 @@ map ` :set relativenumber!<CR>
 " status settings
 set laststatus=2
 set showtabline=2
-" set noshowmode
+set showcmd
 set showmode
 set title
-set showcmd
 
 " tab settings
 set expandtab
@@ -214,3 +213,10 @@ let g:syntastic_check_on_wq = 0
 
 silent! nmap <C-w>E :SyntasticToggleMode<CR>
 silent! nmap <C-w>C :SyntasticCheck<CR>
+
+" nerdtree
+map <C-n> :NERDTreeToggle<CR>
+let NERDTreeMinimalUI=1
+let NERDTreeDirArrows = 1
+let NERDTreeQuitOnOpen = 1
+let NERDTreeAutoDeleteBuffer = 1
