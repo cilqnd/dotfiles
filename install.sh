@@ -38,6 +38,7 @@ brew cask install libreoffice
 brew cask install shiftit
 
 ## packages
+brew install colordiff
 brew install coreutils
 brew install ctags
 brew install reattach-to-user-namespace

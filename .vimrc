@@ -52,7 +52,8 @@ map ` :set relativenumber!<CR>
 " status settings
 set laststatus=2
 set showtabline=2
-set noshowmode
+" set noshowmode
+set showmode
 set title
 set showcmd
 
@@ -146,8 +147,6 @@ augroup END
 " for vim help
 
 set helplang=ja,en
-
-" plugin
 
 " plugin
 
