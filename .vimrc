@@ -68,7 +68,7 @@ set autoindent
 
 augroup fileTypeIndent
   autocmd!
-  autocmd BufWritePre * :%s/\s\+$//ge "行末の空白を削除
+  autocmd BufWritePre * :%s/\s\+$//ge " 保存時に行末の空白を削除
   autocmd BufNewFile,BufRead * setlocal expandtab tabstop=2 softtabstop=2 shiftwidth=2
   autocmd BufNewFile,BufRead *.py setlocal tabstop=4 softtabstop=4 shiftwidth=4
   autocmd BufNewFile,BufRead *.go.y setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
@@ -137,11 +137,14 @@ inoremap <silent> jj <ESC>
 set backspace=indent,eol,start
 
 " fold settings
-augroup remember_folds
-  autocmd!
-  autocmd BufWinLeave *.* mkview
-  autocmd BufWinEnter *.* silent loadview
-augroup END
+set foldmethod=indent
+set foldlevel=1
+set foldnestmax=2
+" augroup remember_folds
+"   autocmd!
+"   autocmd BufWinLeave *.* mkview
+"   autocmd BufWinEnter *.* silent loadview
+" augroup END
 
 " for vim help
 
@@ -209,7 +212,7 @@ set statusline+=%*
 let g:syntastic_always_populate_loc_list = 1
 let g:syntastic_auto_loc_list = 1
 let g:syntastic_check_on_open = 1
-let g:syntastic_check_on_wq = 0
+let g:syntastic_check_on_wq = 1
 
 silent! nmap <C-w>E :SyntasticToggleMode<CR>
 silent! nmap <C-w>C :SyntasticCheck<CR>
@@ -220,3 +223,7 @@ let NERDTreeMinimalUI=1
 let NERDTreeDirArrows = 1
 let NERDTreeQuitOnOpen = 1
 let NERDTreeAutoDeleteBuffer = 1
+
+" vim-markdown
+let g:vim_markdown_toc_autofit = 1
+let g:vim_markdown_folding_disabled=1
