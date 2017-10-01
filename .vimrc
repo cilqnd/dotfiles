@@ -150,6 +150,13 @@ set foldnestmax=2
 
 set helplang=ja,en
 
+" quickfix
+augroup QfAutoCommands
+  autocmd!
+  " Auto-close quickfix window
+  autocmd WinEnter * if (winnr('$') == 1) && (getbufvar(winbufnr(0), '&buftype')) == 'quickfix' | quit | endif
+augroup END
+
 " plugin
 
 " golang
@@ -201,29 +208,30 @@ augroup java
   autocmd BufNewFile,BufRead *.java call JavaSettings()
 augroup END
 
-" autocomplpopでポップアップメニューが表示されているときにenterで候補を入力せずに改行
-inoremap <expr> <CR> pumvisible() ? "\<C-y>\<CR>" : "\<CR>"
-
 " vim-syntastic
 set statusline+=%#warningmsg#
 set statusline+=%{SyntasticStatuslineFlag()}
 set statusline+=%*
-
 let g:syntastic_always_populate_loc_list = 1
 let g:syntastic_auto_loc_list = 1
 let g:syntastic_check_on_open = 1
 let g:syntastic_check_on_wq = 1
-
 silent! nmap <C-w>E :SyntasticToggleMode<CR>
 silent! nmap <C-w>C :SyntasticCheck<CR>
 
 " nerdtree
-map <C-n> :NERDTreeToggle<CR>
 let NERDTreeMinimalUI=1
 let NERDTreeDirArrows = 1
 let NERDTreeQuitOnOpen = 1
 let NERDTreeAutoDeleteBuffer = 1
+map <C-n> :NERDTreeToggle<CR>
 
 " vim-markdown
-let g:vim_markdown_toc_autofit = 1
-let g:vim_markdown_folding_disabled=1
+function! s:Toc()
+  if &filetype == 'markdown'
+    :Toc
+  endif
+endfunction
+autocmd BufWinEnter * call s:Toc()
+let g:vim_markdown_toc_autofit = 0
+let g:vim_markdown_folding_disabled = 1

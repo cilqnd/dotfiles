@@ -46,5 +46,7 @@ export HISTCONTROL=ignoreboth # 記録するコマンドを重複させない。
 stty stop undef # Ctrl-sで前方検索できるように
 
 # gcloud
-source /usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/completion.bash.inc
-source /usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk/path.bash.inc
+GCLOUDSDK=/usr/local/Caskroom/google-cloud-sdk/latest/google-cloud-sdk
+source $GCLOUDSDK/completion.bash.inc
+source $GCLOUDSDK/path.bash.inc
+export PATH=$PATH:$GCLOUDSDK/platform/google_appengine
