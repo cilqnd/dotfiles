@@ -227,11 +227,11 @@ let NERDTreeAutoDeleteBuffer = 1
 map <C-n> :NERDTreeToggle<CR>
 
 " vim-markdown
-function! s:Toc()
-  if &filetype == 'markdown'
-    :Toc
-  endif
-endfunction
-autocmd BufWinEnter * call s:Toc()
+" function! s:Toc()
+"   if &filetype == 'markdown'
+"     :Toc
+"   endif
+" endfunction
+" autocmd BufWinEnter * call s:Toc()
 let g:vim_markdown_toc_autofit = 0
 let g:vim_markdown_folding_disabled = 1
