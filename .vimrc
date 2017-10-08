@@ -26,6 +26,7 @@ set antialias
 set lazyredraw
 set completeopt=menu,menuone
 set pumheight=10
+" set fillchars+=vert:│
 
 " encoding settings
 set encoding=utf-8
@@ -117,6 +118,9 @@ set splitright
 " cursor settings
 set cursorline
 set cursorcolumn
+
+" 80文字目の境界線を表示
+execute "set colorcolumn=" . join(range(81, 9999), ',')
 
 " OSとクリップボード共有
 set clipboard+=unnamed,autoselect
