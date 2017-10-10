@@ -1,5 +1,7 @@
 " init
-set nocompatible
+if &compatible
+  set nocompatible
+endif
 syntax enable
 filetype off
 filetype plugin indent off
@@ -25,14 +27,20 @@ set lazyredraw
 set completeopt=menu,menuone
 set pumheight=10
 set ambiwidth=double
+set history=10000
 
-let mapleader = "\<Space>"
+let g:mapleader = "\<Space>"
 
 nnoremap <Leader>wq :wq<CR>
 nnoremap <Leader>w :w<CR>
 nnoremap <Leader>q :q<CR>
 
-noremap ; :
+nnoremap ; :
+
+noremap j gj
+noremap k gk
+noremap gj j
+noremap gk k
 
 " move final edit pos when open a file
 au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g`\""
@@ -138,8 +146,6 @@ set clipboard+=unnamed,autoselect
 
 " ctags
 nnoremap <C-]> g<C-]>
-"nnoremap <C-h> :vsp<CR> :exe("tjump ".expand('<cword>'))<CR>
-"nnoremap <C-k> :split<CR> :exe("tjump ".expand('<cword>'))<CR>
 
 " wildmenu
 set wildmenu
@@ -155,11 +161,6 @@ set backspace=indent,eol,start
 set foldmethod=indent
 set foldlevel=1
 set foldnestmax=2
-" augroup remember_folds
-"   autocmd!
-"   autocmd BufWinLeave *.* mkview
-"   autocmd BufWinEnter *.* silent loadview
-" augroup END
 
 " for vim help
 
@@ -242,11 +243,5 @@ let NERDTreeAutoDeleteBuffer = 1
 map <C-n> :NERDTreeToggle<CR>
 
 " vim-markdown
-" function! s:Toc()
-"   if &filetype == 'markdown'
-"     :Toc
-"   endif
-" endfunction
-" autocmd BufWinEnter * call s:Toc()
 let g:vim_markdown_toc_autofit = 0
 let g:vim_markdown_folding_disabled = 1
