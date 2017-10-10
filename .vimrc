@@ -10,13 +10,11 @@ filetype on
 filetype plugin indent on
 
 " default settings
-
 set wrap
-set visualbell t_vb=
-set noerrorbells
+set visualbell
 set ttyfast
 set ttyscroll=3
-set fileformats=unix,dos,mac
+set fileformats=unix,mac,dos
 set hidden
 set autoread
 set autowrite
@@ -26,7 +24,18 @@ set antialias
 set lazyredraw
 set completeopt=menu,menuone
 set pumheight=10
-" set fillchars+=vert:│
+set ambiwidth=double
+
+let mapleader = "\<Space>"
+
+nnoremap <Leader>wq :wq<CR>
+nnoremap <Leader>w :w<CR>
+nnoremap <Leader>q :q<CR>
+
+noremap ; :
+
+" move final edit pos when open a file
+au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g`\""
 
 " encoding settings
 set encoding=utf-8
@@ -40,7 +49,7 @@ set showmatch
 set ignorecase
 set smartcase
 
-nmap <Esc><Esc> :nohlsearch<CR><Esc>
+nmap <silent> <Esc><Esc> :nohlsearch<CR><Esc>
 
 " ruler settings
 set ruler
@@ -74,6 +83,8 @@ augroup fileTypeIndent
   autocmd BufNewFile,BufRead *.py setlocal tabstop=4 softtabstop=4 shiftwidth=4
   autocmd BufNewFile,BufRead *.go.y setlocal noexpandtab tabstop=4 softtabstop=4 shiftwidth=4
 augroup END
+
+autocmd FileType * setlocal formatoptions-=ro
 
 " popup
 highlight Pmenu guibg=#666666
@@ -119,7 +130,7 @@ set splitright
 set cursorline
 set cursorcolumn
 
-" 80文字目の境界線を表示
+" 81桁目以降の色を変える
 execute "set colorcolumn=" . join(range(81, 9999), ',')
 
 " OSとクリップボード共有
