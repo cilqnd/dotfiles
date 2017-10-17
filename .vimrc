@@ -139,7 +139,7 @@ set cursorline
 set cursorcolumn
 
 " 81桁目以降の色を変える
-execute "set colorcolumn=" . join(range(81, 9999), ',')
+" execute "set colorcolumn=" . join(range(81, 9999), ',')
 
 " OSとクリップボード共有
 set clipboard+=unnamed,autoselect

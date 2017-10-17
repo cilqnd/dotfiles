@@ -95,6 +95,8 @@ cp ~/Dev/vim-colors-solarized/colors/solarized.vim ~/.vim/colors
 git clone https://github.com/artur-shaik/vim-javacomplete2.git ~/.vim/pack/plugins/start/vim-javacomplete2
 git clone https://github.com/fatih/vim-go.git ~/.vim/pack/plugins/start/vim-go
 git clone https://github.com/plasticboy/vim-markdown.git ~/.vim/pack/plugins/start/vim-markdown
+git clone https://github.com/digitaltoad/vim-pug.git ~/.vim/pack/plugins/start/vim-pug
+git clone https://github.com/wavded/vim-stylus.git ~/.vim/pack/plugins/start/vim-stylus
 git clone https://github.com/posva/vim-vue.git ~/.vim/pack/plugins/start/vim-vue
 #git clone https://github.com/scrooloose/nerdtree.git ~/.vim/pack/plugins/start/nerdtree
 git clone https://github.com/tpope/vim-surround.git ~/.vim/pack/plugins/start/vim-surround
