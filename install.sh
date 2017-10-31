@@ -36,6 +36,8 @@ brew cask install google-cloud-sdk
 brew cask install google-japanese-ime
 brew cask install libreoffice
 brew cask install shiftit
+brew cask install vagrant
+brew cask install virtualbox
 
 ## packages
 brew install colordiff
@@ -99,11 +101,14 @@ git clone https://github.com/digitaltoad/vim-pug.git ~/.vim/pack/plugins/start/v
 git clone https://github.com/wavded/vim-stylus.git ~/.vim/pack/plugins/start/vim-stylus
 git clone https://github.com/posva/vim-vue.git ~/.vim/pack/plugins/start/vim-vue
 #git clone https://github.com/scrooloose/nerdtree.git ~/.vim/pack/plugins/start/nerdtree
+git clone https://github.com/tpope/vim-obsession.git ~/.vim/pack/plugins/start/vim-obsession
 git clone https://github.com/tpope/vim-surround.git ~/.vim/pack/plugins/start/vim-surround
 git clone https://github.com/vim-jp/vimdoc-ja.git ~/.vim/pack/plugins/start/vimdoc-ja
 git clone https://github.com/vim-scripts/AutoComplPop.git ~/.vim/pack/plugins/start/AutoComplPop
 git clone https://github.com/vim-syntastic/syntastic.git ~/.vim/pack/plugins/start/syntastic
 
+# tpm
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 # dotfiles
 
