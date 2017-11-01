@@ -82,7 +82,7 @@ set softtabstop=2
 
 " indent settings
 
-set autoindent
+" set autoindent
 
 augroup fileTypeIndent
   autocmd!
@@ -111,9 +111,9 @@ inoremap ' ''<LEFT>
 inoremap ` ``<LEFT>
 
 " 閉じカッコが一定時間入力されないと反応しない。
-inoremap {<Enter> {}<Left><CR><ESC><S-o><Tab>
-inoremap [<Enter> []<Left><CR><ESC><S-o><Tab>
-inoremap (<Enter> ()<Left><CR><ESC><S-o><Tab>
+inoremap {<Enter> {}<Left><CR><ESC><S-o>
+inoremap [<Enter> []<Left><CR><ESC><S-o>
+inoremap (<Enter> ()<Left><CR><ESC><S-o>
 
 " backup settings
 set backup

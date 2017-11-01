@@ -36,6 +36,7 @@ brew cask install google-cloud-sdk
 brew cask install google-japanese-ime
 brew cask install libreoffice
 brew cask install shiftit
+brew cask install vagrant
 
 ## packages
 brew install colordiff
