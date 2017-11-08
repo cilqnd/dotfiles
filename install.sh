@@ -43,6 +43,7 @@ brew cask install virtualbox
 brew install colordiff
 brew install coreutils
 brew install ctags
+brew install p7zip
 brew install reattach-to-user-namespace
 brew install rename
 brew install tmux
@@ -74,6 +75,10 @@ brew install php72
 ### Python
 brew install pyenv
 brew install python3
+
+### Ruby
+
+brew install ruby
 
 ### DB
 brew install mariadb
