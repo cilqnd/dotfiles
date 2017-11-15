@@ -62,7 +62,7 @@ nmap <silent> <Esc><Esc> :nohlsearch<CR><Esc>
 " ruler settings
 set ruler
 set number
-set relativenumber number
+" set relativenumber number
 
 " unlock relativenumber
 map ` :set relativenumber!<CR>
@@ -127,7 +127,8 @@ let g:netrw_liststyle=3
 let g:netrw_altv = 1
 let g:netrw_alto = 1
 let g:netrw_banner = 0
-let g:netrw_bufsettings = 'cursorline noma nomod number nobl nowrap ro'
+" let g:netrw_bufsettings = 'cursorline noma nomod number nobl nowrap ro'
+let g:netrw_bufsettings = 'noma nomod number nobl nowrap ro'
 autocmd FileType netrw setl bufhidden=wipe
 
 " ペインの開き方
@@ -135,8 +136,8 @@ set splitbelow
 set splitright
 
 " cursor settings
-set cursorline
-set cursorcolumn
+" set cursorline
+" set cursorcolumn
 
 " 81桁目以降の色を変える
 " execute "set colorcolumn=" . join(range(81, 9999), ',')
