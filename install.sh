@@ -111,6 +111,7 @@ git clone https://github.com/tpope/vim-surround.git ~/.vim/pack/plugins/start/vi
 git clone https://github.com/vim-jp/vimdoc-ja.git ~/.vim/pack/plugins/start/vimdoc-ja
 git clone https://github.com/vim-scripts/AutoComplPop.git ~/.vim/pack/plugins/start/AutoComplPop
 git clone https://github.com/vim-syntastic/syntastic.git ~/.vim/pack/plugins/start/syntastic
+git clone https://github.com/editorconfig/editorconfig-vim.git ~/.vim/pack/plugins/start/editorconfig-vim
 
 # tpm
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
