@@ -43,6 +43,7 @@ brew cask install virtualbox
 brew install colordiff
 brew install coreutils
 brew install ctags
+brew install gnu-sed
 brew install p7zip
 brew install reattach-to-user-namespace
 brew install rename
