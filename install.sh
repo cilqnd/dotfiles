@@ -35,6 +35,8 @@ brew cask install google-chrome
 brew cask install google-cloud-sdk
 brew cask install google-japanese-ime
 brew cask install libreoffice
+brew cask install postman
+brew cask install postico
 brew cask install shiftit
 brew cask install vagrant
 brew cask install virtualbox
