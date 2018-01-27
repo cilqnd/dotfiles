@@ -38,6 +38,7 @@ brew cask install libreoffice
 brew cask install postman
 brew cask install postico
 brew cask install shiftit
+brew cask install the-unarchiver
 brew cask install vagrant
 brew cask install virtualbox
 
@@ -45,6 +46,7 @@ brew cask install virtualbox
 brew install colordiff
 brew install coreutils
 brew install ctags
+brew install gnu-sed
 brew install p7zip
 brew install reattach-to-user-namespace
 brew install rename
