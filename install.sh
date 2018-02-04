@@ -46,8 +46,12 @@ brew cask install virtualbox
 brew install colordiff
 brew install coreutils
 brew install ctags
+brew install fzf
+$(brew --prefix)/opt/fzf/install
 brew install gnu-sed
+brew install jq
 brew install p7zip
+brew install peco
 brew install reattach-to-user-namespace
 brew install rename
 brew install tmux
@@ -116,6 +120,9 @@ git clone https://github.com/vim-jp/vimdoc-ja.git ~/.vim/pack/plugins/start/vimd
 git clone https://github.com/vim-scripts/AutoComplPop.git ~/.vim/pack/plugins/start/AutoComplPop
 git clone https://github.com/vim-syntastic/syntastic.git ~/.vim/pack/plugins/start/syntastic
 git clone https://github.com/editorconfig/editorconfig-vim.git ~/.vim/pack/plugins/start/editorconfig-vim
+#git clone https://github.com/ctrlpvim/ctrlp.vim.git ~/.vim/pack/plugins/start/ctrlp
+git clone https://github.com/junegunn/fzf.vim.git ~/.vim/pack/plugins/start/fzf
+
 
 # tpm
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
