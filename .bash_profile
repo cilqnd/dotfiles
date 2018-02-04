@@ -78,3 +78,11 @@ export PATH=$PATH:$GCLOUDSDK/platform/google_appengine
 
 
 # fzf
+
+#export FZF_TMUX=1
+#export FZF_TMUX_HEIGHT="80%"
+export FZF_DEFAULT_OPTS='--height 60% --reverse --ansi --tac'
+
+export FZF_CTRL_T_OPTS="--select-1 --exit-0 --preview '(highlight -O ansi -l {} 2> /dev/null || cat {} || tree -C {}) 2> /dev/null | head -200'"
+export FZF_CTRL_R_OPTS="--sort --exact --preview 'echo {}' --preview-window down:3:hidden:wrap --bind '?:toggle-preview'"
+export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
