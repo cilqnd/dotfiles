@@ -58,3 +58,5 @@ function tmux_automatically_attach_session()
 }
 tmux_automatically_attach_session
 COMMENTOUT
+
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash
