@@ -55,15 +55,6 @@ alias ls="gls --color=auto"
 export PATH=/usr/local/opt/sqlite/bin:$PATH
 
 
-# history settings
-
-HISTSIZE=10000 # 10000件記録
-HISTFILESIZE=10000
-HISTIGNORE=?:??:???:history*:exit # 記録しないコマンド
-HISTTIMEFORMAT='%Y/%m/%d %H:%M:%S ' # コマンドの日時を記録
-export HISTCONTROL=ignoreboth # 記録するコマンドを重複させない。コマンドの先頭にスペースを置くことで記録しない。
-
-
 # unlock screenlock
 
 stty stop undef # Ctrl-sで前方検索できるように
@@ -90,7 +81,7 @@ export FZF_DEFAULT_OPTS='
 export FZF_CTRL_T_OPTS="--select-1 --exit-0 --preview '(highlight -O ansi -l {} 2> /dev/null || cat {} || tree -C {}) 2> /dev/null | head -200'"
 
 export FZF_CTRL_R_OPTS="--sort --exact --preview 'echo {}' --preview-window down:3:hidden:wrap --bind '?:toggle-preview'"
-bind "$(bind -s | grep '^"\\C-r"' | grep -v '\\C-m' | sed 's/"$/\\C-m"/')"
+#bind "$(bind -s | grep '^"\\C-r"' | grep -v '\\C-m' | sed 's/"$/\\C-m"/')"
 
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 
