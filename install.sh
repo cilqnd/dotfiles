@@ -43,12 +43,19 @@ brew cask install vagrant
 brew cask install virtualbox
 
 ## packages
+brew install bash
+sudo sh -c "echo '/usr/local/bin/bash' >> /etc/shells"
+chsh -s /usr/local/bin/bash
+
 brew install colordiff
 brew install coreutils
 brew install ctags
+
 brew install fzf
 $(brew --prefix)/opt/fzf/install
+
 brew install gnu-sed
+brew install highlight
 brew install jq
 brew install p7zip
 brew install peco

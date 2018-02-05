@@ -280,13 +280,27 @@ set rtp+=/usr/local/opt/fzf
 
 nnoremap [Fzf] <Nop>
 nmap <Leader>f [Fzf]
+
 nnoremap [Fzf]f :<C-u>Files<CR>
-nnoremap [Fzf]g :<C-u>GFiles<CR>
-nnoremap [Fzf]G :<C-u>GFiles?<CR>
+nnoremap [Fzf]gf :<C-u>GFiles<CR>
+nnoremap [Fzf]gf? :<C-u>GFile?<CR>
 nnoremap [Fzf]b :<C-u>Buffers<CR>
-nnoremap [Fzf]h :<C-u>History<CR>
+nnoremap [Fzf]cl :<C-u>Colors<CR>
+nnoremap [Fzf]li :<C-u>Lines<CR>
+nnoremap [Fzf]bl :<C-u>BLines<CR>
 nnoremap [Fzf]t :<C-u>Tags<CR>
-nnoremap [Fzf]c :<C-u>Commands<CR>
+nnoremap [Fzf]bt :<C-u>BTags<CR>
+nnoremap [Fzf]ma :<C-u>Marks<CR>
+nnoremap [Fzf]w :<C-u>Windows<CR>
+nnoremap [Fzf]lo :<C-u>Locate<CR>
+nnoremap [Fzf]h :<C-u>History<CR>
+nnoremap [Fzf]h: :<C-u>History:<CR>
+nnoremap [Fzf]h/ :<C-u>History/<CR>
+nnoremap [Fzf]bc :<C-u>BCommits<CR>
+nnoremap [Fzf]cm :<C-u>Commands<CR>
+nnoremap [Fzf]mp :<C-u>Maps<CR>
+nnoremap [Fzf]ht :<C-u>Helptags<CR>
+nnoremap [Fzf]fy :<C-u>Filetypes<CR>
 
 let g:fzf_colors =
 \ { 'fg':      ['fg', 'Normal'],
