@@ -83,7 +83,7 @@ export FZF_DEFAULT_COMMAND="find . \( -path '*/\.*' -type d -o -name .DS_Store \
 export FZF_DEFAULT_OPTS='
   --color="dark,hl:33,hl+:37,fg+:235,bg+:136,fg+:254,info:254,prompt:37,spinner:108,pointer:235,marker:235"
   --height="50%"
-  --bind="alt-j:jump,ctrl-alt-j:jump-accept,alt-d:page-down,alt-u:page-up,ctrl-alt-d:half-page-down,ctrl-alt-u:half-page-up,down:preview-down,up:preview-up,page-down:preview-page-down,page-up:preview-page-up"
+  --bind="alt-j:jump,ctrl-alt-j:jump-accept,alt-d:page-down,alt-u:page-up,ctrl-alt-d:half-page-down,ctrl-alt-u:half-page-up,down:preview-down,up:preview-up,right:preview-page-down,left:preview-page-up"
   --jump-labels="asdfghjkl;qwertyuiopzxcvbnm1234567890"
   --preview="(highlight -O ansi -l {} 2> /dev/null || cat {} || tree -C {}) 2> /dev/null | head -200"
   --cycle --inline-info --ansi --reverse --no-multi
