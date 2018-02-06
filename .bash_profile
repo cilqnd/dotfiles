@@ -71,7 +71,7 @@ export PATH=$PATH:$GCLOUDSDK/platform/google_appengine
 
 # highlight
 
-export HIGHLIGHT_OPTIONS='--out-format="xterm256" --style="pablo"'
+#export HIGHLIGHT_OPTIONS='--out-format="xterm256" --style="pablo"'
 
 
 # fzf
@@ -81,24 +81,18 @@ export HIGHLIGHT_OPTIONS='--out-format="xterm256" --style="pablo"'
 export FZF_DEFAULT_COLORS='--color=dark,fg:7,fg+:7,bg:0,bg+:8,hl:4,hl+:4,info:8,border:8,prompt:4,pointer:3,marker:3,spinner:8,header:6'
 export FZF_DEFAULT_COMMAND="find . \( -path '*/\.*' -type d -o -name .DS_Store \) -prune -o -type f -print -o -type l -print 2> /dev/null | sed s/^..//"
 export FZF_DEFAULT_OPTS='
-  --reverse --ansi --tac --cycle --no-multi
-  --preview="(highlight -O ansi -l {} 2> /dev/null || cat {} || tree -C {}) 2> /dev/null | head -200"
+  --color="dark,hl:33,hl+:37,fg+:235,bg+:136,fg+:254,info:254,prompt:37,spinner:108,pointer:235,marker:235"
   --height="50%"
   --bind="alt-j:jump,ctrl-alt-j:jump-accept,alt-d:page-down,alt-u:page-up,ctrl-alt-d:half-page-down,ctrl-alt-u:half-page-up,down:preview-down,up:preview-up,page-down:preview-page-down,page-up:preview-page-up"
   --jump-labels="asdfghjkl;qwertyuiopzxcvbnm1234567890"
-  --color dark,hl:33,hl+:37,fg+:235,bg+:136,fg+:254,info:254,prompt:37,spinner:108,pointer:235,marker:235
+  --preview="(highlight -O ansi -l {} 2> /dev/null || cat {} || tree -C {}) 2> /dev/null | head -200"
+  --cycle --inline-info --ansi --reverse --no-multi
 '
 
 export FZF_COMPLETION_TRIGGER='?'
-export FZF_COMPLETION_OPTS='--preview="highlight -O ansi -l {} 2>/dev/null || cat {}"'
-
-# Ctrl-gでfeコマンド実行
-bind '"\C-g": "\C-a\C-kfe\C-j"'
-
+export FZF_COMPLETION_OPTS='--preview="highlight --out-format=xterm256 --style=pablo {} 2>/dev/null || cat {}"'
 export FZF_CTRL_T_OPTS="--select-1 --exit-0 --preview '(highlight -O ansi -l {} 2> /dev/null || cat {} || tree -C {}) 2> /dev/null | head -200'"
-
 export FZF_CTRL_R_OPTS="--sort --exact --preview 'echo {}' --preview-window down:3:hidden:wrap --bind '?:toggle-preview'"
-
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 
 # fe [FUZZY PATTERN] - Open the selected file with the default editor
@@ -106,9 +100,12 @@ export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -200'"
 #   - Exit if there's no match (--exit-0)
 fe() {
   local IFS=$'\n'
-  local files=($(fzf-tmux --query="$1" --multi --select-1 --exit-0))
+  local files=($(fzf --query="$1" --multi --select-1 --exit-0))
   [[ -n "$files" ]] && ${EDITOR:-vim} "${files[@]}"
 }
+
+# Ctrl-gでfeコマンド実行
+bind '"\C-g": "\C-a\C-kfe\C-j"'
 
 # Modified version of fe() where you can press
 #   - CTRL-O to open with `xdg-open` command,
