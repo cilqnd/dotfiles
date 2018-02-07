@@ -281,7 +281,14 @@ set rtp+=/usr/local/opt/fzf
 nnoremap [Fzf] <Nop>
 nmap <Leader>f [Fzf]
 
-nnoremap [Fzf]f :<C-u>Files<CR>
+function! s:find_git_root()
+  return system('git rev-parse --show-toplevel 2> /dev/null')[:-2]
+endfunction
+
+command! ProjectFiles execute 'Files' s:find_git_root()
+
+"nnoremap [Fzf]f :<C-u>Files<CR>
+nnoremap [Fzf]f :<C-u>ProjectFiles<CR>
 nnoremap [Fzf]gf :<C-u>GFiles<CR>
 nnoremap [Fzf]gf? :<C-u>GFile?<CR>
 nnoremap [Fzf]b :<C-u>Buffers<CR>

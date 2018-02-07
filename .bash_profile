@@ -82,8 +82,16 @@ export PATH=$PATH:$GCLOUDSDK/platform/google_appengine
 export FZF_DEFAULT_COLORS="--color=dark,hl:33,hl+:37,fg+:235,bg+:136,fg+:254,info:254,prompt:37,spinner:108,pointer:235,marker:235"
 
 export FZF_DEFAULT_COMMAND="find . \( -path '*/\.*' -type d -o -name .DS_Store \) -prune -o -type f -print -o -type l -print 2> /dev/null | sed s/^..//"
-export FZF_CTRL_T_COMMAND="fd --color always --hidden . $HOME"
-export FZF_ALT_C_COMMAND="fd --hidden --type d . $HOME"
+#export FZF_DEFAULT_COMMAND="fd --color auto --threads 2 --follow --hidden --exclude .git"
+#export FZF_DEFAULT_COMMAND="fd --type file --color auto --threads 2 --follow --hidden --exclude .git"
+#export FZF_DEFAULT_COMMAND="fd --type file --color auto --threads 2 --follow --hidden --exclude .git . $HOME"
+
+#export FZF_CTRL_T_COMMAND="fd --color auto --threads 2 --follow --hidden --exclude .git . $HOME"
+#export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_CTRL_T_COMMAND="fd --type file --color auto --threads 2 --follow --hidden --exclude .git . $HOME"
+
+export FZF_ALT_C_COMMAND="fd --color auto --threads 2 --type d --follow --hidden --exclude .git . $HOME"
+#export FZF_ALT_C_COMMAND="fd --color auto --threads 2 --type d --follow --hidden --exclude .git"
 
 export FZF_DEFAULT_OPTS="
   $FZF_DEFAULT_COLORS
@@ -95,7 +103,9 @@ export FZF_DEFAULT_OPTS="
 "
 
 export FZF_COMPLETION_TRIGGER="?"
+#export FZF_COMPLETION_COMMAND="fd --color auto --threads 2 --follow --hidden --exclude .git"
 export FZF_COMPLETION_OPTS="--preview='highlight -O ansi {} 2>/dev/null || cat {}'"
+
 export FZF_CTRL_R_OPTS="--sort --preview 'echo {}' --preview-window down:3:hidden:wrap --bind '?:toggle-preview'"
 export FZF_CTRL_T_OPTS="--select-1 --exit-0 --preview '(highlight -O ansi {} 2> /dev/null || cat {} || tree -C {}) 2> /dev/null | head -500'"
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -500'"
@@ -108,9 +118,6 @@ fe() {
   local files=($(fzf --query="$1" --multi --select-1 --exit-0))
   [[ -n "$files" ]] && ${EDITOR:-vim} "${files[@]}"
 }
-
-# Ctrl-gでfeコマンド実行
-bind '"\C-g": "\C-a\C-kfe\C-j"'
 
 # Modified version of fe() where you can press
 #   - CTRL-O to open with `xdg-open` command,
@@ -392,6 +399,10 @@ gr() {
     --preview 'git log --oneline --graph --date=short --pretty="format:%C(auto)%cd %h%d %s" {1} | head -200' |
   cut -d$'\t' -f1
 }
+
+
+bind '"\C-g": "\C-a\C-kfe\C-j"'
+bind '"\C-i": "\C-a\C-kfds\C-j"'
 
 bind '"\er": redraw-current-line'
 bind '"\C-g\C-f": "$(gf)\e\C-e\er"'
