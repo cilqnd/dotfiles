@@ -51,6 +51,7 @@ brew install colordiff
 brew install coreutils
 brew install ctags
 
+brew install fd
 brew install fzf
 $(brew --prefix)/opt/fzf/install
 
