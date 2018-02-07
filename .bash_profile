@@ -69,30 +69,10 @@ source $GCLOUDSDK/path.bash.inc
 export PATH=$PATH:$GCLOUDSDK/platform/google_appengine
 
 
-# highlight
-
-#export HIGHLIGHT_OPTIONS='--out-format="xterm256" --style="pablo"'
-
-
 # fzf
 
-#export FZF_TMUX=1
-#export FZF_TMUX_HEIGHT="80%"
-#export FZF_DEFAULT_COLORS="--color=dark,fg:7,fg+:7,bg:0,bg+:8,hl:4,hl+:4,info:8,border:8,prompt:4,pointer:3,marker:3,spinner:8,header:6"
 export FZF_DEFAULT_COLORS="--color=dark,hl:33,hl+:37,fg+:235,bg+:136,fg+:254,info:254,prompt:37,spinner:108,pointer:235,marker:235"
-
 export FZF_DEFAULT_COMMAND="find . \( -path '*/\.*' -type d -o -name .DS_Store \) -prune -o -type f -print -o -type l -print 2> /dev/null | sed s/^..//"
-#export FZF_DEFAULT_COMMAND="fd --color auto --threads 2 --follow --hidden --exclude .git"
-#export FZF_DEFAULT_COMMAND="fd --type file --color auto --threads 2 --follow --hidden --exclude .git"
-#export FZF_DEFAULT_COMMAND="fd --type file --color auto --threads 2 --follow --hidden --exclude .git . $HOME"
-
-#export FZF_CTRL_T_COMMAND="fd --color auto --threads 2 --follow --hidden --exclude .git . $HOME"
-#export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-export FZF_CTRL_T_COMMAND="fd --type file --color auto --threads 2 --follow --hidden --exclude .git . $HOME"
-
-export FZF_ALT_C_COMMAND="fd --color auto --threads 2 --type d --follow --hidden --exclude .git . $HOME"
-#export FZF_ALT_C_COMMAND="fd --color auto --threads 2 --type d --follow --hidden --exclude .git"
-
 export FZF_DEFAULT_OPTS="
   $FZF_DEFAULT_COLORS
   --height='50%'
@@ -103,11 +83,14 @@ export FZF_DEFAULT_OPTS="
 "
 
 export FZF_COMPLETION_TRIGGER="?"
-#export FZF_COMPLETION_COMMAND="fd --color auto --threads 2 --follow --hidden --exclude .git"
 export FZF_COMPLETION_OPTS="--preview='highlight -O ansi {} 2>/dev/null || cat {}'"
 
 export FZF_CTRL_R_OPTS="--sort --preview 'echo {}' --preview-window down:3:hidden:wrap --bind '?:toggle-preview'"
+
+export FZF_CTRL_T_COMMAND="fd --type file --color auto --threads 2 --follow --hidden --exclude .git . $HOME"
 export FZF_CTRL_T_OPTS="--select-1 --exit-0 --preview '(highlight -O ansi {} 2> /dev/null || cat {} || tree -C {}) 2> /dev/null | head -500'"
+
+export FZF_ALT_C_COMMAND="fd --color auto --threads 2 --type d --follow --hidden --exclude .git . $HOME"
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -500'"
 
 # fe [FUZZY PATTERN] - Open the selected file with the default editor
@@ -401,10 +384,11 @@ gr() {
 }
 
 
-bind '"\C-g": "\C-a\C-kfe\C-j"'
-bind '"\C-i": "\C-a\C-kfds\C-j"'
-
 bind '"\er": redraw-current-line'
+
+bind '"\C-g": "\C-a\C-kfe\C-j"'
+bind '"\C-g\C-i": "\C-a\C-kfds\C-j"'
+
 bind '"\C-g\C-f": "$(gf)\e\C-e\er"'
 bind '"\C-g\C-b": "$(gb)\e\C-e\er"'
 bind '"\C-g\C-t": "$(gt)\e\C-e\er"'
