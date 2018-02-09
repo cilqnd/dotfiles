@@ -115,6 +115,7 @@ git clone https://github.com/tomislav/osx-terminal.app-colors-solarized ~/Dev/os
 cp ~/Dev/vim-colors-solarized/colors/solarized.vim ~/.vim/colors
 
 # vim plugin
+git clone https://github.com/craigemery/vim-autotag.git ~/.vim/pack/plugins/start/vim-autotag
 git clone https://github.com/artur-shaik/vim-javacomplete2.git ~/.vim/pack/plugins/start/vim-javacomplete2
 git clone https://github.com/fatih/vim-go.git ~/.vim/pack/plugins/start/vim-go
 git clone https://github.com/plasticboy/vim-markdown.git ~/.vim/pack/plugins/start/vim-markdown
@@ -130,6 +131,7 @@ git clone https://github.com/vim-syntastic/syntastic.git ~/.vim/pack/plugins/sta
 git clone https://github.com/editorconfig/editorconfig-vim.git ~/.vim/pack/plugins/start/editorconfig-vim
 #git clone https://github.com/ctrlpvim/ctrlp.vim.git ~/.vim/pack/plugins/start/ctrlp
 git clone https://github.com/junegunn/fzf.vim.git ~/.vim/pack/plugins/start/fzf
+
 
 
 # tpm
