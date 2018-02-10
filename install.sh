@@ -122,16 +122,13 @@ git clone https://github.com/plasticboy/vim-markdown.git ~/.vim/pack/plugins/sta
 git clone https://github.com/digitaltoad/vim-pug.git ~/.vim/pack/plugins/start/vim-pug
 git clone https://github.com/wavded/vim-stylus.git ~/.vim/pack/plugins/start/vim-stylus
 git clone https://github.com/posva/vim-vue.git ~/.vim/pack/plugins/start/vim-vue
-#git clone https://github.com/scrooloose/nerdtree.git ~/.vim/pack/plugins/start/nerdtree
 git clone https://github.com/tpope/vim-obsession.git ~/.vim/pack/plugins/start/vim-obsession
 git clone https://github.com/tpope/vim-surround.git ~/.vim/pack/plugins/start/vim-surround
 git clone https://github.com/vim-jp/vimdoc-ja.git ~/.vim/pack/plugins/start/vimdoc-ja
 git clone https://github.com/vim-scripts/AutoComplPop.git ~/.vim/pack/plugins/start/AutoComplPop
 git clone https://github.com/vim-syntastic/syntastic.git ~/.vim/pack/plugins/start/syntastic
 git clone https://github.com/editorconfig/editorconfig-vim.git ~/.vim/pack/plugins/start/editorconfig-vim
-#git clone https://github.com/ctrlpvim/ctrlp.vim.git ~/.vim/pack/plugins/start/ctrlp
 git clone https://github.com/junegunn/fzf.vim.git ~/.vim/pack/plugins/start/fzf
-
 
 
 # tpm

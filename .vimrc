@@ -236,42 +236,9 @@ let g:syntastic_check_on_wq = 1
 silent! nmap <C-w>E :SyntasticToggleMode<CR>
 silent! nmap <C-w>C :SyntasticCheck<CR>
 
-" nerdtree
-" let NERDTreeMinimalUI=1
-" let NERDTreeDirArrows = 1
-" let NERDTreeQuitOnOpen = 1
-" let NERDTreeAutoDeleteBuffer = 1
-" map <C-n> :NERDTreeToggle<CR>
-
 " vim-markdown
 let g:vim_markdown_toc_autofit = 0
 let g:vim_markdown_folding_disabled = 1
-
-" ctrlp
-" let g:ctrlp_map = '<c-p>'
-" let g:ctrlp_working_path_mode = 'ra'
-" let g:ctrlp_open_new_file = 'r'
-" let g:ctrlp_extensions = ['tag', 'quickfix', 'dir', 'line', 'mixed']
-" let g:ctrlp_match_window = 'bottom,order:btt,min:1,max:18'
-
-"function! MigemoMatch(items, str, limit, mmode, ispath, crfile, regex)
-"  let tmp = tempname()
-"  try
-"    if a:str =~ '^\s*$'
-"      return a:items
-"    endif
-"    call writefile(split(iconv(join(a:items, "\n"), &encoding, 'utf-8'), "\n"), tmp)
-"    return split(iconv(system(
-"    \  printf('migemogrep %s %s',
-"    \    shellescape(a:str),
-"    \    shellescape(tmp))), 'utf-8', &encoding), "\n")
-"  catch
-"    return []
-"  finally
-"    call delete(tmp)
-"  endtry
-"endfunction
-"let g:ctrlp_match_func = {'match' : 'MigemoMatch' }
 
 
 " fzf

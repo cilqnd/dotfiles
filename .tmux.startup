@@ -1,4 +1,0 @@
-rename-window bash
-new-window -n docs
-new-window -n edit
-new-window -n CLI
