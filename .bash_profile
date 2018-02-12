@@ -10,6 +10,20 @@ fi
 export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/sbin
 
 
+# start X11
+startx() {
+  if [ -z "$(ps -ef|grep XQuartz|grep -v grep)" ] ; then
+    open -a XQuartz;
+  fi
+
+  if [ -z "$(ps -ef|grep socat|grep -v grep)" ] ; then
+    (socat TCP-LISTEN:6000,reuseaddr,fork UNIX-CLIENT:\"$DISPLAY\" &);
+  fi
+}
+
+startx
+
+
 # display git branch
 
 git_branch() {
@@ -100,6 +114,7 @@ fe() {
   local IFS=$'\n'
   local files=($(fzf --query="$1" --multi --select-1 --exit-0))
   [[ -n "$files" ]] && ${EDITOR:-vim} "${files[@]}"
+  #[[ -n "$files" ]] && edit "${files[@]}"
 }
 
 # Modified version of fe() where you can press
@@ -112,6 +127,7 @@ fo() {
   local file=$(head -2 <<< "$out" | tail -1)
   if [ -n "$file" ]; then
     [ "$key" = ctrl-o ] && open "$file" || ${EDITOR:-vim} "$file"
+    #[ "$key" = ctrl-o ] && open "$file" || edit "$file"
   fi
 }
 
@@ -274,6 +290,7 @@ ftags() {
     awk 'BEGIN { FS="\t" } !/^!/ {print toupper($4)"\t"$1"\t"$2"\t"$3}' tags |
     cut -c1-$COLUMNS | fzf --nth=2 --tiebreak=begin
   ) && ${EDITOR:-vim} $(cut -f3 <<< "$line") -c "set nocst" \
+  #) && edit $(cut -f3 <<< "$line") -c "set nocst" \
                                       -c "silent tag $(cut -f2 <<< "$line")"
 }
 
