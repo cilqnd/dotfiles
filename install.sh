@@ -62,6 +62,7 @@ brew install p7zip
 brew install peco
 brew install reattach-to-user-namespace
 brew install rename
+brew install socat
 brew install tmux
 brew install tree
 brew install unrar
