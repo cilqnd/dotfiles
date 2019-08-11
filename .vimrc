@@ -56,6 +56,7 @@ nnoremap ; :
 nnoremap <Esc><Esc> :<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>ev :<C-u>edit $MYVIMRC<CR>
 nnoremap <silent> <Leader>rv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
+nnoremap <silent> <Leader>et :<C-u>edit ~/.tmux.conf<CR>
 nnoremap <Leader>rt :<C-u>!ctags -f $HOME/tags `pwd`<CR><CR>
 nnoremap <Leader>w :<C-u>w<CR>
 nnoremap <Leader>wq :<C-u>wq<CR>
