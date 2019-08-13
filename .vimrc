@@ -34,6 +34,9 @@ set shortmess+=I
 set history=99
 set autoread
 set ttimeoutlen=10
+set foldmethod=indent
+set foldlevel=1
+set foldnestmax=2
 
 let g:netrw_banner = 0
 let g:netrw_liststyle = 3
@@ -54,21 +57,21 @@ let g:mapleader = "\<Space>"
 inoremap jj <ESC>
 
 nnoremap ; :
-nnoremap <Esc><Esc> :<C-u>nohlsearch<CR>
+nnoremap <silent> <Esc><Esc> :<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>ev :<C-u>edit $MYVIMRC<CR>
 nnoremap <silent> <Leader>ei :<C-u>edit ~/.inputrc<CR>
 nnoremap <silent> <Leader>eb :<C-u>edit ~/.bashrc<CR><CR>
 nnoremap <silent> <Leader>eg :<C-u>edit ~/.gitconfig<CR>
 nnoremap <silent> <Leader>egi :<C-u>edit ~/.gitignore<CR>
 nnoremap <silent> <Leader>et :<C-u>edit ~/.tmux.conf<CR>
-nnoremap <Leader>rt :<C-u>!ctags -f $HOME/tags `pwd`<CR><CR>
+nnoremap <silent> <Leader>rt :<C-u>!ctags -f $HOME/tags `pwd`<CR><CR>
 nnoremap <silent> <Leader>rv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>ri :<C-u>!bind -p ~/.inputrc<CR><CR>
 nnoremap <silent> <Leader>rb :<C-u>!source ~/.bashrc<CR><CR>
-nnoremap <Leader>w :<C-u>w<CR>
-nnoremap <Leader>wq :<C-u>wq<CR>
-nnoremap <Leader>q :<C-u>q<CR>
-nnoremap <Leader>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
+nnoremap <silent> <Leader>w :<C-u>w<CR>
+nnoremap <silent> <Leader>wq :<C-u>wq<CR>
+nnoremap <silent> <Leader>q :<C-u>q<CR>
+nnoremap <silent> <Leader>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
 nnoremap <silent> <Leader>sh :terminal<CR>
 
 augroup VimStartup
