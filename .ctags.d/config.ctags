@@ -1,0 +1,13 @@
+--append=yes
+--recurse=yes
+--extra=+f
+
+--languages=Python,Go,Typescript,Javascript
+
+--langmap=typescript:.ts.tsx
+
+--exclude=.git
+--exclude=node_modules
+--exclude=public
+--exclude=dist
+--exclude=build
