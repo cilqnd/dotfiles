@@ -22,6 +22,7 @@ function prompt {
   local CYAN="\[\e[1;36m\]"
   local WHITE="\[\e[1;37m\]"
   PS1="$GREEN> $RESET"
+  #PS1="> "
 }
 prompt
 
