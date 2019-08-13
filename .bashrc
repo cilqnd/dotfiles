@@ -8,8 +8,9 @@ export HISTCONTROL=ignoreboth:erasedups
 export EDITOR=vim
 
 if [[ -t 0 ]]; then
-  stty stop undef
-  stty start undef
+  #stty stop undef
+  #stty start undef
+  stty -ixon
 fi
 
 function prompt {
