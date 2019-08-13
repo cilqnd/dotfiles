@@ -59,9 +59,8 @@ nnoremap <silent> <Leader>ev :<C-u>edit $MYVIMRC<CR>
 nnoremap <silent> <Leader>rv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>ei :<C-u>edit ~/.inputrc<CR>
 nnoremap <silent> <Leader>ri :<C-u>!bind -p ~/.inputrc<CR><CR>
-nnoremap <silent> <Leader>eb :<C-u>edit ~/.bashrc<CR>
-"nnoremap <silent> <Leader>rb :<C-u>!source ~/.bashrc<CR><CR>
-nnoremap <silent> <Leader>rb :<C-u>!source ~/.bash_profile<CR><CR>
+nnoremap <silent> <Leader>eb :<C-u>edit ~/.bashrc<CR><CR>
+nnoremap <silent> <Leader>rb :<C-u>!source ~/.bashrc<CR>
 nnoremap <silent> <Leader>et :<C-u>edit ~/.tmux.conf<CR>
 nnoremap <Leader>rt :<C-u>!ctags -f $HOME/tags `pwd`<CR><CR>
 nnoremap <Leader>w :<C-u>w<CR>

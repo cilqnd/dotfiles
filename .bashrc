@@ -22,6 +22,8 @@ function prompt {
 }
 prompt
 
+bind '"jj": vi-movement-mode'
+
 # 消したいけどどこで使用しているか不明
 
 export NVM_DIR="$HOME/.nvm"
