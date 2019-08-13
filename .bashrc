@@ -1,22 +1,26 @@
-PS1='\[\e[1;32m\]> \[\e[0m\]'
-
 shopt -s histappend
 shopt -s cmdhist
 shopt -s extglob
+
 export HISTSIZE=10000
 export HISTFILESIZE=10000
 export HISTCONTROL=ignoreboth:erasedups
-
-#bind '"\er": redraw-current-line'
-#bind '"\C-g": "\C-a\C-kfe\C-j"'
-#bind '"\C-g\C-i": "\C-a\C-kfds\C-j"'
-
 export EDITOR=vim
 
 if [[ -t 0 ]]; then
   stty stop undef
   stty start undef
 fi
+
+function prompt {
+  local BLUE="\[\e[1;34m\]"
+  local RED="\[\e[1;31m\]"
+  local GREEN="\[\e[1;32m\]"
+  local WHITE="\[\e[00m\]"
+  local GRAY="\[\e[1;37m\]"
+  PS1="$GREEN>$WHITE "
+}
+prompt
 
 # 消したいけどどこで使用しているか不明
 
