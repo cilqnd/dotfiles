@@ -1,6 +1,0 @@
-.mode column
-.width 0
-.headers on
-.separator | \r\n
-.timer on
-.nullvalue NULL
