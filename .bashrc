@@ -13,12 +13,15 @@ if [[ -t 0 ]]; then
 fi
 
 function prompt {
-  local BLUE="\[\e[1;34m\]"
+  local RESET="\[\e[0m\]"
   local RED="\[\e[1;31m\]"
   local GREEN="\[\e[1;32m\]"
-  local WHITE="\[\e[00m\]"
-  local GRAY="\[\e[1;37m\]"
-  PS1="$GREEN>$WHITE "
+  local YELLOW="\[\e[1;33m\]"
+  local BLUE="\[\e[1;104m\]"
+  local PURPLE="\[\e[1;35m\]"
+  local CYAN="\[\e[1;36m\]"
+  local WHITE="\[\e[1;37m\]"
+  PS1="$GREEN> $RESET"
 }
 prompt
 

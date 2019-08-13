@@ -64,11 +64,12 @@ nnoremap <silent> <Leader>et :<C-u>edit ~/.tmux.conf<CR>
 nnoremap <Leader>rt :<C-u>!ctags -f $HOME/tags `pwd`<CR><CR>
 nnoremap <silent> <Leader>rv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>ri :<C-u>!bind -p ~/.inputrc<CR><CR>
-nnoremap <silent> <Leader>rb :<C-u>!source ~/.bashrc<CR>
+nnoremap <silent> <Leader>rb :<C-u>!source ~/.bashrc<CR><CR>
 nnoremap <Leader>w :<C-u>w<CR>
 nnoremap <Leader>wq :<C-u>wq<CR>
 nnoremap <Leader>q :<C-u>q<CR>
 nnoremap <Leader>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
+nnoremap <Leader>sh :terminal<CR>
 
 augroup VimStartup
   au!
