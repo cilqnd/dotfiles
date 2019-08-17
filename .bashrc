@@ -1,7 +1,7 @@
 [ -z "$PS1" ] && return
 [ -z "${DOTPATH:-}" ] && DOTPATH=$HOME/.dotfiles; export DOTPATH
 
-[ -f $DOTPATH/bin/.fzf.bash ] && source $DOTPATH/bin/.fzf.bash
+#[ -f $DOTPATH/bin/.fzf.bash ] && source $DOTPATH/bin/.fzf.bash
 [ -f $DOTPATH/bin/git-prompt.sh ] && source $DOTPATH/bin/git-prompt.sh
 [ -f $DOTPATH/bin/git-completion.bash ] && source $DOTPATH/bin/git-completion.bash
 
@@ -34,8 +34,10 @@ export FZF_TMUX_HEIGHT='40%'
 alias ls='exa'
 alias ll='exa -ahl --git'
 alias cat='bat'
+alias hfix='history -n && history | sort -k2 -k1nr | uniq -f1 | sort -n | cut -c8- > ~/.tmp$$ && history -c && history -r ~/.tmp$$ && history -w && rm ~/.tmp$$'
 
-shopt -s histappend
+#shopt -s histappend
+shopt -u histappend
 shopt -s cmdhist
 shopt -s extglob
 
@@ -49,6 +51,8 @@ GIT_PS1_SHOWUNTRACKEDFILES=1
 GIT_PS1_SHOWUPSTREAM=verbose
 GIT_PS1_STATESEPARATOR="|"
 GITPS='$(__git_ps1 " %s")'
+
+PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 
 RESET="\[\e[0m\]"
 WHITE="\[\e[1;38;5;015m\]"
