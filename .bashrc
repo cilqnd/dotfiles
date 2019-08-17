@@ -11,6 +11,7 @@ export HISTCONTROL=ignoreboth:erasedups
 export EDITOR=vim
 export CLICOLOR=1
 export LSCOLORS=Cxfxcxdxbxegedabagacad
+export PROMPT_DIRTRIM=2
 
 #export FZF_DEFAULT_COLORS="--color=dark,hl:33,hl+:37,fg+:235,bg+:136,fg+:254,info:254,prompt:37,spinner:108,pointer:235,marker:235"
 #export FZF_DEFAULT_COMMAND='rg --files --hidden --follow --glob "!.git/*"'
@@ -89,12 +90,9 @@ IWHITE="\[\e[0;97m\]"
 BIWHITE="\[\e[1;97m\]"
 
 PS1="\n"
-#PS1+="$WHITE["
-PS1+="$YELLOW\W"
+PS1+="$YELLOW\w"
 PS1+="$PURPLE$GITPS"
-#PS1+="$WHITE]"
-#PS1+="$RESET\n\$ "
-PS1+="\n$BWHITE> $RESET"
+PS1+="\n$BIWHITE> $RESET"
 
 bind '"jj": vi-movement-mode'
 
