@@ -11,6 +11,9 @@ export EDITOR=vim
 export CLICOLOR=YES
 export LSCOLORS=Cxfxcxdxbxegedabagacad
 
+alias ls='exa'
+alias ll='exa -ahl --git'
+
 source $DOTPATH/bin/git-prompt.sh
 
 shopt -s histappend
