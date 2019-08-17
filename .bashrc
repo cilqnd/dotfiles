@@ -13,6 +13,7 @@ export LSCOLORS=Cxfxcxdxbxegedabagacad
 
 alias ls='exa'
 alias ll='exa -ahl --git'
+alias cat='bat'
 
 source $DOTPATH/bin/git-prompt.sh
 
