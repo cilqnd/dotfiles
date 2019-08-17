@@ -4,8 +4,8 @@ set keyseq-timeout 0
 TAB: menu-complete
 
 set show-mode-in-prompt on
-set vi-ins-mode-string "\1\e[1;96m\2INS \1\e[0m\2"
-set vi-cmd-mode-string "\1\e[1;91m\2CMD \1\e[0m\2"
+set vi-ins-mode-string "\1\e[1;38;5;0;48;5;195m\2INS\1\e[0m\2 "
+set vi-cmd-mode-string "\1\e[1;38;5;0;48;5;219m\2CMD\1\e[0m\2 "
 
 set show-all-if-ambiguous on
 set completion-ignore-case on

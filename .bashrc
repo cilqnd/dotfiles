@@ -51,49 +51,25 @@ GIT_PS1_STATESEPARATOR="|"
 GITPS='$(__git_ps1 " %s")'
 
 RESET="\[\e[0m\]"
-BLACK="\[\e[0;30m\]"
-BBLACK="\[\e[1;30m\]"
-
-RED="\[\e[0;31m\]"
-BRED="\[\e[1;31m\]"
-IRED="\[\e[0;91m\]"
-BIRED="\[\e[1;91m\]"
-
-GREEN="\[\e[0;32m\]"
-BGREEN="\[\e[1;32m\]"
-IGREEN="\[\e[0;92m\]"
-BIGREEN="\[\e[1;92m\]"
-
-YELLOW="\[\e[0;33m\]"
-BYELLOW="\[\e[1;33m\]"
-IYELLOW="\[\e[0;93m\]"
-BIYELLOW="\[\e[1;93m\]"
-
-BLUE="\[\e[0;34m\]"
-BBLUE="\[\e[1;34m\]"
-IBLUE="\[\e[0;94m\]"
-BIBLUE="\[\e[1;94m\]"
-
-PURPLE="\[\e[0;35m\]"
-BPURPLE="\[\e[1;35m\]"
-IPURPLE="\[\e[0;95m\]"
-BIPURPLE="\[\e[1;95m\]"
-
-CYAN="\[\e[0;36m\]"
-BCYAN="\[\e[1;36m\]"
-ICYAN="\[\e[0;96m\]"
-BICYAN="\[\e[1;96m\]"
-
-WHITE="\[\e[0;37m\]"
-BWHITE="\[\e[1;37m\]"
-IWHITE="\[\e[0;97m\]"
-BIWHITE="\[\e[1;97m\]"
+WHITE="\[\e[1;38;5;015m\]"
+BLUE1="\[\e[0;38;5;021m\]"
+DODGERBLUE1="\[\e[1;38;5;033m\]"
+CORNFLOWERBLUE="\[\e[1;38;5;069m\]"
+LIGHTSLATEBLUE="\[\e[1;38;5;105m\]"
+MEDIUMPURPLE1="\[\e[1;38;5;141m\]"
+ORANGE3="\[\e[1;38;5;172m\]"
+HONEYDEW2="\[\e[1;38;5;194m\]"
+LIGHTCYAN1="\[\e[1;38;5;195m\]"
+RED1="\[\e[0;38;5;196m\]"
+DARKORANGE="\[\e[1;38;5;208m\]"
+GREY93="\[\e[1;38;5;255m\]"
 
 PS1="\[\e]0;\w\007\]"
 PS1+="\n"
-PS1+="$YELLOW\w"
-PS1+="$PURPLE$GITPS"
-PS1+="\n$BIWHITE> $RESET"
+PS1+="$DODGERBLUE1\w"
+PS1+=" $HONEYDEW2\j"
+PS1+="$DARKORANGE$GITPS"
+PS1+="\n$LIGHTCYAN1> $RESET"
 
 bind '"jj": vi-movement-mode'
 
