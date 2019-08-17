@@ -8,7 +8,7 @@ export HISTSIZE=10000
 export HISTFILESIZE=10000
 export HISTCONTROL=ignoreboth:erasedups
 export EDITOR=vim
-export CLICOLOR=YES
+export CLICOLOR=1
 export LSCOLORS=Cxfxcxdxbxegedabagacad
 
 alias ls='exa'
