@@ -9,6 +9,7 @@ brew install bash
 brew install bat
 brew install exa
 brew install fd
+brew install fzf
 brew install git
 brew install reattach-to-user-namespace
 brew install ripgrep
