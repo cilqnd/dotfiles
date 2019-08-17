@@ -45,7 +45,7 @@ PURPLE="\[\e[0;35m\]"
 CYAN="\[\e[0;36m\]"
 BCYAN="\[\e[1;36m\]"
 WHITE="\[\e[0;37m\]"
-PS1="$YELLOW[$WHITE\W$YELLOW] $RED[$WHITE$GITPS$RED]$WHITE\n\$ $RESET"
+PS1="\n$YELLOW[$WHITE\W$YELLOW] $RED[$WHITE$GITPS$RED]$WHITE\n\$ $RESET"
 
 bind '"jj": vi-movement-mode'
 
