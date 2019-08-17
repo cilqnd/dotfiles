@@ -1,7 +1,5 @@
 [ -z "$PS1" ] && return
 
-#[ -n "$VIMRUNTIME" ] && return
-
 if [ -z "${DOTPATH:-}" ]; then
   DOTPATH=$HOME/.dotfiles; export DOTPATH
 fi
@@ -10,6 +8,8 @@ export HISTSIZE=10000
 export HISTFILESIZE=10000
 export HISTCONTROL=ignoreboth:erasedups
 export EDITOR=vim
+export CLICOLOR=YES
+export LSCOLORS=Cxfxcxdxbxegedabagacad
 
 source $DOTPATH/bin/git-prompt.sh
 
@@ -28,7 +28,6 @@ GIT_PS1_SHOWSTASHSTATE=1
 GIT_PS1_SHOWUNTRACKEDFILES=1
 GIT_PS1_SHOWUPSTREAM=verbose
 GIT_PS1_STATESEPARATOR="|"
-#GIT_PS1_HIDE_IF_PWD_IGNORED
 GITPS='$(__git_ps1 "%s")'
 
 RESET="\[\e[0m\]"
@@ -47,7 +46,6 @@ PS1="$YELLOW[$WHITE\W$YELLOW] $RED[$WHITE$GITPS$RED]$WHITE\n\$ $RESET"
 
 bind '"jj": vi-movement-mode'
 
-# 消したいけどどこで使用しているか不明
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
