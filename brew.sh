@@ -1,0 +1,19 @@
+#!/bin/sh
+
+/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+
+brew update
+brew upgrade
+
+brew install bash
+brew install bat
+brew install exa
+brew install fd
+brew install git
+brew install reattach-to-user-namespace
+brew install ripgrep
+brew install tig
+brew install tmux
+brew install tokei
+brew install --HEAD universal-ctags/universal-ctags/universal-ctags
+brew install vim --with-override-system-vi
