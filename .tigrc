@@ -1,15 +1,6 @@
 set main-view = id date author commit-title:graph=yes,refs=yes
 set line-graphics = utf-8
 set diff-highlight = true
-#set tab-size = 4
-#set ignore-space = at-eol
-#set ignore-case = true
-#set diff-options = -m --first-parent
-#set editor-line-number = yes
-#set refresh-mode = auto
-
-#color diff-header default magenta
-#color diff-chunk black white
 
 bind main g move-first-line
 bind main G move-last-line
