@@ -13,6 +13,7 @@ export EDITOR=vim
 export CLICOLOR=1
 export LSCOLORS=Cxfxcxdxbxegedabagacad
 export PROMPT_DIRTRIM=2
+export LYNX_LSS=${HOME}/.lynx.lss
 
 export FZF_DEFAULT_COLORS='--color=dark,hl:33,hl+:37,fg+:235,bg+:136,fg+:254,info:254,prompt:37,spinner:108,pointer:235,marker:235'
 export FZF_DEFAULT_COMMAND='fd --type file --hidden --follow --exclude .git --color always'

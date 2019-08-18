@@ -11,6 +11,7 @@ brew install exa
 brew install fd
 brew install fzf
 brew install git
+brew install lynx
 brew install reattach-to-user-namespace
 brew install ripgrep
 brew install tig
