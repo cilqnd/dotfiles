@@ -1,3 +1,7 @@
+[user]
+name = cilqnd
+email = cilqnd@users.noreply.github.com
+
 [core]
 editor = vim
 excludesfile = ~/.gitignore
@@ -8,20 +12,32 @@ safecrlf = true
 autocrlf = false
 
 [color]
-branch      = auto
-diff        = auto
-grep        = auto
-interactive = auto
-status      = auto
+#branch      = auto
+#diff        = auto
+#grep        = auto
+#interactive = auto
+#status      = auto
 ui          = auto
+
+[color "diff"]
+meta = 242 238
+frag = 239 236
+old = 167 normal
+new = 030 normal
+context = 240
+commit = 246 024
+
+[color "grep"]
+match = cyan
+linenumber = bold white
+filename = yellow
 
 [alias]
 st = status
 co = checkout
 ci = commit -v
 br = branch -vv
-#lg = log --graph --pretty='format:%C(yellow)%h%C(blue)%d%C(reset) %s %C(cyan)%an, %ar%C(reset)' --all
-lg = log --graph --date-order --all --pretty=format:'%h %Cred%d %Cgreen%ad %Cblue%cn %Creset%s' --date=short
+lg = log --graph --date-order --all --pretty='format:%h %C(red)%d %C(green)%ad %C(blue)%cn %C(reset)%s' --date=short
 aliases = config --get-regexp alias
 branch-root = merge-base master HEAD
 current-branch = symbolic-ref --quiet --short HEAD
@@ -37,27 +53,20 @@ autocorrect = 1
 lineNumbers = true
 extendedRegexp = true
 
-#[push]
-#default = simple
-
 [push]
-default = current
+default = simple
 
-#[pull]
-#rebase = true
-#
-#[branch "master"]
-#mergeoptions = --no-ff
-#
-#[merge]
-#conflictstyle = diff3
-#
-#[rebase]
-#autosquash = true
+[pull]
+rebase = true
 
-[user]
-name = cilqnd
-email = cilqnd@users.noreply.github.com
+[branch "master"]
+mergeoptions = --no-ff
+
+[merge]
+conflictstyle = diff3
+
+[rebase]
+autosquash = true
 
 [pager]
 log  = (diff-highlight 2>/dev/null || cat) | ${PAGER:-less}
