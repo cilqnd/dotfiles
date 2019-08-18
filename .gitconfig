@@ -8,31 +8,56 @@ safecrlf = true
 autocrlf = false
 
 [color]
-ui = auto
+branch      = auto
+diff        = auto
+grep        = auto
+interactive = auto
+status      = auto
+ui          = auto
 
 [alias]
 st = status
 co = checkout
-ci = commit
+ci = commit -v
+br = branch -vv
 graph = log --graph --date-order --all --pretty=format:'%h %Cred%d %Cgreen%ad %Cblue%cn %Creset%s' --date=short
 
 [help]
 autocorrect = 1
 
+[grep]
+lineNumbers = true
+extendedRegexp = true
+
+#[push]
+#default = simple
+
 [push]
-default = simple
+default = current
+
+[pull]
+rebase = true
+
+[branch "master"]
+mergeoptions = --no-ff
+
+[merge]
+conflictstyle = diff3
+
+[rebase]
+autosquash = true
 
 [user]
 name = cilqnd
 email = cilqnd@users.noreply.github.com
 
 [pager]
-log  = diff-highlight | less -RX
-show = diff-highlight | less -RX
-diff = diff-highlight | less -RX
+log  = (diff-highlight 2>/dev/null || cat) | ${PAGER:-less}
+show = (diff-highlight 2>/dev/null || cat) | ${PAGER:-less}
+diff = (diff-highlight 2>/dev/null || cat) | ${PAGER:-less}
 
 [interactive]
-diffFilter = diff-highlight
+diffFilter = (diff-highlight 2>/dev/null || cat)
 
 [diff]
 tool = vimdiff

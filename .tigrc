@@ -1,11 +1,13 @@
 set main-view = id date author commit-title:graph=yes,refs=yes
 set line-graphics = utf-8
 set diff-highlight = true
+set editor-line-number = yes
+set diff-options = -m --first-parent
 
 bind generic <C-f> move-page-down
-bind generic @F !git fetch
 bind generic @gg move-first-line
 bind generic @G move-last-line
+bind generic @F !git fetch
 
 bind branch @C !git co -b %(prompt) %(branch)
 bind branch @P !git push origin %(branch)
