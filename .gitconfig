@@ -20,7 +20,15 @@ st = status
 co = checkout
 ci = commit -v
 br = branch -vv
-graph = log --graph --date-order --all --pretty=format:'%h %Cred%d %Cgreen%ad %Cblue%cn %Creset%s' --date=short
+#lg = log --graph --pretty='format:%C(yellow)%h%C(blue)%d%C(reset) %s %C(cyan)%an, %ar%C(reset)' --all
+lg = log --graph --date-order --all --pretty=format:'%h %Cred%d %Cgreen%ad %Cblue%cn %Creset%s' --date=short
+aliases = config --get-regexp alias
+branch-root = merge-base master HEAD
+current-branch = symbolic-ref --quiet --short HEAD
+amend = commit --amend -C HEAD
+uncommit = reset HEAD~
+review = !tig --no-walk -w $(git branch-root)..HEAD
+today = log --oneline --since='12 hour ago'
 
 [help]
 autocorrect = 1
@@ -35,17 +43,17 @@ extendedRegexp = true
 [push]
 default = current
 
-[pull]
-rebase = true
-
-[branch "master"]
-mergeoptions = --no-ff
-
-[merge]
-conflictstyle = diff3
-
-[rebase]
-autosquash = true
+#[pull]
+#rebase = true
+#
+#[branch "master"]
+#mergeoptions = --no-ff
+#
+#[merge]
+#conflictstyle = diff3
+#
+#[rebase]
+#autosquash = true
 
 [user]
 name = cilqnd

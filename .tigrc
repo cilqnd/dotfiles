@@ -1,19 +1,61 @@
-set main-view = id date author commit-title:graph=yes,refs=yes
+#set main-view = id date author commit-title:graph=yes,refs=yes
+set main-view   = date id author:email-user commit-title:graph=yes,refs=yes
+set blame-view  = date:default author:email-user id:yes,color line-number:yes,interval=1 text
+set pager-view  = line-number:yes,interval=1 text
+set stage-view  = line-number:yes,interval=1 text
+set log-view    = line-number:yes,interval=1 text
+set blob-view   = line-number:yes,interval=1 text
+set diff-view   = line-number:yes,interval=1 text:yes,commit-title-overflow=no
+
+#set vertical-split = no
+#set tab-size = 2
+#set ignore-space = at-eol
+#set ignore-case = true
+#set split-view-height = 80%
+#set refresh-mode = auto
+
 set line-graphics = utf-8
 set diff-highlight = true
 set editor-line-number = yes
 set diff-options = -m --first-parent
 
 bind generic <C-f> move-page-down
-bind generic @gg move-first-line
-bind generic @G move-last-line
-bind generic @F !git fetch
+bind generic g move-first-line
+bind generic G move-last-line
+bind generic E view-grep
 
-bind branch @C !git co -b %(prompt) %(branch)
-bind branch @P !git push origin %(branch)
-bind branch @L !git pull origin %(branch)
-bind branch @H !git-browse-remote %(branch)
+bind main @F ?git fetch %(remote)
+bind main @P ?git push -u %(remote) %(repo:head)
+bind main @L ?git pull %(remote)
+#bind main @C ?git commit
+bind main G move-last-line
 
-bind status C !git commit -v
+bind branch @F ?git fetch %(remote)
+bind branch @P ?git push origin %(branch)
+bind branch @L ?git pull origin %(branch)
+bind branch @C ?git checkout -b %(prompt) %(branch)
+
+color default           250             234
+color 'Author '         15              default
+color 'Commit: '        242             default
+color 'Merge: '         45              default
+color id                167             default
+color date              242             default
+color graph-commit      161             default
+color status            15              default
+color delimiter         90              default
+color cursor            234             7
+color help-group        161             default
+color main-tracked      105             default             bold
+color cursor            226             94
+color title-focus       234             250
+color title-blur        234             250
+color diff-stat         45              default
+color diff-index        14              default
+color diff-add          40              default
+color diff-del          161             default
+color diff-chunk        190             default
+color diff-header       default         red
+color diff-chunk        black           white
 
 # vim: ft=config
