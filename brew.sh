@@ -5,6 +5,7 @@
 brew update
 brew upgrade
 
+brew install ack
 brew install bash
 brew install bat
 brew install exa

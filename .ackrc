@@ -1,0 +1,17 @@
+--sort-files
+--color
+--context=1
+--follow
+--group
+--type-add=ruby=.haml,.rake,.rsel,.builder
+--type-set=javascript=.json
+--type-set=markdown=.md,.mdown,.markdown
+--type-set=cucumber=.feature
+#--all
+
+--pager=less -R
+--smart-case
+--ignore-dir=log
+--ignore-file=match:/\.log$/
+--ignore-file=match:/\.diff$/
+--ignore-file=is:tags
