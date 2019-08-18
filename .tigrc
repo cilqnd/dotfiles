@@ -21,6 +21,7 @@ bind generic E view-grep
 bind main @F ?git fetch %(remote)
 bind main @P ?git push -u %(remote) %(repo:head)
 bind main @L ?git pull %(remote)
+bind main @C ?git checkout %(commit)
 bind main G move-last-line
 
 bind refs @F ?git fetch %(remote)
