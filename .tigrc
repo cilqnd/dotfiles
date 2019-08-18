@@ -27,15 +27,14 @@ bind generic E view-grep
 bind main @F ?git fetch %(remote)
 bind main @P ?git push -u %(remote) %(repo:head)
 bind main @L ?git pull %(remote)
-#bind main @C ?git commit
 bind main G move-last-line
 
-bind branch @F ?git fetch %(remote)
-bind branch @P ?git push origin %(branch)
-bind branch @L ?git pull origin %(branch)
-bind branch @C ?git checkout -b %(prompt) %(branch)
+bind refs @F ?git fetch %(remote)
+bind refs @P ?git push origin %(branch)
+bind refs @L ?git pull origin %(branch)
+bind refs @C ?git checkout -b %(prompt) %(branch)
 
-bind status !git ci
+bind status C !git ci
 
 color default           250             234
 color 'Author '         15              default
@@ -56,7 +55,6 @@ color diff-stat         45              default
 color diff-index        14              default
 color diff-add          40              default
 color diff-del          161             default
-color diff-chunk        190             default
 color diff-header       default         red
 color diff-chunk        black           white
 
