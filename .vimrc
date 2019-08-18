@@ -79,3 +79,5 @@ augroup VimStartup
   au!
   au VimEnter * if expand("%") == "" | e . | endif
 augroup END
+
+highlight StatusLineNC cterm=bold ctermfg=white ctermbg=darkgray
