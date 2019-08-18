@@ -35,6 +35,8 @@ bind branch @P ?git push origin %(branch)
 bind branch @L ?git pull origin %(branch)
 bind branch @C ?git checkout -b %(prompt) %(branch)
 
+bind status !git ci
+
 color default           250             234
 color 'Author '         15              default
 color 'Commit: '        242             default
