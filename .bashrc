@@ -54,12 +54,11 @@ GIT_PS1_SHOWSTASHSTATE=1
 GIT_PS1_SHOWUNTRACKEDFILES=1
 GIT_PS1_SHOWUPSTREAM=verbose
 GIT_PS1_STATESEPARATOR="|"
-GITPS='$(__git_ps1 " %s")'
 
 #PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 
 RESET="\[\e[0m\]"
-WHITE="\[\e[1;38;5;015m\]"
+WHITE="\[\e[0;38;5;015m\]"
 BLUE1="\[\e[0;38;5;021m\]"
 DODGERBLUE1="\[\e[1;38;5;033m\]"
 CORNFLOWERBLUE="\[\e[1;38;5;069m\]"
@@ -70,15 +69,23 @@ HONEYDEW2="\[\e[1;38;5;194m\]"
 LIGHTCYAN1="\[\e[1;38;5;195m\]"
 RED1="\[\e[0;38;5;196m\]"
 DARKORANGE="\[\e[1;38;5;208m\]"
-GREY93="\[\e[0;38;5;255m\]"
+GREY93="\[\e[1;38;5;255m\]"
 GREY39="\[\e[0;38;5;241m\]"
+ROYALBLUE1="\[\e[1;38;5;063m\]"
+
+GITPS='$(__git_ps1 " \[\e[0m\]on \[\e[1;38;5;208m\]%s")'
 
 PS1="\[\e]0;\w\007\]"
-PS1+="\n"
-PS1+="$DODGERBLUE1\w"
-PS1+=" $GREY39\j"
-PS1+="$DARKORANGE$GITPS"
-PS1+="\n $GREY93\$ $RESET"
+#PS1+="\n"
+PS1+="$ROYALBLUE1\$"
+#PS1+="\u "
+#PS1+="$RESET cilqnd"
+#PS1+="$RESET at local"
+PS1+="$WHITE in"
+PS1+="$DODGERBLUE1 \w"
+PS1+="$GITPS"
+PS1+=" $GREY39\j$WHITE jobs"
+PS1+="\n $GREY93> $RESET"
 
 bind '"jj": vi-movement-mode'
 bind '"\er": redraw-current-line'
