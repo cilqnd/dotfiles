@@ -6,7 +6,7 @@ set stage-view  = line-number:yes,interval=1 text
 set log-view    = line-number:yes,interval=1 text
 set blob-view   = line-number:yes,interval=1 text
 set diff-view   = line-number:yes,interval=1 text:yes,commit-title-overflow=no
-set grep-view   = file-name:yes,line-number:yes,interval=1 text
+set grep-view   = file-name:no line-number:yes,interval=1 text
 
 set line-graphics = utf-8
 set diff-highlight = true
