@@ -63,6 +63,7 @@ nnoremap <silent> <Leader>eb :<C-u>edit ~/.bashrc<CR><CR>
 nnoremap <silent> <Leader>eg :<C-u>edit ~/.gitconfig<CR>
 nnoremap <silent> <Leader>egi :<C-u>edit ~/.gitignore<CR>
 nnoremap <silent> <Leader>et :<C-u>edit ~/.tmux.conf<CR>
+nnoremap <silent> <Leader>etig :<C-u>edit ~/.tigrc<CR>
 nnoremap <silent> <Leader>rt :<C-u>!ctags -f $HOME/tags `pwd`<CR><CR>
 nnoremap <silent> <Leader>rv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>ri :<C-u>!bind -p ~/.inputrc<CR><CR>
