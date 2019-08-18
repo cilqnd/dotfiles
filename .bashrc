@@ -41,7 +41,7 @@ alias ll='exa -ahl --git'
 alias cat='bat'
 #alias hfix='history -n && history | sort -k2 -k1nr | uniq -f1 | sort -n | cut -c8- > ~/.tmp$$ && history -c && history -r ~/.tmp$$ && history -w && rm ~/.tmp$$'
 
-#shopt -u histappend
+shopt -u histappend
 shopt -s cmdhist
 shopt -s extglob
 
@@ -81,6 +81,10 @@ PS1+="$DARKORANGE$GITPS"
 PS1+="\n $GREY93\$ $RESET"
 
 bind '"jj": vi-movement-mode'
+bind '"\er": redraw-current-line'
+bind -x '"\C-t\C-x": tmux'
+bind -x '"\C-t\C-t": tig --all'
+bind -x '"\C-t\C-v": vim'
 
 
 export NVM_DIR="$HOME/.nvm"
