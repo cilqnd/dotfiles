@@ -73,6 +73,7 @@ nnoremap <silent> <Leader>wq :<C-u>wq<CR>
 nnoremap <silent> <Leader>q :<C-u>q<CR>
 nnoremap <silent> <Leader>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
 nnoremap <silent> <Leader>sh :terminal<CR>
+nnoremap <silent> <Leader>vsh :vert terminal<CR>
 
 augroup VimStartup
   au!
