@@ -5,6 +5,7 @@
 [ -f $DOTPATH/bin/git-prompt.sh ] && source $DOTPATH/bin/git-prompt.sh
 [ -f $DOTPATH/bin/git-completion.bash ] && source $DOTPATH/bin/git-completion.bash
 
+#export LC_ALL=en_US.UTF-8
 export HISTSIZE=10000
 export HISTFILESIZE=10000
 export HISTCONTROL=ignoreboth:erasedups
@@ -71,7 +72,7 @@ PS1+="\n"
 PS1+="$DODGERBLUE1\w"
 PS1+=" $HONEYDEW2\j"
 PS1+="$DARKORANGE$GITPS"
-PS1+="\n$LIGHTCYAN1> $RESET"
+PS1+="\n $GREY93\$ $RESET"
 
 bind '"jj": vi-movement-mode'
 

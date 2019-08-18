@@ -2,7 +2,20 @@ set main-view = id date author commit-title:graph=yes,refs=yes
 set line-graphics = utf-8
 set diff-highlight = true
 
-bind main g move-first-line
+bind generic <C-f> move-page-down
+bind generic g none
+bind generic gg move-first-line
+bind generic G move-last-line
+bind generic @F !git fetch
+
+bind main G none
 bind main G move-last-line
+
+bind branch @C !git co -b %(prompt) %(branch)
+bind branch @P !git push origin %(branch)
+bind branch @L !git pull origin %(branch)
+bind branch @H !git-browse-remote %(branch)
+
+bind status C !git commit -v
 
 # vim: ft=config
