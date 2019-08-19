@@ -1,6 +1,5 @@
 set history-size = 0
-set git-colors = no
-set main-view   = date id author:email-user commit-title:graph=yes,refs=yes
+set git-colors = no set main-view   = date id author:email-user commit-title:graph=yes,refs=yes
 set blame-view  = date:default author:email-user id:yes,color line-number:yes,interval=1 text
 set pager-view  = line-number:yes,interval=1 text
 set stage-view  = line-number:yes,interval=1 text
@@ -49,15 +48,18 @@ bind generic E view-grep
 
 bind main G move-last-line
 
-#bind main F ?!git commit --fixup %(commit) --no-verify
-#bind main I ?!git rebase -i %(commit)
-#bind main R ?!git revert %(commit)
-#bind main S ?!git commit --squash %(commit) --no-verify
-#bind main U ?!git uncommit
+bind main @F ?!git commit --fixup %(commit) --no-verify
+bind main @I ?!git rebase -i %(commit)
+bind main @R ?!git revert %(commit)
+bind main @S ?!git commit --squash %(commit) --no-verify
+bind main @U ?!git uncommit
 
-#bind diff F ?!git commit --fixup %(commit) --no-verify
-#bind diff I ?!git rebase -i %(commit)
-#bind diff R ?!git revert %(commit)
-#bind diff S ?!git commit --squash %(commit) --no-verify
+bind diff <Ctrl-n> :/^@@
+bind diff <Ctrl-p> :?^@@
+bind diff @ none
+bind diff @F ?!git commit --fixup %(commit) --no-verify
+bind diff @I ?!git rebase -i %(commit)
+bind diff @R ?!git revert %(commit)
+bind diff @S ?!git commit --squash %(commit) --no-verify
 
 # vim: ft=config

@@ -53,7 +53,6 @@ set wildmenu
 set shortmess+=I
 set history=99
 set autoread
-"set sessionoptions=blank,buffers,curdir,folds,help,options,tabpages,winsize,terminal,resize,winpos
 set sessionoptions=blank,buffers,curdir,folds,help,options,tabpages,winsize,terminal
 
 let g:netrw_banner = 0
