@@ -5,7 +5,7 @@
 --group
 --smart-case
 
---pager=less -R
+--pager=less -RX
 
 --ignore-dir=node_modules
 

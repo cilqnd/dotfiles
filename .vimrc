@@ -126,8 +126,8 @@ tnoremap <C-s>p <C-w>:tabnext<CR>
 highlight StatusLineNC cterm=bold ctermfg=white ctermbg=darkgray
 
 augroup VimStartup
-  au!
-  au VimEnter * if expand("%") == "" | e . | endif
+  autocmd!
+  autocmd VimEnter * if expand("%") == "" | e . | endif
 augroup END
 
 augroup FileTypeDetect
