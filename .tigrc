@@ -15,7 +15,7 @@ set diff-options = -m --first-parent
 set vertical-split = no
 set split-view-height = 80%
 
-color default      250     234
+#color default      250     234
 color 'Author '    15      default
 color 'Commit: '   242     default
 color 'Merge: '    45      default
