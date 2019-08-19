@@ -37,6 +37,7 @@ st = status
 co = checkout
 ci = commit -v
 br = branch -vv
+pushf = push --force-with-lease
 lg = log --graph --date-order --all --pretty='format:%h %C(red)%d %C(green)%ad %C(blue)%cn %C(reset)%s' --date=short
 aliases = config --get-regexp alias
 branch-root = merge-base master HEAD
