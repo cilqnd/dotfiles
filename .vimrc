@@ -75,6 +75,11 @@ nnoremap <silent> <Leader>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
 nnoremap <silent> <Leader>sh :terminal<CR>
 nnoremap <silent> <Leader>vsh :vert terminal<CR>
 
+nnoremap <Leader>> <C-w>10>
+nnoremap <Leader>< <C-w>10<
+nnoremap <Leader>+ <C-w>10+
+nnoremap <Leader>- <C-w>10-
+
 augroup VimStartup
   au!
   au VimEnter * if expand("%") == "" | e . | endif
