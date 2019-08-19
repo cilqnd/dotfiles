@@ -12,13 +12,20 @@ set ignorecase
 set smartcase
 set nowrapscan
 
+set tabstop=8
+set shiftwidth=2
+set softtabstop=2
 set expandtab
-set tabstop=4
-set shiftwidth=4
-set softtabstop=4
-set showtabline=2
+set nosmarttab
+set autoindent
+set smartindent
+
+set wrap
+set textwidth=99
+set formatoptions+=n
 
 set laststatus=2
+set showtabline=2
 set showcmd
 set showmode
 
@@ -116,9 +123,20 @@ nnoremap <C-s>p gT
 tnoremap <C-s>n <C-w>:tabprevious<CR>
 tnoremap <C-s>p <C-w>:tabnext<CR>
 
+highlight StatusLineNC cterm=bold ctermfg=white ctermbg=darkgray
+
 augroup VimStartup
   au!
   au VimEnter * if expand("%") == "" | e . | endif
 augroup END
 
-highlight StatusLineNC cterm=bold ctermfg=white ctermbg=darkgray
+augroup FileTypeDetect
+  autocmd!
+  autocmd BufRead,BufNewFile *.py setfiletype python
+  autocmd BufRead,BufNewFile *.go setfiletype go
+  autocmd BufRead,BufNewFile *.rs setfiletype rust
+  autocmd BufRead,BufNewFile *.js,*.jsx,*.ts,*.tsx,*.json setfiletype javascript
+  autocmd BufRead,BufNewFile *.md setfiletype markdown
+  autocmd BufRead,BufNewFile Makefile setfiletype make
+  autocmd BufRead,BufNewFile *.yml,*.yaml setfiletype yaml
+augroup END
