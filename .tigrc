@@ -8,6 +8,7 @@ set blob-view   = line-number:yes,interval=1 text
 set diff-view   = line-number:yes,interval=1 text:yes,commit-title-overflow=no
 set grep-view   = file-name:no line-number:yes,interval=1 text
 
+set wrap-lines = yes
 set line-graphics = utf-8
 set diff-highlight = true
 set editor-line-number = yes

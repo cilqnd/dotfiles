@@ -69,12 +69,12 @@ conflictstyle = diff3
 autosquash = true
 
 [pager]
-log  = (diff-highlight 2>/dev/null || cat) | ${PAGER:-less}
-show = (diff-highlight 2>/dev/null || cat) | ${PAGER:-less}
-diff = (diff-highlight 2>/dev/null || cat) | ${PAGER:-less}
+log  = diff-highlight | less -RX
+show = diff-highlight | less -RX
+diff = diff-highlight | less -RX
 
 [interactive]
-diffFilter = (diff-highlight 2>/dev/null || cat)
+diffFilter = diff-highlight
 
 [diff]
 tool = vimdiff
