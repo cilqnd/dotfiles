@@ -43,6 +43,8 @@ set viminfo+=n$HOME/.vim/viminfo
 set confirm
 set hidden
 "set buftype=nofile
+"set buflisted
+"set termwinsize=10x0
 set backspace=indent,eol,start
 set clipboard+=unnamed,autoselect
 set tags+=$HOME/.ctags.d/tags
@@ -51,7 +53,8 @@ set wildmenu
 set shortmess+=I
 set history=99
 set autoread
-set sessionoptions="blank,buffers,curdir,folds,help,options,tabpages,winsize,terminal,resize,winpos"
+"set sessionoptions=blank,buffers,curdir,folds,help,options,tabpages,winsize,terminal,resize,winpos
+set sessionoptions=blank,buffers,curdir,folds,help,options,tabpages,winsize,terminal
 
 let g:netrw_banner = 0
 let g:netrw_liststyle = 3
@@ -63,6 +66,7 @@ let g:netrw_hide = 1
 let g:netrw_list_hide = netrw_gitignore#Hide()
 let g:netrw_sizestyle = 'H'
 let g:netrw_menu = 0
+"let g:netrw_bufsettings = 'buflisted noma nomod nowrap ro nobl'
 let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
 let g:netrw_preview = 1
 let g:netrw_winsize = 50
@@ -94,8 +98,10 @@ nnoremap <silent> <Leader>q :<C-u>q<CR>
 
 nnoremap <silent> <Leader>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
 
-nnoremap <silent> <Leader>sh :terminal<CR>
-nnoremap <silent> <Leader>vsh :vert terminal<CR>
+nnoremap <silent> <Leader>bash :terminal ++curwin ++close<CR>
+nnoremap <silent> <Leader>sh :terminal ++close<CR>
+nnoremap <silent> <Leader>vsh :vertical terminal ++close<CR>
+nnoremap <silent> <Leader>tig :vertical terminal ++close tig<CR>
 
 nnoremap <Leader>> <C-w>10>
 nnoremap <Leader>< <C-w>10<
