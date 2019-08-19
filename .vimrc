@@ -83,7 +83,7 @@ nnoremap <silent> <Leader>egi :<C-u>edit $HOME/.gitignore<CR>
 nnoremap <silent> <Leader>et :<C-u>edit $HOME/.tmux.conf<CR>
 nnoremap <silent> <Leader>etig :<C-u>edit $HOME/.tigrc<CR>
 
-nnoremap <silent> <Leader>rt :<C-u>!ctags -f $HOME/.ctags.d./tags `pwd`<CR><CR>
+nnoremap <silent> <Leader>rt :<C-u>!ctags -f $HOME/.ctags.d/tags `pwd`<CR><CR>
 nnoremap <silent> <Leader>rv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>ri :<C-u>!bind -p $HOME/.inputrc<CR><CR>
 nnoremap <silent> <Leader>rb :<C-u>!source $HOME/.bashrc<CR><CR>

@@ -10,3 +10,5 @@ viminfo
 .vim/sessions/*
 
 .docker/daemon.json
+
+.ctags.d/tags
