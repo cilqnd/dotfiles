@@ -51,6 +51,7 @@ set wildmenu
 set shortmess+=I
 set history=99
 set autoread
+set sessionoptions="blank,buffers,curdir,folds,help,options,tabpages,winsize,terminal"
 
 let g:netrw_banner = 0
 let g:netrw_liststyle = 3
@@ -100,6 +101,9 @@ nnoremap <Leader>> <C-w>10>
 nnoremap <Leader>< <C-w>10<
 nnoremap <Leader>+ <C-w>10+
 nnoremap <Leader>- <C-w>10-
+
+nnoremap <Leader>ms :<C-u>mksession $HOME/.vim/sessions/session.vim
+nnoremap <Leader>ss :<C-u>source $HOME/.vim/sessions/session.vim
 
 augroup VimStartup
   au!

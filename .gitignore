@@ -6,6 +6,7 @@
 viminfo
 .netrwhist
 .vim/undo/*
+.vim/sessions/*
 
 tags
 

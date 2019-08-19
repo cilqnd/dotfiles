@@ -4,7 +4,7 @@
 #[ -f $DOTPATH/bin/.fzf.bash ] && source $DOTPATH/bin/.fzf.bash
 [ -f $DOTPATH/bin/git-prompt.sh ] && source $DOTPATH/bin/git-prompt.sh
 [ -f $DOTPATH/bin/git-completion.bash ] && source $DOTPATH/bin/git-completion.bash
-[ -f $DOTPATH/.inputrc ] && bind -f $DOTPATH/.inputrc
+[ -f $HOME/.inputrc ] && bind -f $HOME/.inputrc
 
 #export LC_ALL=en_US.UTF-8
 export HISTSIZE=10000
