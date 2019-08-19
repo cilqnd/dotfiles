@@ -7,30 +7,13 @@ set log-view    = line-number:yes,interval=1 text
 set blob-view   = line-number:yes,interval=1 text
 set diff-view   = line-number:yes,interval=1 text:yes,commit-title-overflow=no
 set grep-view   = file-name:no line-number:yes,interval=1 text
-
 set wrap-lines = yes
 set line-graphics = utf-8
 set diff-highlight = true
 set editor-line-number = yes
 set diff-options = -m --first-parent
-
-bind generic <C-f> move-page-down
-bind generic g move-first-line
-bind generic G move-last-line
-bind generic E view-grep
-
-bind main @F ?git fetch %(remote)
-bind main @P ?git push -u %(remote) %(repo:head)
-bind main @L ?git pull %(remote)
-bind main @C ?git checkout %(commit)
-bind main G move-last-line
-
-bind refs @F ?git fetch %(remote)
-bind refs @P ?git push origin %(branch)
-bind refs @L ?git pull origin %(branch)
-bind refs @C ?git checkout -b %(prompt) %(branch)
-
-bind status C !git ci
+set vertical-split = no
+set split-view-height = 80%
 
 color default      250     234
 color 'Author '    15      default
@@ -54,5 +37,26 @@ color diff-del     161     default
 color diff-header  default red
 color diff-chunk   black   white
 color grep.file    yellow  default
+
+bind status C !git ci
+
+bind generic <C-b> move-page-up
+bind generic <C-f> move-page-down
+bind generic g move-first-line
+bind generic G move-last-line
+bind generic E view-grep
+
+bind main G move-last-line
+
+#bind main F ?!git commit --fixup %(commit) --no-verify
+#bind main I ?!git rebase -i %(commit)
+#bind main R ?!git revert %(commit)
+#bind main S ?!git commit --squash %(commit) --no-verify
+#bind main U ?!git uncommit
+
+#bind diff F ?!git commit --fixup %(commit) --no-verify
+#bind diff I ?!git rebase -i %(commit)
+#bind diff R ?!git revert %(commit)
+#bind diff S ?!git commit --squash %(commit) --no-verify
 
 # vim: ft=config
