@@ -11,3 +11,5 @@
 
 --ignore-file=is:tags
 --ignore-file=match:/\.log$/
+
+# vim: ft=config

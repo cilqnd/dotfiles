@@ -1,12 +1,14 @@
+set main-view  = date id author:email-user commit-title:graph=yes,refs=yes
+set blame-view = date:default author:email-user id:yes,color line-number:yes,interval=1 text
+set pager-view = line-number:yes,interval=1 text
+set stage-view = line-number:yes,interval=1 text
+set log-view   = line-number:yes,interval=1 text
+set blob-view  = line-number:yes,interval=1 text
+set diff-view  = line-number:yes,interval=1 text:yes,commit-title-overflow=no
+set grep-view  = file-name:no line-number:yes,interval=1 text
+
+set git-colors = no 
 set history-size = 0
-set git-colors = no set main-view   = date id author:email-user commit-title:graph=yes,refs=yes
-set blame-view  = date:default author:email-user id:yes,color line-number:yes,interval=1 text
-set pager-view  = line-number:yes,interval=1 text
-set stage-view  = line-number:yes,interval=1 text
-set log-view    = line-number:yes,interval=1 text
-set blob-view   = line-number:yes,interval=1 text
-set diff-view   = line-number:yes,interval=1 text:yes,commit-title-overflow=no
-set grep-view   = file-name:no line-number:yes,interval=1 text
 set wrap-lines = yes
 set line-graphics = utf-8
 set diff-highlight = true
@@ -48,6 +50,8 @@ bind generic E view-grep
 
 bind main G move-last-line
 
+bind main @T ?!git stash
+bind main @CO ?!git checkout %(commit)
 bind main @F ?!git commit --fixup %(commit) --no-verify
 bind main @I ?!git rebase -i %(commit)
 bind main @R ?!git revert %(commit)
