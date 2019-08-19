@@ -1,17 +1,13 @@
---sort-files
 --color
+--sort-files
 --context=1
 --follow
 --group
---type-add=ruby=.haml,.rake,.rsel,.builder
---type-set=javascript=.json
---type-set=markdown=.md,.mdown,.markdown
---type-set=cucumber=.feature
-#--all
+--smart-case
 
 --pager=less -R
---smart-case
---ignore-dir=log
---ignore-file=match:/\.log$/
---ignore-file=match:/\.diff$/
+
+--ignore-dir=node_modules
+
 --ignore-file=is:tags
+--ignore-file=match:/\.log$/

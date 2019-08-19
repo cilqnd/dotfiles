@@ -89,6 +89,10 @@ PS1+="$GITPS"
 PS1+='$(if test "\j" -ne "0"; then echo -e "\[\e[0;38;5;241m\] \j\[\e[0;38;5;015m\] jobs"; fi)'
 PS1+="\n $GREY93> $RESET"
 
+bind -x '"\C-b\C-x": "tmux"'
+bind -x '"\C-b\C-t": "tig --all"'
+bind -x '"\C-b\C-v": "vim"'
+
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

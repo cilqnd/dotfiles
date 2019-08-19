@@ -1,9 +1,5 @@
 $if Bash
   set editing-mode vi
-  #set keymap vi-command
-  #Control-l: clear-screen
-  #set keymap vi-insert
-  #Control-l: clear-screen 
   set show-mode-in-prompt on
   set vi-ins-mode-string "\1\e[1;38;5;033m\2I\1\e[0m\2"
   set vi-cmd-mode-string "\1\e[1;38;5;208m\2C\1\e[0m\2"
@@ -19,12 +15,8 @@ $if Bash
 
   TAB: menu-complete
   Space: magic-space
-  "\C-l": clear-screen 
-  "\C-x\C-r": re-read-init-file
   "jj": vi-movement-mode
+  "\C-x\C-r": re-read-init-file
+  "\C-l": clear-screen 
   "\C-br": redraw-current-line
-
-  "\C-b\C-x": "tmux\C-m"
-  "\C-b\C-t": "tig --all\C-m"
-  "\C-b\C-v": "vim\C-m"
 $endif
