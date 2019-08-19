@@ -24,7 +24,7 @@ $if Bash
   "jj": vi-movement-mode
   "\C-br": redraw-current-line
 
-  "\C-bx": "tmux\C-m"
-  "\C-bt": "tig --all\C-m"
-  "\C-bv": "vim\C-m"
+  "\C-b\C-x": "tmux\C-m"
+  "\C-b\C-t": "tig --all\C-m"
+  "\C-b\C-v": "vim\C-m"
 $endif
