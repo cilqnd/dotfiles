@@ -4,6 +4,7 @@
 #[ -f $DOTPATH/bin/.fzf.bash ] && source $DOTPATH/bin/.fzf.bash
 [ -f $DOTPATH/bin/git-prompt.sh ] && source $DOTPATH/bin/git-prompt.sh
 [ -f $DOTPATH/bin/git-completion.bash ] && source $DOTPATH/bin/git-completion.bash
+[ -f $DOTPATH/.inputrc ] && bind -f $DOTPATH/.inputrc
 
 #export LC_ALL=en_US.UTF-8
 export HISTSIZE=10000
@@ -87,12 +88,6 @@ PS1+="$DODGERBLUE1 \w"
 PS1+="$GITPS"
 PS1+=" $GREY39\j$WHITE jobs"
 PS1+="\n $GREY93> $RESET"
-
-bind '"jj": vi-movement-mode'
-bind '"\er": redraw-current-line'
-bind -x '"\C-t\C-x": tmux'
-bind -x '"\C-t\C-t": tig --all'
-bind -x '"\C-t\C-v": vim'
 
 
 export NVM_DIR="$HOME/.nvm"
