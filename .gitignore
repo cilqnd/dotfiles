@@ -1,13 +1,12 @@
 .DS_Store
 
 *.swp
+*.swo
 *~
 *.un~
 viminfo
 .netrwhist
 .vim/undo/*
 .vim/sessions/*
-
-tags
 
 .docker/daemon.json

@@ -10,10 +10,14 @@
 export HISTSIZE=10000
 export HISTFILESIZE=10000
 export HISTCONTROL=ignoreboth:erasedups
+
 export EDITOR=vim
+
 export CLICOLOR=1
 export LSCOLORS=Cxfxcxdxbxegedabagacad
+
 export PROMPT_DIRTRIM=2
+
 export LYNX_LSS=${HOME}/.lynx.lss
 
 export FZF_DEFAULT_COLORS='--color=dark,hl:33,hl+:37,fg+:235,bg+:136,fg+:254,info:254,prompt:37,spinner:108,pointer:235,marker:235'
@@ -43,8 +47,11 @@ alias ll='exa -ahl --git'
 alias cat='bat'
 #alias hfix='history -n && history | sort -k2 -k1nr | uniq -f1 | sort -n | cut -c8- > ~/.tmp$$ && history -c && history -r ~/.tmp$$ && history -w && rm ~/.tmp$$'
 
+set +o history
+
 shopt -u histappend
 shopt -s cmdhist
+
 shopt -s extglob
 
 [[ -t 0 ]] && stty -ixon
