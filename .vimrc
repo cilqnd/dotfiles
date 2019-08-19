@@ -100,7 +100,7 @@ nnoremap <silent> <Leader>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
 nnoremap <silent> <Leader>bash :terminal ++curwin ++close<CR>
 nnoremap <silent> <Leader>sh :terminal ++close<CR>
 nnoremap <silent> <Leader>vsh :vertical terminal ++close<CR>
-nnoremap <silent> <Leader>tig :vertical terminal ++close tig<CR>
+nnoremap <silent> <Leader>tig :vertical terminal ++close tig --all<CR>
 
 nnoremap <Leader>> <C-w>10>
 nnoremap <Leader>< <C-w>10<
