@@ -1,6 +1,5 @@
 syntax enable
 filetype plugin indent on 
-
 set nocompatible
 
 set encoding=utf-8
@@ -105,6 +104,12 @@ nnoremap <Leader>- <C-w>10-
 
 nnoremap <Leader>ms :<C-u>mksession! $HOME/.vim/sessions/session.vim
 nnoremap <Leader>ss :<C-u>source $HOME/.vim/sessions/session.vim
+
+nnoremap <C-s>n gt
+nnoremap <C-s>p gT
+
+tnoremap <C-s>n <C-w>:tabprevious<CR>
+tnoremap <C-s>p <C-w>:tabnext<CR>
 
 augroup VimStartup
   au!
