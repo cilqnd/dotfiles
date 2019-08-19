@@ -1,27 +1,30 @@
-set editing-mode vi
-#set keymap vi-command
-#Control-l: clear-screen
-#set keymap vi-insert
-#Control-l: clear-screen 
-set show-mode-in-prompt on
-set vi-ins-mode-string "\1\e[1;38;5;033m\2I\1\e[0m\2"
-set vi-cmd-mode-string "\1\e[1;38;5;208m\2C\1\e[0m\2"
+$if Bash
+  set editing-mode vi
+  #set keymap vi-command
+  #Control-l: clear-screen
+  #set keymap vi-insert
+  #Control-l: clear-screen 
+  set show-mode-in-prompt on
+  set vi-ins-mode-string "\1\e[1;38;5;033m\2I\1\e[0m\2"
+  set vi-cmd-mode-string "\1\e[1;38;5;208m\2C\1\e[0m\2"
 
-set keyseq-timeout 0
-set show-all-if-ambiguous on
-set completion-ignore-case on
-set colored-stats on
-set visible-stats on
-set mark-symlinked-directories on
-set colored-completion-prefix on
-set menu-complete-display-prefix on
+  set keyseq-timeout 0
+  set show-all-if-ambiguous on
+  set completion-ignore-case on
+  set colored-stats on
+  set visible-stats on
+  set mark-symlinked-directories on
+  set colored-completion-prefix on
+  set menu-complete-display-prefix on
 
-"\C-l": clear-screen 
-"\C-x\C-r": re-read-init-file
-"jj": vi-movement-mode
+  TAB: menu-complete
+  Space: magic-space
+  "\C-l": clear-screen 
+  "\C-x\C-r": re-read-init-file
+  "jj": vi-movement-mode
+  "\C-br": redraw-current-line
 
-TAB: menu-complete
-"\C-br": redraw-current-line
-"\C-bx": "tmux"
-"\C-bt": "tig --all"
-"\C-bv": "vim"
+  "\C-bx": "tmux\C-m"
+  "\C-bt": "tig --all\C-m"
+  "\C-bv": "vim\C-m"
+$endif

@@ -75,7 +75,7 @@ GREY93="\[\e[1;38;5;255m\]"
 GREY39="\[\e[0;38;5;241m\]"
 ROYALBLUE1="\[\e[1;38;5;063m\]"
 
-GITPS='$(__git_ps1 " \[\e[0m\]on \[\e[1;38;5;208m\]%s")'
+GITPS='$(__git_ps1 "\[\e[0;38;5;015m\] on\[\e[1;38;5;208m\] %s")'
 
 PS1="\[\e]0;\w\007\]"
 #PS1+="\n"
@@ -86,7 +86,7 @@ PS1+="$ROYALBLUE1\$"
 PS1+="$WHITE in"
 PS1+="$DODGERBLUE1 \w"
 PS1+="$GITPS"
-PS1+=" $GREY39\j$WHITE jobs"
+PS1+='$(if test "\j" -ne "0"; then echo -e "\[\e[0;38;5;241m\] \j\[\e[0;38;5;015m\] jobs"; fi)'
 PS1+="\n $GREY93> $RESET"
 
 
