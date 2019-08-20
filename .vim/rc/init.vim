@@ -3,9 +3,9 @@ filetype plugin indent on
 set nocompatible
 colorscheme default
 
-source $HOME/.vim/rc/options.vim
-source $HOME/.vim/rc/mappings.vim
-source $HOME/.vim/rc/commands.vim
-source $HOME/.vim/rc/style.vim
+source $VIM_CONF/options.vim
+source $VIM_CONF/mappings.vim
+source $VIM_CONF/commands.vim
+source $VIM_CONF/style.vim
 
 set secure
