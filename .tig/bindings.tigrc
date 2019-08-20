@@ -26,7 +26,7 @@ bind diff    @R    ?git revert %(commit)
 bind diff    @S    ?git ci --squash %(commit) --no-verify
 
 bind refs    @T    ?git co -t %(branch)
-bind refs    @B    ?git co -b %(prompt) %(branch)
+bind refs    @B    ?git co -b "%(prompt Enter branch name: )" %(branch)
 
 bind stage   <C-n> :/^@@
 bind stage   <C-p> :?^@@
