@@ -18,7 +18,7 @@ nnoremap <silent> <Esc><Esc> :<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>ev :<C-u>edit $MYVIMRC<CR>
 nnoremap <silent> <Leader>ei :<C-u>edit $HOME/.inputrc<CR>
 nnoremap <silent> <Leader>eb :<C-u>edit $HOME/.bashrc<CR><CR>
-nnoremap <silent> <Leader>eg :<C-u>edit $HOME/gitconfig<CR>
+nnoremap <silent> <Leader>eg :<C-u>edit $HOME/.gitconfig<CR>
 nnoremap <silent> <Leader>egi :<C-u>edit $HOME/.gitignore<CR>
 nnoremap <silent> <Leader>et :<C-u>edit $HOME/.tmux.conf<CR>
 nnoremap <silent> <Leader>etig :<C-u>edit $HOME/.tigrc<CR>
