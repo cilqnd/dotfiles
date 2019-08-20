@@ -1,5 +1,8 @@
 inoremap jj <ESC>
 
+tnoremap <C-s>n <C-w>:tabprevious<CR>
+tnoremap <C-s>p <C-w>:tabnext<CR>
+
 nnoremap ; :
 
 nnoremap <silent> <Esc><Esc> :<C-u>nohlsearch<CR>
@@ -21,8 +24,6 @@ nnoremap <silent> <Leader>w :<C-u>w<CR>
 nnoremap <silent> <Leader>wq :<C-u>wq<CR>
 nnoremap <silent> <Leader>q :<C-u>q<CR>
 
-nnoremap <silent> <Leader>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
-
 nnoremap <silent> <Leader>bash :terminal ++curwin ++close<CR>
 nnoremap <silent> <Leader>sh :terminal ++close<CR>
 nnoremap <silent> <Leader>vsh :vertical terminal ++close<CR>
@@ -39,5 +40,6 @@ nnoremap <Leader>ss :<C-u>source $HOME/.vim/sessions/session.vim
 nnoremap <C-s>n gt
 nnoremap <C-s>p gT
 
-tnoremap <C-s>n <C-w>:tabprevious<CR>
-tnoremap <C-s>p <C-w>:tabnext<CR>
+nnoremap <C-s>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
+
+nnoremap <silent> <Leader>l :<C-u>setlocal list!<CR>

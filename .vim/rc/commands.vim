@@ -3,7 +3,7 @@ augroup VimStartup
   autocmd VimEnter * if expand("%") == "" | e . | endif
 augroup END
 
-augroup FileTypeDetect
+augroup FileTypePlugin
   autocmd!
   autocmd BufRead,BufNewFile *.py setfiletype python
   autocmd BufRead,BufNewFile *.go setfiletype go
@@ -12,6 +12,13 @@ augroup FileTypeDetect
   autocmd BufRead,BufNewFile *.md setfiletype markdown
   autocmd BufRead,BufNewFile Makefile setfiletype make
   autocmd BufRead,BufNewFile *.yml,*.yaml setfiletype yaml
-  " FIXME
+augroup END
+
+augroup Netrw
   autocmd FileType netrw setlocal bufhidden=wipe
+augroup END
+
+augroup Terminal
+  autocmd!
+  autocmd TerminalOpen *
 augroup END
