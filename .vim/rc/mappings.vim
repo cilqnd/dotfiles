@@ -6,8 +6,6 @@ inoremap <C-b> <LEFT>
 inoremap <C-f> <RIGHT>
 inoremap <C-h> <BS>
 inoremap <C-d> <DEL>
-inoremap <C-n> <UP>
-inoremap <C-p> <DOWN>
 inoremap <C-m> <CR>
 
 tnoremap <C-s>n <C-w>:tabprevious<CR>

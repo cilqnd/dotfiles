@@ -1,0 +1,15 @@
+[ -z "${DOTPATH:-}" ] && DOTPATH=$HOME/.dotfiles; export DOTPATH
+
+#export LC_ALL=en_US.UTF-8
+export HISTSIZE=10000
+export HISTFILESIZE=10000
+export HISTCONTROL=ignoreboth:erasedups
+
+export EDITOR=vim
+
+export CLICOLOR=1
+export LSCOLORS=Cxfxcxdxbxegedabagacad
+
+export PROMPT_DIRTRIM=2
+
+export LYNX_LSS=${HOME}/.lynx.lss
