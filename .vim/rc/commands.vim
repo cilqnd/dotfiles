@@ -10,5 +10,5 @@ augroup END
 
 augroup Terminal
   autocmd!
-  autocmd TerminalOpen * setlocal bufhidden=wipe
+  autocmd TerminalOpen *
 augroup END
