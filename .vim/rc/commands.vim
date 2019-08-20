@@ -15,6 +15,7 @@ augroup FileTypePlugin
 augroup END
 
 augroup Netrw
+  autocmd!
   autocmd FileType netrw setlocal bufhidden=wipe
 augroup END
 
