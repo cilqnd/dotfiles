@@ -57,6 +57,7 @@ bind main @I ?!git rebase -i %(commit)
 bind main @R ?!git revert %(commit)
 bind main @S ?!git commit --squash %(commit) --no-verify
 bind main @U ?!git uncommit
+bind main @A ?!git amend
 
 bind diff <Ctrl-n> :/^@@
 bind diff <Ctrl-p> :?^@@

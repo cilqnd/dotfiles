@@ -1,5 +1,15 @@
 inoremap jj <ESC>
 
+inoremap <C-a> <HOME>
+inoremap <C-e> <END>
+inoremap <C-b> <LEFT>
+inoremap <C-f> <RIGHT>
+inoremap <C-h> <BS>
+inoremap <C-d> <DEL>
+inoremap <C-n> <UP>
+inoremap <C-p> <DOWN>
+inoremap <C-m> <CR>
+
 tnoremap <C-s>n <C-w>:tabprevious<CR>
 tnoremap <C-s>p <C-w>:tabnext<CR>
 
@@ -28,6 +38,8 @@ nnoremap <silent> <Leader>bash :terminal ++curwin ++close<CR>
 nnoremap <silent> <Leader>sh :terminal ++close<CR>
 nnoremap <silent> <Leader>vsh :vertical terminal ++close<CR>
 nnoremap <silent> <Leader>tig :vertical terminal ++close tig --all<CR>
+nnoremap <silent> <Leader>lg :vertical terminal ++close tig log -p %<CR>
+nnoremap <silent> <Leader>bl :vertical terminal ++close tig blame %<CR>
 
 nnoremap <Leader>> <C-w>10>
 nnoremap <Leader>< <C-w>10<
@@ -43,3 +55,12 @@ nnoremap <C-s>p gT
 nnoremap <C-s>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
 
 nnoremap <silent> <Leader>l :<C-u>setlocal list!<CR>
+
+cnoremap <C-a> <HOME>
+cnoremap <C-e> <END>
+cnoremap <C-b> <LEFT>
+cnoremap <C-f> <RIGHT>
+cnoremap <C-h> <BS>
+cnoremap <C-d> <DEL>
+
+"tnoremap <silent> kk <C-\><C-n>
