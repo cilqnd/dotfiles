@@ -1,0 +1,28 @@
+bind status C !git ci
+
+bind generic <C-b> move-page-up
+bind generic <C-f> move-page-down
+bind generic g move-first-line
+bind generic G move-last-line
+bind generic E view-grep
+
+bind main G move-last-line
+
+bind main @T ?!git stash
+bind main @CO ?!git checkout %(commit)
+bind main @F ?!git commit --fixup %(commit) --no-verify
+bind main @I ?!git rebase -i %(commit)
+bind main @R ?!git revert %(commit)
+bind main @S ?!git commit --squash %(commit) --no-verify
+bind main @U ?!git uncommit
+bind main @A ?!git amend
+
+bind diff <Ctrl-n> :/^@@
+bind diff <Ctrl-p> :?^@@
+bind diff @ none
+bind diff @F ?!git commit --fixup %(commit) --no-verify
+bind diff @I ?!git rebase -i %(commit)
+bind diff @R ?!git revert %(commit)
+bind diff @S ?!git commit --squash %(commit) --no-verify
+
+# vim: ft=config

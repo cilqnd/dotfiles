@@ -1,0 +1,20 @@
+set main-view  = date id author:email-user commit-title:graph=yes,refs=yes
+set blame-view = date:default author:email-user id:yes,color line-number:yes,interval=1 text
+set pager-view = line-number:yes,interval=1 text
+set stage-view = line-number:yes,interval=1 text
+set log-view   = line-number:yes,interval=1 text
+set blob-view  = line-number:yes,interval=1 text
+set diff-view  = line-number:yes,interval=1 text:yes,commit-title-overflow=no
+set grep-view  = file-name:no line-number:yes,interval=1 text
+
+set git-colors = no 
+set history-size = 0
+set wrap-lines = yes
+set line-graphics = utf-8
+set diff-highlight = true
+set editor-line-number = yes
+set diff-options = -m --first-parent
+set vertical-split = no
+set split-view-height = 80%
+
+# vim: ft=config
