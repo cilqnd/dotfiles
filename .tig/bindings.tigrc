@@ -1,28 +1,35 @@
-bind status C !git ci
+bind status  C     !git ci
 
 bind generic <C-b> move-page-up
 bind generic <C-f> move-page-down
-bind generic g move-first-line
-bind generic G move-last-line
-bind generic E view-grep
+bind generic g     move-first-line
+bind generic G     move-last-line
+bind generic E     view-grep
+bind generic @Y    @sh -c "echo %(commit) | pbcopy"
 
-bind main G move-last-line
+bind main    G     move-last-line
+bind main    @T    ?git stash
+bind main    @C    ?git co %(commit)
+bind main    @F    ?git ci --fixup %(commit) --no-verify
+bind main    @I    ?git rebase -i %(commit)
+bind main    @R    ?git revert %(commit)
+bind main    @S    ?git ci --squash %(commit) --no-verify
+bind main    @U    ?git uncommit
+bind main    @A    ?git amend
 
-bind main @T ?!git stash
-bind main @CO ?!git checkout %(commit)
-bind main @F ?!git commit --fixup %(commit) --no-verify
-bind main @I ?!git rebase -i %(commit)
-bind main @R ?!git revert %(commit)
-bind main @S ?!git commit --squash %(commit) --no-verify
-bind main @U ?!git uncommit
-bind main @A ?!git amend
+bind diff    <C-n> :/^@@
+bind diff    <C-p> :?^@@
+bind diff    @     none
+bind diff    @F    ?git ci --fixup %(commit) --no-verify
+bind diff    @I    ?git rebase -i %(commit)
+bind diff    @R    ?git revert %(commit)
+bind diff    @S    ?git ci --squash %(commit) --no-verify
 
-bind diff <Ctrl-n> :/^@@
-bind diff <Ctrl-p> :?^@@
-bind diff @ none
-bind diff @F ?!git commit --fixup %(commit) --no-verify
-bind diff @I ?!git rebase -i %(commit)
-bind diff @R ?!git revert %(commit)
-bind diff @S ?!git commit --squash %(commit) --no-verify
+bind refs    @T    ?git co -t %(branch)
+bind refs    @B    ?git co -b %(prompt) %(branch)
+
+bind stage   <C-n> :/^@@
+bind stage   <C-p> :?^@@
+bind stage   @     none
 
 # vim: ft=config
