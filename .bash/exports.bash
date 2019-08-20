@@ -1,5 +1,7 @@
 [ -z "${DOTPATH:-}" ] && DOTPATH=$HOME/.dotfiles; export DOTPATH
 
+export TMUX_CONF=$HOME/.tmux
+
 #export LC_ALL=en_US.UTF-8
 
 export HISTSIZE=10000
