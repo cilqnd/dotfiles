@@ -1,10 +1,8 @@
-[ -z "${DOTPATH:-}" ] && DOTPATH=$HOME/.dotfiles; export DOTPATH
-
-BASH_CONF=$DOTPATH/bash
+BASH_CONF=$HOME/.bash
 
 source $BASH_CONF/init.bash
 source $BASH_CONF/exports.bash
-source $BASH_CONF/git-prompt.sh
+source $BASH_CONF/git-prompt.bash
 source $BASH_CONF/git-completion.bash
 source $BASH_CONF/aliases.bash
 source $BASH_CONF/options.bash

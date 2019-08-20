@@ -1,3 +1,5 @@
+[ -z "${DOTPATH:-}" ] && DOTPATH=$HOME/.dotfiles; export DOTPATH
+
 #export LC_ALL=en_US.UTF-8
 
 export HISTSIZE=10000
