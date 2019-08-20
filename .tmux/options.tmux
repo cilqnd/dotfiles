@@ -1,20 +1,28 @@
 set -g prefix C-g
+
 set -g status on
 set -g status-bg "colour238"
 set -g status-fg "colour255"
 set -g status-position top
 set -g status-justify centre
+set -g status-interval 1
+
 set -g status-left '#{?client_prefix,#[reverse],}#[fg=colour255,bg=colour241]S:#S I:#I P:#P#(tmux show-option -g mouse | grep -q on && echo " MOUSE MODE")#[default]'
 set -g status-left-length 90
+
 set -g status-right '#{?client_prefix,#[reverse],}#[fg=colour255,bg=colour241]%Y/%m/%d %a %H:%M:%S#[default]'
 set -g status-right-length 90
-set -g status-interval 1
+
 set -g default-terminal xterm-256color
-set -g renumber-windows on
 set -s escape-time 0
 set -g set-titles on
+set -g renumber-windows on
 set -g display-panes-time 2000
+
 set -g pane-border-style fg="colour238",bg="colour235"
 set -g pane-active-border-style fg="colour063",bg="colour236"
+
+#set -g automatic-rename on
+#set -g automatic-rename-format '#{b:pane_current_path}'
 
 # vim: ft=config
