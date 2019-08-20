@@ -2,6 +2,8 @@
 
 export TMUX_CONF=$HOME/.tmux
 
+export LYNX_LSS=$HOME/.lynx/.lynx.lss
+
 #export LC_ALL=en_US.UTF-8
 
 export HISTSIZE=10000
@@ -14,5 +16,3 @@ export CLICOLOR=1
 export LSCOLORS=Cxfxcxdxbxegedabagacad
 
 export PROMPT_DIRTRIM=2
-
-export LYNX_LSS=$HOME/.lynx.lss
