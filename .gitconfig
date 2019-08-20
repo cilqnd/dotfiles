@@ -1,47 +1,3 @@
-[user]
-name = cilqnd
-email = cilqnd@users.noreply.github.com
-
-[core]
-editor = vim
-excludesfile = ~/.gitconfig.d/.gitignore
-preloadindex = true
-ignorecase = false
-quotepath = false
-safecrlf = true
-autocrlf = false
-
-[color]
-ui = auto
-
-[color "diff"]
-meta = 242 238
-frag = 239 236
-old = 167 normal
-new = 030 normal
-context = 240
-commit = 246 024
-
-[color "grep"]
-match = cyan
-linenumber = bold white
-filename = yellow
-
-[alias]
-st = status
-co = checkout
-ci = commit -v
-br = branch -vv
-pushf = push --force-with-lease
-lg = log --graph --date-order --all --pretty='format:%h %C(red)%d %C(green)%ad %C(blue)%cn %C(reset)%s' --date=short
-aliases = config --get-regexp alias
-branch-root = merge-base master HEAD
-current-branch = symbolic-ref --quiet --short HEAD
-amend = commit --amend -C HEAD
-uncommit = reset HEAD~
-review = !tig --no-walk -w $(git branch-root)..HEAD
-today = log --oneline --since='12 hour ago'
-
 [help]
 autocorrect = 1
 
@@ -82,3 +38,10 @@ tool = vimdiff
 
 [credential]
 helper = osxkeychain
+
+[include]
+path = ~/.gitconfig.d/user.gitconfig
+path = ~/.gitconfig.d/core.gitconfig
+path = ~/.gitconfig.d/alias.gitconfig
+path = ~/.gitconfig.d/color.gitconfig
+path = ~/.gitconfig.local

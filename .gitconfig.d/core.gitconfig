@@ -1,0 +1,8 @@
+[core]
+editor       = vim
+excludesfile = ~/.gitconfig.d/.gitignore
+preloadindex = true
+ignorecase   = false
+quotepath    = false
+safecrlf     = true
+autocrlf     = false
