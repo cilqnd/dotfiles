@@ -4,7 +4,7 @@ email = cilqnd@users.noreply.github.com
 
 [core]
 editor = vim
-excludesfile = ~/.gitignore
+excludesfile = ~/.gitconfig.d/.gitignore
 preloadindex = true
 ignorecase = false
 quotepath = false
