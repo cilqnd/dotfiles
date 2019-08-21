@@ -2,6 +2,10 @@
 
 [ -f $HOME/.inputrc ] && bind -f $HOME/.inputrc
 
+[[ -t 0 ]] && stty -ixon
+
+#set +o history
+
 # FIXME
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

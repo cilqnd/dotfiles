@@ -9,6 +9,7 @@ export LYNX_LSS=$HOME/.lynx/.lynx.lss
 export HISTSIZE=10000
 export HISTFILESIZE=10000
 export HISTCONTROL=ignoreboth:erasedups
+export HISTIGNORE=history:ls
 
 export EDITOR=vim
 
