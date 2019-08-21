@@ -20,7 +20,7 @@ set autoindent
 set smartindent
 
 set wrap
-set textwidth=99
+set textwidth=0
 set formatoptions+=n
 
 set laststatus=2

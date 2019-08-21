@@ -1,0 +1,5 @@
+--ignore-case 
+--color=always 
+--hidden 
+--ignore-file=.gitconfig.d/.gitignore
+--glob=!.git

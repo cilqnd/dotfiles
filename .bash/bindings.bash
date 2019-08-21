@@ -9,18 +9,36 @@ bind -x '"\C-bs": "source $HOME/.bashrc"'
 bind -x '"\C-b\C-f": fzffile'
 bind -x '"\C-b\C-d": fzfdir'
 
+bind '"\C-x\C-r": re-read-init-file'
+bind '"\C-l": clear-screen'
+
+bind '"\er": redraw-current-line'
+bind '"\es": shell-expand-line'
+bind '"\eh": history-expand-line'
+
+bind '"\C-b\C-h": "i\eddi`fzfhistory`\es\er\eh\e$a\C-m"'
+
+bind -m emacs '"\ea": vi-editing-mode'
+
 bind -m vi-command '"\C-b\C-f": "i\C-b\C-f"'
 bind -m vi-command '"\C-b\C-d": "i\eddi\C-b\C-d"'
 bind -m vi-command '"\C-b\C-x": "i\C-b\C-x"'
 bind -m vi-command '"\C-b\C-t": "i\C-b\C-t"'
 bind -m vi-command '"\C-b\C-v": "i\C-b\C-v"'
 
-bind '"\C-x\C-r": re-read-init-file'
-bind '"\C-l": clear-screen'
+bind -m vi-command '"\ea": emacs-editing-mode'
+bind -m vi-command '"j": history-search-forward'
+bind -m vi-command '"k": history-search-backward'
 
-bind '"\er": redraw-current-line'
-bind '"\e^": magic-space'
-bind '"\es": shell-expand-line'
-bind '"\eh": history-expand-line'
+bind -m vi-insert '"\ea": emacs-editing-mode'
 
-bind '"\C-b\C-h": "i\eddi`fzfhistory`\es\er\eh\e$a\C-m"'
+bind -m vi-insert '"\C-a": beginning-of-line'
+bind -m vi-insert '"\C-b": backward-char'
+bind -m vi-insert '"\C-d": delete-char'
+bind -m vi-insert '"\C-e": end-of-line'
+bind -m vi-insert '"\C-f": forward-char'
+bind -m vi-insert '"\C-k": kill-line'
+bind -m vi-insert '"\C-n": next-history'
+bind -m vi-insert '"\C-p": previous-history'
+bind -m vi-insert '"\C-s": history-search-forward'
+bind -m vi-insert '"\C-r": history-search-backward'

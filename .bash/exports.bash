@@ -4,6 +4,8 @@ export TMUX_CONF=$HOME/.tmux
 
 export LYNX_LSS=$HOME/.lynx/.lynx.lss
 
+export RIPGREP_CONFIG_PATH=$HOME/.ripgreprc
+
 #export LC_ALL=en_US.UTF-8
 
 export HISTSIZE=10000
