@@ -1,1 +1,1 @@
-autocmd BufRead,BufNewFile *.yml,*.yaml setfiletype yaml
+autocmd BufRead,BufNewFile *.{yml,yaml} setfiletype yaml

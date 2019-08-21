@@ -58,7 +58,7 @@ set hidden
 set backspace=indent,eol,start
 set clipboard+=unnamed,autoselect
 set tags+=$HOME/.ctags.d/tags
-set timeout timeoutlen=1000 ttimeoutlen=0
+set timeout timeoutlen=1000 ttimeoutlen=1
 set wildmenu
 set shortmess+=I
 set history=99

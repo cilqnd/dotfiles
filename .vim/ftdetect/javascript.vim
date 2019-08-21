@@ -1,1 +1,1 @@
-autocmd BufRead,BufNewFile *.js,*.jsx,*.ts,*.tsx,*.json setfiletype javascript
+autocmd BufRead,BufNewFile *.{js,jsx,json} setfiletype javascript

@@ -1,4 +1,4 @@
-inoremap jj <ESC>
+"inoremap jj <ESC>
 
 inoremap <C-a> <HOME>
 inoremap <C-e> <END>
@@ -15,18 +15,11 @@ nnoremap ; :
 
 nnoremap <silent> <Esc><Esc> :<C-u>nohlsearch<CR>
 
-nnoremap <silent> <Leader>ev :<C-u>edit $MYVIMRC<CR>
-nnoremap <silent> <Leader>ei :<C-u>edit $HOME/.inputrc<CR>
-nnoremap <silent> <Leader>eb :<C-u>edit $HOME/.bashrc<CR><CR>
-nnoremap <silent> <Leader>eg :<C-u>edit $HOME/.gitconfig<CR>
-nnoremap <silent> <Leader>egi :<C-u>edit $HOME/.gitignore<CR>
-nnoremap <silent> <Leader>et :<C-u>edit $HOME/.tmux.conf<CR>
-nnoremap <silent> <Leader>etig :<C-u>edit $HOME/.tigrc<CR>
+nnoremap <silent> <Leader>ed :<C-u>e $DOTPATH<CR>
+nnoremap <silent> <Leader>ev :<C-u>e $VIM_CONF<CR>
 
 nnoremap <silent> <Leader>rt :<C-u>!ctags -f $HOME/.ctags.d/tags `pwd`<CR><CR>
 nnoremap <silent> <Leader>rv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
-nnoremap <silent> <Leader>ri :<C-u>!bind -p $HOME/.inputrc<CR><CR>
-nnoremap <silent> <Leader>rb :<C-u>!source $HOME/.bashrc<CR><CR>
 
 nnoremap <silent> <Leader>w :<C-u>w<CR>
 nnoremap <silent> <Leader>wq :<C-u>wq<CR>
@@ -39,20 +32,20 @@ nnoremap <silent> <Leader>tig :vertical terminal ++close tig --all<CR>
 nnoremap <silent> <Leader>lg :vertical terminal ++close tig log -p %<CR>
 nnoremap <silent> <Leader>bl :vertical terminal ++close tig blame %<CR>
 
-nnoremap <Leader>> <C-w>10>
-nnoremap <Leader>< <C-w>10<
-nnoremap <Leader>+ <C-w>10+
-nnoremap <Leader>- <C-w>10-
+nnoremap <Leader>> <C-w>5>
+nnoremap <Leader>< <C-w>5<
+nnoremap <Leader>+ <C-w>5+
+nnoremap <Leader>- <C-w>5-
 
-nnoremap <Leader>ms :<C-u>mksession! $HOME/.vim/sessions/session.vim
-nnoremap <Leader>ss :<C-u>source $HOME/.vim/sessions/session.vim
+nnoremap <silent> <Leader>ms :<C-u>mksession! $HOME/.vim/sessions/session.vim<CR>
+nnoremap <silent> <Leader>ss :<C-u>source $HOME/.vim/sessions/session.vim<CR>
 
 nnoremap <C-s>n gt
 nnoremap <C-s>p gT
 
-nnoremap <C-s>l :<C-u>setlocal cursorline! cursorcolumn!<CR>
+nnoremap <silent> <C-s><C-l> :<C-u>setlocal cursorline! cursorcolumn!<CR>
 
-nnoremap <silent> <Leader>l :<C-u>setlocal list!<CR>
+nnoremap <silent> <C-s>l :<C-u>setlocal list!<CR>
 
 cnoremap <C-a> <HOME>
 cnoremap <C-e> <END>
