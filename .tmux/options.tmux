@@ -14,7 +14,7 @@ set -g status-right '#{?client_prefix,#[reverse],}#[fg=colour255,bg=colour241]%Y
 set -g status-right-length 90
 
 set -g default-terminal xterm-256color
-set -s escape-time 0
+set -s escape-time 1
 set -g set-titles on
 set -g renumber-windows on
 set -g display-panes-time 2000
