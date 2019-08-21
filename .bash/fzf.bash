@@ -14,7 +14,7 @@ FZF_FIND_DIR_COMMAND='fd --type directory --hidden --follow --exclude .git'
 
 FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
 
-FZF_DEFAULT_OPTS="
+export FZF_DEFAULT_OPTS="
   $FZF_BASE_OPTS
   $FZF_DEFAULT_COLORS
   $FZF_HEIGHT

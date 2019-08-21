@@ -22,7 +22,7 @@ set -g display-panes-time 2000
 set -g pane-border-style fg="colour238",bg="colour235"
 set -g pane-active-border-style fg="colour063",bg="colour236"
 
-#set -g automatic-rename on
-#set -g automatic-rename-format '#{b:pane_current_path}'
+set -g automatic-rename on
+set -g automatic-rename-format '#{b:pane_current_path}'
 
 # vim: ft=config

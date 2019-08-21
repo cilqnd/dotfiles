@@ -26,6 +26,6 @@ bind -r J resize-pane -D
 bind -r K resize-pane -U
 bind -r L resize-pane -R
 
-bind g source ~/.tmux-new-session
+bind g new-window \; source $TMUX_CONF/session.tmux
 
 # vim: ft=config

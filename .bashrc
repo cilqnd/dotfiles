@@ -7,5 +7,5 @@ source $BASH_CONF/git-completion.bash
 source $BASH_CONF/aliases.bash
 source $BASH_CONF/options.bash
 source $BASH_CONF/prompts.bash
-source $BASH_CONF/bindings.bash
 source $BASH_CONF/fzf.bash
+source $BASH_CONF/bindings.bash
