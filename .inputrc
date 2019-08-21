@@ -1,8 +1,10 @@
 $if Bash
   set editing-mode vi
+
   set show-mode-in-prompt on
   set vi-ins-mode-string "\1\e[1;38;5;033m\2I\1\e[0m\2"
   set vi-cmd-mode-string "\1\e[1;38;5;208m\2C\1\e[0m\2"
+  set emacs-mode-string "\1\e[1;38;5;196m\2E\1\e[0m\2"
 
   set keyseq-timeout 0
   set show-all-if-ambiguous on
@@ -12,11 +14,28 @@ $if Bash
   set mark-symlinked-directories on
   set colored-completion-prefix on
   set menu-complete-display-prefix on
+  set echo-control-characters off
 
-  TAB: menu-complete
-  Space: magic-space
-  "jj": vi-movement-mode
-  "\C-x\C-r": re-read-init-file
-  "\C-l": clear-screen 
-  "\C-br": redraw-current-line
+  #TAB: complete
+
+  set keymap emacs
+  "\ea": vi-editing-mode
+
+  set keymap vi-command
+  "\ea": emacs-editing-mode
+  "j": history-search-forward
+  "k": history-search-backward
+
+  set keymap vi-insert
+  "\ea": emacs-editing-mode
+  "\C-a": beginning-of-line
+  "\C-b": backward-char
+  "\C-d": delete-char
+  "\C-e": end-of-line
+  "\C-f": forward-char
+  "\C-k": kill-line
+  "\C-n": next-history
+  "\C-p": previous-history
+  "\C-s": history-search-forward
+  "\C-r": history-search-backward
 $endif
