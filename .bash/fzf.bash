@@ -1,18 +1,42 @@
 source $BASH_CONF/fzf-colors.bash
 
 FZF_DEFAULT_COLORS=$ONEDARK
-FZF_LEGACY_KEYBINDINGS=0
 
-FZF_BASE_OPTS="--extended --ansi --reverse --inline-info --cycle"
-FZF_HEIGHT="--height 50%"
+FZF_BASE_OPTS="\
+  --margin 1,1% \
+  --inline-info \
+  --extended \
+  --ansi \
+  --reverse \
+  --cycle
+"
+
+FZF_HEIGHT="--height 100%"
 
 FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid --line-range :100 {}"
 FZF_PREVIEW_DIR_COMMAND="tree -C {}"
 
-FZF_FIND_FILE_COMMAND='fd --type file --hidden --follow --exclude .git'
-FZF_FIND_DIR_COMMAND='fd --type directory --hidden --follow --exclude .git'
+FZF_FIND_FILE_COMMAND="\
+  fd \
+    --type file \
+    --ignore-case \
+    --hidden \
+    --ignore-file ~/.gitconfig.d/.gitignore \
+    --follow \
+    --exclude .git
+"
 
-FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
+fzf_find_dir_command() {
+  fd \
+    --type directory \
+    --ignore-case \
+    --hidden \
+    --ignore-file ~/.gitconfig.d/.gitignore \
+    --follow \
+    --exclude .git
+}
+
+export FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
 
 export FZF_DEFAULT_OPTS="
   $FZF_BASE_OPTS
@@ -20,24 +44,40 @@ export FZF_DEFAULT_OPTS="
   $FZF_HEIGHT
 "
 
-fzffile () {
+fzffile() {
   local file
-  files=$(fzf --multi --preview "$FZF_PREVIEW_FILE_COMMAND")
-  ${EDITOR:-vim} $files
+
+  files=$(fzf --multi --exit-0 --select-1 --preview "$FZF_PREVIEW_FILE_COMMAND")
+
+  [[ -n $files ]] && ${EDITOR:-vim} $files
 }
 
-fzfdir () {
+fzfdir() {
   local dir
-  dir=$(${FZF_FIND_DIR_COMMAND} | fzf --preview "$FZF_PREVIEW_DIR_COMMAND")
-  cd $dir
+
+  dir=$(fzf_find_dir_command | 
+      fzf --exit-0 --select-1 \
+        --preview "$FZF_PREVIEW_DIR_COMMAND") &&
+    cd $dir
 }
 
-fzfhistory () {
-  history | fzf --tac --tiebreak=index | perl -ne 'm/^\s*([0-9]+)/ and print "!$1"'
+fzfhistory() {
+  history |
+    fzf --tac --tiebreak=index --exit-0 |
+    perl -ne 'm/^\s*([0-9]+)/ and print "!$1"'
 }
 
-fzfgrep () {
-  read -r file line <<<"$(ag --nobreak --noheading --ignore-dir .git . | fzf -0 -1 | awk -F: '{print $1, $2}')"
+fzfgrep() {
+  read -r file line <<<"$(ag \
+    --color \
+    --color-path 0\;38\;5\;015 \
+    --color-line-number 0\;38\;5\;255 \
+    --color-match 0\;38\;5\;069 \
+    --hidden \
+    --noheading \
+    --ignore-dir .git . |
+      fzf --exit-0 --select-1 |
+        awk -F: '{print $1, $2}')"
 
   [[ -n $file ]] && ${EDITOR:-vim} $file +$line
 }

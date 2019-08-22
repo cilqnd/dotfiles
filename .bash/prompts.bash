@@ -6,8 +6,6 @@ GIT_PS1_SHOWUNTRACKEDFILES=1
 GIT_PS1_SHOWUPSTREAM=verbose
 GIT_PS1_STATESEPARATOR="|"
 
-#PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
-
 RESET="\[\e[0m\]"
 WHITE="\[\e[0;38;5;015m\]"
 BLUE1="\[\e[0;38;5;021m\]"
@@ -27,11 +25,7 @@ ROYALBLUE1="\[\e[1;38;5;063m\]"
 GITPS='$(__git_ps1 "\[\e[0;38;5;015m\] on\[\e[1;38;5;208m\] %s")'
 
 PS1="\[\e]0;\w\007\]"
-#PS1+="\n"
 PS1+="$ROYALBLUE1\$"
-#PS1+="\u "
-#PS1+="$RESET cilqnd"
-#PS1+="$RESET at local"
 PS1+="$WHITE in"
 PS1+="$DODGERBLUE1 \w"
 PS1+="$GITPS"

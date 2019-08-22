@@ -1,4 +1,4 @@
-"inoremap jj <ESC>
+inoremap jj <ESC>
 
 inoremap <C-a> <HOME>
 inoremap <C-e> <END>
