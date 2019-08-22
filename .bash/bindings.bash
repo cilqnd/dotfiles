@@ -6,8 +6,9 @@ bind -x '"\C-b\C-v": "vim"'
 
 bind -x '"\C-bs": "source $HOME/.bashrc"'
 
-bind -x '"\C-b\C-f": fzffile'
-bind -x '"\C-b\C-d": fzfdir'
+bind -x '"\C-b\C-ff": fzffile'
+bind -x '"\C-b\C-fd": fzfdir'
+bind -x '"\C-b\C-fg": fzfgrep'
 
 bind '"\C-x\C-r": re-read-init-file'
 bind '"\C-l": clear-screen'

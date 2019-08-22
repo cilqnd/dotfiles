@@ -37,8 +37,7 @@ fzfhistory () {
 }
 
 fzfgrep () {
-  #file=$(rg --column --line-number --no-heading $1 | fzf)
-  #file=$(rg --files-with-matches $1 | fzf --preview "$FZF_PREVIEW_FILE_COMMAND")
-  file=$(rg --files-with-matches $1 | fzf --preview "rg --colors 'match:bg:yellow' --pretty --context 10 $1 {}")
-  ${EDITOR:-vim} $file
+  read -r file line <<<"$(ag --nobreak --noheading --ignore-dir .git . | fzf -0 -1 | awk -F: '{print $1, $2}')"
+
+  [[ -n $file ]] && ${EDITOR:-vim} $file +$line
 }
