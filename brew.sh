@@ -18,6 +18,6 @@ brew install ripgrep
 brew install tig
 brew install tmux
 brew install tokei
+brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
-#brew install vim --with-override-system-vi
 brew install vim
