@@ -26,7 +26,7 @@ FZF_FIND_FILE_COMMAND="\
     --exclude .git
 "
 
-fzf_find_dir_command() {
+FZF_FIND_DIR_COMMAND="\
   fd \
     --type directory \
     --ignore-case \
@@ -34,7 +34,7 @@ fzf_find_dir_command() {
     --ignore-file ~/.gitconfig.d/.gitignore \
     --follow \
     --exclude .git
-}
+"
 
 export FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
 
@@ -57,7 +57,7 @@ _ff() {
 _fd() {
   local dir
 
-  dir=$(fzf_find_dir_command | 
+  dir=$(eval $FZF_FIND_DIR_COMMAND |
       fzf --exit-0 --select-1 \
         --preview "$FZF_PREVIEW_DIR_COMMAND") &&
     cd $dir
