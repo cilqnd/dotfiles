@@ -1,28 +1,26 @@
-#bind -x '"\C-btx": "tmux"'
-#bind -m vi-command '"\C-bt": "i\C-bt"'
-
 bind -x '"\C-bt": "tmux new-session \; source-file $TMUX_CONF/session.tmux"'
-bind -m vi-command '"\C-bt": "i\C-bt"'
+bind -m vi-command '"\C-bt": "i\C-bt\e"'
 
-#bind -x '"\C-bta": "tig --all"'
-#bind -m vi-command '"\C-bta": "i\C-bta"'
+bind -x '"\C-bg": "tig --all"'
+bind -m vi-command '"\C-bg": "i\C-bg\e"'
 
-#bind -x '"\C-bv": "vim"'
-#bind -m vi-command '"\C-bv": "i\C-bv"'
+bind -x '"\C-bv": "vim"'
+bind -m vi-command '"\C-bv": "i\C-bv\e"'
 
 bind -x '"\C-bs": "source $HOME/.bashrc"'
 bind -m vi-command '"\C-bs": "i\C-bs\e"'
 
-#bind -x '"\C-bff": fzffile'
-#bind -m vi-command '"\C-bff": "i\C-bff"'
-#
-#bind -x '"\C-bfd": fzfdir'
-#bind -m vi-command '"\C-bfd": "i\eddi\C-bfd"'
-#
-#bind -x '"\C-bfg": fzfgrep'
-#bind -m vi-command '"\C-bfg": "i\C-bfg"'
+bind -x '"\C-bff": _ff'
+bind -m vi-command '"\C-bff": "i\C-bff\e"'
 
-#bind '"\C-bfh": "i\eddi`fzfhistory`\es\er\eh\e$a\C-m"'
+bind -x '"\C-bfd": _fd'
+bind -m vi-command '"\C-bfd": "i\eddi\C-bfd\e"'
+
+bind -x '"\C-bfg": _fg'
+bind -m vi-command '"\C-bfg": "i\C-bfg\e"'
+
+bind -x '"\C-bfh": _fh'
+bind -m vi-command '"\C-bfh": "i\C-bfh\e"'
 
 bind '"\C-x\C-r": re-read-init-file'
 bind '"\C-l": clear-screen'
