@@ -65,10 +65,10 @@ _fd() {
 
 # fzf history
 _fh() {
-  history |
-    fzf --tac --tiebreak=index --exit-0 |
-    perl -ne 'm/^\s*([0-9]+)/ and print "!$1"'
+  read -r cmd <<< $(history | fzf --tac --tiebreak=index --exit-0 | awk '{print $2}')
+  eval $cmd
 }
+
 
 # fzf grep
 _fg() {
