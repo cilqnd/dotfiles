@@ -32,4 +32,8 @@ bind stage   <C-n> :/^@@
 bind stage   <C-p> :?^@@
 bind stage   @     none
 
+bind log     <C-n> :/^@@
+bind log     <C-p> :?^@@
+bind log     @     none
+
 # vim: ft=config
