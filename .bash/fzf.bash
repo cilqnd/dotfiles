@@ -44,7 +44,8 @@ export FZF_DEFAULT_OPTS="
   $FZF_HEIGHT
 "
 
-fzffile() {
+# fzf file
+_ff() {
   local file
 
   files=$(fzf --multi --exit-0 --select-1 --preview "$FZF_PREVIEW_FILE_COMMAND")
@@ -52,7 +53,8 @@ fzffile() {
   [[ -n $files ]] && ${EDITOR:-vim} $files
 }
 
-fzfdir() {
+# fzf dir
+_fd() {
   local dir
 
   dir=$(fzf_find_dir_command | 
@@ -61,13 +63,15 @@ fzfdir() {
     cd $dir
 }
 
-fzfhistory() {
+# fzf history
+_fh() {
   history |
     fzf --tac --tiebreak=index --exit-0 |
     perl -ne 'm/^\s*([0-9]+)/ and print "!$1"'
 }
 
-fzfgrep() {
+# fzf grep
+_fg() {
   read -r file line <<<"$(ag \
     --color \
     --color-path 0\;38\;5\;015 \
