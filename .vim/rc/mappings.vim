@@ -31,11 +31,33 @@ nnoremap <silent> <Leader>tlg :tab terminal ++close tig log -p %<CR>
 nnoremap <silent> <Leader>tbl :tab terminal ++close tig blame %<CR>
 
 " set
-nnoremap <silent> <Leader>sec :<C-u>setlocal cursorline! cursorcolumn!<CR>
+nnoremap <silent> <Leader>sec :<C-u>setlocal cursorcolumn!<CR>
 nnoremap <silent> <Leader>sel :<C-u>setlocal list!<CR>
+
+" buffers
+nnoremap <silent> <C-j> :<C-u>bnext<CR>
+nnoremap <silent> <C-k> :<C-u>bprevious<CR>
+"nnoremap <silent> <Leader>bu :<C-u>buffers<CR>
+"nnoremap <silent> <Leader>bn :<C-u>bnext<CR>
+"nnoremap <silent> <Leader>bp :<C-u>bprevious<CR>
+"nnoremap <silent> <Leader>bf :<C-u>bfirst<CR>
+"nnoremap <silent> <Leader>bl :<C-u>blast<CR>
+"nnoremap <silent> <Leader>bm :<C-u>bmodified<CR>
+"nnoremap <silent> <Leader>ba :<C-u>ball<CR>
+"nnoremap <silent> <Leader>bd :<C-u>bdelete<CR>
+
+" changes
+"nnoremap <silent> <Leader>c :<C-u>changes<CR>
+
+" jumps
+"nnoremap <silent> <Leader>j :<C-u>jumps<CR>
+
+" marks
+"nnoremap <silent> <Leader>m :<C-u>marks<CR>
 
 " others
 nnoremap ; :
+nnoremap : ;
 
 nnoremap <silent> <Esc><Esc> :<C-u>nohlsearch<CR>
 
@@ -45,10 +67,7 @@ nnoremap <silent> <Leader>q :<C-u>q<CR>
 
 nnoremap <silent> <Leader>ms :<C-u>mksession! $HOME/.vim/sessions/session.vim<CR>
 
-nnoremap <Leader>> <C-w>5>
-nnoremap <Leader>< <C-w>5<
-nnoremap <Leader>+ <C-w>5+
-nnoremap <Leader>- <C-w>5-
+nnoremap * *N
 
 "cnoremap <C-a> <HOME>
 "cnoremap <C-e> <END>
