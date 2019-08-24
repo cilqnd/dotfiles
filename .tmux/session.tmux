@@ -1,10 +1,10 @@
-split-window -d
+#split-window -d
 
-resize-pane -t 0 -D 10
+#resize-pane -t 0 -D 10
 
-split-window -d -t 1 -h
+#split-window -d -t 1 -h
 
-setw synchronize-panes on
+#setw synchronize-panes on
 
 send-keys -t 0 '_fd' C-m
 

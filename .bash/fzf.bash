@@ -48,7 +48,7 @@ export FZF_DEFAULT_OPTS="
 _ff() {
   local file
 
-  files=$(fzf --multi --exit-0 --select-1 --preview "$FZF_PREVIEW_FILE_COMMAND")
+  files=$(fzf-tmux --multi --exit-0 --select-1 --preview "$FZF_PREVIEW_FILE_COMMAND")
 
   [[ -n $files ]] && ${EDITOR:-vim} $files
 }
@@ -58,14 +58,14 @@ _fd() {
   local dir
 
   dir=$(eval $FZF_FIND_DIR_COMMAND |
-      fzf --exit-0 --select-1 \
+      fzf-tmux --exit-0 --select-1 \
         --preview "$FZF_PREVIEW_DIR_COMMAND") &&
     cd $dir
 }
 
 # fzf history
 _fh() {
-  read -r cmd <<< $(history | fzf --tac --tiebreak=index --exit-0 | awk '{print $2}')
+  read -r cmd <<< $(history | fzf-tmux --tac --tiebreak=index --exit-0 | awk '{print $2}')
   eval $cmd
 }
 
@@ -80,7 +80,7 @@ _fg() {
     --hidden \
     --noheading \
     --ignore-dir .git . |
-      fzf --exit-0 --select-1 |
+      fzf-tmux --exit-0 --select-1 |
         awk -F: '{print $1, $2}')"
 
   [[ -n $file ]] && ${EDITOR:-vim} $file +$line

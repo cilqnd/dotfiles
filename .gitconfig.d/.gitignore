@@ -11,6 +11,8 @@ viminfo
 .vim/undo/*
 .vim/sessions/*
 
+.vim/bundle/*
+
 .docker/daemon.json
 
 .ctags.d/tags
