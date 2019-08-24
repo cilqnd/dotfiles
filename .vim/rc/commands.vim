@@ -1,7 +1,7 @@
-augroup VimStartup
-  autocmd!
-  autocmd VimEnter * if expand("%") == "" | e . | endif
-augroup END
+"augroup VimStartup
+"  autocmd!
+"  autocmd VimEnter * if expand("%") == "" | e . | endif
+"augroup END
 
 augroup Netrw
   autocmd!
