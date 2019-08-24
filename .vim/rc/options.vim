@@ -2,9 +2,6 @@ set encoding=utf-8
 set fileencodings=utf-8
 set fileformats=unix,mac,dos
 
-set ttyfast
-set lazyredraw
-
 set hlsearch
 set incsearch
 set ignorecase
@@ -32,12 +29,6 @@ set modeline
 set splitbelow
 set splitright
 
-set whichwrap=b,s,h,l,<,>,[,]
-
-set number
-
-set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
-
 set ruler
 set rulerformat=%m%r%=%c\ %p%%\ (%l/%L)
 
@@ -53,13 +44,24 @@ set undofile
 set undodir=$HOME/.vim/undo
 set viminfo+=n$HOME/.vim/viminfo
 
+set wildmenu
+set wildmode=full
+
+"helptags ~/.vim/bundle/vimdoc-ja/doc
+set runtimepath+=$HOME/.vim/bundle/vimdoc-ja
+set helplang=ja,en
+
+set whichwrap=b,s,h,l,<,>,[,]
+set ttyfast
+set lazyredraw
+set number
+set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
 set confirm
 set hidden
 set backspace=indent,eol,start
 set clipboard+=unnamed,autoselect
 set tags+=$HOME/.ctags.d/tags
 set timeout timeoutlen=1000 ttimeoutlen=1
-set wildmenu
 set shortmess+=I
 set history=99
 set autoread
