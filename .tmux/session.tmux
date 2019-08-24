@@ -7,6 +7,5 @@ split-window -d -t 1 -h
 setw synchronize-panes on
 
 send-keys -t 0 '_fd' C-m
-#send-keys -t 0 C-b C-d
 
 # vim: ft=config

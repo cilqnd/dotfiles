@@ -1,4 +1,4 @@
-set -g prefix C-g
+set -g prefix C-t
 
 set -g status on
 set -g status-bg "colour238"
