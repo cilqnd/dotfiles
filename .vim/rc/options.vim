@@ -47,7 +47,6 @@ set viminfo+=n$HOME/.vim/viminfo
 set wildmenu
 set wildmode=full
 
-"helptags ~/.vim/bundle/vimdoc-ja/doc
 set runtimepath+=$HOME/.vim/bundle/vimdoc-ja
 set helplang=ja,en
 
