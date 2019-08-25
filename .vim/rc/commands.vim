@@ -1,41 +1,21 @@
-"augroup VimStartup
-"  autocmd!
-"  autocmd VimEnter * if expand("%") == "" | e . | endif
-"augroup END
+" https://github.com/daisuzu/dotvim/blob/master/.vimrc#L798
+command! -bar ToScratch setlocal buftype=nofile bufhidden=hide noswapfile
+command! -bar ToScratchForFiles ToScratch | setlocal iskeyword+=.
 
-augroup Netrw
-  autocmd!
-  "autocmd FileType netrw call NetrwSettings()
-  autocmd FileType netrw setlocal bufhidden=wipe
-augroup END
+command! -bar -nargs=? ModsNew <mods> new | if <q-args> ==# 'Files:.' | edit `='[Files:' . fnamemodify(getcwd(), ':p:h') . ']'` | elseif len(<q-args>) | edit [<args>] | endif
 
-"function! NetrwSettings()
-"  setlocal bufhidden=wipe
-"
-"  let g:netrw_banner = 0
-"  let g:netrw_liststyle = 3
-"  let g:netrw_altfile = 1
-"  let g:netrw_altv = 1
-"  let g:netrw_alto = 1
-"  let g:netrw_fastbrowse = 0
-"  let g:netrw_hide = 1
-"  let g:netrw_list_hide = netrw_gitignore#Hide()
-"  let g:netrw_sizestyle = 'H'
-"  let g:netrw_menu = 0
-"  let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
-"  let g:netrw_preview = 1
-"  let g:netrw_winsize = 50
-"endfunction
+let s:files_cmd = 'fd --type file --ignore-case --hidden --ignore-file ~/.gitconfig.d/.gitignore --follow --exclude .git --full-path '
 
-augroup Terminal
-  autocmd!
-  autocmd TerminalOpen * setlocal bufhidden=wipe
-augroup END
+command! -bar -nargs=1 -complete=dir Files <mods> ModsNew Files:<args> | ToScratchForFiles | execute 'r! ' . s:files_cmd . '"<args>"'
 
-command! -bar ToScratch
-      \ setlocal buftype=nofile bufhidden=hide noswapfile
+command! FilesBuffer <mods> Files %:p:h
+command! FilesCurrent <mods> Files .
+command! MRU <mods> ModsNew MRU | ToScratchForFiles | call setline(1, filter(v:oldfiles, 'filereadable(expand(v:val))'))
 
-command! -nargs=1 -complete=command L
-      \ <mods> new
-      \ | setlocal buftype=nofile bufhidden=hide noswapfile
-      \ | call setline(1, split(execute(<q-args>), '\n'))
+command! -nargs=1 -complete=command L <mods> ModsNew <args> | ToScratchForFiles | call setline(1, split(execute(<q-args>), '\n'))
+
+command! ScriptNames <mods> L scriptnames
+command! Buffers <mods> L buffers
+command! Changes <mods> L changes
+command! Marks <mods> L marks
+command! Jumps <mods> L jumps

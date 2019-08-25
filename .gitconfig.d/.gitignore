@@ -11,7 +11,7 @@ viminfo
 .vim/undo/*
 .vim/sessions/*
 
-.vim/bundle/*
+.vim/pack/*
 
 .docker/daemon.json
 
