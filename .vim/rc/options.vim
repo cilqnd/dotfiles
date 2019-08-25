@@ -4,6 +4,7 @@ set fileformats=unix,mac,dos
 scriptencoding utf-8
 
 set hlsearch
+nohlsearch
 set incsearch
 set ignorecase
 set smartcase
@@ -44,10 +45,6 @@ set foldmethod=indent
 set foldlevel=0
 "set foldnestmax=2
 "set foldcolumn=2
-
-sign define test text=+
-
-set signcolumn=yes
 
 set backup
 set writebackup
@@ -92,6 +89,9 @@ set virtualedit+=block
 set cmdheight=2
 set showtabline=2
 set completeopt+=menuone,longest,preview
+set signcolumn=yes
+set display=uhex
+set formatoptions-=ro
 
 let g:netrw_banner = 0
 let g:netrw_liststyle = 3

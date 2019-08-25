@@ -30,10 +30,6 @@ nnoremap <silent> <Leader>tig :tab terminal ++close tig<CR>
 nnoremap <silent> <Leader>tlg :tab terminal ++close tig log -p %<CR>
 nnoremap <silent> <Leader>tbl :tab terminal ++close tig blame %<CR>
 
-" set
-nnoremap <silent> <Leader>sec :<C-u>setlocal cursorcolumn!<CR>
-nnoremap <silent> <Leader>sel :<C-u>setlocal list!<CR>
-
 " buffers
 nnoremap <silent> <C-j> :<C-u>bnext<CR>
 nnoremap <silent> <C-k> :<C-u>bprevious<CR>
@@ -57,21 +53,28 @@ nnoremap <silent> <C-k> :<C-u>bprevious<CR>
 
 " others
 nnoremap ; :
-nnoremap : ;
+"nnoremap : ;
 
 nnoremap <silent> <Esc><Esc> :<C-u>nohlsearch<CR>
 
-nnoremap <silent> <Leader>w :<C-u>w<CR>
-nnoremap <silent> <Leader>wq :<C-u>wq<CR>
-nnoremap <silent> <Leader>q :<C-u>q<CR>
+"nnoremap <silent> <Leader>w :<C-u>w<CR>
+"nnoremap <silent> <Leader>wq :<C-u>wq<CR>
+"nnoremap <silent> <Leader>q :<C-u>q<CR>
 
 nnoremap <silent> <Leader>ms :<C-u>mksession! $HOME/.vim/sessions/session.vim<CR>
 
-nnoremap * *N
+"nnoremap * *N
+
+" toggle
+"nnoremap <Leader>tcc :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
+"nnoremap <Leader>tcl :<C-u>setlocal cursorline! cursorline?<CR>
+"nnoremap <Leader>tl :<C-u>setlocal list! list?<CR>
+"nnoremap <Leader>tn :<C-u>setlocal number! number?<CR>
+"nnoremap <Leader>tac :<C-u>setlocal autochdir! autochdir?<CR>
 
 "cnoremap <C-a> <HOME>
 "cnoremap <C-e> <END>
-"cnoremap <C-b> <LEFT>
+"cnoremap <C-b> n<LEFT>
 "cnoremap <C-f> <RIGHT>
 "cnoremap <C-h> <BS>
 "cnoremap <C-d> <DEL>
