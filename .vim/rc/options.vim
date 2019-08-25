@@ -3,10 +3,6 @@ set fileencodings=utf-8
 set fileformats=unix,mac,dos
 scriptencoding utf-8
 
-set runtimepath+=$HOME/.vim/bundle/vimdoc-ja
-set helplang=ja,en
-set keywordprg=:help
-
 set hlsearch
 set incsearch
 set ignorecase
