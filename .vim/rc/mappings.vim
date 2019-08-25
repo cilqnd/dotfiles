@@ -1,12 +1,12 @@
 inoremap jj <ESC>
 
-inoremap <C-a> <HOME>
-inoremap <C-e> <END>
-inoremap <C-b> <LEFT>
-inoremap <C-f> <RIGHT>
-inoremap <C-h> <BS>
-inoremap <C-d> <DEL>
-inoremap <C-m> <CR>
+"inoremap <C-a> <HOME>
+"inoremap <C-e> <END>
+"inoremap <C-b> <LEFT>
+"inoremap <C-f> <RIGHT>
+"inoremap <C-h> <BS>
+"inoremap <C-d> <DEL>
+"inoremap <C-m> <CR>
 
 " edit
 nnoremap <silent> <Leader>ed :<C-u>edit $DOTPATH<CR>

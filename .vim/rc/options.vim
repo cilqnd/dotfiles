@@ -95,6 +95,7 @@ set termwinkey=<C-w>
 set virtualedit+=block
 set cmdheight=2
 set showtabline=2
+set completeopt+=menuone,longest,preview
 
 let g:netrw_banner = 0
 let g:netrw_liststyle = 3
