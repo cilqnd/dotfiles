@@ -1,5 +1,8 @@
 set -g prefix C-t
 
+set -g visual-activity on
+set -g bell-action any
+
 set -g status on
 set -g status-bg "colour238"
 set -g status-fg "colour255"
