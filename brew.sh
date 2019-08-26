@@ -21,3 +21,8 @@ brew install tokei
 brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
+
+brew tap caskroom/fonts 
+
+brew cask install font-source-code-pro
+brew cask install iterm2
