@@ -8,10 +8,11 @@ export RIPGREP_CONFIG_PATH=$HOME/.ripgreprc
 
 #export LC_ALL=en_US.UTF-8
 
-export HISTSIZE=10000
-export HISTFILESIZE=10000
-export HISTCONTROL=ignoreboth:erasedups
-export HISTIGNORE=history:ls
+HISTSIZE=10000
+HISTFILESIZE=10000
+HISTCONTROL=ignoreboth:erasedups
+#HISTIGNORE=history:ls
+PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
 
 export EDITOR=vim
 
