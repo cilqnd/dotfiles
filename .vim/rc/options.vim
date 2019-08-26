@@ -88,9 +88,9 @@ set termguicolors
 "set number
 set splitbelow
 set splitright
+"set fillchars+=vert:\|
 set fillchars+=vert:\│
 "set fillchars+=vert:\ 
-"set fillchars+=vert:\|
 " }}}
 
 " Design {{{
@@ -138,7 +138,7 @@ let g:netrw_liststyle = 3
 let g:netrw_altfile = 1
 let g:netrw_altv = 1
 let g:netrw_alto = 1
-let g:netrw_fastbrowse = 2
+let g:netrw_fastbrowse = 1
 let g:netrw_hide = 1
 let g:netrw_list_hide = netrw_gitignore#Hide()
 let g:netrw_sizestyle = 'H'
