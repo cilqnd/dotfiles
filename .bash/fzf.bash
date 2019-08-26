@@ -13,8 +13,8 @@ FZF_BASE_OPTS="\
 
 FZF_HEIGHT="--height 100%"
 
-FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid --line-range :100 {}"
-FZF_PREVIEW_DIR_COMMAND="tree -C {}"
+FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid --line-range :100"
+FZF_PREVIEW_DIR_COMMAND="tree -C"
 
 FZF_FIND_FILE_COMMAND="\
   fd \
@@ -36,6 +36,8 @@ FZF_FIND_DIR_COMMAND="\
     --exclude .git
 "
 
+FZF_BIND="ctrl-f:page-down,ctrl-b:page-up,ctrl-d:half-page-down,ctrl-u:half-page-up,ctrl-g:top"
+
 export FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
 
 export FZF_DEFAULT_OPTS="
@@ -48,7 +50,7 @@ export FZF_DEFAULT_OPTS="
 _ff() {
   local file
 
-  files=$(fzf-tmux --multi --exit-0 --select-1 --preview "$FZF_PREVIEW_FILE_COMMAND")
+  files=$(fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}")
 
   [[ -n $files ]] && ${EDITOR:-vim} $files
 }
@@ -58,14 +60,14 @@ _fd() {
   local dir
 
   dir=$(eval $FZF_FIND_DIR_COMMAND |
-      fzf-tmux --exit-0 --select-1 \
-        --preview "$FZF_PREVIEW_DIR_COMMAND") &&
+      fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" \
+        --preview "$FZF_PREVIEW_DIR_COMMAND {}") &&
     cd $dir
 }
 
 # fzf history
 _fh() {
-  read -r cmd <<< $(history | fzf-tmux --tac --tiebreak=index --exit-0 | awk '{print $2}')
+  read -r cmd <<< $(history | fzf-tmux --tac --tiebreak=index --exit-0 --bind "$FZF_BIND" | awk '{print $2}')
   eval $cmd
 }
 
@@ -80,8 +82,8 @@ _fg() {
     --parallel \
     --noheading \
     --ignore-dir .git . |
-      fzf-tmux --exit-0 --select-1 \
-        --preview "echo {} | awk -F: '{print \$1}' | xargs bat --color=always --style=header,grid --line-range :100" |
+      fzf-tmux --exit-0 --select-1 --bind $FZF_BIND \
+        --preview "echo {} | awk -F: '{print \$1}' | xargs $FZF_PREVIEW_FILE_COMMAND" |
           awk -F: '{print $1, $2}')"
 
   [[ -n $file ]] && ${EDITOR:-vim} $file +$line
