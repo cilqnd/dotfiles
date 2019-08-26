@@ -16,7 +16,7 @@ highlight Visual cterm=reverse guibg=#303030
 " }}}
 
 " Terminal {{{
-highlight Terminal ctermbg=NONE ctermfg=NONE guibg=#333333 guifg=NONE
+highlight Terminal ctermbg=NONE ctermfg=NONE guibg=#191919 guifg=NONE
 " }}}
 
 " Pmenu {{{
