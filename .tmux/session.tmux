@@ -6,6 +6,8 @@
 
 #setw synchronize-panes on
 
-send-keys -t 0 '_fd' C-m
+#send-keys -t 0 '_fd' C-m
+
+send-keys -t 0 C-b d C-m
 
 # vim: ft=config
