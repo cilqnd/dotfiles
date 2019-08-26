@@ -10,6 +10,7 @@ RESET="\[\e[0m\]"
 WHITE="\[\e[0;38;5;015m\]"
 BLUE1="\[\e[0;38;5;021m\]"
 DODGERBLUE1="\[\e[1;38;5;033m\]"
+SKYBLUE1="\[\e[1;38;5;117m\]"
 CORNFLOWERBLUE="\[\e[1;38;5;069m\]"
 LIGHTSLATEBLUE="\[\e[1;38;5;105m\]"
 MEDIUMPURPLE1="\[\e[1;38;5;141m\]"
@@ -21,13 +22,15 @@ DARKORANGE="\[\e[1;38;5;208m\]"
 GREY93="\[\e[1;38;5;255m\]"
 GREY39="\[\e[0;38;5;241m\]"
 ROYALBLUE1="\[\e[1;38;5;063m\]"
+LIGHTSTEELBLUE="\[\e[1;38;5;147m\]"
 
-GITPS='$(__git_ps1 "\[\e[0;38;5;015m\] on\[\e[1;38;5;208m\] %s")'
+#GITPS='$(__git_ps1 "\[\e[0;38;5;015m\] on\[\e[1;38;5;208m\] %s")'
+GITPS='$(__git_ps1 "\[\e[0;38;5;015m\] on\[\e[1;38;5;222m\] %s")'
 
 PS1="\[\e]0;\w\007\]"
-PS1+="$ROYALBLUE1\$"
+PS1+="$LIGHTSLATEBLUE\$"
 PS1+="$WHITE in"
-PS1+="$DODGERBLUE1 \w"
+PS1+="$SKYBLUE1 \w"
 PS1+="$GITPS"
 PS1+='$(if test "\j" -ne "0"; then echo -e "\[\e[0;38;5;241m\] \j\[\e[0;38;5;015m\] jobs"; fi)'
 PS1+="\n $GREY93> $RESET"
