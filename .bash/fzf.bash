@@ -69,7 +69,6 @@ _fh() {
   eval $cmd
 }
 
-
 # fzf grep
 _fg() {
   read -r file line <<<"$(ag \
@@ -78,10 +77,12 @@ _fg() {
     --color-line-number 0\;38\;5\;255 \
     --color-match 0\;38\;5\;069 \
     --hidden \
+    --parallel \
     --noheading \
     --ignore-dir .git . |
-      fzf-tmux --exit-0 --select-1 |
-        awk -F: '{print $1, $2}')"
+      fzf-tmux --exit-0 --select-1 \
+        --preview "echo {} | awk -F: '{print \$1}' | xargs bat --color=always --style=header,grid --line-range :100" |
+          awk -F: '{print $1, $2}')"
 
   [[ -n $file ]] && ${EDITOR:-vim} $file +$line
 }
