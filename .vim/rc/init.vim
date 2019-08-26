@@ -1,7 +1,7 @@
 syntax enable
 filetype plugin indent on 
 set nocompatible
-colorscheme default
+colorscheme desert
 
 source $VIM_CONF/options.vim
 source $VIM_CONF/mappings.vim

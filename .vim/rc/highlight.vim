@@ -1,33 +1,55 @@
-highlight StatusLineNC cterm=bold ctermfg=white ctermbg=darkgray
+" VertSplit {{{
+highlight VertSplit cterm=bold ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
+" }}}
 
-highlight clear CursorLine
-highlight CursorLineNr cterm=bold ctermfg=Yellow
+" Cursor {{{
+highlight CursorLineNr cterm=bold
+highlight CursorLine cterm=bold
+"highlight clear CursorLine
+highlight CursorColumn cterm=bold
+"highlight CursorColumn cterm=bold ctermbg=63 guibg=#5f5fff
+"highlight Cursor guifg=Red guibg=Red
+" }}}
 
-highlight CursorColumn cterm=bold ctermfg=NONE ctermbg=63
+" Visual {{{
+highlight Visual cterm=reverse guibg=#303030
+" }}}
 
-highlight clear FoldColumn
+" Terminal {{{
+highlight Terminal ctermbg=NONE ctermfg=NONE guibg=#333333 guifg=NONE
+" }}}
 
-highlight clear SignColumn
+" Pmenu {{{
+highlight Pmenu       ctermfg=White ctermbg=DarkBlue  guifg=White guibg=DarkBlue
+highlight PmenuSel    ctermfg=Black ctermbg=Cyan      guifg=Black guibg=Cyan
+highlight PmenuSbar   ctermfg=White ctermbg=LightCyan guifg=White guibg=LightCyan
+highlight PmenuThumb  ctermfg=White ctermbg=DarkGreen guifg=White guibg=DarkGreen
+" }}}
 
-highlight Search cterm=bold ctermfg=Black ctermbg=194
-
-highlight Visual cterm=reverse
-
-highlight Identifier cterm=none ctermfg=14
-
+" TabLine {{{
 highlight TabLine     ctermfg=Black ctermbg=White
 highlight TabLineFill term=none     cterm=none    ctermfg=Black ctermbg=White
-highlight TabLineSel  term=bold     cterm=bold    ctermfg=255 ctermbg=27
+highlight TabLineSel  term=bold     cterm=bold    ctermfg=255   ctermbg=27 guifg=#eeeeee guibg=#005fff
+" }}}
 
-highlight Pmenu       ctermfg=White ctermbg=DarkBlue
-highlight PmenuSel    ctermfg=Black ctermbg=Cyan
-highlight PmenuSbar   ctermfg=White ctermbg=LightCyan
-highlight PmenuThumb  ctermfg=White ctermbg=DarkGreen
+" StatusLine {{{
+highlight StatusLine   term=bold     cterm=bold    ctermfg=255 ctermbg=27 guifg=#eeeeee guibg=#005fff
+highlight StatusLineNC ctermfg=Black ctermbg=White
+" }}}
 
-highlight VertSplit cterm=bold ctermfg=63 ctermbg=236
-
-highlight Directory term=bold ctermfg=63
-
+" Fold {{{
 "highlight Folded
+" }}}
 
-"highlight Cursor gui=bold guifg=Red guibg=Red
+" Column {{{
+"highlight clear FoldColumn
+"highlight clear SignColumn
+" }}}
+
+" Others {{{
+"highlight Search cterm=bold ctermfg=Black ctermbg=194
+"highlight Identifier cterm=none ctermfg=14
+"highlight Directory term=bold ctermfg=63
+" }}}
+
+" vim: foldmethod=marker
