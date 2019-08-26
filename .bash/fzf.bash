@@ -49,26 +49,23 @@ export FZF_DEFAULT_OPTS="
 # fzf file
 _ff() {
   local file
-
   files=$(fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}")
-
-  [[ -n $files ]] && ${EDITOR:-vim} $files
+  [[ -n $files ]] && echo "${EDITOR:-vim} $files"
 }
 
 # fzf dir
 _fd() {
   local dir
-
   dir=$(eval $FZF_FIND_DIR_COMMAND |
       fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" \
         --preview "$FZF_PREVIEW_DIR_COMMAND {}") &&
-    cd $dir
+    echo "cd $dir"
 }
 
 # fzf history
 _fh() {
-  read -r cmd <<< $(history | fzf-tmux --tac --tiebreak=index --exit-0 --bind "$FZF_BIND" | awk '{print $2}')
-  eval $cmd
+  read -r cmd <<< $(history | fzf-tmux --tac --tiebreak=index --exit-0 --bind "$FZF_BIND" | awk '{$1=""; print $0}')
+  echo "$cmd"
 }
 
 # fzf grep
@@ -86,5 +83,5 @@ _fg() {
         --preview "echo {} | awk -F: '{print \$1}' | xargs $FZF_PREVIEW_FILE_COMMAND" |
           awk -F: '{print $1, $2}')"
 
-  [[ -n $file ]] && ${EDITOR:-vim} $file +$line
+  [[ -n $file ]] && echo "${EDITOR:-vim} $file +$line"
 }

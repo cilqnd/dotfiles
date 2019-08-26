@@ -1,25 +1,22 @@
 bind -x '"\C-bt": "tmux new-session \; source-file $TMUX_CONF/session.tmux"'
 bind -m vi-command '"\C-bt": "i\C-bt\e"'
 
-#bind -x '"\C-bg": "tig --all"'
-#bind -m vi-command '"\C-bg": "i\C-bg\e"'
-
 bind -x '"\C-bv": "vim"'
 bind -m vi-command '"\C-bv": "i\C-bv\e"'
 
 bind -x '"\C-bs": "source $HOME/.bashrc"'
 bind -m vi-command '"\C-bs": "i\C-bs\e"'
 
-bind -x '"\C-bf": _ff'
+bind '"\C-bf": "\eddi`_ff`\es\er"'
 bind -m vi-command '"\C-bf": "i\C-bf\e"'
 
-bind -x '"\C-bd": _fd'
-bind -m vi-command '"\C-bd": "i\eddi\C-bd\e"'
+bind '"\C-bd": "\eddi`_fd`\es\er"'
+bind -m vi-command '"\C-bd": "i\C-bd\e"'
 
-bind -x '"\C-bg": _fg'
+bind '"\C-bg": "\eddi`_fg`\es\er"'
 bind -m vi-command '"\C-bg": "i\C-bg\e"'
 
-bind -x '"\C-bh": _fh'
+bind '"\C-bh": "\eddi`_fh`\es\er"'
 bind -m vi-command '"\C-bh": "i\C-bh\e"'
 
 bind '"\C-x\C-r": re-read-init-file'
