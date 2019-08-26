@@ -8,13 +8,13 @@
 *.un~
 viminfo
 .netrwhist
-.vim/undo/*
-.vim/sessions/*
+/.vim/undo/*
+/.vim/sessions/*
 
-.vim/pack/*
+/.vim/pack/*
 
-.docker/daemon.json
+/.docker/daemon.json
 
-.ctags.d/tags
+/.ctags.d/tags
 
 TODO.md

@@ -3,7 +3,7 @@
 inoremap jj <ESC>
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
 vnoremap <C-j><C-j> <ESC>
-tnoremap <C-j><C-j> <C-\><C-n>
+"tnoremap <C-j><C-j> <C-\><C-n>
 "tnoremap <C-j><C-j> <C-w>N
 onoremap jj <ESC>
 inoremap j<Space> j
