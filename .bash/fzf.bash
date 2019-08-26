@@ -14,7 +14,7 @@ FZF_BASE_OPTS="\
 FZF_HEIGHT="--height 100%"
 
 FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid --line-range :100"
-FZF_PREVIEW_DIR_COMMAND="tree -C"
+FZF_PREVIEW_DIR_COMMAND="tree -a -C"
 
 FZF_FIND_FILE_COMMAND="\
   fd \
