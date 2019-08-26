@@ -1,8 +1,9 @@
+" Buffer {{{
 " https://github.com/daisuzu/dotvim/blob/master/.vimrc#L798
 command! -bar ToScratch setlocal buftype=nofile bufhidden=hide noswapfile
 command! -bar ToScratchForFiles ToScratch | setlocal iskeyword+=.
 
-command! -bar -nargs=? ModsNew <mods> new | if <q-args> ==# 'Files:.' | edit `='[Files:' . fnamemodify(getcwd(), ':p:h') . ']'` | elseif len(<q-args>) | edit [<args>] | endif
+command! -bar -nargs=? ModsNew <mods> edit | if <q-args> ==# 'Files:.' | edit `='[Files:' . fnamemodify(getcwd(), ':p:h') . ']'` | elseif len(<q-args>) | edit [<args>] | endif
 
 let s:files_cmd = 'fd --type file --ignore-case --hidden --ignore-file ~/.gitconfig.d/.gitignore --follow --exclude .git --full-path '
 
@@ -19,3 +20,6 @@ command! Buffers <mods> L buffers
 command! Changes <mods> L changes
 command! Marks <mods> L marks
 command! Jumps <mods> L jumps
+" }}}
+
+" vim: foldmethod=marker
