@@ -132,8 +132,7 @@ set nostartofline
 " }}}
 
 " Grep {{{
-set grepprg=rg\ --color=never\ --no-heading\ --column\ --smart-case
-"set grepformat="%f:%l:%m,%f:%l%m,%f  %l%m"
+set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file='.gitconfig.d/.gitignore'\ --glob='!.git'
 set grepformat=%f:%l:%c:%m
 " }}}
 
