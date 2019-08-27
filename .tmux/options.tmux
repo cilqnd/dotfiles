@@ -1,4 +1,4 @@
-set -g prefix C-t
+set -g prefix C-g
 
 set -g visual-activity on
 set -g bell-action any

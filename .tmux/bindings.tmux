@@ -1,4 +1,4 @@
-bind C-t send-prefix
+bind C-g send-prefix
 
 bind r source-file ~/.tmux.conf \; display 'RELOADED'
 
