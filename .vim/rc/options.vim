@@ -50,13 +50,24 @@ set wildmenu
 set wildmode=full
 "set wildmode=list,full
 "set wildmode=longest,full
-set wildignore+=*/.git/*
-set wildignore+=*/.vim/pack/*,*/.vim/backup/*,*/.vim/swap/*,*/.vim/undo/*
-set wildignore+=*/node_modules/*
-set wildignore+=.DS_Store
-set wildignore+=*.orig
-set wildignore+=tags
 set wildignorecase
+
+" Git {{{
+set wildignore+=*/.git/*
+" }}}
+" Node {{{
+set wildignore+=*/node_modules/*
+" }}}
+" Mac {{{
+set wildignore+=.DS_Store
+" }}}
+" Vim {{{
+set wildignore+=*/.vim/pack/*,*/.vim/undo/*,*/.vim/sessions/*
+set wildignore+=viminfo,*~,*.tmp,*.un~,*.swp,*.swo,*.swn,*.orig,.netrwhist
+" }}}
+" Ctags {{{
+set wildignore+=tags
+" }}}
 " }}}
 
 " Bell {{{
@@ -118,6 +129,12 @@ set display=uhex
 " Scroll {{{
 set nostartofline
 "set scrolloff=3
+" }}}
+
+" Grep {{{
+set grepprg=rg\ --color=never\ --no-heading\ --column\ --smart-case
+"set grepformat="%f:%l:%m,%f:%l%m,%f  %l%m"
+set grepformat=%f:%l:%c:%m
 " }}}
 
 " Others {{{

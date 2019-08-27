@@ -27,9 +27,10 @@ nnoremap <silent> <C-s>f :<C-u>setlocal foldenable! foldenable?<CR>
 nnoremap <silent> <C-s>n :<C-u>setlocal number! number?<CR>
 nnoremap <silent> <C-s>a :<C-u>setlocal autochdir! autochdir?<CR>
 nnoremap <silent> <C-s>i :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
+nnoremap <silent> <C-s>w :<C-u>setlocal wrapscan! wrapscan?<CR>
+nnoremap <silent> <C-s>s :<C-u>setlocal list! list?<CR>
 "nnoremap <silent> <C-s>s :<C-u>setlocal smartcase! smartcase?<CR>
 "nnoremap <silent> <Leadert>s :<C-u>setlocal spell! spell?<CR>
-"nnoremap <silent> <Leadert>ws :<C-u>setlocal wrapscan! wrapscan?<CR>
 " }}}
 
 " Vimrc {{{
@@ -70,6 +71,11 @@ nnoremap <Leader>j :tjump /
 
 nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 
+" }}}
+
+" Grep {{{
+nnoremap <Leader>g :silent vimgrep<Space> / /j :redraw
+nnoremap <Leader>G :Grep<Space>
 " }}}
 
 " Man {{{
