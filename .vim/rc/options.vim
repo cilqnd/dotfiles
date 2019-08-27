@@ -55,6 +55,7 @@ set wildignore+=*/.vim/pack/*,*/.vim/backup/*,*/.vim/swap/*,*/.vim/undo/*
 set wildignore+=*/node_modules/*
 set wildignore+=.DS_Store
 set wildignore+=*.orig
+set wildignore+=tags
 set wildignorecase
 " }}}
 
