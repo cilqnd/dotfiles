@@ -20,33 +20,66 @@ vnoremap q; q:
 " }}}
 
 " Toggle {{{
-nnoremap <silent> <Leader>r :<C-u>setlocal relativenumber! relativenumber?<CR>
-nnoremap <silent> <Leader>l :<C-u>setlocal cursorline! cursorline?<CR>
-nnoremap <silent> <Leader>c :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
-nnoremap <silent> <Leader>f :<C-u>setlocal foldenable! foldenable?<CR>
-nnoremap <silent> <Leader>n :<C-u>setlocal number! number?<CR>
-nnoremap <silent> <Leader>a :<C-u>setlocal autochdir! autochdir?<CR>
-nnoremap <silent> <Leader>i :<C-u>setlocal ignorecase! ignorecase?<CR>
-nnoremap <silent> <Leader>s :<C-u>setlocal smartcase! smartcase?<CR>
+"nnoremap <silent> <Leader>r :<C-u>setlocal relativenumber! relativenumber?<CR>
+"nnoremap <silent> <Leader>l :<C-u>setlocal cursorline! cursorline?<CR>
+"nnoremap <silent> <Leader>c :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
+"nnoremap <silent> <Leader>f :<C-u>setlocal foldenable! foldenable?<CR>
+"nnoremap <silent> <Leader>n :<C-u>setlocal number! number?<CR>
+"nnoremap <silent> <Leader>a :<C-u>setlocal autochdir! autochdir?<CR>
+"nnoremap <silent> <Leader>i :<C-u>setlocal ignorecase! ignorecase?<CR>
+"nnoremap <silent> <Leader>s :<C-u>setlocal smartcase! smartcase?<CR>
 "nnoremap <silent> <Leadert>s :<C-u>setlocal spell! spell?<CR>
+"nnoremap <silent> <Leadert>ws :<C-u>setlocal wrapscan! wrapscan?<CR>
 " }}}
 
 " Vimrc {{{
-nnoremap <silent> <Leader>ev :<C-u>tabedit $VIM_CONF<CR>
-nnoremap <silent> <Leader>sv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
+"nnoremap <silent> <Leader>ev :<C-u>tabedit $VIM_CONF<CR>
+"nnoremap <silent> <Leader>sv :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
+nnoremap <silent> <C-s>e :<C-u>tabedit $VIM_CONF<CR>
+nnoremap <silent> <C-s>s :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 " }}}
 
 " Completion {{{
 cnoremap <C-x> <C-r>=expand('%:p:h')<CR>/
-cnoremap <C-z> <C-r>=expand('%:p:r')<CR>
+"cnoremap <C-z> <C-r>=expand('%:p:r')<CR>
 " }}}
 
 " Buffer {{{
 "nnoremap <silent> <CR> :<C-u>update<CR>
-nnoremap <silent> <Leader>w :<C-u>update<CR>
-nnoremap <silent> <Leader>q :<C-u>q<CR>
+"nnoremap <silent> <Leader>w :<C-u>update<CR>
+"nnoremap <silent> <Leader>q :<C-u>q<CR>
+
+nnoremap gb :<C-u>buffers<CR>:<C-u>buffer<Space>
+
+nnoremap <Leader>f :<C-u>find *
+nnoremap <leader>F :<C-u>find <C-R>=fnameescape(expand('%:p:h')) . '/.*'<CR>
+nnoremap <Leader>s :<C-u>sfind *
+nnoremap <leader>S :<C-u>sfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
+nnoremap <Leader>v :<C-u>vert sfind *
+nnoremap <leader>V :<C-u>vert sfind <C-R>=fnameescapeexpand('%:p:h')) . '/*'<CR>
+nnoremap <Leader>t :<C-u>tabfind *
+nnoremap <leader>T :<C-u>tabfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
+
+nnoremap <leader>b :<C-u>buffer <C-z><S-Tab>
+nnoremap <leader>B :<C-u>sbuffer <C-z><S-Tab>
+
 nnoremap <silent> <C-j> :<C-u>bnext<CR>
 nnoremap <silent> <C-k> :<C-u>bprevious<CR>
+
+nnoremap <leader>j :tjump /
+
+nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
+
+" }}}
+
+" Man {{{
+"nnoremap <leader>m :Man<Space>
+"nnoremap <leader>vm :vertical Man<Space>
+" }}}
+
+" Vim help {{{
+"nnoremap <leader>h :help<Space>
+"nnoremap <leader>vh :vertical help<Space>
 " }}}
 
 " Others {{{
@@ -55,7 +88,6 @@ nnoremap Y y$
 nnoremap <silent> <ESC><ESC> :<C-u>nohlsearch<CR>
 " }}}
 " }}}
-
 
 "inoremap <C-a> <HOME>
 "inoremap <C-e> <END>

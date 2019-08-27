@@ -10,7 +10,8 @@ set hlsearch
 set incsearch
 set ignorecase
 set smartcase
-set nowrapscan
+set wrapscan
+"set nowrapscan
 " }}}
 
 " Tab {{{
@@ -40,13 +41,20 @@ set directory=$HOME/.vim/swap
 set undofile
 set undodir=$HOME/.vim/undo
 set viminfo+=n$HOME/.vim/viminfo
+set patchmode=.orig
 " }}}
 
 " Wildmenu {{{
+set wildcharm=<C-z>
 set wildmenu
 set wildmode=full
+"set wildmode=list,full
 "set wildmode=longest,full
-set wildignore=.git/*
+set wildignore+=*/.git/*
+set wildignore+=*/.vim/pack/*,*/.vim/backup/*,*/.vim/swap/*,*/.vim/undo/*
+set wildignore+=*/node_modules/*
+set wildignore+=.DS_Store
+set wildignore+=*.orig
 set wildignorecase
 " }}}
 
@@ -63,9 +71,13 @@ set completeopt+=menuone,longest,preview
 " }}}
 
 " Buffer {{{
+set path=.,,**
 set autoread
 set autowrite
 set hidden
+" }}}
+
+" Session {{{
 set sessionoptions+=resize
 " }}}
 
@@ -127,11 +139,11 @@ let g:netrw_altfile = 1
 let g:netrw_altv = 1
 let g:netrw_alto = 1
 let g:netrw_fastbrowse = 0
-let g:netrw_hide = 1
-let g:netrw_list_hide = netrw_gitignore#Hide()
+"let g:netrw_hide = 1
+let g:netrw_list_hide=netrw_gitignore#Hide('.gitconfig.d/.gitignore')
 let g:netrw_sizestyle = 'H'
 let g:netrw_menu = 0
-let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
+"let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
 let g:netrw_preview = 1
 let g:netrw_winsize = 50
 let g:netrw_special_syntax = 1

@@ -6,11 +6,11 @@
 *.tmp
 *~
 *.un~
+*.orig
 viminfo
 .netrwhist
 /.vim/undo/*
 /.vim/sessions/*
-
 /.vim/pack/*
 
 /.docker/daemon.json

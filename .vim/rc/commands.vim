@@ -1,3 +1,8 @@
+"augroup VimStartup
+"  autocmd!
+"  autocmd VimEnter * if expand("%") == "" | e . | endif
+"augroup END
+
 " Buffer {{{
 " https://github.com/daisuzu/dotvim/blob/master/.vimrc#L798
 command! -bar ToScratch setlocal buftype=nofile bufhidden=hide noswapfile
