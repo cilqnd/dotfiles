@@ -30,23 +30,12 @@ command! Jumps <mods> L jumps
 " }}}
 
 " Grep {{{
-autocmd QuickfixCmdPost vimgrep,grep copen
+augroup Grep
+  autocmd!
+  autocmd QuickfixCmdPost vimgrep,vimgrepadd,grep,grepadd,helpgrep,make copen
+augroup END
 
 command -nargs=+ -complete=file -bar Grep silent! grep! <args> | redraw!
-command -nargs=+ -complete=file -bar VGrep vimgrep /<args>/j | redraw!
-
-"command! UseGitgrep setlocal grepprg=git\ grep\ -n\ --no-color
-"set grepprg=grep\ -nH
-"set grepformat=%f:%l:%c:%m,%f:%l:%m
-"command! -nargs=+ Sgrep silent grep! <args>
-"command! Occur execute 'vimgrep /' . @/ . '/ %'
-"command! StarOccur execute 'vimgrep /' . expand('<cword>') . '/ %'
-"nnoremap <Space>sg :<C-u>Sgrep <cword> %<CR>
-
-"augroup MyVimrcCmd
-"  autocmd!
-"  autocmd QuickfixCmdPre make,grep,grepadd,vimgrep,vimgrepadd,helpgrep copen
-"augroup END
 " }}}
 
 " vim: foldmethod=marker

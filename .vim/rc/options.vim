@@ -11,7 +11,6 @@ set incsearch
 set ignorecase
 set smartcase
 set wrapscan
-"set nowrapscan
 " }}}
 
 " Tab {{{
@@ -143,7 +142,6 @@ set lazyredraw
 set confirm
 set backspace=indent,eol,start
 set clipboard+=unnamed,autoselect
-"set tags+=tags;
 set timeout timeoutlen=1000 ttimeoutlen=1
 set history=99
 set virtualedit+=block
