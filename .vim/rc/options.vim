@@ -8,8 +8,8 @@ scriptencoding utf-8
 " Search {{{
 set hlsearch
 set incsearch
-"set ignorecase
-"set smartcase
+set ignorecase
+set smartcase
 set nowrapscan
 " }}}
 
@@ -26,8 +26,8 @@ set smartindent
 " Fold {{{
 set foldenable
 set foldmethod=indent
-"set foldlevel=1
 set foldlevel=0
+"set foldlevel=1
 "set foldnestmax=2
 "set foldcolumn=2
 " }}}
@@ -44,8 +44,8 @@ set viminfo+=n$HOME/.vim/viminfo
 
 " Wildmenu {{{
 set wildmenu
-"set wildmode=longest,full
 set wildmode=full
+"set wildmode=longest,full
 set wildignore=.git/*
 set wildignorecase
 " }}}
@@ -71,25 +71,15 @@ set sessionoptions+=resize
 
 " Terminal {{{
 set termwinkey=<C-w>
-
-"let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
-"let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
 set termguicolors
-"set t_Co=256
-
-"command! TermGuiColors call TermGuiColors()
-"function! TermGuiColors()
-"  execute "set t_8f=\e[38;2;%lu;%lu;%lum"
-"  execute "set t_8b=\e[48;2;%lu;%lu;%lum"
-"endfunction
 " }}}
 
 " Window {{{
 "set number
 set splitbelow
 set splitright
-"set fillchars+=vert:\|
 set fillchars+=vert:\│
+"set fillchars+=vert:\|
 "set fillchars+=vert:\ 
 " }}}
 
@@ -101,7 +91,6 @@ set showtabline=2
 set showcmd
 set showmode
 set modeline
-"set cursorline
 set ruler
 set rulerformat=%m%r%=%c\ %p%%\ (%l/%L)
 set showmatch
@@ -129,7 +118,6 @@ set tags+=$HOME/.ctags.d/tags
 set timeout timeoutlen=1000 ttimeoutlen=1
 set history=99
 set virtualedit+=block
-"set spell
 " }}}
 
 " Netrw {{{

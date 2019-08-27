@@ -8,7 +8,6 @@ bind generic E     view-grep
 bind generic @Y    @sh -c "echo %(commit) | pbcopy"
 
 bind main    G     move-last-line
-bind main    @T    ?git stash
 bind main    @C    ?git co %(commit)
 bind main    @F    ?git ci --fixup %(commit) --no-verify
 bind main    @I    ?git rebase -i %(commit)
@@ -31,6 +30,8 @@ bind refs    @B    ?git co -b "%(prompt Enter branch name: )" %(branch)
 bind stage   <C-n> :/^@@
 bind stage   <C-p> :?^@@
 bind stage   @     none
+
+bind status  @R    ?rm %(file)
 
 bind log     <C-n> :/^@@
 bind log     <C-p> :?^@@
