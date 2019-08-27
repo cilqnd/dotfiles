@@ -55,10 +55,10 @@ nnoremap <Leader>T :<C-u>tabfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
 nnoremap <Leader>b :<C-u>buffer <C-z><S-Tab>
 nnoremap <Leader>B :<C-u>sbuffer <C-z><S-Tab>
 
-nnoremap <silent> ]b :<C-u>bnext<CR>
-nnoremap <silent> ]B :<C-u>bfirst<CR>
 nnoremap <silent> [b :<C-u>bprevious<CR>
-nnoremap <silent> [B :<C-u>blast<CR>
+nnoremap <silent> [B :<C-u>bfirst<CR>
+nnoremap <silent> ]b :<C-u>bnext<CR>
+nnoremap <silent> ]B :<C-u>blast<CR>
 
 nnoremap <Leader>j :tjump /
 
@@ -68,10 +68,10 @@ nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 " Grep {{{
 nnoremap <Leader>g :<C-u>Grep<Space>
 
-nnoremap <silent> ]q :<C-u>cnext<CR>
-nnoremap <silent> ]Q :<C-u>clast<CR>
 nnoremap <silent> [q :<C-u>cprevious<CR>
 nnoremap <silent> [Q :<C-u>cfirst<CR> 
+nnoremap <silent> ]q :<C-u>cnext<CR>
+nnoremap <silent> ]Q :<C-u>clast<CR>
 " }}}
 
 " Others {{{
