@@ -126,7 +126,7 @@ set lazyredraw
 set confirm
 set backspace=indent,eol,start
 set clipboard+=unnamed,autoselect
-set tags+=$HOME/.ctags.d/tags
+"set tags+=tags;
 set timeout timeoutlen=1000 ttimeoutlen=1
 set history=99
 set virtualedit+=block

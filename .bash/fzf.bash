@@ -85,3 +85,13 @@ _fg() {
 
   [[ -n $file ]] && echo "${EDITOR:-vim} $file +$line"
 }
+
+# fzf ctags
+_fc() {
+  local line
+  [ -e tags ] &&
+  line=$(awk 'BEGIN { FS="\t" } !/^!/ {print toupper($4)"\t"$1"\t"$2"\t"$3}' tags | fzf --nth=1,2)
+
+  [[ -n $line ]] &&
+  echo "${EDITOR:-vim} $(cut -f3 <<< $line) -c 'silent tag $(cut -f2 <<< $line)'"
+}

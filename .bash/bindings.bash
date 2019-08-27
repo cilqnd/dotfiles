@@ -19,6 +19,9 @@ bind -m vi-command '"\C-bg": "i\C-bg\e"'
 bind '"\C-bh": "\eddi`_fh`\es\er"'
 bind -m vi-command '"\C-bh": "i\C-bh\e"'
 
+bind '"\C-bc": "\eddi`_fc`\es\er"'
+bind -m vi-command '"\C-bc": "i\C-bc\e"'
+
 bind '"\C-x\C-r": re-read-init-file'
 bind '"\C-l": clear-screen'
 
