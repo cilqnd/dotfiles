@@ -28,7 +28,7 @@ nnoremap <silent> <C-s>n :<C-u>setlocal number! number?<CR>
 nnoremap <silent> <C-s>a :<C-u>setlocal autochdir! autochdir?<CR>
 nnoremap <silent> <C-s>i :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
 nnoremap <silent> <C-s>w :<C-u>setlocal wrapscan! wrapscan?<CR>
-nnoremap <silent> <C-s>s :<C-u>setlocal list! list?<CR>
+"nnoremap <silent> <C-s>s :<C-u>setlocal list! list?<CR>
 " }}}
 
 " Vimrc {{{
