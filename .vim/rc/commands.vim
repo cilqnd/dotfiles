@@ -1,23 +1,26 @@
-" Vim {{{
-augroup VimStartup
+augroup VimrcCmd
   autocmd!
-  autocmd VimEnter * if expand("%") == "" | e . | endif
 augroup END
+
+" Vim {{{
+autocmd VimrcCmd VimEnter * if expand("%") == "" | e . | endif
 " }}}
 
 " Buffer {{{
 " }}}
 
 " Quickfix {{{
-augroup Grep
-  autocmd!
-  autocmd QuickfixCmdPost *grep* cwindow 10
-augroup END
+autocmd VimrcCmd QuickfixCmdPost *grep* cwindow 10
 " }}}
 
 " Grep {{{
 command! -nargs=+ -complete=file Grep call Grep(<q-args>)
 command! -nargs=+ -complete=file VGrep call VimGrep(<f-args>) 
 " }}}
+
+" Completion {{{
+autocmd VimrcCmd FileType * call Omnifunc()
+" }}}
+
 
 " vim: foldmethod=marker

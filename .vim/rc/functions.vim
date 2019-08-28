@@ -8,4 +8,12 @@ function! VimGrep(pattern, path)
 endfunction
 " }}}
 
+" Completion {{{
+function Omnifunc()
+  if &l:omnifunc == ''
+    setlocal omnifunc=syntaxcomplete#Complete
+  endif
+endfunction
+" }}}
+
 " vim: foldmethod=marker
