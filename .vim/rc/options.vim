@@ -131,7 +131,7 @@ set nostartofline
 " }}}
 
 " Grep {{{
-set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file='.gitconfig.d/.gitignore'\ --glob='!.git'
+set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ ~/.gitconfig.d/.gitignore\ --glob\ '!.git'
 set grepformat=%f:%l:%c:%m
 " }}}
 
