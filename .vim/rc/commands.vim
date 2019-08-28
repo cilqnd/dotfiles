@@ -1,41 +1,23 @@
 " Vim {{{
-"augroup VimStartup
-"  autocmd!
-"  autocmd VimEnter * if expand("%") == "" | e . | endif
-"augroup END
+augroup VimStartup
+  autocmd!
+  autocmd VimEnter * if expand("%") == "" | e . | endif
+augroup END
 " }}}
 
 " Buffer {{{
-" https://github.com/daisuzu/dotvim/blob/master/.vimrc#L798
-command! -bar ToScratch setlocal buftype=nofile bufhidden=hide noswapfile
-command! -bar ToScratchForFiles ToScratch | setlocal iskeyword+=.
+" }}}
 
-command! -bar -nargs=? ModsNew <mods> edit | if <q-args> ==# 'Files:.' | edit `='[Files:' . fnamemodify(getcwd(), ':p:h') . ']'` | elseif len(<q-args>) | edit [<args>] | endif
-
-let s:files_cmd = 'fd --type file --ignore-case --hidden --ignore-file ~/.gitconfig.d/.gitignore --follow --exclude .git --full-path '
-
-command! -bar -nargs=1 -complete=dir Files <mods> ModsNew Files:<args> | ToScratchForFiles | execute 'r! ' . s:files_cmd . '"<args>"'
-
-command! FilesBuffer <mods> Files %:p:h
-command! FilesCurrent <mods> Files .
-command! MRU <mods> ModsNew MRU | ToScratchForFiles | call setline(1, filter(v:oldfiles, 'filereadable(expand(v:val))'))
-
-command! -nargs=1 -complete=command L <mods> ModsNew <args> | ToScratchForFiles | call setline(1, split(execute(<q-args>), '\n'))
-
-command! ScriptNames <mods> L scriptnames
-command! Buffers <mods> L buffers
-command! Changes <mods> L changes
-command! Marks <mods> L marks
-command! Jumps <mods> L jumps
+" Quickfix {{{
+augroup Grep
+  autocmd!
+  autocmd QuickfixCmdPost *grep* cwindow 10
+augroup END
 " }}}
 
 " Grep {{{
-augroup Grep
-  autocmd!
-  autocmd QuickfixCmdPost vimgrep,vimgrepadd,grep,grepadd,helpgrep,make copen
-augroup END
-
-command -nargs=+ -complete=file -bar Grep silent! grep! <args> | redraw!
+command! -nargs=+ -complete=file Grep call Grep(<q-args>)
+command! -nargs=+ -complete=file VGrep call VimGrep(<f-args>) 
 " }}}
 
 " vim: foldmethod=marker

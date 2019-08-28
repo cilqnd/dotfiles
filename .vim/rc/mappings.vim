@@ -67,6 +67,7 @@ nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 
 " Grep {{{
 nnoremap <Leader>g :<C-u>Grep<Space>
+nnoremap <Leader>G :<C-u>VGrep<Space>
 
 nnoremap <silent> [q :<C-u>cprevious<CR>
 nnoremap <silent> [Q :<C-u>cfirst<CR> 
@@ -78,6 +79,13 @@ nnoremap <silent> ]Q :<C-u>clast<CR>
 "vnoremap v $h
 nnoremap Y y$
 nnoremap <silent> <ESC><ESC> :<C-u>nohlsearch<CR>
+" }}}
+
+" Search {{{
+nnoremap n nzz
+nnoremap N Nzz
+nnoremap * *Nzz
+nnoremap # #Nzz
 " }}}
 
 " }}}
