@@ -89,5 +89,14 @@ nnoremap # #Nzz
 " }}}
 
 " }}}
+
+" Others {{{
+cnoremap <C-a> <HOME>
+cnoremap <C-e> <END>
+cnoremap <C-b> <LEFT>
+cnoremap <C-f> <RIGHT>
+cnoremap <C-h> <BS>
+cnoremap <C-d> <DEL>
+" }}}
  
 " vim: foldmethod=marker

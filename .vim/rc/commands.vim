@@ -22,5 +22,8 @@ command! -nargs=+ -complete=file VGrep call VimGrep(<f-args>)
 autocmd VimrcCmd FileType * call Omnifunc()
 " }}}
 
+" Others {{{
+command! Gitcd call Gitcd()
+" }}}
 
 " vim: foldmethod=marker
