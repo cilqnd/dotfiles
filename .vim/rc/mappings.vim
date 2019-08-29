@@ -1,8 +1,11 @@
+" Nop {{{
+nnoremap Q <Nop>
+" }}}
+
 " Escape {{{
 inoremap jj <ESC>
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
 vnoremap <C-j><C-j> <ESC>
-"tnoremap <C-j><C-j> <C-\><C-n>
 onoremap jj <ESC>
 inoremap j<Space> j
 onoremap j<Space> j
@@ -69,9 +72,6 @@ nnoremap <Leader>G :<C-u>VimGrep<Space>
 
 nnoremap <Leader>* :<C-u>StarOccur<CR>
 nnoremap <Leader>oc :<C-u>Occur<CR>
-
-"nnoremap <Leader>cg :<C-u>CGrep<CR>
-"nnoremap <Leader>cG :<C-u>CVimGrepAll<CR>
 " }}}
 
 " QuickFix {{{
@@ -82,7 +82,7 @@ nnoremap <silent> ]Q :<C-u>clast<CR>
 " }}}
 
 " Others {{{
-"vnoremap v $h
+vnoremap v $h
 nnoremap Y y$
 nnoremap <silent> <ESC><ESC> :<C-u>nohlsearch<CR>
 " }}}
@@ -98,6 +98,10 @@ nnoremap g# g#Nzz
 
 " Viminfo {{{
 nnoremap <Leader>of :<C-u>Oldfiles<Space>
+" }}}
+
+" Replace {{{
+nnoremap <Leader>r :<C-u>Replace<Space>
 " }}}
 
 " Others {{{

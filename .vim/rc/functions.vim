@@ -26,6 +26,12 @@ function! Oldfiles(...)
 endfunction
 " }}}
 
+" Replace {{{
+function! Replace(pattern, string)
+  execute '%substitute/' . a:pattern . '/' . a:string . '/ecgl'
+endfunction
+" }}}
+
 " Others {{{
 function! Gitcd() abort
   let s:gitdir = system('git rev-parse --show-toplevel')

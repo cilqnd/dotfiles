@@ -31,6 +31,10 @@ autocmd VimrcCmd FileType * call Omnifunc()
 command! -nargs=? -complete=file Oldfiles call Oldfiles(<f-args>)
 " }}}
 
+" Replace {{{
+command! -nargs=+ -complete=file Replace call Replace(<f-args>)
+" }}}
+
 " Others {{{
 command! Gitcd call Gitcd()
 " }}}
