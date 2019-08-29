@@ -17,17 +17,10 @@ autocmd VimrcCmd QuickfixCmdPost *grep* cwindow 10
 command! -nargs=+ -complete=file Grep call Grep(<q-args>)
 command! -nargs=+ -complete=file VimGrep call VimGrep(<f-args>)
 
-" @/はhlsearchされているキーワード
-" Occurという名前はoccur.vim(https://www.vim.org/scripts/script.php?script_id=2262)から来ている。
-"command! Occur execute 'silent! vimgrep /' . @/ . '/ %'
-"command! StarOccur execute 'silent! vimgrep /' . expand('<cword>') . '/ %'
-" *:let-register* *:let-@*
-" *で検索した場合、完全一致検索になり、Occurが使用できないため注意。vimの完全一致表現がripgrepの検索表現とマッチしないため。
+" @/は*:let-register* *:let-@*
+" Occurという名前はoccur.vim(https://www.vim.org/scripts/script.php?script_id=2262)から。
 command! Occur execute 'silent! grep! ' . @/ . ' | redraw!'
 command! StarOccur execute 'silent! grep! ' . expand('<cword>') . ' | redraw!'
-
-"command! CGrep execute 'silent! grep! ' . expand('<cword>') . ' | redraw!'
-"command! CVimGrepAll execute 'silent! vimgrep /' . expand('<cword>') . '/ **/*'
 " }}}
 
 " Completion {{{

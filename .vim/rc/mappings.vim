@@ -92,6 +92,8 @@ nnoremap n nzz
 nnoremap N Nzz
 nnoremap * *Nzz
 nnoremap # #Nzz
+nnoremap g* g*Nzz
+nnoremap g# g#Nzz
 " }}}
 
 " Viminfo {{{

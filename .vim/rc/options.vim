@@ -106,8 +106,10 @@ set termguicolors
 "set number
 set splitbelow
 set splitright
+set noequalalways
 set fillchars&
-set fillchars+=vert:\│
+"set fillchars+=vert:\│
+set fillchars+=vert:\|
 " }}}
 
 " Design {{{
