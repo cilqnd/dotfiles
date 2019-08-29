@@ -39,6 +39,7 @@ set backupdir=$HOME/.vim/backup
 set directory=$HOME/.vim/swap
 set undofile
 set undodir=$HOME/.vim/undo
+set viminfo&
 set viminfo+=n$HOME/.vim/viminfo
 set patchmode=.orig
 " }}}
@@ -52,6 +53,7 @@ set wildmode=full
 set wildignorecase
 
 " Git {{{
+set wildignore&
 set wildignore+=*/.git/*
 " }}}
 " Node {{{
@@ -78,6 +80,7 @@ set visualbell
 " Completion {{{
 set pumheight=10
 "set pumwidth=15
+set completeopt&
 set completeopt+=menuone,longest,preview
 " }}}
 
@@ -89,6 +92,7 @@ set hidden
 " }}}
 
 " Session {{{
+set sessionoptions&
 set sessionoptions+=resize
 " }}}
 
@@ -101,9 +105,8 @@ set termguicolors
 "set number
 set splitbelow
 set splitright
+set fillchars&
 set fillchars+=vert:\│
-"set fillchars+=vert:\|
-"set fillchars+=vert:\ 
 " }}}
 
 " Design {{{
@@ -120,9 +123,13 @@ set showmatch
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
 set cmdheight=2
 set showtabline=2
-set shortmess+=I
 set signcolumn=auto
 set display=uhex
+" }}}
+
+" Short Message {{{
+set shortmess&
+set shortmess+=I
 " }}}
 
 " Scroll {{{
@@ -141,9 +148,11 @@ set ttyfast
 set lazyredraw
 set confirm
 set backspace=indent,eol,start
+set clipboard&
 set clipboard+=unnamed,autoselect
 set timeout timeoutlen=1000 ttimeoutlen=1
 set history=99
+set virtualedit&
 set virtualedit+=block
 " }}}
 
