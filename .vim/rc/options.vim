@@ -69,6 +69,7 @@ set wildignore+=viminfo,*~,*.tmp,*.un~,*.swp,*.swo,*.swn,*.orig,.netrwhist
 " Ctags {{{
 set wildignore+=tags
 " }}}
+
 " }}}
 
 " Bell {{{
@@ -85,7 +86,7 @@ set completeopt+=menuone,longest,preview
 " }}}
 
 " Buffer {{{
-set path=.,,**
+"set path=.,,**
 set autoread
 set autowrite
 set hidden

@@ -3,7 +3,7 @@ augroup VimrcCmd
 augroup END
 
 " Vim {{{
-autocmd VimrcCmd VimEnter * if expand("%") == "" | e . | endif
+"autocmd VimrcCmd VimEnter * if expand("%") == "" | e . | endif
 " }}}
 
 " Buffer {{{
