@@ -67,9 +67,11 @@ nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 nnoremap <Leader>g :<C-u>Grep<Space>
 nnoremap <Leader>G :<C-u>VimGrep<Space>
 
-nnoremap \ :<C-u>CVimGrep<CR>
-nnoremap <Leader>cg :<C-u>CGrep<CR>
-nnoremap <Leader>cG :<C-u>CVimGrepAll<CR>
+nnoremap <Leader>* :<C-u>StarOccur<CR>
+nnoremap <Leader>oc :<C-u>Occur<CR>
+
+"nnoremap <Leader>cg :<C-u>CGrep<CR>
+"nnoremap <Leader>cG :<C-u>CVimGrepAll<CR>
 " }}}
 
 " QuickFix {{{
@@ -93,7 +95,7 @@ nnoremap # #Nzz
 " }}}
 
 " Viminfo {{{
-nnoremap <Leader>o :<C-u>Oldfiles<Space>
+nnoremap <Leader>of :<C-u>Oldfiles<Space>
 " }}}
 
 " Others {{{
