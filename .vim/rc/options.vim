@@ -143,6 +143,11 @@ set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ ~/.gitconfig.d
 set grepformat=%f:%l:%c:%m
 " }}}
 
+" Ctags {{{
+"set tags&
+set tags=./tags,tags;
+" }}}
+
 " Others {{{
 set whichwrap=b,s,h,l,<,>,[,]
 set ttyfast
