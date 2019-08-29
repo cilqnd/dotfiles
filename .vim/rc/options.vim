@@ -24,7 +24,7 @@ set smartindent
 " }}}
 
 " Fold {{{
-set foldenable
+set nofoldenable
 set foldmethod=indent
 set foldlevel=0
 "set foldlevel=1
@@ -86,7 +86,7 @@ set completeopt+=menuone,longest,preview
 " }}}
 
 " Buffer {{{
-"set path=.,,**
+set path=.,,**
 set autoread
 set autowrite
 set hidden

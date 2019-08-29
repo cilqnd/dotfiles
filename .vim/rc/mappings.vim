@@ -1,5 +1,3 @@
-" Must {{{
-
 " Escape {{{
 inoremap jj <ESC>
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
@@ -66,12 +64,15 @@ nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 " }}}
 
 " Grep {{{
-nnoremap \ :<C-u>CVimGrep<CR>
 nnoremap <Leader>g :<C-u>Grep<Space>
 nnoremap <Leader>G :<C-u>VimGrep<Space>
+
+nnoremap \ :<C-u>CVimGrep<CR>
 nnoremap <Leader>cg :<C-u>CGrep<CR>
 nnoremap <Leader>cG :<C-u>CVimGrepAll<CR>
+" }}}
 
+" QuickFix {{{
 nnoremap <silent> [q :<C-u>cprevious<CR>
 nnoremap <silent> [Q :<C-u>cfirst<CR> 
 nnoremap <silent> ]q :<C-u>cnext<CR>
@@ -91,14 +92,16 @@ nnoremap * *Nzz
 nnoremap # #Nzz
 " }}}
 
+" Viminfo {{{
+nnoremap <Leader>o :<C-u>Oldfiles<Space>
 " }}}
 
 " Others {{{
-cnoremap <C-a> <HOME>
-cnoremap <C-e> <END>
-cnoremap <C-b> <LEFT>
-cnoremap <C-f> <RIGHT>
-cnoremap <C-h> <BS>
+"cnoremap <C-a> <HOME>
+"cnoremap <C-e> <END>
+"cnoremap <C-b> <LEFT>
+"cnoremap <C-f> <RIGHT>
+"cnoremap <C-h> <BS>
 "cnoremap <C-d> <DEL>
 " }}}
  

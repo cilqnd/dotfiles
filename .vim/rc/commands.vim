@@ -27,6 +27,10 @@ command! CVimGrepAll execute 'silent! vimgrep /' . expand('<cword>') . '/ **/*'
 autocmd VimrcCmd FileType * call Omnifunc()
 " }}}
 
+" Viminfo {{{
+command! -nargs=? -complete=file Oldfiles call Oldfiles(<f-args>)
+" }}}
+
 " Others {{{
 command! Gitcd call Gitcd()
 " }}}

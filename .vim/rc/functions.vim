@@ -16,6 +16,16 @@ function! Omnifunc()
 endfunction
 " }}}
 
+" Viminfo {{{
+function! Oldfiles(...)
+  if a:0 >= 1
+    execute 'browse filter /' . a:1 . '/ oldfiles'
+  else
+    execute 'browse oldfiles'
+  endif
+endfunction
+" }}}
+
 " Others {{{
 function! Gitcd() abort
   let s:gitdir = system('git rev-parse --show-toplevel')
