@@ -4,7 +4,7 @@ function! Grep(args)
 endfunction
 
 function! VimGrep(pattern, path)
-  execute 'silent! vimgrep /' . a:pattern . '/j ' . a:path . ' | redraw!'
+  execute 'silent! vimgrep /' . a:pattern . '/j ' . a:path
 endfunction
 " }}}
 

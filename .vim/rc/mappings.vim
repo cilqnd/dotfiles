@@ -66,8 +66,11 @@ nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 " }}}
 
 " Grep {{{
+nnoremap \ :<C-u>CVimGrep<CR>
 nnoremap <Leader>g :<C-u>Grep<Space>
-nnoremap <Leader>G :<C-u>VGrep<Space>
+nnoremap <Leader>G :<C-u>VimGrep<Space>
+nnoremap <Leader>cg :<C-u>CGrep<CR>
+nnoremap <Leader>cG :<C-u>CVimGrepAll<CR>
 
 nnoremap <silent> [q :<C-u>cprevious<CR>
 nnoremap <silent> [Q :<C-u>cfirst<CR> 

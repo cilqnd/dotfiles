@@ -15,7 +15,12 @@ autocmd VimrcCmd QuickfixCmdPost *grep* cwindow 10
 
 " Grep {{{
 command! -nargs=+ -complete=file Grep call Grep(<q-args>)
-command! -nargs=+ -complete=file VGrep call VimGrep(<f-args>) 
+command! -nargs=+ -complete=file VimGrep call VimGrep(<f-args>)
+
+command! CGrep execute 'silent! grep! ' . expand('<cword>') . ' | redraw!'
+"command! CVimGrep execute 'silent! vimgrep /' . expand('<cword>') . '/ %'
+command! CVimGrep execute 'silent! vimgrep /' . @/ . '/ %'
+command! CVimGrepAll execute 'silent! vimgrep /' . expand('<cword>') . '/ **/*'
 " }}}
 
 " Completion {{{
