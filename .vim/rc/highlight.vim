@@ -1,5 +1,7 @@
 " VertSplit {{{
-highlight VertSplit cterm=bold ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
+"highlight VertSplit cterm=bold ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
+highlight VertSplit ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
+"highlight VertSplit ctermfg=63 ctermbg=236 guifg=#262626 guibg=#5f5fff
 " }}}
 
 " Cursor {{{
