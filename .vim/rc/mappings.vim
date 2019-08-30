@@ -70,8 +70,9 @@ nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 nnoremap <Leader>g :<C-u>Grep<Space>
 nnoremap <Leader>G :<C-u>VimGrep<Space>
 
-nnoremap <Leader>* :<C-u>StarOccur<CR>
 nnoremap <Leader>oc :<C-u>Occur<CR>
+nnoremap <Leader>mo :<C-u>Moccur<CR>
+nnoremap <Leader>* :<C-u>StarOccur<CR>
 " }}}
 
 " QuickFix {{{
