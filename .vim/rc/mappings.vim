@@ -82,10 +82,10 @@ nnoremap <Leader>* :<C-u>StarOccur<CR>
 " }}}
 
 " QuickFix {{{
-nnoremap <silent> [q :<C-u>cprevious<CR>
-nnoremap <silent> [Q :<C-u>cfirst<CR> 
-nnoremap <silent> ]q :<C-u>cnext<CR>
-nnoremap <silent> ]Q :<C-u>clast<CR>
+nnoremap <silent> [q :<C-u>lprevious<CR>
+nnoremap <silent> [Q :<C-u>lfirst<CR> 
+nnoremap <silent> ]q :<C-u>lnext<CR>
+nnoremap <silent> ]Q :<C-u>llast<CR>
 " }}}
 
 " Others {{{

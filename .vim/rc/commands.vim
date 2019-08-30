@@ -10,7 +10,8 @@ augroup END
 " }}}
 
 " Quickfix {{{
-autocmd VimrcCmd QuickfixCmdPost *grep* cwindow 10
+"autocmd VimrcCmd QuickfixCmdPost *grep* cwindow 10
+autocmd VimrcCmd QuickfixCmdPost *grep* lwindow 10
 " }}}
 
 " Grep {{{
@@ -19,9 +20,9 @@ command! -nargs=+ -complete=file VimGrep call VimGrep(<f-args>)
 
 " @/は*:let-register* *:let-@*
 " Occurという名前はoccur.vim(https://www.vim.org/scripts/script.php?script_id=2262)から。
-command! Occur execute 'silent! vimgrep /' . @/ . '/j %'
-command! Moccur execute 'silent! grep! ' . @/ . ' | redraw!'
-command! StarOccur execute 'silent! grep! ' . expand('<cword>') . ' | redraw!'
+command! Occur execute 'silent! lvimgrep /' . @/ . '/j %'
+command! Moccur execute 'silent! lgrep! ' . @/ . ' | redraw!'
+command! StarOccur execute 'silent! lgrep! ' . expand('<cword>') . ' | redraw!'
 " }}}
 
 " Completion {{{

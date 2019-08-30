@@ -1,10 +1,10 @@
 " Grep {{{
 function! Grep(args)
-  execute 'silent! grep! ' . a:args . ' | redraw!'
+  execute 'silent! lgrep! ' . a:args . ' | redraw!'
 endfunction
 
 function! VimGrep(pattern, path)
-  execute 'silent! vimgrep /' . a:pattern . '/j ' . a:path
+  execute 'silent! lvimgrep /' . a:pattern . '/j ' . a:path
 endfunction
 " }}}
 
