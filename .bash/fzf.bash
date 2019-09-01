@@ -79,7 +79,7 @@ _fg() {
     --parallel \
     --noheading \
     --ignore-dir .git . |
-      fzf-tmux --exit-0 --select-1 --bind $FZF_BIND \
+      fzf-tmux --delimiter=: --nth=2.. --exit-0 --select-1 --bind $FZF_BIND \
         --preview "echo {} | awk -F: '{print \$1}' | xargs $FZF_PREVIEW_FILE_COMMAND" |
           awk -F: '{print $1, $2}')"
 
