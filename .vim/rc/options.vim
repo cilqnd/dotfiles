@@ -90,6 +90,7 @@ set path=.,,**
 set autoread
 set autowrite
 set hidden
+set switchbuf=useopen,usetab
 " }}}
 
 " Session {{{
@@ -116,12 +117,14 @@ set fillchars+=vert:\|
 set wrap
 set textwidth=0
 set laststatus=2
+"set statusline=%a%n%w%q%h%t%y%m%r%=%c\ %p%%\ (%l/%L)
+"set statusline=%<%f%=\ [%1*%M%*%n%R%H]\ %-19(%3l,%02c%03V%)%O'%02b'
 set showtabline=2
 set showcmd
 set showmode
 set modeline
 set ruler
-set rulerformat=%m%r%=%c\ %p%%\ (%l/%L)
+"set rulerformat=%m%r%=%c\ %p%%\ (%l/%L)
 set showmatch
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
 set cmdheight=2
@@ -159,9 +162,10 @@ set backspace=indent,eol,start
 set clipboard&
 set clipboard+=unnamed,autoselect
 set timeout timeoutlen=1000 ttimeoutlen=1
-set history=99
+set history=100
 set virtualedit&
 set virtualedit+=block
+"set pastetoggle=<C-p>
 " }}}
 
 " Netrw {{{
