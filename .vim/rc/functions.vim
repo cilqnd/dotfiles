@@ -8,6 +8,17 @@ function! VimGrep(pattern, path)
 endfunction
 " }}}
 
+" Quickfix {{{
+function! ToggleQuickFix()
+  let l:nr = winnr('$')
+  cwindow
+  let l:nr2 = winnr('$')
+  if l:nr == l:nr2
+    cclose
+  endif
+endfunction
+" }}}
+
 " Search {{{
 function! Find(type, ...)
   let find_cmd = 'fd --type ' . a:type . ' --hidden --ignore-file ~/.gitconfig.d/.gitignore --exclude .git '

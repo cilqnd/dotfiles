@@ -99,14 +99,16 @@ vnoremap <silent> [d :<C-u>DiffOrig<CR>
 nnoremap <silent> ]d :diffoff!<CR>:wincmd p<CR>:close<CR>
 " }}}
 
-" QuickFix {{{
+" Quickfix {{{
 nnoremap <silent> <C-p> :<C-u>cprevious<CR>
 nnoremap <silent> [q :<C-u>cfirst<CR> 
 nnoremap <silent> <C-n> :<C-u>cnext<CR>
 nnoremap <silent> ]q :<C-u>clast<CR>
+
+nnoremap <script> <silent> <Leader>qt :<C-u>call ToggleQuickfix()<CR>
 " }}}
 
-" LocationList {{{
+" Location list {{{
 nnoremap <silent> [gq :<C-u>lprevious<CR>
 nnoremap <silent> [gQ :<C-u>lfirst<CR> 
 nnoremap <silent> ]gq :<C-u>lnext<CR>
