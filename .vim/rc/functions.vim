@@ -20,11 +20,11 @@ endfunction
 
 " Search {{{
 function! Find(type, ...)
-  let find_cmd = 'fd --type ' . a:type . ' --hidden --ignore-file ~/.gitconfig.d/.gitignore --exclude .git '
+  let find_cmd = 'fd --type ' . a:type . ' --ignore-case --hidden --ignore-file ~/.gitconfig.d/.gitignore --exclude .git '
   set errorformat=%f
 
   if a:0 >=1
-    let cmd = find_cmd . a:1
+    let cmd = find_cmd . join(a:000, '')
   else
     let cmd = find_cmd
   endif
@@ -45,11 +45,24 @@ endfunction
 
 " Viminfo {{{
 function! Oldfiles(...)
-  if a:0 >= 1
-    execute 'browse filter /' . a:1 . '/ oldfiles'
-  else
-    execute 'browse oldfiles'
-  endif
+  let files = execute('filter /' . join(a:000, '') . '/ oldfiles')
+  let files = files[1:]
+  let files = split(files, '\n')
+
+  let rel_path = fnamemodify(getcwd(), ':~')
+
+  let candidate = []
+  for file in files
+    let file = split(file, ' ')[1]
+    if stridx(file, rel_path) >= 0 && match(file, '\/.\+\..\+$') >= 0
+      let candidate = add(candidate, file)
+    endif
+  endfor
+
+  set errorformat=%f
+  cexpr candidate
+  cwindow
+  set errorformat&
 endfunction
 " }}}
 

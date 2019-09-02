@@ -42,15 +42,15 @@ nnoremap <silent> <Leader>tS :<C-u>setlocal spell! spell?<CR>
 nnoremap <silent> <Leader>ve :<C-u>edit $VIM_CONF<CR>
 nnoremap <silent> <Leader>vs :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 
+" Viminfo {{{
+nnoremap <Leader>vo :<C-u>Oldfiles<Space>
+" }}}
+
 " Window {{{
 nnoremap <M-j> <C-w>+
 nnoremap <M-k> <C-w>-
 nnoremap <M-h> <C-w><
 nnoremap <M-l> <C-w>>
-" }}}
-
-" Viminfo {{{
-nnoremap <Leader>vo :<C-u>Oldfiles<Space>
 " }}}
 
 " }}}
