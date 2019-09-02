@@ -38,6 +38,12 @@ function! Gitcd() abort
   execute 'lcd ' . s:gitdir
   execute 'pwd'
 endfunction
+
+function! ImeOff()
+  if has('mac')
+    call system('osascript -e "tell application \"System Events\" to key code 102"')
+  endif
+endfunction
 " }}}
 
 " vim: foldmethod=marker

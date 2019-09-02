@@ -40,6 +40,7 @@ command! -nargs=+ -complete=file Replace call Replace(<f-args>)
 
 " Others {{{
 command! Gitcd call Gitcd()
+"autocmd AutoCmd InsertLeave * call ImeOff()
 " }}}
 
 " vim: foldmethod=marker
