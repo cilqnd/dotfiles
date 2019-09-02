@@ -4,10 +4,10 @@ nnoremap Q <Nop>
 
 " Escape {{{
 inoremap jj <ESC>
-cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
-vnoremap <C-j><C-j> <ESC>
 onoremap jj <ESC>
+vnoremap <C-j><C-j> <ESC>
 tnoremap <C-j><C-j> <C-\><C-n>
+cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
 
 inoremap j<Space> j
 onoremap j<Space> j
@@ -98,7 +98,7 @@ nnoremap <Leader>fd :<C-u>Dirs<Space>
 " }}}
 
 " Diff {{{
-vnoremap <silent> [d :<C-u>DiffOrig<CR>
+nnoremap <silent> [d :<C-u>DiffOrig<CR>
 nnoremap <silent> ]d :<C-u>diffoff!<CR>:wincmd p<CR>:close<CR>
 " }}}
 
@@ -133,10 +133,10 @@ nnoremap <Leader>rr :<C-u>Replace<Space>
 " Others {{{
 nnoremap Y y$
 
-nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
-
 nnoremap x "_x
 nnoremap s "_s
+
+nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
 nnoremap <S-M-j> "zdd"zp
 nnoremap <S-M-k> "zdd<Up>"zP
