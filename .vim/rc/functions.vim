@@ -35,7 +35,8 @@ endfunction
 " Diff {{{
 function! DiffOrig()
   vertical new
-  set buftype=nofile
+  setlocal buftype=nofile
+  setlocal noswapfile
   read ++edit #
   0d_
   diffthis
