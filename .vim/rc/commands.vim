@@ -23,8 +23,8 @@ command! -nargs=+ -complete=file VimGrep call VimGrep(<f-args>)
 " @/は*:let-register* *:let-@*
 " Occurという名前はoccur.vim(https://www.vim.org/scripts/script.php?script_id=2262)から。
 command! Occur execute 'silent! vimgrep /' . @/ . '/j %'
-command! Moccur execute 'silent! grep! ' . @/ . ' | redraw!'
-command! StarOccur execute 'silent! grep! ' . expand('<cword>') . ' | redraw!'
+command! Moccur execute 'silent! bufdo vimgrepadd /' . @/ . '/j %'
+command! StarOccur execute 'silent! bufdo vimgrepadd /' . expand('<cword>') . '/j %'
 " }}}
 
 " Completion {{{
