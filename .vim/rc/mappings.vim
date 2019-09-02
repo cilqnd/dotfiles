@@ -7,6 +7,7 @@ inoremap jj <ESC>
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
 vnoremap <C-j><C-j> <ESC>
 onoremap jj <ESC>
+tnoremap <C-j><C-j> <C-\><C-n>
 
 inoremap j<Space> j
 onoremap j<Space> j
@@ -16,11 +17,9 @@ onoremap j<Space> j
 nnoremap : ;
 nnoremap ; :
 nnoremap q; q:
-
 vnoremap : ;
 vnoremap ; :
 vnoremap q; q:
-
 tnoremap <C-w>: <C-w>;
 tnoremap <C-w>; <C-w>:
 tnoremap <C-w>q; <C-w>:<C-f>
@@ -35,13 +34,20 @@ nnoremap <silent> <Leader>tn :<C-u>setlocal number! number?<CR>
 nnoremap <silent> <Leader>ta :<C-u>setlocal autochdir! autochdir?<CR>
 nnoremap <silent> <Leader>ti :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
 nnoremap <silent> <Leader>tw :<C-u>setlocal wrapscan! wrapscan?<CR>
-nnoremap <silent> <Leader><Leader>tl :<C-u>setlocal list! list?<CR>
-nnoremap <silent> <Leader><Leader>ts :<C-u>setlocal spell! spell?<CR>
+nnoremap <silent> <Leader>tL :<C-u>setlocal list! list?<CR>
+nnoremap <silent> <Leader>tS :<C-u>setlocal spell! spell?<CR>
 " }}}
 
 " Vim {{{
 nnoremap <silent> <Leader>ve :<C-u>edit $VIM_CONF<CR>
 nnoremap <silent> <Leader>vs :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
+
+" Window {{{
+nnoremap <M-j> <C-w>+
+nnoremap <M-k> <C-w>-
+nnoremap <M-h> <C-w><
+nnoremap <M-l> <C-w>>
+" }}}
 
 " Viminfo {{{
 nnoremap <Leader>vo :<C-u>Oldfiles<Space>
@@ -54,8 +60,7 @@ cnoremap <C-x> <C-r>=expand('%:p:h')<CR>/
 " }}}
 
 " Buffer {{{
-nnoremap gb :<C-u>buffers<CR>:<C-u>buffer<Space>
-
+nnoremap <Leader>bl :<C-u>buffers<CR>:<C-u>buffer<Space>
 nnoremap <Leader>bf :<C-u>find *
 nnoremap <Leader>bF :<C-u>find <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
 nnoremap <Leader>bs :<C-u>sfind *
@@ -64,26 +69,24 @@ nnoremap <Leader>bv :<C-u>vertical sfind *
 nnoremap <Leader>bV :<C-u>vertical sfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
 nnoremap <Leader>bt :<C-u>tabfind *
 nnoremap <Leader>bT :<C-u>tabfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
-
 nnoremap <Leader>bb :<C-u>buffer <C-z><S-Tab>
 nnoremap <Leader>bB :<C-u>sbuffer <C-z><S-Tab>
+nnoremap <Leader>bn :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 
 nnoremap <silent> <C-k> :<C-u>bprevious<CR>
 nnoremap <silent> [b :<C-u>bfirst<CR>
 nnoremap <silent> <C-j> :<C-u>bnext<CR>
 nnoremap <silent> ]b :<C-u>blast<CR>
-
-nnoremap <Leader>bn :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 " }}}
 
 " Ctags {{{
-nnoremap <Leader>j :tjump /
+nnoremap <Leader>cj :tjump /
 " }}}
 
 " Grep {{{
 nnoremap <Leader>gg :<C-u>Grep<Space>
 nnoremap <Leader>gG :<C-u>VimGrep<Space>
-
+nnoremap <Leader>g\ :<C-u>/ %<Home>vimgrep /
 nnoremap <Leader>go :<C-u>Occur<CR>
 nnoremap <Leader>gm :<C-u>Moccur<CR>
 nnoremap <Leader>g* :<C-u>StarOccur<CR>
@@ -96,7 +99,7 @@ nnoremap <Leader>fd :<C-u>Dirs<Space>
 
 " Diff {{{
 vnoremap <silent> [d :<C-u>DiffOrig<CR>
-nnoremap <silent> ]d :diffoff!<CR>:wincmd p<CR>:close<CR>
+nnoremap <silent> ]d :<C-u>diffoff!<CR>:wincmd p<CR>:close<CR>
 " }}}
 
 " Quickfix {{{
@@ -104,20 +107,14 @@ nnoremap <silent> <C-p> :<C-u>cprevious<CR>
 nnoremap <silent> [q :<C-u>cfirst<CR> 
 nnoremap <silent> <C-n> :<C-u>cnext<CR>
 nnoremap <silent> ]q :<C-u>clast<CR>
-
 nnoremap <script> <silent> <Leader>qt :<C-u>call ToggleQuickfix()<CR>
 " }}}
 
 " Location list {{{
-nnoremap <silent> [gq :<C-u>lprevious<CR>
-nnoremap <silent> [gQ :<C-u>lfirst<CR> 
-nnoremap <silent> ]gq :<C-u>lnext<CR>
-nnoremap <silent> ]gQ :<C-u>llast<CR>
-" }}}
-
-" Others {{{
-nnoremap Y y$
-nnoremap <silent> <ESC><ESC> :<C-u>nohlsearch<CR>
+nnoremap <silent> [lq :<C-u>lprevious<CR>
+nnoremap <silent> [lQ :<C-u>lfirst<CR> 
+nnoremap <silent> ]lq :<C-u>lnext<CR>
+nnoremap <silent> ]lQ :<C-u>llast<CR>
 " }}}
 
 " Search {{{
@@ -131,6 +128,21 @@ nnoremap g# g#Nzz
 
 " Replace {{{
 nnoremap <Leader>rr :<C-u>Replace<Space>
+" }}}
+
+" Others {{{
+nnoremap Y y$
+
+nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
+
+nnoremap x "_x
+nnoremap s "_s
+
+nnoremap <S-M-j> "zdd"zp
+nnoremap <S-M-k> "zdd<Up>"zP
+
+vnoremap <S-M-j> "zx"zp`[V`]
+vnoremap <S-M-k> "zx<Up>"zP`[V`]
 " }}}
 
 " Others {{{
