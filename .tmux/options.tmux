@@ -7,13 +7,13 @@ set -g status on
 set -g status-bg "colour238"
 set -g status-fg "colour255"
 set -g status-position top
-set -g status-justify centre
+set -g status-justify right
 set -g status-interval 1
 
-set -g status-left '#{?client_prefix,#[reverse],}#[fg=colour255,bg=colour241]S:#S I:#I P:#P#(tmux show-option -g mouse | grep -q on && echo " MOUSE MODE")#[default]'
+set -g status-left '#{?client_prefix,#[reverse],}#[fg=colour255,bg=colour241] S:#S I:#I P:#P #(tmux show-option -g mouse | grep -q on && echo "MOUSE MODE ")#[default]'
 set -g status-left-length 90
 
-set -g status-right '#{?client_prefix,#[reverse],}#[fg=colour255,bg=colour241]%Y/%m/%d %a %H:%M:%S#[default]'
+set -g status-right '#{?client_prefix,#[reverse],}#[fg=colour255,bg=colour241] %Y/%m/%d %a %H:%M:%S #[default]'
 set -g status-right-length 90
 
 set -g default-terminal xterm-256color

@@ -29,9 +29,9 @@ highlight PmenuThumb  ctermfg=White ctermbg=DarkGreen guifg=White guibg=DarkGree
 " }}}
 
 " TabLine {{{
-highlight TabLine     ctermfg=Black ctermbg=White
-highlight TabLineFill term=none     cterm=none    ctermfg=Black ctermbg=White
-highlight TabLineSel  term=bold     cterm=bold    ctermfg=15   ctermbg=75 guifg=#ffffff guibg=#5f5fff
+highlight TabLine     term=none cterm=none ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
+highlight TabLineFill term=none cterm=none ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
+highlight TabLineSel  term=bold cterm=bold ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5fff
 " }}}
 
 " StatusLine {{{

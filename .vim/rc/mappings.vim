@@ -90,7 +90,6 @@ nnoremap <silent> ]Q :<C-u>clast<CR>
 " }}}
 
 " Others {{{
-vnoremap v $h
 nnoremap Y y$
 nnoremap <silent> <ESC><ESC> :<C-u>nohlsearch<CR>
 " }}}

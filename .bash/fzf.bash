@@ -13,10 +13,10 @@ FZF_BASE_OPTS="\
 
 FZF_HEIGHT="--height 100%"
 
-FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid --line-range :100"
-FZF_PREVIEW_DIR_COMMAND="tree -a -C"
+export FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid --line-range :100"
+export FZF_PREVIEW_DIR_COMMAND="tree -a -C"
 
-FZF_FIND_FILE_COMMAND="\
+export FZF_FIND_FILE_COMMAND="\
   fd \
     --type file \
     --ignore-case \
@@ -26,7 +26,7 @@ FZF_FIND_FILE_COMMAND="\
     --exclude .git
 "
 
-FZF_FIND_DIR_COMMAND="\
+export FZF_FIND_DIR_COMMAND="\
   fd \
     --type directory \
     --ignore-case \
@@ -36,7 +36,19 @@ FZF_FIND_DIR_COMMAND="\
     --exclude .git
 "
 
-FZF_BIND="ctrl-f:page-down,ctrl-b:page-up,ctrl-d:half-page-down,ctrl-u:half-page-up,ctrl-g:top"
+export FZF_GREP_COMMAND="\
+  ag \
+    --color \
+    --color-path 0;38;5;015 \
+    --color-line-number 0;38;5;255 \
+    --color-match 0;38;5;069 \
+    --hidden \
+    --parallel \
+    --noheading \
+    --ignore-dir .git .
+"
+
+export FZF_BIND="ctrl-f:page-down,ctrl-b:page-up,ctrl-d:half-page-down,ctrl-u:half-page-up,ctrl-g:top"
 
 export FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
 
@@ -70,18 +82,10 @@ _fh() {
 
 # fzf grep
 _fg() {
-  read -r file line <<<"$(ag \
-    --color \
-    --color-path 0\;38\;5\;015 \
-    --color-line-number 0\;38\;5\;255 \
-    --color-match 0\;38\;5\;069 \
-    --hidden \
-    --parallel \
-    --noheading \
-    --ignore-dir .git . |
-      fzf-tmux --delimiter=: --nth=2.. --exit-0 --select-1 --bind $FZF_BIND \
-        --preview "echo {} | awk -F: '{print \$1}' | xargs $FZF_PREVIEW_FILE_COMMAND" |
-          awk -F: '{print $1, $2}')"
+  read -r file line <<<"$($FZF_GREP_COMMAND |
+    fzf-tmux --delimiter=: --nth=2.. --exit-0 --select-1 --bind $FZF_BIND \
+      --preview "echo {} | awk -F: '{print \$1}' | xargs $FZF_PREVIEW_FILE_COMMAND" |
+        awk -F: '{print $1, $2}')"
 
   [[ -n $file ]] && echo "${EDITOR:-vim} $file +$line"
 }
