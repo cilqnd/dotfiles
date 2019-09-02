@@ -27,21 +27,20 @@ tnoremap <C-w>q; <C-w>:<C-f>
 " }}}
 
 " Toggle {{{
-nnoremap <silent> <C-s>r :<C-u>setlocal relativenumber! relativenumber?<CR>
-nnoremap <silent> <C-s>l :<C-u>setlocal cursorline! cursorline?<CR>
-nnoremap <silent> <C-s>c :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
-nnoremap <silent> <C-s>f :<C-u>setlocal foldenable! foldenable?<CR>
-nnoremap <silent> <C-s>n :<C-u>setlocal number! number?<CR>
-nnoremap <silent> <C-s>a :<C-u>setlocal autochdir! autochdir?<CR>
-nnoremap <silent> <C-s>i :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
-nnoremap <silent> <C-s>w :<C-u>setlocal wrapscan! wrapscan?<CR>
-
-"nnoremap <silent> <C-s>l :<C-u>setlocal list! list?<CR>
-"nnoremap <silent> <C-s>s :<C-u>setlocal spell! spell?<CR>
+nnoremap <silent> <C-s>tr :<C-u>setlocal relativenumber! relativenumber?<CR>
+nnoremap <silent> <C-s>tl :<C-u>setlocal cursorline! cursorline?<CR>
+nnoremap <silent> <C-s>tc :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
+nnoremap <silent> <C-s>tf :<C-u>setlocal foldenable! foldenable?<CR>
+nnoremap <silent> <C-s>tn :<C-u>setlocal number! number?<CR>
+nnoremap <silent> <C-s>ta :<C-u>setlocal autochdir! autochdir?<CR>
+nnoremap <silent> <C-s>ti :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
+nnoremap <silent> <C-s>tw :<C-u>setlocal wrapscan! wrapscan?<CR>
+nnoremap <silent> <C-s><C-s>tl :<C-u>setlocal list! list?<CR>
+nnoremap <silent> <C-s><C-s>ts :<C-u>setlocal spell! spell?<CR>
 " }}}
 
 " Vimrc {{{
-nnoremap <silent> <C-s>e :<C-u>tabedit $VIM_CONF<CR>
+nnoremap <silent> <C-s>e :<C-u>edit $VIM_CONF<CR>
 nnoremap <silent> <C-s>s :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 " }}}
 
@@ -78,8 +77,8 @@ nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 nnoremap <Leader>g :<C-u>Grep<Space>
 nnoremap <Leader>G :<C-u>VimGrep<Space>
 
-nnoremap <Leader>oc :<C-u>Occur<CR>
-nnoremap <Leader>mo :<C-u>Moccur<CR>
+nnoremap <Leader>o :<C-u>Occur<CR>
+nnoremap <Leader>m :<C-u>Moccur<CR>
 nnoremap <Leader>* :<C-u>StarOccur<CR>
 " }}}
 
@@ -89,8 +88,8 @@ nnoremap <Leader><Leader>d :<C-u>Dirs<Space>
 " }}}
 
 " Diff {{{
-nnoremap [d :<C-u>DiffOrig<CR>
-nnoremap ]d :diffoff!<CR>:wincmd p<CR>:close<CR>
+nnoremap <silent> [d :<C-u>DiffOrig<CR>
+nnoremap <silent> ]d :diffoff!<CR>:wincmd p<CR>:close<CR>
 " }}}
 
 " QuickFix {{{
@@ -122,7 +121,7 @@ nnoremap g# g#Nzz
 " }}}
 
 " Viminfo {{{
-nnoremap <Leader>of :<C-u>Oldfiles<Space>
+nnoremap <Leader><Leader>o :<C-u>Oldfiles<Space>
 " }}}
 
 " Replace {{{

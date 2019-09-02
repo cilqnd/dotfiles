@@ -20,7 +20,8 @@ function! Find(type, ...)
   endif
 
   cexpr system(cmd)
-  cwindow 10
+  "cwindow 10
+  vertical topleft cwindow 35
 
   "wincmd p
   "bprevious
