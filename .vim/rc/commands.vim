@@ -11,7 +11,7 @@ command! Qbuffers call setqflist(map(filter(range(1, bufnr('$')), 'buflisted(v:v
 " }}}
 
 " Quickfix {{{
-autocmd AutoCmd QuickfixCmdPost grep,vimgrep cwindow 10
+autocmd AutoCmd QuickfixCmdPost grep,vimgrep cwindow
 "autocmd AutoCmd QuickfixCmdPost *grep* cwindow 10
 "autocmd AutoCmd QuickfixCmdPost *grep* lwindow 10
 " }}}

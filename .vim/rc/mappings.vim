@@ -27,21 +27,26 @@ tnoremap <C-w>q; <C-w>:<C-f>
 " }}}
 
 " Toggle {{{
-nnoremap <silent> <C-s>tr :<C-u>setlocal relativenumber! relativenumber?<CR>
-nnoremap <silent> <C-s>tl :<C-u>setlocal cursorline! cursorline?<CR>
-nnoremap <silent> <C-s>tc :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
-nnoremap <silent> <C-s>tf :<C-u>setlocal foldenable! foldenable?<CR>
-nnoremap <silent> <C-s>tn :<C-u>setlocal number! number?<CR>
-nnoremap <silent> <C-s>ta :<C-u>setlocal autochdir! autochdir?<CR>
-nnoremap <silent> <C-s>ti :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
-nnoremap <silent> <C-s>tw :<C-u>setlocal wrapscan! wrapscan?<CR>
-nnoremap <silent> <C-s><C-s>tl :<C-u>setlocal list! list?<CR>
-nnoremap <silent> <C-s><C-s>ts :<C-u>setlocal spell! spell?<CR>
+nnoremap <silent> <Leader>tr :<C-u>setlocal relativenumber! relativenumber?<CR>
+nnoremap <silent> <Leader>tl :<C-u>setlocal cursorline! cursorline?<CR>
+nnoremap <silent> <Leader>tc :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
+nnoremap <silent> <Leader>tf :<C-u>setlocal foldenable! foldenable?<CR>
+nnoremap <silent> <Leader>tn :<C-u>setlocal number! number?<CR>
+nnoremap <silent> <Leader>ta :<C-u>setlocal autochdir! autochdir?<CR>
+nnoremap <silent> <Leader>ti :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
+nnoremap <silent> <Leader>tw :<C-u>setlocal wrapscan! wrapscan?<CR>
+nnoremap <silent> <Leader><Leader>tl :<C-u>setlocal list! list?<CR>
+nnoremap <silent> <Leader><Leader>ts :<C-u>setlocal spell! spell?<CR>
 " }}}
 
-" Vimrc {{{
-nnoremap <silent> <C-s>e :<C-u>edit $VIM_CONF<CR>
-nnoremap <silent> <C-s>s :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
+" Vim {{{
+nnoremap <silent> <Leader>ve :<C-u>edit $VIM_CONF<CR>
+nnoremap <silent> <Leader>vs :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
+
+" Viminfo {{{
+nnoremap <Leader>vo :<C-u>Oldfiles<Space>
+" }}}
+
 " }}}
 
 " Completion {{{
@@ -51,52 +56,54 @@ cnoremap <C-x> <C-r>=expand('%:p:h')<CR>/
 " Buffer {{{
 nnoremap gb :<C-u>buffers<CR>:<C-u>buffer<Space>
 
-nnoremap <Leader>f :<C-u>find *
-nnoremap <Leader>F :<C-u>find <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
-nnoremap <Leader>s :<C-u>sfind *
-nnoremap <Leader>S :<C-u>sfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
-nnoremap <Leader>v :<C-u>vertical sfind *
-nnoremap <Leader>V :<C-u>vertical sfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
-nnoremap <Leader>t :<C-u>tabfind *
-nnoremap <Leader>T :<C-u>tabfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
+nnoremap <Leader>bf :<C-u>find *
+nnoremap <Leader>bF :<C-u>find <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
+nnoremap <Leader>bs :<C-u>sfind *
+nnoremap <Leader>bS :<C-u>sfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
+nnoremap <Leader>bv :<C-u>vertical sfind *
+nnoremap <Leader>bV :<C-u>vertical sfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
+nnoremap <Leader>bt :<C-u>tabfind *
+nnoremap <Leader>bT :<C-u>tabfind <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
 
-nnoremap <Leader>b :<C-u>buffer <C-z><S-Tab>
-nnoremap <Leader>B :<C-u>sbuffer <C-z><S-Tab>
+nnoremap <Leader>bb :<C-u>buffer <C-z><S-Tab>
+nnoremap <Leader>bB :<C-u>sbuffer <C-z><S-Tab>
 
-nnoremap <silent> [b :<C-u>bprevious<CR>
-nnoremap <silent> [B :<C-u>bfirst<CR>
-nnoremap <silent> ]b :<C-u>bnext<CR>
-nnoremap <silent> ]B :<C-u>blast<CR>
+nnoremap <silent> <C-k> :<C-u>bprevious<CR>
+nnoremap <silent> [b :<C-u>bfirst<CR>
+nnoremap <silent> <C-j> :<C-u>bnext<CR>
+nnoremap <silent> ]b :<C-u>blast<CR>
 
+nnoremap <Leader>bn :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
+" }}}
+
+" Ctags {{{
 nnoremap <Leader>j :tjump /
-
-nnoremap <Leader>n :next <C-R>=fnameescape(expand('%:p:h')) . '/**'<CR>
 " }}}
 
 " Grep {{{
-nnoremap <Leader>g :<C-u>Grep<Space>
-nnoremap <Leader>G :<C-u>VimGrep<Space>
+nnoremap <Leader>gg :<C-u>Grep<Space>
+nnoremap <Leader>gG :<C-u>VimGrep<Space>
 
-nnoremap <Leader>o :<C-u>Occur<CR>
-nnoremap <Leader>m :<C-u>Moccur<CR>
-nnoremap <Leader>* :<C-u>StarOccur<CR>
+nnoremap <Leader>go :<C-u>Occur<CR>
+nnoremap <Leader>gm :<C-u>Moccur<CR>
+nnoremap <Leader>g* :<C-u>StarOccur<CR>
 " }}}
 
-" Search {{{
-nnoremap <Leader><Leader>f :<C-u>Files<Space>
-nnoremap <Leader><Leader>d :<C-u>Dirs<Space>
+" Find {{{
+nnoremap <Leader>ff :<C-u>Files<Space>
+nnoremap <Leader>fd :<C-u>Dirs<Space>
 " }}}
 
 " Diff {{{
-nnoremap <silent> [d :<C-u>DiffOrig<CR>
+vnoremap <silent> [d :<C-u>DiffOrig<CR>
 nnoremap <silent> ]d :diffoff!<CR>:wincmd p<CR>:close<CR>
 " }}}
 
 " QuickFix {{{
-nnoremap <silent> [q :<C-u>cprevious<CR>
-nnoremap <silent> [Q :<C-u>cfirst<CR> 
-nnoremap <silent> ]q :<C-u>cnext<CR>
-nnoremap <silent> ]Q :<C-u>clast<CR>
+nnoremap <silent> <C-p> :<C-u>cprevious<CR>
+nnoremap <silent> [q :<C-u>cfirst<CR> 
+nnoremap <silent> <C-n> :<C-u>cnext<CR>
+nnoremap <silent> ]q :<C-u>clast<CR>
 " }}}
 
 " LocationList {{{
@@ -120,12 +127,8 @@ nnoremap g* g*Nzz
 nnoremap g# g#Nzz
 " }}}
 
-" Viminfo {{{
-nnoremap <Leader><Leader>o :<C-u>Oldfiles<Space>
-" }}}
-
 " Replace {{{
-nnoremap <Leader>r :<C-u>Replace<Space>
+nnoremap <Leader>rr :<C-u>Replace<Space>
 " }}}
 
 " Others {{{

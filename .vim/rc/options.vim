@@ -107,7 +107,7 @@ set termguicolors
 "set number
 set splitbelow
 set splitright
-"set noequalalways
+set noequalalways
 set fillchars&
 "set fillchars+=vert:\│
 "set fillchars+=vert:\|
@@ -191,8 +191,10 @@ let g:netrw_winsize = 50
 let g:netrw_special_syntax = 1
 " }}}
 
-" let {{{
+" Leader {{{
+" Space, ,, s, t, m
 let g:mapleader = "\<Space>"
+"let g:maplocalleader = ","
 " }}}
 
 " vim: foldmethod=marker

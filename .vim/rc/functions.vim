@@ -11,7 +11,7 @@ endfunction
 " Search {{{
 function! Find(type, ...)
   let find_cmd = 'fd --type ' . a:type . ' --hidden --ignore-file ~/.gitconfig.d/.gitignore --exclude .git '
-  set errorformat+=%f
+  set errorformat=%f
 
   if a:0 >=1
     let cmd = find_cmd . a:1
@@ -20,8 +20,8 @@ function! Find(type, ...)
   endif
 
   cexpr system(cmd)
-  "cwindow 10
-  vertical topleft cwindow 35
+  cwindow
+  "vertical topleft cwindow 35
 
   "wincmd p
   "bprevious
