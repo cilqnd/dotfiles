@@ -9,11 +9,10 @@ endfunction
 " }}}
 
 " Quickfix {{{
-function! ToggleQuickFix()
-  let l:nr = winnr('$')
+function! ToggleQuickfix()
+  let old_last_winnr = winnr('$')
   cwindow
-  let l:nr2 = winnr('$')
-  if l:nr == l:nr2
+  if old_last_winnr == winnr('$')
     cclose
   endif
 endfunction
@@ -32,12 +31,6 @@ function! Find(type, ...)
 
   cexpr system(cmd)
   cwindow
-  "vertical topleft cwindow 35
-
-  "wincmd p
-  "bprevious
-  "wincmd p
-
   set errorformat&
 endfunction
 " }}}
