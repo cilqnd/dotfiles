@@ -35,6 +35,7 @@ nnoremap <silent> <C-s>n :<C-u>setlocal number! number?<CR>
 nnoremap <silent> <C-s>a :<C-u>setlocal autochdir! autochdir?<CR>
 nnoremap <silent> <C-s>i :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
 nnoremap <silent> <C-s>w :<C-u>setlocal wrapscan! wrapscan?<CR>
+
 "nnoremap <silent> <C-s>l :<C-u>setlocal list! list?<CR>
 "nnoremap <silent> <C-s>s :<C-u>setlocal spell! spell?<CR>
 " }}}
@@ -82,11 +83,28 @@ nnoremap <Leader>mo :<C-u>Moccur<CR>
 nnoremap <Leader>* :<C-u>StarOccur<CR>
 " }}}
 
+" Search {{{
+nnoremap <Leader><Leader>f :<C-u>Files<Space>
+nnoremap <Leader><Leader>d :<C-u>Dirs<Space>
+" }}}
+
+" Diff {{{
+nnoremap [d :<C-u>DiffOrig<CR>
+nnoremap ]d :diffoff!<CR>:wincmd p<CR>:close<CR>
+" }}}
+
 " QuickFix {{{
 nnoremap <silent> [q :<C-u>cprevious<CR>
 nnoremap <silent> [Q :<C-u>cfirst<CR> 
 nnoremap <silent> ]q :<C-u>cnext<CR>
 nnoremap <silent> ]Q :<C-u>clast<CR>
+" }}}
+
+" LocationList {{{
+nnoremap <silent> [gq :<C-u>lprevious<CR>
+nnoremap <silent> [gQ :<C-u>lfirst<CR> 
+nnoremap <silent> ]gq :<C-u>lnext<CR>
+nnoremap <silent> ]gQ :<C-u>llast<CR>
 " }}}
 
 " Others {{{

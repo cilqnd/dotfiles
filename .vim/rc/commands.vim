@@ -27,6 +27,11 @@ command! Moccur execute 'silent! bufdo vimgrepadd /' . @/ . '/j %'
 command! StarOccur execute 'silent! bufdo vimgrepadd /' . expand('<cword>') . '/j %'
 " }}}
 
+" Search {{{
+command! -nargs=* -complete=file Files call Find('file', <f-args>)
+command! -nargs=* -complete=file Dirs call Find('directory', <f-args>)
+" }}}
+
 " Completion {{{
 autocmd AutoCmd FileType * call Omnifunc()
 " }}}

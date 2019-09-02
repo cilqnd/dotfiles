@@ -107,7 +107,7 @@ set termguicolors
 "set number
 set splitbelow
 set splitright
-set noequalalways
+"set noequalalways
 set fillchars&
 "set fillchars+=vert:\│
 "set fillchars+=vert:\|
@@ -125,10 +125,10 @@ set showcmd
 set showmode
 set modeline
 set ruler
-"set rulerformat=%m%r%=%c\ %p%%\ (%l/%L)
+set rulerformat=%m%r%=%c\ %p%%\ (%l/%L)
 set showmatch
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
-set cmdheight=2
+"set cmdheight=2
 set showtabline=2
 set signcolumn=auto
 set display=uhex

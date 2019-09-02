@@ -8,6 +8,28 @@ function! VimGrep(pattern, path)
 endfunction
 " }}}
 
+" Search {{{
+function! Find(type, ...)
+  let find_cmd = 'fd --type ' . a:type . ' --hidden --ignore-file ~/.gitconfig.d/.gitignore --exclude .git '
+  set errorformat+=%f
+
+  if a:0 >=1
+    let cmd = find_cmd . a:1
+  else
+    let cmd = find_cmd
+  endif
+
+  cexpr system(cmd)
+  cwindow 10
+
+  "wincmd p
+  "bprevious
+  "wincmd p
+
+  set errorformat&
+endfunction
+" }}}
+
 " Completion {{{
 function! Omnifunc()
   if &l:omnifunc == ''
