@@ -32,6 +32,18 @@ function! Replace(pattern, string)
 endfunction
 " }}}
 
+" Diff {{{
+function! DiffOrig()
+  vertical new
+  set buftype=nofile
+  read ++edit #
+  0d_
+  diffthis
+  wincmd p
+  diffthis
+endfunction
+" }}}
+
 " Others {{{
 function! Gitcd() abort
   let s:gitdir = system('git rev-parse --show-toplevel')

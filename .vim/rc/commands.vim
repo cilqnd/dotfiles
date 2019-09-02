@@ -11,7 +11,8 @@ command! Qbuffers call setqflist(map(filter(range(1, bufnr('$')), 'buflisted(v:v
 " }}}
 
 " Quickfix {{{
-autocmd AutoCmd QuickfixCmdPost *grep* cwindow 10
+autocmd AutoCmd QuickfixCmdPost grep,vimgrep cwindow 10
+"autocmd AutoCmd QuickfixCmdPost *grep* cwindow 10
 "autocmd AutoCmd QuickfixCmdPost *grep* lwindow 10
 " }}}
 
@@ -36,6 +37,10 @@ command! -nargs=? -complete=file Oldfiles call Oldfiles(<f-args>)
 
 " Replace {{{
 command! -nargs=+ -complete=file Replace call Replace(<f-args>)
+" }}}
+
+" Diff {{{
+command! DiffOrig call DiffOrig()
 " }}}
 
 " Others {{{

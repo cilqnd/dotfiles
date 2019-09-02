@@ -110,7 +110,8 @@ set splitright
 set noequalalways
 set fillchars&
 "set fillchars+=vert:\│
-set fillchars+=vert:\|
+"set fillchars+=vert:\|
+set fillchars+=vert:\ 
 " }}}
 
 " Design {{{
@@ -151,6 +152,11 @@ set grepformat=%f:%l:%c:%m
 " Ctags {{{
 "set tags&
 set tags=./tags,tags;
+" }}}
+
+" Diff {{{
+set diffopt&
+set diffopt+=algorithm:histogram,indent-heuristic
 " }}}
 
 " Others {{{
