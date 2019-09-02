@@ -35,8 +35,8 @@ highlight TabLineSel  term=bold cterm=bold ctermfg=15  ctermbg=63  guifg=#ffffff
 " }}}
 
 " StatusLine {{{
-highlight StatusLine   term=bold     cterm=bold    ctermfg=15 ctermbg=75 guifg=#ffffff guibg=#5f5fff
-highlight StatusLineNC ctermfg=Black ctermbg=White
+highlight StatusLine   term=bold cterm=bold ctermfg=15  ctermbg=75  guifg=#ffffff guibg=#5f5fff
+highlight StatusLineNC                      ctermfg=255 ctermbg=238 guifg=#444444 guibg=#eeeeee
 " }}}
 
 " Fold {{{
