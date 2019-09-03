@@ -1,5 +1,5 @@
 syntax enable
-filetype plugin indent on 
+filetype plugin indent on
 set nocompatible
 colorscheme desert
 

@@ -105,7 +105,7 @@ nnoremap <silent> ]d :<C-u>diffoff!<CR>:wincmd p<CR>:close<CR>
 
 " Quickfix {{{
 nnoremap <silent> <C-p> :<C-u>cprevious<CR>
-nnoremap <silent> [q :<C-u>cfirst<CR> 
+nnoremap <silent> [q :<C-u>cfirst<CR>
 nnoremap <silent> <C-n> :<C-u>cnext<CR>
 nnoremap <silent> ]q :<C-u>clast<CR>
 nnoremap <script> <silent> <Leader>qt :<C-u>call ToggleQuickfix()<CR>
@@ -113,7 +113,7 @@ nnoremap <script> <silent> <Leader>qt :<C-u>call ToggleQuickfix()<CR>
 
 " Location list {{{
 nnoremap <silent> [lq :<C-u>lprevious<CR>
-nnoremap <silent> [lQ :<C-u>lfirst<CR> 
+nnoremap <silent> [lQ :<C-u>lfirst<CR>
 nnoremap <silent> ]lq :<C-u>lnext<CR>
 nnoremap <silent> ]lQ :<C-u>llast<CR>
 " }}}
@@ -129,6 +129,7 @@ nnoremap g# g#Nzz
 
 " Replace {{{
 nnoremap <Leader>rr :<C-u>Replace<Space>
+nnoremap <Leader>rs :<C-u>RemoveTrailingWhiteSpace<CR>
 " }}}
 
 " Others {{{
@@ -154,5 +155,5 @@ vnoremap <S-M-k> "zx<Up>"zP`[V`]
 "cnoremap <C-h> <BS>
 "cnoremap <C-d> <DEL>
 " }}}
- 
+
 " vim: foldmethod=marker

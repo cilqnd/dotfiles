@@ -109,9 +109,10 @@ set splitbelow
 set splitright
 set noequalalways
 set fillchars&
+set fillchars+=vert:\ ,fold:-,diff:-
 "set fillchars+=vert:\│
 "set fillchars+=vert:\|
-set fillchars+=vert:\ 
+"set fillchars+=stl:^,stlnc:=,vert:\ ,fold:-,diff:-
 " }}}
 
 " Design {{{
@@ -159,8 +160,8 @@ set diffopt+=algorithm:histogram,indent-heuristic
 " }}}
 
 " Timeout {{{
-set timeout 
-set timeoutlen=1000 
+set timeout
+set timeoutlen=1000
 set ttimeoutlen=1
 " }}}
 
