@@ -122,14 +122,13 @@ set laststatus=2
 "set statusline=%<%f%=\ [%1*%M%*%n%R%H]\ %-19(%3l,%02c%03V%)%O'%02b'
 set showtabline=2
 set showcmd
+"set cmdheight=2
 set showmode
 set modeline
 set ruler
-set rulerformat=%m%r%=%c\ %p%%\ (%l/%L)
+set rulerformat=%m%r%=%c\ (%l/%L)\ %p%%
 set showmatch
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
-"set cmdheight=2
-set showtabline=2
 set signcolumn=auto
 set display=uhex
 " }}}
@@ -159,6 +158,12 @@ set diffopt&
 set diffopt+=algorithm:histogram,indent-heuristic
 " }}}
 
+" Timeout {{{
+set timeout 
+set timeoutlen=1000 
+set ttimeoutlen=1
+" }}}
+
 " Others {{{
 set whichwrap=b,s,h,l,<,>,[,]
 set ttyfast
@@ -167,11 +172,9 @@ set confirm
 set backspace=indent,eol,start
 set clipboard&
 set clipboard+=unnamed,autoselect
-set timeout timeoutlen=1000 ttimeoutlen=1
 set history=100
 set virtualedit&
 set virtualedit+=block
-"set pastetoggle=<C-p>
 " }}}
 
 " Netrw {{{
@@ -181,11 +184,11 @@ let g:netrw_altfile = 1
 let g:netrw_altv = 1
 let g:netrw_alto = 1
 let g:netrw_fastbrowse = 0
+"let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
 "let g:netrw_hide = 1
-let g:netrw_list_hide=netrw_gitignore#Hide('.gitconfig.d/.gitignore')
+let g:netrw_list_hide = netrw_gitignore#Hide('.gitconfig.d/.gitignore')
 let g:netrw_sizestyle = 'H'
 let g:netrw_menu = 0
-"let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
 let g:netrw_preview = 1
 let g:netrw_winsize = 50
 let g:netrw_special_syntax = 1
@@ -194,7 +197,7 @@ let g:netrw_special_syntax = 1
 " Leader {{{
 " Space, ,, s, t, m
 let g:mapleader = "\<Space>"
-"let g:maplocalleader = ","
+"let g:maplocalleader = ','
 " }}}
 
 " vim: foldmethod=marker

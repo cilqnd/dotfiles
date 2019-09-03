@@ -1,14 +1,14 @@
 " VertSplit {{{
-"highlight VertSplit cterm=bold ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
 highlight VertSplit ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
+"highlight VertSplit cterm=bold ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
 "highlight VertSplit ctermfg=63 ctermbg=236 guifg=#262626 guibg=#5f5fff
 " }}}
 
 " Cursor {{{
+highlight CursorLine   cterm=bold
 highlight CursorLineNr cterm=bold
-highlight CursorLine cterm=bold
-"highlight clear CursorLine
 highlight CursorColumn cterm=bold
+"highlight clear CursorLine
 "highlight CursorColumn cterm=bold ctermbg=63 guibg=#5f5fff
 "highlight Cursor guifg=Red guibg=Red
 " }}}
@@ -19,19 +19,17 @@ highlight Visual cterm=reverse guibg=#303030
 
 " Terminal {{{
 highlight Terminal ctermbg=NONE ctermfg=NONE guibg=#191919 guifg=NONE
-" }}}
+" }}} 
 
 " Pmenu {{{
-highlight Pmenu       ctermfg=White ctermbg=DarkBlue  guifg=White guibg=DarkBlue
-highlight PmenuSel    ctermfg=Black ctermbg=Cyan      guifg=Black guibg=Cyan
-highlight PmenuSbar   ctermfg=White ctermbg=LightCyan guifg=White guibg=LightCyan
-highlight PmenuThumb  ctermfg=White ctermbg=DarkGreen guifg=White guibg=DarkGreen
+highlight Pmenu    cterm=NONE ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
+highlight PmenuSel cterm=NONE ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5fff
 " }}}
 
 " TabLine {{{
-highlight TabLine     term=none cterm=none ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
-highlight TabLineFill term=none cterm=none ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
+highlight TabLine     term=NONE cterm=NONE ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
 highlight TabLineSel  term=bold cterm=bold ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5fff
+highlight TabLineFill term=NONE cterm=NONE ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
 " }}}
 
 " StatusLine {{{

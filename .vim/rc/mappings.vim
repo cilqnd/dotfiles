@@ -26,16 +26,17 @@ tnoremap <C-w>q; <C-w>:<C-f>
 " }}}
 
 " Toggle {{{
-nnoremap <silent> <Leader>tr :<C-u>setlocal relativenumber! relativenumber?<CR>
-nnoremap <silent> <Leader>tl :<C-u>setlocal cursorline! cursorline?<CR>
+nnoremap <silent> <Leader>ta :<C-u>setlocal autochdir! autochdir?<CR>
 nnoremap <silent> <Leader>tc :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
 nnoremap <silent> <Leader>tf :<C-u>setlocal foldenable! foldenable?<CR>
-nnoremap <silent> <Leader>tn :<C-u>setlocal number! number?<CR>
-nnoremap <silent> <Leader>ta :<C-u>setlocal autochdir! autochdir?<CR>
 nnoremap <silent> <Leader>ti :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
-nnoremap <silent> <Leader>tw :<C-u>setlocal wrapscan! wrapscan?<CR>
+nnoremap <silent> <Leader>tl :<C-u>setlocal cursorline! cursorline?<CR>
 nnoremap <silent> <Leader>tL :<C-u>setlocal list! list?<CR>
-nnoremap <silent> <Leader>tS :<C-u>setlocal spell! spell?<CR>
+nnoremap <silent> <Leader>tn :<C-u>setlocal number! number?<CR>
+nnoremap <silent> <Leader>tp :<C-u>setlocal paste! paste?<CR>
+nnoremap <silent> <Leader>tr :<C-u>setlocal relativenumber! relativenumber?<CR>
+nnoremap <silent> <Leader>ts :<C-u>setlocal spell! spell?<CR>
+nnoremap <silent> <Leader>tw :<C-u>setlocal wrapscan! wrapscan?<CR>
 " }}}
 
 " Vim {{{
