@@ -7,10 +7,11 @@ augroup END
 " }}}
 
 " Buffer {{{
-command! Qbuffers call setqflist(map(filter(range(1, bufnr('$')), 'buflisted(v:val)'), '{"bufnr":v:val}'))
+"command! Qbuffers call setqflist(map(filter(range(1, bufnr('$')), 'buflisted(v:val)'), '{"bufnr":v:val}'))
 " }}}
 
 " Quickfix {{{
+autocmd AutoCmd Filetype qf setlocal statusline=%t\ (%l/%L)\ %p%%
 autocmd AutoCmd QuickfixCmdPost grep,vimgrep cwindow
 "autocmd AutoCmd QuickfixCmdPost *grep* cwindow 10
 "autocmd AutoCmd QuickfixCmdPost *grep* lwindow 10
