@@ -11,12 +11,12 @@ augroup END
 " }}}
 
 " Terminal {{{
-autocmd AutoCmd TerminalOpen * setlocal statusline=\ B:%n\ F:Terminal\ L:%l/%L\ %p%%\ M:%M\ %R
+autocmd AutoCmd TerminalOpen * setlocal statusline=\ B:%n\ TERMINAL\ L:%l/%L\ %p%%\ M:%M\ %R
 " }}}
 
 " Quickfix {{{
 "autocmd AutoCmd Filetype qf setlocal statusline=%t\ (%l/%L)\ %p%%
-autocmd AutoCmd Filetype qf setlocal statusline=\ B:%n\ F:Quickfix\ Hits:%l/%L\ %p%%\ M:%M\ %R
+autocmd AutoCmd Filetype qf setlocal statusline=\ B:%n\ QUICKFIX\ Hits:%l/%L\ %p%%\ M:%M\ %R
 autocmd AutoCmd QuickfixCmdPost grep,vimgrep cwindow
 "autocmd AutoCmd QuickfixCmdPost *grep* cwindow 10
 "autocmd AutoCmd QuickfixCmdPost *grep* lwindow 10
@@ -58,6 +58,9 @@ command! DiffOrig call DiffOrig()
 " Others {{{
 command! Gitcd call Gitcd()
 "autocmd AutoCmd InsertLeave * call ImeOff()
+
+autocmd AutoCmd Filetype help setlocal statusline=\ B:%n\ HELP\ L:%l/%L\ %p%%\ M:%M\ %R
+autocmd AutoCmd Filetype man setlocal statusline=\ B:%n\ MAN\ L:%l/%L\ %p%%\ M:%M\ %R
 " }}}
 
 " vim: foldmethod=marker
