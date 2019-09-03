@@ -11,7 +11,8 @@ augroup END
 " }}}
 
 " Quickfix {{{
-autocmd AutoCmd Filetype qf setlocal statusline=%t\ (%l/%L)\ %p%%
+"autocmd AutoCmd Filetype qf setlocal statusline=%t\ (%l/%L)\ %p%%
+autocmd AutoCmd Filetype qf setlocal statusline=\ B:%n\ F:Quickfix\ Hits:%l/%L\ %p%%\ M:%M\ %R
 autocmd AutoCmd QuickfixCmdPost grep,vimgrep cwindow
 "autocmd AutoCmd QuickfixCmdPost *grep* cwindow 10
 "autocmd AutoCmd QuickfixCmdPost *grep* lwindow 10

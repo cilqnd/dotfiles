@@ -119,15 +119,14 @@ set fillchars+=vert:\ ,fold:-,diff:-
 set wrap
 set textwidth=0
 set laststatus=2
-"set statusline=%a%n%w%q%h%t%y%m%r%=%c\ %p%%\ (%l/%L)
-"set statusline=%<%f%=\ [%1*%M%*%n%R%H]\ %-19(%3l,%02c%03V%)%O'%02b'
+set statusline=\ B:%n\ F:%t\ %M\ %R%=\ C:%c\ L:%l/%L\ %p%%\ 
 set showtabline=2
 set showcmd
 "set cmdheight=2
 set showmode
 set modeline
 set ruler
-set rulerformat=%m%r%=%c\ (%l/%L)\ %p%%
+"set rulerformat=%m%r%=%c\ (%l/%L)\ %p%%
 set showmatch
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
 set signcolumn=auto
