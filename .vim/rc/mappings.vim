@@ -58,6 +58,7 @@ nnoremap <M-l> <C-w>>
 
 " Completion {{{
 cnoremap <C-x> <C-r>=expand('%:p:h')<CR>/
+cnoremap <C-z> <C-r>=expand('%:p:r')<CR>
 " }}}
 
 " Buffer {{{
