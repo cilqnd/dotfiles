@@ -10,6 +10,10 @@ augroup END
 "command! Qbuffers call setqflist(map(filter(range(1, bufnr('$')), 'buflisted(v:val)'), '{"bufnr":v:val}'))
 " }}}
 
+" Terminal {{{
+autocmd AutoCmd TerminalOpen * setlocal statusline=\ B:%n\ F:Terminal\ L:%l/%L\ %p%%\ M:%M\ %R
+" }}}
+
 " Quickfix {{{
 "autocmd AutoCmd Filetype qf setlocal statusline=%t\ (%l/%L)\ %p%%
 autocmd AutoCmd Filetype qf setlocal statusline=\ B:%n\ F:Quickfix\ Hits:%l/%L\ %p%%\ M:%M\ %R

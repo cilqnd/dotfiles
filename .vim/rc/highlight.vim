@@ -18,7 +18,9 @@ highlight Visual cterm=reverse guibg=#303030
 " }}}
 
 " Terminal {{{
-highlight Terminal ctermbg=NONE ctermfg=NONE guibg=#191919 guifg=NONE
+highlight Terminal         ctermfg=NONE ctermbg=NONE guifg=NONE    guibg=#191919
+highlight StatusLineTerm   ctermfg=15   ctermbg=75   guifg=#ffffff guibg=#5f5fff
+highlight StatusLineTermNC ctermfg=255  ctermbg=238  guifg=#eeeeee guibg=#444444
 " }}}
 
 " Pmenu {{{
