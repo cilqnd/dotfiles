@@ -66,6 +66,18 @@ function! Oldfiles(...)
 endfunction
 " }}}
 
+" StatusLine {{{
+function! QuickfixStatusLine(mode_name) abort
+  let line = ' B:%n ' . a:mode_name . ' Hits:%l/%L %p%% M:%M %R '
+  return line
+endfunction
+
+function! StatusLine(mode_name) abort
+  let line = ' B:%n ' . a:mode_name . ' C:%c L:%l/%L %p%% M:%M %R '
+  return line
+endfunction
+" }}}
+
 " Replace {{{
 function! Replace(pattern, string)
   execute '%substitute/' . a:pattern . '/' . a:string . '/ecgl'
