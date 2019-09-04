@@ -49,9 +49,8 @@ highlight StatusLineNC                      ctermfg=255 ctermbg=238 guifg=#44444
 " }}}
 
 " Others {{{
-"highlight Search cterm=bold ctermfg=Black ctermbg=194
-"highlight Identifier cterm=none ctermfg=14
-"highlight Directory term=bold ctermfg=63
+highlight Search ctermfg=15 ctermbg=135 guifg=#ffffff guibg=#af5fff
+"highlight Identifier cterm=none ctermfg=14 "highlight Directory term=bold ctermfg=63
 " }}}
 
 " vim: foldmethod=marker
