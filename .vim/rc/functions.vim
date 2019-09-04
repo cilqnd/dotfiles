@@ -11,9 +11,19 @@ endfunction
 " Quickfix {{{
 function! ToggleQuickfix()
   let old_last_winnr = winnr('$')
-  cwindow
+  leftabove cwindow
   if old_last_winnr == winnr('$')
     cclose
+  endif
+endfunction
+" }}}
+
+" Locationlist {{{
+function! ToggleLocationlist()
+  let old_last_winnr = winnr('$')
+  rightbelow lwindow
+  if old_last_winnr == winnr('$')
+    lclose
   endif
 endfunction
 " }}}
@@ -30,7 +40,7 @@ function! Find(type, ...)
   endif
 
   cexpr system(cmd)
-  cwindow
+  leftabove cwindow
   set errorformat&
 endfunction
 " }}}
@@ -61,7 +71,7 @@ function! Oldfiles(...)
 
   set errorformat=%f
   cexpr candidate
-  cwindow
+  leftabove cwindow
   set errorformat&
 endfunction
 " }}}

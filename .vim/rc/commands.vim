@@ -3,7 +3,7 @@ augroup AutoCmd
 augroup END
 
 " Vim {{{
-"autocmd AutoCmd VimEnter * if expand("%") == "" | e . | endif
+autocmd AutoCmd VimEnter * if expand("%") == "" | e . | endif
 " }}}
 
 " Buffer {{{
@@ -11,12 +11,14 @@ augroup END
 " }}}
 
 " Terminal {{{
+" %!は:help statusline
 autocmd AutoCmd TerminalOpen * setlocal statusline=%!StatusLine('TERMNINAL')
 " }}}
 
 " Quickfix {{{
-autocmd AutoCmd QuickfixCmdPost [^l]* leftabove cwindow | redraw! | setlocal statusline=%!QuickfixStatusLine('QUICKFIX')
-autocmd AutoCmd QuickfixCmdPost l* lwindow | redraw! | setlocal statusline=%!QuickfixStatusLine('LOCATIONLIST')
+autocmd AutoCmd FileType qf setlocal statusline=%!QuickfixStatusLine('QUICKFIX')
+autocmd AutoCmd QuickfixCmdPost [^l]* leftabove cwindow | redraw!
+autocmd AutoCmd QuickfixCmdPost l* rightbelow lwindow | redraw!
 " }}}
 
 " Grep {{{
@@ -56,8 +58,8 @@ command! DiffOrig call DiffOrig()
 command! Gitcd call Gitcd()
 "autocmd AutoCmd InsertLeave * call ImeOff()
 
-autocmd AutoCmd Filetype help setlocal statusline=%!StatusLine('HELP')
-autocmd AutoCmd Filetype man setlocal statusline=%!StatusLine('MAN')
+autocmd AutoCmd FileType help setlocal statusline=%!StatusLine('HELP')
+autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')
 " }}}
 
 " vim: foldmethod=marker
