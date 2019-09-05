@@ -3,6 +3,14 @@ function! Grep(args)
   execute 'silent! grep! ' . a:args . ' | redraw!'
 endfunction
 
+function! MGrep()
+  execute 'silent! grep! ' . @/ . ' | redraw!'
+endfunction
+
+function! StarGrep()
+  execute 'silent! grep! ' . expand('<cword>') . ' | redraw!'
+endfunction
+
 function! VimGrep(pattern, path)
   execute 'silent! vimgrep /' . a:pattern . '/j ' . a:path
 endfunction
@@ -46,6 +54,8 @@ function! Buffers(...)
   cexpr candidate
   topleft cwindow
   set errorformat&
+  "wincmd p
+  "execute 'normal! ^6'
 endfunction
 " }}}
 
@@ -114,6 +124,7 @@ function! Oldfiles(...)
   cexpr candidate
   topleft cwindow
   set errorformat&
+  "wincmd p
 endfunction
 " }}}
 

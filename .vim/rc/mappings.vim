@@ -88,10 +88,12 @@ nnoremap <Leader>cj :tjump /
 
 " Grep {{{
 nnoremap <Leader>gg :<C-u>Grep<Space>
+nnoremap <Leader>gm :<C-u>call MGrep()<CR>
+nnoremap <Leader>g8 :<C-u>call StarGrep()<CR>
 nnoremap <Leader>gG :<C-u>VimGrep<Space>
 nnoremap \ :<C-u>/ %<Home>lvimgrep /
 nnoremap <Leader>go :<C-u>call Occur()<CR>
-nnoremap <Leader>gm :<C-u>call Moccur()<CR>
+nnoremap <Leader>gM :<C-u>call Moccur()<CR>
 nnoremap <Leader>g* :<C-u>call StarOccur()<CR>
 " }}}
 

@@ -90,6 +90,7 @@ set path=.,,**
 set autoread
 set autowrite
 set hidden
+set switchbuf=useopen
 "set switchbuf=useopen,usetab
 " }}}
 
@@ -160,7 +161,7 @@ set diffopt+=algorithm:histogram,indent-heuristic
 
 " Timeout {{{
 set timeout
-set timeoutlen=1000
+set timeoutlen=2000
 set ttimeoutlen=50
 " }}}
 
