@@ -22,8 +22,8 @@ autocmd AutoCmd QuickfixCmdPost lgrep,lvimgrep,lhelpgrep rightbelow lwindow | re
 " }}}
 
 " Grep {{{
-command! -nargs=+ -complete=file Grep call Grep(<q-args>)
-command! -nargs=+ -complete=file VimGrep call VimGrep(<f-args>)
+command! -nargs=+ -complete=tag Grep call Grep(<q-args>)
+command! -nargs=+ -complete=tag VimGrep call VimGrep(<f-args>)
 " }}}
 
 " Search {{{
@@ -40,7 +40,7 @@ command! -nargs=? -complete=file Oldfiles call Oldfiles(<f-args>)
 " }}}
 
 " Replace {{{
-command! -nargs=+ -complete=file Replace call Replace(<f-args>)
+command! -nargs=+ -complete=tag Replace call Replace(<f-args>)
 command! RemoveTrailingWhiteSpace call Replace('\s\+$', '')
 " }}}
 
