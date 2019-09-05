@@ -89,9 +89,9 @@ nnoremap <Leader>cj :tjump /
 nnoremap <Leader>gg :<C-u>Grep<Space>
 nnoremap <Leader>gG :<C-u>VimGrep<Space>
 nnoremap <Leader>g\ :<C-u>/ %<Home>vimgrep /
-nnoremap <Leader>go :<C-u>Occur<CR>
-nnoremap <Leader>gm :<C-u>Moccur<CR>
-nnoremap <Leader>g* :<C-u>StarOccur<CR>
+nnoremap <Leader>go :<C-u>call Occur()<CR>
+nnoremap <Leader>gm :<C-u>call Moccur()<CR>
+nnoremap <Leader>g* :<C-u>call StarOccur()<CR>
 " }}}
 
 " Find {{{

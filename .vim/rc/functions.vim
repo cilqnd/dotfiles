@@ -6,12 +6,32 @@ endfunction
 function! VimGrep(pattern, path)
   execute 'silent! vimgrep /' . a:pattern . '/j ' . a:path
 endfunction
+
+" @/は*:let-register* *:let-@*
+" Occurという名前はoccur.vim(https://www.vim.org/scripts/script.php?script_id=2262)から。
+function! Occur()
+  execute 'silent! vimgrep /' . @/ . '/j %'
+endfunction
+
+function! Moccur()
+  cclose
+  cexpr ''
+  execute 'bufdo silent! vimgrepadd /' . @/ . '/j %'
+  topleft cwindow
+endfunction
+
+function! StarOccur()
+  cclose
+  cexpr ''
+  execute 'bufdo silent! vimgrepadd /' . expand('<cword>') . '/j %'
+  topleft cwindow
+endfunction
 " }}}
 
 " Quickfix {{{
 function! ToggleQuickfix()
   let old_last_winnr = winnr('$')
-  leftabove cwindow
+  topleft cwindow
   if old_last_winnr == winnr('$')
     cclose
   endif
@@ -40,7 +60,7 @@ function! Find(type, ...)
   endif
 
   cexpr system(cmd)
-  leftabove cwindow
+  topleft cwindow
   set errorformat&
 endfunction
 " }}}
@@ -71,7 +91,7 @@ function! Oldfiles(...)
 
   set errorformat=%f
   cexpr candidate
-  leftabove cwindow
+  topleft cwindow
   set errorformat&
 endfunction
 " }}}
