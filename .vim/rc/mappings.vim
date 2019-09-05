@@ -88,6 +88,7 @@ nnoremap <Leader>cj :tjump /
 
 " Grep {{{
 nnoremap <Leader>gg :<C-u>Grep<Space>
+nnoremap <Leader>gl :<C-u>GrepLocalDir<Space>
 nnoremap <Leader>gm :<C-u>call MGrep()<CR>
 nnoremap <Leader>g8 :<C-u>call StarGrep()<CR>
 nnoremap <Leader>gG :<C-u>VimGrep<Space>

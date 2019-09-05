@@ -3,6 +3,10 @@ function! Grep(args)
   execute 'silent! grep! ' . a:args . ' | redraw!'
 endfunction
 
+function! GrepLocalDir(args)
+  execute 'silent! grep! ' . a:args . ' %:p:h | redraw!'
+endfunction
+
 function! MGrep()
   execute 'silent! grep! ' . @/ . ' | redraw!'
 endfunction
@@ -25,14 +29,14 @@ function! Moccur()
   cclose
   cexpr ''
   execute 'bufdo silent! vimgrepadd /' . @/ . '/j %'
-  topleft cwindow
+  topleft cwindow 5
 endfunction
 
 function! StarOccur()
   cclose
   cexpr ''
   execute 'bufdo silent! vimgrepadd /' . expand('<cword>') . '/j %'
-  topleft cwindow
+  topleft cwindow 5
 endfunction
 " }}}
 
@@ -52,7 +56,7 @@ function! Buffers(...)
 
   set errorformat=%f
   cexpr candidate
-  topleft cwindow
+  topleft cwindow 5
   set errorformat&
   "wincmd p
   "execute 'normal! ^6'
@@ -62,7 +66,7 @@ endfunction
 " Quickfix {{{
 function! ToggleQuickfix()
   let old_last_winnr = winnr('$')
-  topleft cwindow
+  topleft cwindow 5
   if old_last_winnr == winnr('$')
     cclose
   endif
@@ -72,7 +76,7 @@ endfunction
 " Locationlist {{{
 function! ToggleLocationlist()
   let old_last_winnr = winnr('$')
-  rightbelow lwindow
+  rightbelow lwindow 5
   if old_last_winnr == winnr('$')
     lclose
   endif
@@ -91,7 +95,7 @@ function! Find(type, ...)
   endif
 
   cexpr system(cmd)
-  topleft cwindow
+  topleft cwindow 5
   set errorformat&
 endfunction
 " }}}
@@ -122,7 +126,7 @@ function! Oldfiles(...)
 
   set errorformat=%f
   cexpr candidate
-  topleft cwindow
+  topleft cwindow 5
   set errorformat&
   "wincmd p
 endfunction
