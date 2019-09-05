@@ -161,7 +161,7 @@ set diffopt+=algorithm:histogram,indent-heuristic
 " Timeout {{{
 set timeout
 set timeoutlen=1000
-set ttimeoutlen=1
+set ttimeoutlen=50
 " }}}
 
 " Others {{{
