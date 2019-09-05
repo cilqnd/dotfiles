@@ -37,7 +37,7 @@ function! Buffers(...)
   let candidate = []
   for file in files
     let file = substitute(file, '^.*"\(.*\)".*$', '\1', '')
-    if match(file, '.\+\..\+$') >= 0
+    if match(file, '.\+\.\a\+$') >= 0
       let candidate = add(candidate, file)
     endif
   endfor
@@ -105,7 +105,7 @@ function! Oldfiles(...)
   let candidate = []
   for file in files
     let file = split(file, ' ')[1]
-    if stridx(file, rel_path) >= 0 && match(file, '.\+\..\+$') >= 0
+    if stridx(file, rel_path) >= 0 && match(file, '.\+\.\a\+$') >= 0
       let candidate = add(candidate, file)
     endif
   endfor
