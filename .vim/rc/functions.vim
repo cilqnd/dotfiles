@@ -28,6 +28,27 @@ function! StarOccur()
 endfunction
 " }}}
 
+" Buffer {{{
+function! Buffers(...)
+  let files = execute('filter /' . join(a:000, '') . '/ buffers')
+  let files = files[1:]
+  let files = split(files, '\n')
+
+  let candidate = []
+  for file in files
+    let file = substitute(file, '^.*"\(.*\)".*$', '\1', '')
+    if match(file, '.\+\..\+$') >= 0
+      let candidate = add(candidate, file)
+    endif
+  endfor
+
+  set errorformat=%f
+  cexpr candidate
+  topleft cwindow
+  set errorformat&
+endfunction
+" }}}
+
 " Quickfix {{{
 function! ToggleQuickfix()
   let old_last_winnr = winnr('$')
@@ -84,7 +105,7 @@ function! Oldfiles(...)
   let candidate = []
   for file in files
     let file = split(file, ' ')[1]
-    if stridx(file, rel_path) >= 0 && match(file, '\/.\+\..\+$') >= 0
+    if stridx(file, rel_path) >= 0 && match(file, '.\+\..\+$') >= 0
       let candidate = add(candidate, file)
     endif
   endfor

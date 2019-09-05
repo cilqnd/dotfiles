@@ -90,7 +90,7 @@ set path=.,,**
 set autoread
 set autowrite
 set hidden
-set switchbuf=useopen,usetab
+"set switchbuf=useopen,usetab
 " }}}
 
 " Session {{{

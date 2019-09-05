@@ -62,6 +62,7 @@ cnoremap <C-z> <C-r>=expand('%:p:r')<CR>
 " }}}
 
 " Buffer {{{
+nnoremap <Leader>bq :<C-u>Buffers<Space>
 nnoremap <Leader>bl :<C-u>buffers<CR>:<C-u>buffer<Space>
 nnoremap <Leader>bf :<C-u>find *
 nnoremap <Leader>bF :<C-u>find <C-R>=fnameescape(expand('%:p:h')) . '/*'<CR>
@@ -88,7 +89,7 @@ nnoremap <Leader>cj :tjump /
 " Grep {{{
 nnoremap <Leader>gg :<C-u>Grep<Space>
 nnoremap <Leader>gG :<C-u>VimGrep<Space>
-nnoremap <Leader>g\ :<C-u>/ %<Home>vimgrep /
+nnoremap \ :<C-u>/ %<Home>lvimgrep /
 nnoremap <Leader>go :<C-u>call Occur()<CR>
 nnoremap <Leader>gm :<C-u>call Moccur()<CR>
 nnoremap <Leader>g* :<C-u>call StarOccur()<CR>

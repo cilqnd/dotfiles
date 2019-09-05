@@ -7,7 +7,7 @@ autocmd AutoCmd VimEnter * if expand("%") == "" | e . | endif
 " }}}
 
 " Buffer {{{
-"command! Qbuffers call setqflist(map(filter(range(1, bufnr('$')), 'buflisted(v:val)'), '{"bufnr":v:val}'))
+command! -nargs=? -complete=file Buffers call Buffers(<f-args>)
 " }}}
 
 " Terminal {{{
