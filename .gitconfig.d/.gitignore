@@ -10,7 +10,9 @@
 viminfo
 .netrwhist
 /.vim/undo/*
+!/.vim/undo/.gitkeep
 /.vim/sessions/*
+!/.vim/sessions/.gitkeep
 /.vim/pack/*
 
 /.docker/daemon.json
