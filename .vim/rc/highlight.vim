@@ -48,6 +48,11 @@ highlight StatusLineNC                      ctermfg=255 ctermbg=238 guifg=#44444
 "highlight clear SignColumn
 " }}}
 
+" Whitespace {{{
+highlight ExtraWhitespace ctermbg=darkred
+match ExtraWhitespace /\s\+$/
+" }}}
+
 " Others {{{
 highlight Search ctermfg=15 ctermbg=135 guifg=#ffffff guibg=#af5fff
 "highlight Identifier cterm=none ctermfg=14 "highlight Directory term=bold ctermfg=63

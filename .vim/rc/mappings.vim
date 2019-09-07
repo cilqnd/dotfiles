@@ -1,5 +1,6 @@
 " Nop {{{
 nnoremap Q <Nop>
+nnoremap ZQ <Nop>
 " }}}
 
 " Escape {{{
@@ -41,7 +42,7 @@ nnoremap <silent> <Leader>ow :<C-u>setlocal wrapscan! wrapscan?<CR>
 
 " Vim {{{
 nnoremap <silent> <Leader>ve :<C-u>edit $VIM_CONF<CR>
-nnoremap <silent> <Leader>vs :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
+nnoremap <silent> <Leader>vs :<C-u>update<CR>:<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader><Leader> :<C-u>update<CR>
 
 " Viminfo {{{
@@ -140,11 +141,13 @@ nnoremap <Leader>rr :<C-u>Replace<Space>
 nnoremap <Leader>rs :<C-u>RemoveTrailingWhiteSpace<CR>
 " }}}
 
-" Terminal {{{
-nnoremap <Leader>tt :terminal<CR>
-nnoremap <Leader>td :terminal ++close lazydocker<CR>
-nnoremap <Leader>tb :terminal ++close tig blame %<CR>
-nnoremap <Leader>tl :terminal ++close tig log %<CR>
+" Tig {{{
+nnoremap <Leader>tb :<C-u>!tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
+nnoremap <Leader>tl :<C-u>!tig log %<CR>:redraw!<CR>
+" }}}
+
+" Docker {{{
+nnoremap <Leader>d :<C-u>!lazydocker<CR>:redraw!<CR>
 " }}}
 
 " Others {{{
@@ -153,13 +156,17 @@ nnoremap Y y$
 nnoremap x "_x
 nnoremap s "_s
 
+nnoremap + <C-a>
+nnoremap - <C-x>
+
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
-nnoremap <S-M-j> "zdd"zp
-nnoremap <S-M-k> "zdd<Up>"zP
+nnoremap <C-M-j> "zdd"zp
+nnoremap <C-M-k> "zdd<Up>"zP
 
-vnoremap <S-M-j> "zx"zp`[V`]
-vnoremap <S-M-k> "zx<Up>"zP`[V`]
+vnoremap <C-M-j> "zx"zp`[V`]
+vnoremap <C-M-k> "zx<Up>"zP`[V`]
+
 " }}}
 
 " Others {{{

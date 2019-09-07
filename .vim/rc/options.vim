@@ -15,8 +15,8 @@ set wrapscan
 
 " Tab {{{
 set tabstop=4
-set shiftwidth=2
-set softtabstop=2
+set shiftwidth=4
+set softtabstop=4
 set expandtab
 set nosmarttab
 set autoindent
@@ -39,8 +39,7 @@ set backupdir=$HOME/.vim/backup
 set directory=$HOME/.vim/swap
 set undofile
 set undodir=$HOME/.vim/undo
-set viminfo&
-set viminfo+=n$HOME/.vim/viminfo
+set viminfo& viminfo+=n$HOME/.vim/viminfo
 set patchmode=.orig
 " }}}
 
@@ -53,8 +52,7 @@ set wildmode=full
 set wildignorecase
 
 " Git {{{
-set wildignore&
-set wildignore+=*/.git/*
+set wildignore& wildignore+=*/.git/*
 " }}}
 " Node {{{
 set wildignore+=*/node_modules/*
@@ -81,8 +79,7 @@ set visualbell
 " Completion {{{
 set pumheight=10
 "set pumwidth=15
-set completeopt&
-set completeopt+=menuone,longest,preview
+set completeopt& completeopt+=menuone,longest,preview
 " }}}
 
 " Buffer {{{
@@ -95,8 +92,7 @@ set switchbuf=useopen
 " }}}
 
 " Session {{{
-set sessionoptions&
-set sessionoptions+=resize
+set sessionoptions& sessionoptions+=resize
 " }}}
 
 " Terminal {{{
@@ -105,15 +101,19 @@ set termguicolors
 " }}}
 
 " Window {{{
-"set number
+set nonumber
 set splitbelow
 set splitright
 set noequalalways
-set fillchars&
-set fillchars+=vert:\ ,fold:-,diff:-
+set fillchars& fillchars+=vert:\ ,fold:-,diff:-
 "set fillchars+=vert:\│
 "set fillchars+=vert:\|
 "set fillchars+=stl:^,stlnc:=,vert:\ ,fold:-,diff:-
+" }}}
+
+" Match {{{
+set showmatch
+set matchtime=1
 " }}}
 
 " Design {{{
@@ -128,15 +128,13 @@ set showmode
 set modeline
 set ruler
 "set rulerformat=%m%r%=%c\ (%l/%L)\ %p%%
-set showmatch
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
 set signcolumn=auto
-set display=uhex
+set display=lastline,uhex
 " }}}
 
 " Short Message {{{
-set shortmess&
-set shortmess+=I
+set shortmess& shortmess+=I
 " }}}
 
 " Scroll {{{
@@ -145,8 +143,10 @@ set nostartofline
 " }}}
 
 " Grep {{{
-set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ ~/.gitconfig.d/.gitignore\ --glob\ '!.git'
-set grepformat=%f:%l:%c:%m
+if executable('rg')
+    set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ ~/.gitconfig.d/.gitignore\ --glob\ '!.git'
+    set grepformat=%f:%l:%c:%m
+endif
 " }}}
 
 " Ctags {{{
@@ -155,8 +155,7 @@ set tags=./tags,tags;
 " }}}
 
 " Diff {{{
-set diffopt&
-set diffopt+=algorithm:histogram,indent-heuristic
+set diffopt& diffopt+=algorithm:histogram,indent-heuristic
 " }}}
 
 " Timeout {{{
@@ -166,30 +165,31 @@ set ttimeoutlen=50
 " }}}
 
 " Others {{{
+set background=dark
 set whichwrap=b,s,h,l,<,>,[,]
 set ttyfast
 set lazyredraw
 set confirm
-set backspace=indent,eol,start
-set clipboard&
-set clipboard+=unnamed,autoselect
+set backspace=2
+set clipboard& clipboard+=unnamed,autoselect
 set history=100
-set virtualedit&
-set virtualedit+=block
+set virtualedit& virtualedit+=block
+set synmaxcol=256
 " }}}
 
 " Netrw {{{
 let g:netrw_banner = 0
-let g:netrw_liststyle = 3
+let g:netrw_liststyle = 0
+let g:netrw_preview = 1
 let g:netrw_altfile = 1
-let g:netrw_altv = 1
-let g:netrw_alto = 1
+" splitright, splitbelowを有効にしているため、netrw_altv, netrw_altoを有効にすると逆になる？
+let g:netrw_altv = 0
+let g:netrw_alto = 0
 let g:netrw_fastbrowse = 0
-let g:netrw_hide = 1
-let g:netrw_list_hide = netrw_gitignore#Hide(expand('$HOME/.gitconfig.d/.gitignore'))
+let g:netrw_hide = 0
+let g:netrw_list_hide = netrw_gitignore#Hide($HOME . '/.gitconfig.d/.gitignore')
 let g:netrw_sizestyle = 'H'
 let g:netrw_menu = 0
-let g:netrw_preview = 1
 let g:netrw_winsize = 50
 let g:netrw_special_syntax = 1
 "let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
