@@ -5,6 +5,8 @@
 brew update
 brew upgrade
 
+# CLI
+
 brew install ack
 brew install bash
 brew install bat
@@ -12,6 +14,7 @@ brew install exa
 brew install fd
 brew install fzf
 brew install git
+brew install lazygit
 brew install lynx
 brew install reattach-to-user-namespace
 brew install ripgrep
@@ -22,7 +25,12 @@ brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
 
-brew tap caskroom/fonts 
+brew install jesseduffield/lazydocker/lazydocker
+#brew install lazydocker
 
-brew cask install font-source-code-pro
+# GUI
+
 brew cask install iterm2
+
+brew tap caskroom/fonts
+brew cask install font-source-code-pro
