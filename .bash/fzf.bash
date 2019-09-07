@@ -94,7 +94,8 @@ _fg() {
 _fc() {
   local line
   [ -e tags ] &&
-  line=$(awk 'BEGIN { FS="\t" } !/^!/ {print toupper($4)"\t"$1"\t"$2"\t"$3}' tags | fzf --nth=1,2)
+  line=$(awk 'BEGIN { FS="\t" } !/^!/ {print toupper($4)"\t"$1"\t"$2"\t"$3}' tags |
+    fzf-tmux --nth=1,2 --exit-0 --select-1 --bind "$FZF_BIND")
 
   [[ -n $line ]] &&
   echo "${EDITOR:-vim} $(cut -f3 <<< $line) -c 'silent tag $(cut -f2 <<< $line)'"
