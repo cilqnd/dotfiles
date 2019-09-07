@@ -26,17 +26,17 @@ tnoremap <C-w>q; <C-w>:<C-f>
 " }}}
 
 " Toggle {{{
-nnoremap <silent> <Leader>ta :<C-u>setlocal autochdir! autochdir?<CR>
-nnoremap <silent> <Leader>tc :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
-nnoremap <silent> <Leader>tf :<C-u>setlocal foldenable! foldenable?<CR>
-nnoremap <silent> <Leader>ti :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
-nnoremap <silent> <Leader>tl :<C-u>setlocal cursorline! cursorline?<CR>
-nnoremap <silent> <Leader>tL :<C-u>setlocal list! list?<CR>
-nnoremap <silent> <Leader>tn :<C-u>setlocal number! number?<CR>
-nnoremap <silent> <Leader>tp :<C-u>setlocal paste! paste?<CR>
-nnoremap <silent> <Leader>tr :<C-u>setlocal relativenumber! relativenumber?<CR>
-nnoremap <silent> <Leader>ts :<C-u>setlocal spell! spell?<CR>
-nnoremap <silent> <Leader>tw :<C-u>setlocal wrapscan! wrapscan?<CR>
+nnoremap <silent> <Leader>oa :<C-u>setlocal autochdir! autochdir?<CR>
+nnoremap <silent> <Leader>oc :<C-u>setlocal cursorcolumn! cursorcolumn?<CR>
+nnoremap <silent> <Leader>of :<C-u>setlocal foldenable! foldenable?<CR>
+nnoremap <silent> <Leader>oi :<C-u>setlocal ignorecase! ignorecase? smartcase! smartcase?<CR>
+nnoremap <silent> <Leader>ol :<C-u>setlocal cursorline! cursorline?<CR>
+nnoremap <silent> <Leader>oL :<C-u>setlocal list! list?<CR>
+nnoremap <silent> <Leader>on :<C-u>setlocal number! number?<CR>
+nnoremap <silent> <Leader>op :<C-u>setlocal paste! paste?<CR>
+nnoremap <silent> <Leader>or :<C-u>setlocal relativenumber! relativenumber?<CR>
+nnoremap <silent> <Leader>os :<C-u>setlocal spell! spell?<CR>
+nnoremap <silent> <Leader>ow :<C-u>setlocal wrapscan! wrapscan?<CR>
 " }}}
 
 " Vim {{{
@@ -138,6 +138,13 @@ nnoremap g# g#Nzz
 " Replace {{{
 nnoremap <Leader>rr :<C-u>Replace<Space>
 nnoremap <Leader>rs :<C-u>RemoveTrailingWhiteSpace<CR>
+" }}}
+
+" Terminal {{{
+nnoremap <Leader>tt :terminal<CR>
+nnoremap <Leader>td :terminal ++close lazydocker<CR>
+nnoremap <Leader>tb :terminal ++close tig blame %<CR>
+nnoremap <Leader>tl :terminal ++close tig log %<CR>
 " }}}
 
 " Others {{{
