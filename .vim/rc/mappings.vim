@@ -142,8 +142,8 @@ nnoremap <Leader>rs :<C-u>RemoveTrailingWhiteSpace<CR>
 " }}}
 
 " Tig {{{
-nnoremap <Leader>tb :<C-u>!tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
-nnoremap <Leader>tl :<C-u>!tig log %<CR>:redraw!<CR>
+nnoremap <Leader>tb :<C-u>silent! !tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
+nnoremap <Leader>tl :<C-u>silent! !tig log %<CR>:redraw!<CR>
 " }}}
 
 " Docker {{{
