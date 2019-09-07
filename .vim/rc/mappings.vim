@@ -84,6 +84,7 @@ nnoremap <silent> ]b :<C-u>blast<CR>
 " }}}
 
 " Ctags {{{
+nnoremap <Leader>cc :call system("rg --files \| ctags -L -")<CR>
 nnoremap <Leader>cj :tjump /
 " }}}
 

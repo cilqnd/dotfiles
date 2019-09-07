@@ -2,10 +2,6 @@ augroup AutoCmd
   autocmd!
 augroup END
 
-" Vim {{{
-autocmd AutoCmd VimEnter * if expand("%") == "" | e . | endif
-" }}}
-
 " Buffer {{{
 command! -nargs=? -complete=file Buffers call Buffers(<f-args>)
 " }}}
@@ -16,7 +12,7 @@ autocmd AutoCmd TerminalOpen * setlocal statusline=%!StatusLine('TERMNINAL')
 " }}}
 
 " Quickfix {{{
-autocmd AutoCmd FileType qf setlocal statusline=%!QuickfixStatusLine('QUICKFIX')
+autocmd AutoCmd FileType qf setlocal statusline=%!StatusLine('QUICKFIX')
 autocmd AutoCmd QuickfixCmdPost grep,vimgrep,helpgrep topleft cwindow 5 | redraw!
 autocmd AutoCmd QuickfixCmdPost lgrep,lvimgrep,lhelpgrep rightbelow lwindow 5 | redraw!
 " }}}
@@ -53,8 +49,16 @@ command! DiffOrig call DiffOrig()
 command! Gitcd call Gitcd()
 "autocmd AutoCmd InsertLeave * call ImeOff()
 
+" Vim {{{
+autocmd AutoCmd VimEnter * if expand("%") == "" | e . | endif
+
 autocmd AutoCmd FileType help setlocal statusline=%!StatusLine('HELP')
 autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')
+
+autocmd AutoCmd InsertEnter * setlocal statusline=%!StatusLine('INSERT')
+autocmd AutoCmd InsertLeave * setlocal statusline&
+" }}}
+
 " }}}
 
 " vim: foldmethod=marker

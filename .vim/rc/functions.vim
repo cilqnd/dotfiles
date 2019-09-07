@@ -133,13 +133,17 @@ endfunction
 " }}}
 
 " StatusLine {{{
-function! QuickfixStatusLine(mode_name) abort
-  let line = ' B:%n ' . a:mode_name . ' Hits:%l/%L %p%% M:%M %R '
-  return line
-endfunction
-
 function! StatusLine(mode_name) abort
-  let line = ' B:%n ' . a:mode_name . ' C:%c L:%l/%L %p%% M:%M %R '
+  if a:mode_name == ''
+    let line = ' B:%n F:%t %M %R%= C:%c L:%l/%L %p%% '
+  elseif a:mode_name == 'INSERT'
+    let line = ' INSERT B:%n F:%t %M %R%= C:%c L:%l/%L %p%% '
+  elseif a:mode_name == 'QUICKFIX'
+    let line = ' B:%n ' . a:mode_name . ' Hits:%l/%L %p%% M:%M %R '
+  else
+    let line = ' B:%n ' . a:mode_name . ' C:%c L:%l/%L %p%% M:%M %R '
+  endif
+
   return line
 endfunction
 " }}}

@@ -120,7 +120,7 @@ set fillchars+=vert:\ ,fold:-,diff:-
 set wrap
 set textwidth=0
 set laststatus=2
-set statusline=\ B:%n\ F:%t\ %M\ %R%=\ C:%c\ L:%l/%L\ %p%%\ 
+set statusline=%!StatusLine('')
 set showtabline=2
 set showcmd
 "set cmdheight=2

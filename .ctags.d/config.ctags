@@ -1,6 +1,7 @@
 --append=yes
 --recurse=yes
 --extras=+f
+--links=no
 
 --languages=Python,Go,Typescript,Javascript
 
