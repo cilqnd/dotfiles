@@ -42,6 +42,7 @@ nnoremap <silent> <Leader>tw :<C-u>setlocal wrapscan! wrapscan?<CR>
 " Vim {{{
 nnoremap <silent> <Leader>ve :<C-u>edit $VIM_CONF<CR>
 nnoremap <silent> <Leader>vs :<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
+nnoremap <silent> <Leader><Leader> :<C-u>update<CR>
 
 " Viminfo {{{
 nnoremap <Leader>vo :<C-u>Oldfiles<Space>
