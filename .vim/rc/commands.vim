@@ -6,6 +6,12 @@ augroup END
 command! -nargs=? -complete=file Buffers call Buffers(<f-args>)
 " }}}
 
+" Netrw {{{
+" previewを右に出したいけど、どうやればいいかわからない。
+"autocmd AutoCmd BufEnter,BufLeave netrw setglobal splitbelow! splitright!
+"autocmd AutoCmd BufLeave netrw setlocal splitbelow splitright
+" }}}
+
 " Terminal {{{
 " %!は:help statusline
 autocmd AutoCmd TerminalOpen * setlocal statusline=%!StatusLine('TERMNINAL')
@@ -50,7 +56,7 @@ command! Gitcd call Gitcd()
 "autocmd AutoCmd InsertLeave * call ImeOff()
 
 " Vim {{{
-autocmd AutoCmd VimEnter * if expand("%") == "" | e . | endif
+autocmd AutoCmd VimEnter * if expand("%") == "" | Lexplore | endif
 
 autocmd AutoCmd FileType help setlocal statusline=%!StatusLine('HELP')
 autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')

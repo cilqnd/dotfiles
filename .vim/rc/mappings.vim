@@ -151,6 +151,11 @@ nnoremap <Leader>ts :<C-u>" %<HOME>tab terminal ++close tig -S"
 nnoremap <Leader>d :<C-u>tab terminal ++close lazydocker<CR>
 " }}}
 
+" Netrw {{{
+nnoremap <silent> <Leader>nt :<C-u>Lexplore<CR>
+nnoremap <silent> <Leader>nl :<C-u>Lexplore <C-r>=expand('%:p:h')<CR><CR>
+" }}}
+
 " Others {{{
 nnoremap Y y$
 
@@ -167,7 +172,6 @@ nnoremap <C-M-k> "zdd<Up>"zP
 
 vnoremap <C-M-j> "zx"zp`[V`]
 vnoremap <C-M-k> "zx<Up>"zP`[V`]
-
 " }}}
 
 " Others {{{
