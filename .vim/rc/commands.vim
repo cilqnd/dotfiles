@@ -56,7 +56,7 @@ command! Gitcd call Gitcd()
 "autocmd AutoCmd InsertLeave * call ImeOff()
 
 " Vim {{{
-autocmd AutoCmd VimEnter * if expand("%") == "" | Lexplore | endif
+autocmd AutoCmd VimEnter * if expand("%") == "" | Explore | endif
 
 autocmd AutoCmd FileType help setlocal statusline=%!StatusLine('HELP')
 autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')

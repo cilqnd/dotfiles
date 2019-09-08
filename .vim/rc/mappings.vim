@@ -141,6 +141,11 @@ nnoremap <Leader>rr :<C-u>Replace<Space>
 nnoremap <Leader>rs :<C-u>RemoveTrailingWhiteSpace<CR>
 " }}}
 
+" Netrw {{{
+nnoremap <silent> <Leader>nt :<C-u>15Lexplore<CR>
+nnoremap <silent> <Leader>nl :<C-u>15Lexplore <C-r>=expand('%:p:h')<CR><CR>
+" }}}
+
 " Tig {{{
 nnoremap <Leader>tb :<C-u>tab terminal ++close tig blame +<C-r>=line('.')<CR> %<CR>
 nnoremap <Leader>tl :<C-u>tab terminal ++close tig %<CR>
@@ -149,11 +154,6 @@ nnoremap <Leader>ts :<C-u>" %<HOME>tab terminal ++close tig -S"
 
 " Docker {{{
 nnoremap <Leader>d :<C-u>tab terminal ++close lazydocker<CR>
-" }}}
-
-" Netrw {{{
-nnoremap <silent> <Leader>nt :<C-u>Lexplore<CR>
-nnoremap <silent> <Leader>nl :<C-u>Lexplore <C-r>=expand('%:p:h')<CR><CR>
 " }}}
 
 " Others {{{
