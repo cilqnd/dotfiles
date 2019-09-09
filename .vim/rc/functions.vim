@@ -169,12 +169,23 @@ endfunction
 
 " Ranger {{{
 function! RangerExplorer()
+    "execute 'terminal ranger ' . expand('%:p:h')
     exec "silent !ranger --choosefile=/tmp/vim_ranger_current_file " . expand("%:p:h")
     if filereadable('/tmp/vim_ranger_current_file')
         exec 'edit ' . system('cat /tmp/vim_ranger_current_file')
         call system('rm /tmp/vim_ranger_current_file')
     endif
     redraw!
+endfunction
+" }}}
+
+" Fzf {{{
+function! Fzf()
+    "let file = execute('terminal ++close fzf-tmux')
+    "let file = execute('!fzf-tmux')
+    "echo file
+    "echo 'file'
+   " redraw!
 endfunction
 " }}}
 

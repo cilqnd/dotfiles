@@ -34,3 +34,5 @@ PS1+="$SKYBLUE1 \w"
 PS1+="$GITPS"
 PS1+='$(if test "\j" -ne "0"; then echo -e "\[\e[0;38;5;241m\] \j\[\e[0;38;5;015m\] jobs"; fi)'
 PS1+="\n $GREY93> $RESET"
+
+[ -n "$RANGER_LEVEL" ] && PS1="(RANGER) $PS1"

@@ -8,6 +8,7 @@ brew upgrade
 # CLI
 
 brew install ack
+brew install atool
 brew install bash
 brew install bat
 brew install exa
@@ -15,9 +16,14 @@ brew install fd
 brew install fzf
 brew install git
 brew install hexyl
+brew install highlight
+brew install imlib2
 brew install lazydocker # or brew install jesseduffield/lazydocker/lazydocker
 brew install lazygit
+brew install libcaca
 brew install lynx
+brew install mediainfo
+brew install ranger
 brew install reattach-to-user-namespace
 brew install ripgrep
 brew install tig
@@ -26,12 +32,15 @@ brew install tokei
 brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
+brew install xpdf
+
 
 #ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
 
 # GUI
 
 brew cask install iterm2
+brew cask install xquartz
 
 brew tap caskroom/fonts
 brew cask install font-source-code-pro

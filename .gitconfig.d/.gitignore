@@ -15,6 +15,9 @@ viminfo
 !/.vim/sessions/.gitkeep
 /.vim/pack/*
 
-/.docker/daemon.json
+/.docker/*
+
+/.config/*
+!/.config/ranger/
 
 tags
