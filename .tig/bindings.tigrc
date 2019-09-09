@@ -7,7 +7,7 @@ bind generic @Y    @sh -c "echo %(commit) | pbcopy"
 
 bind main    G     move-last-line
 bind main    @C    ?git co %(commit)
-bind main    @F    ?git ci --fixup %(commit) --no-verify
+bind main    @F    >git ci --fixup %(commit) --no-verify
 bind main    @I    ?git rebase -i %(commit)
 bind main    @R    ?git revert %(commit)
 bind main    @S    ?git ci --squash %(commit) --no-verify

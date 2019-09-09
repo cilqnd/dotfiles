@@ -3,8 +3,9 @@ augroup AutoCmd
 augroup END
 
 " Vim {{{
-"autocmd AutoCmd VimEnter * if expand("%") == "" | Explore | endif
-autocmd AutoCmd VimEnter * if expand("%") == "" | 15Lexplore | endif
+autocmd AutoCmd VimEnter * if expand("%") == "" | Explore | endif
+"autocmd AutoCmd VimEnter * if expand("%") == "" | Lexplore | endif
+"autocmd AutoCmd VimEnter * if expand("%") == "" | 15Lexplore | endif
 
 autocmd AutoCmd FileType help setlocal statusline=%!StatusLine('HELP')
 autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')

@@ -17,6 +17,7 @@ brew install fzf
 brew install git
 brew install hexyl
 brew install highlight
+brew install httpie
 brew install imlib2
 brew install lazydocker # or brew install jesseduffield/lazydocker/lazydocker
 brew install lazygit

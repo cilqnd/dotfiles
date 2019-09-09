@@ -43,7 +43,12 @@ nnoremap <silent> <Leader>ow :<C-u>setlocal wrapscan! wrapscan?<CR>
 " Vim {{{
 nnoremap <silent> <Leader>ve :<C-u>edit $VIM_CONF<CR>
 nnoremap <silent> <Leader>vs :<C-u>update<CR>:<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
-nnoremap <silent> <Leader><Leader> :<C-u>update<CR>
+nnoremap <silent> <Leader>vu :<C-u>update<CR>
+
+" Replace {{{
+nnoremap <Leader>vr :<C-u>Replace<Space>
+nnoremap <Leader>vt :<C-u>RemoveTrailingWhiteSpace<CR>
+" }}}
 
 nnoremap Y y$
 
@@ -149,28 +154,28 @@ nnoremap g* g*Nzz
 nnoremap g# g#Nzz
 " }}}
 
-" Replace {{{
-nnoremap <Leader>rr :<C-u>Replace<Space>
-nnoremap <Leader>rs :<C-u>RemoveTrailingWhiteSpace<CR>
-" }}}
-
 " Netrw {{{
-nnoremap <silent> <Leader>nt :<C-u>15Lexplore<CR>
-nnoremap <silent> <Leader>nl :<C-u>15Lexplore <C-r>=expand('%:p:h')<CR><CR>
+nnoremap <silent> <Leader>ne :<C-u>Explore<CR>
+nnoremap <silent> <Leader>nl :<C-u>Lexplore<CR>
+nnoremap <silent> <Leader>ns :<C-u>Sexplore<CR>
+nnoremap <silent> <Leader>nv :<C-u>Vexplore<CR>
+nnoremap <silent> <Leader>nr :<C-u>Rexplore<CR>
+"nnoremap <silent> <Leader>nl :<C-u>Lexplore <C-r>=expand('%:p:h')<CR><CR>
 " }}}
 
 " Tig {{{
-nnoremap <Leader>tb :<C-u>tab terminal ++close tig blame +<C-r>=line('.')<CR> %<CR>
-nnoremap <Leader>tl :<C-u>tab terminal ++close tig %<CR>
-nnoremap <Leader>ts :<C-u>" %<HOME>tab terminal ++close tig -S"
+nnoremap <Leader>tt :<C-u>silent !tig --all<CR>:redraw!<CR>
+nnoremap <Leader>tb :<C-u>silent !tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
+nnoremap <Leader>tl :<C-u>silent !tig %<CR>:redraw!<CR>
+nnoremap <Leader>ts :<C-u>" %<HOME>silent !tig -S"
 " }}}
 
 " Docker {{{
-nnoremap <Leader>d :<C-u>tab terminal ++close lazydocker<CR>
+nnoremap <Leader>dd :<C-u>tab terminal ++close lazydocker<CR>
 " }}}
 
 " Ranger {{{
-nnoremap <Leader>x :call RangerExplorer()<CR>
+nnoremap <Leader>rr :call RangerExplorer()<CR>
 "nnoremap <Leader>x :<C-u>silent !ranger <C-r>=expand('%:p:h')<CR><CR>:redraw!<CR>
 "nnoremap <Leader>x :<C-u>tab terminal ++close ranger <C-r>=expand('%:p:h')<CR><CR>
 " }}}
