@@ -169,6 +169,10 @@ nnoremap <Leader>ts :<C-u>" %<HOME>tab terminal ++close tig -S"
 nnoremap <Leader>d :<C-u>tab terminal ++close lazydocker<CR>
 " }}}
 
+" Ranger {{{
+nnoremap <Leader>x :call RangerExplorer()<CR>
+" }}}
+
 " Others {{{
 "cnoremap <C-a> <HOME>
 "cnoremap <C-e> <END>
