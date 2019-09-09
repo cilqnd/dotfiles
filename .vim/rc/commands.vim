@@ -2,6 +2,17 @@ augroup AutoCmd
   autocmd!
 augroup END
 
+" Vim {{{
+"autocmd AutoCmd VimEnter * if expand("%") == "" | Explore | endif
+autocmd AutoCmd VimEnter * if expand("%") == "" | 15Lexplore | endif
+
+autocmd AutoCmd FileType help setlocal statusline=%!StatusLine('HELP')
+autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')
+
+autocmd AutoCmd InsertEnter * setlocal statusline=%!StatusLine('INSERT')
+autocmd AutoCmd InsertLeave * setlocal statusline&
+" }}}
+
 " Buffer {{{
 command! -nargs=? -complete=file Buffers call Buffers(<f-args>)
 " }}}
@@ -54,18 +65,6 @@ command! DiffOrig call DiffOrig()
 " Others {{{
 command! Gitcd call Gitcd()
 "autocmd AutoCmd InsertLeave * call ImeOff()
-
-" Vim {{{
-"autocmd AutoCmd VimEnter * if expand("%") == "" | Explore | endif
-autocmd AutoCmd VimEnter * if expand("%") == "" | 15Lexplore | endif
-
-autocmd AutoCmd FileType help setlocal statusline=%!StatusLine('HELP')
-autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')
-
-autocmd AutoCmd InsertEnter * setlocal statusline=%!StatusLine('INSERT')
-autocmd AutoCmd InsertLeave * setlocal statusline&
-" }}}
-
 " }}}
 
 " vim: foldmethod=marker

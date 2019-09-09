@@ -14,6 +14,8 @@ brew install exa
 brew install fd
 brew install fzf
 brew install git
+brew install hexyl
+brew install lazydocker # or brew install jesseduffield/lazydocker/lazydocker
 brew install lazygit
 brew install lynx
 brew install reattach-to-user-namespace
@@ -26,9 +28,6 @@ brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
 
 #ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
-
-brew install jesseduffield/lazydocker/lazydocker
-#brew install lazydocker
 
 # GUI
 
