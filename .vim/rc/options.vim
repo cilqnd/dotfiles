@@ -123,7 +123,7 @@ set laststatus=2
 set statusline=%!StatusLine('')
 set showtabline=2
 set showcmd
-"set cmdheight=2
+set cmdheight=2
 set showmode
 set modeline
 set ruler
@@ -190,7 +190,7 @@ let g:netrw_hide = 1
 let g:netrw_list_hide = netrw_gitignore#Hide($HOME . '/.gitconfig.d/.gitignore')
 let g:netrw_sizestyle = 'H'
 let g:netrw_menu = 0
-let g:netrw_winsize = 50
+"let g:netrw_winsize = 50
 let g:netrw_special_syntax = 1
 "let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
 " }}}
