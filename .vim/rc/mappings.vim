@@ -45,17 +45,30 @@ nnoremap <silent> <Leader>ve :<C-u>edit $VIM_CONF<CR>
 nnoremap <silent> <Leader>vs :<C-u>update<CR>:<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader><Leader> :<C-u>update<CR>
 
-" Viminfo {{{
-nnoremap <Leader>vo :<C-u>Oldfiles<Space>
-" }}}
+nnoremap Y y$
 
-" Window {{{
+nnoremap x "_x
+nnoremap s "_s
+
+nnoremap + <C-a>
+nnoremap - <C-x>
+
+nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
+
+nnoremap <C-M-j> "zdd"zp
+nnoremap <C-M-k> "zdd<Up>"zP
+
+nnoremap <Leader>vo :<C-u>Oldfiles<Space>
+
 nnoremap <M-j> <C-w>+
 nnoremap <M-k> <C-w>-
 nnoremap <M-h> <C-w><
 nnoremap <M-l> <C-w>>
-" }}}
 
+vnoremap <C-M-j> "zx"zp`[V`]
+vnoremap <C-M-k> "zx<Up>"zP`[V`]
+
+vnoremap / "zy/<C-r>z<CR>N
 " }}}
 
 " Completion {{{
@@ -154,24 +167,6 @@ nnoremap <Leader>ts :<C-u>" %<HOME>tab terminal ++close tig -S"
 
 " Docker {{{
 nnoremap <Leader>d :<C-u>tab terminal ++close lazydocker<CR>
-" }}}
-
-" Others {{{
-nnoremap Y y$
-
-nnoremap x "_x
-nnoremap s "_s
-
-nnoremap + <C-a>
-nnoremap - <C-x>
-
-nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
-
-nnoremap <C-M-j> "zdd"zp
-nnoremap <C-M-k> "zdd<Up>"zP
-
-vnoremap <C-M-j> "zx"zp`[V`]
-vnoremap <C-M-k> "zx<Up>"zP`[V`]
 " }}}
 
 " Others {{{
