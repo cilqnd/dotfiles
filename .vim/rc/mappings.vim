@@ -170,11 +170,12 @@ nnoremap <Leader>d :<C-u>tab terminal ++close lazydocker<CR>
 " }}}
 
 " Ranger {{{
+nnoremap <Leader>x :call RangerExplorer()<CR>
+"nnoremap <Leader>x :<C-u>silent !ranger <C-r>=expand('%:p:h')<CR><CR>:redraw!<CR>
 "nnoremap <Leader>x :<C-u>tab terminal ++close ranger <C-r>=expand('%:p:h')<CR><CR>
-nnoremap <Leader>x :<C-u>silent !ranger <C-r>=expand('%:p:h')<CR><CR>
-nnoremap <Leader>X :<C-u>silent !fzf-tmux<CR>
-"nnoremap <Leader>x :<C-u>tab terminal ranger ++close expand('%:p:h')<CR>
-"nnoremap <Leader>x :call RangerExplorer()<CR>
+" }}}
+
+" Fzf {{{
 "nnoremap <Leader>xf :call Fzf()<CR>
 " }}}
 

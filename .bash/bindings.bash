@@ -1,8 +1,11 @@
-bind -x '"\C-bt": "tmux new-session \; source-file $TMUX_CONF/session.tmux"'
+bind -x '"\C-bt": "tig --all"'
 bind -m vi-command '"\C-bt": "i\C-bt\e"'
 
 bind -x '"\C-bv": "vim"'
 bind -m vi-command '"\C-bv": "i\C-bv\e"'
+
+bind -x '"\C-br": "ranger"'
+bind -m vi-command '"\C-br": "i\C-br\e"'
 
 bind -x '"\C-bs": "source $HOME/.bashrc"'
 bind -m vi-command '"\C-bs": "i\C-bs\e"'

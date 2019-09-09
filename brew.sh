@@ -23,6 +23,7 @@ brew install lazygit
 brew install libcaca
 brew install lynx
 brew install mediainfo
+brew install neofetch
 brew install ranger
 brew install reattach-to-user-namespace
 brew install ripgrep
@@ -33,6 +34,7 @@ brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
 brew install xpdf
+brew install ydiff
 
 
 #ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
