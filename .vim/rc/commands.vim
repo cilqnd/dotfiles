@@ -19,8 +19,8 @@ autocmd AutoCmd TerminalOpen * setlocal statusline=%!StatusLine('TERMNINAL')
 
 " Quickfix {{{
 autocmd AutoCmd FileType qf setlocal statusline=%!StatusLine('QUICKFIX')
-autocmd AutoCmd QuickfixCmdPost grep,vimgrep,helpgrep topleft cwindow 5 | redraw!
-autocmd AutoCmd QuickfixCmdPost lgrep,lvimgrep,lhelpgrep rightbelow lwindow 5 | redraw!
+autocmd AutoCmd QuickfixCmdPost grep,vimgrep,helpgrep topleft cwindow | redraw!
+autocmd AutoCmd QuickfixCmdPost lgrep,lvimgrep,lhelpgrep rightbelow lwindow | redraw!
 " }}}
 
 " Grep {{{

@@ -29,14 +29,14 @@ function! Moccur()
   cclose
   cexpr ''
   execute 'bufdo silent! vimgrepadd /' . @/ . '/j %'
-  topleft cwindow 5
+  topleft cwindow
 endfunction
 
 function! StarOccur()
   cclose
   cexpr ''
   execute 'bufdo silent! vimgrepadd /' . expand('<cword>') . '/j %'
-  topleft cwindow 5
+  topleft cwindow
 endfunction
 " }}}
 
@@ -56,7 +56,7 @@ function! Buffers(...)
 
   set errorformat=%f
   cexpr candidate
-  topleft cwindow 5
+  topleft cwindow
   set errorformat&
   "wincmd p
   "execute 'normal! ^6'
@@ -66,7 +66,7 @@ endfunction
 " Quickfix {{{
 function! ToggleQuickfix()
   let old_last_winnr = winnr('$')
-  topleft cwindow 5
+  topleft cwindow
   if old_last_winnr == winnr('$')
     cclose
   endif
@@ -76,7 +76,7 @@ endfunction
 " Locationlist {{{
 function! ToggleLocationlist()
   let old_last_winnr = winnr('$')
-  rightbelow lwindow 5
+  rightbelow lwindow
   if old_last_winnr == winnr('$')
     lclose
   endif
@@ -95,7 +95,7 @@ function! Find(type, ...)
   endif
 
   cexpr system(cmd)
-  topleft cwindow 5
+  topleft cwindow
   set errorformat&
 endfunction
 " }}}
@@ -126,7 +126,7 @@ function! Oldfiles(...)
 
   set errorformat=%f
   cexpr candidate
-  topleft cwindow 5
+  topleft cwindow
   set errorformat&
   "wincmd p
 endfunction
