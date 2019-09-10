@@ -6,6 +6,14 @@
 
 #set +o history
 
+#if [ -z "$RANGER_LEVEL" ]; then
+#    ranger
+#fi
+
+#if [ -z "$TMUX" ]; then
+#    tmux
+#fi
+
 # FIXME
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -13,5 +21,5 @@ export NVM_DIR="$HOME/.nvm"
 
 # FIXME
 if command -v pyenv 1>/dev/null 2>&1; then
- eval "$(pyenv init -)"
+    eval "$(pyenv init -)"
 fi
