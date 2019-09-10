@@ -1,47 +1,48 @@
 [help]
-autocorrect = 1
+    autocorrect = 1
 
 [grep]
-lineNumbers = true
-extendedRegexp = true
+    lineNumbers = true
+    extendedRegexp = true
 
 [push]
-default = simple
+    default = simple
 
 [pull]
-rebase = true
+    rebase = true
 
 [branch "master"]
-mergeoptions = --no-ff
+    mergeoptions = --no-ff
 
 [merge]
-conflictstyle = diff3
+    conflictstyle = diff3
 
 [rebase]
-autosquash = true
+    autosquash = true
 
 [pager]
-log  = diff-highlight | less -RX
-show = diff-highlight | less -RX
-diff = diff-highlight | less -RX
+    log  = diff-highlight | less -RX
+    show = diff-highlight | less -RX
+    diff = diff-highlight | less -RX
 
 [interactive]
-diffFilter = diff-highlight
+    diffFilter = diff-highlight
 
 [diff]
-tool = vimdiff
-algorithm = histogram
-compactionHeuristic = true
+    tool = vimdiff
+    algorithm = histogram
+    compactionHeuristic = true
+    prompt = false
 
 [merge]
-tool = vimdiff
+    tool = vimdiff
 
 [credential]
-helper = osxkeychain
+    helper = osxkeychain
 
 [include]
-path = ~/.gitconfig.d/user.gitconfig
-path = ~/.gitconfig.d/core.gitconfig
-path = ~/.gitconfig.d/alias.gitconfig
-path = ~/.gitconfig.d/color.gitconfig
-path = ~/.gitconfig.local
+    path = ~/.gitconfig.d/user.gitconfig
+    path = ~/.gitconfig.d/core.gitconfig
+    path = ~/.gitconfig.d/alias.gitconfig
+    path = ~/.gitconfig.d/color.gitconfig
+    path = ~/.gitconfig.local

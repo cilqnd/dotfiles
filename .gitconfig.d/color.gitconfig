@@ -1,15 +1,2 @@
 [color]
-ui         = auto
-
-#[color "diff"]
-#meta       = 242 238
-#frag       = 239 236
-#old        = 167 normal
-#new        = 030 normal
-#context    = 240
-#commit     = 246 024
-#
-#[color "grep"]
-#match      = cyan
-#linenumber = bold white
-#filename   = yellow
+    ui         = auto

@@ -1,16 +1,16 @@
 [alias]
-st             = status
-co             = checkout
-ci             = commit -v
-br             = branch -vv
-pf             = push --force-with-lease
+    st             = status
+    co             = checkout
+    ci             = commit -v
+    br             = branch -vv
+    pf             = push --force-with-lease
 
-aliases        = config --get-regexp alias
-lg             = log --graph --date-order --all --pretty='format:%h %C(red)%d %C(green)%ad %C(blue)%cn %C(reset)%s' --date=short
-branch-root    = merge-base master HEAD
-current-branch = symbolic-ref --quiet --short HEAD
-amend          = ci --amend -C HEAD
-empty          = ci --allow-empty -m 'Empty commit.'
-uncommit       = reset HEAD~
-review         = !tig --no-walk -w $(git branch-root)..HEAD
-today          = log --oneline --since='12 hour ago'
+    aliases        = config --get-regexp alias
+    lg             = log --graph --date-order --all --pretty='format:%h %C(red)%d %C(green)%ad %C(blue)%cn %C(reset)%s' --date=short
+    branch-root    = merge-base master HEAD
+    current-branch = symbolic-ref --quiet --short HEAD
+    amend          = ci --amend -C HEAD
+    empty          = ci --allow-empty -m 'Empty commit.'
+    uncommit       = reset HEAD~
+    review         = !tig --no-walk -w $(git branch-root)..HEAD
+    today          = log --oneline --since='12 hour ago'
