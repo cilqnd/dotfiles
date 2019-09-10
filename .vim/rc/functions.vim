@@ -1,169 +1,179 @@
 " Grep {{{
 function! Grep(args)
-  execute 'silent! grep! ' . a:args . ' | redraw!'
+    execute 'silent! grep! ' . a:args . ' | redraw!'
 endfunction
 
 function! GrepLocalDir(args)
-  execute 'silent! grep! ' . a:args . ' %:p:h | redraw!'
+    execute 'silent! grep! ' . a:args . ' %:p:h | redraw!'
 endfunction
 
 function! MGrep()
-  execute 'silent! grep! ' . @/ . ' | redraw!'
+    execute 'silent! grep! ' . @/ . ' | redraw!'
 endfunction
 
 function! StarGrep()
-  execute 'silent! grep! ' . expand('<cword>') . ' | redraw!'
+    execute 'silent! grep! ' . expand('<cword>') . ' | redraw!'
 endfunction
 
 function! VimGrep(pattern, path)
-  execute 'silent! vimgrep /' . a:pattern . '/j ' . a:path
+    execute 'silent! vimgrep /' . a:pattern . '/j ' . a:path
 endfunction
 
 " @/は*:let-register* *:let-@*
 " Occurという名前はoccur.vim(https://www.vim.org/scripts/script.php?script_id=2262)から。
 function! Occur()
-  execute 'silent! vimgrep /' . @/ . '/j %'
+    execute 'silent! vimgrep /' . @/ . '/j %'
 endfunction
 
 function! Moccur()
-  cclose
-  cexpr ''
-  execute 'bufdo silent! vimgrepadd /' . @/ . '/j %'
-  topleft cwindow
+    cclose
+    cexpr ''
+    execute 'bufdo silent! vimgrepadd /' . @/ . '/j %'
+    topleft cwindow
 endfunction
 
 function! StarOccur()
-  cclose
-  cexpr ''
-  execute 'bufdo silent! vimgrepadd /' . expand('<cword>') . '/j %'
-  topleft cwindow
+    cclose
+    cexpr ''
+    execute 'bufdo silent! vimgrepadd /' . expand('<cword>') . '/j %'
+    topleft cwindow
 endfunction
 " }}}
 
 " Buffer {{{
 function! Buffers(...)
-  let files = execute('filter /' . join(a:000, '') . '/ buffers')
-  let files = files[1:]
-  let files = split(files, '\n')
+    let files = execute('filter /' . join(a:000, '') . '/ buffers')
+    let files = files[1:]
+    let files = split(files, '\n')
 
-  let candidate = []
-  for file in files
-    let file = substitute(file, '^.*"\(.*\)".*$', '\1', '')
-    if match(file, '.\+\.\a\+$') >= 0
-      let candidate = add(candidate, file)
-    endif
-  endfor
+    let candidate = []
+    for file in files
+        let file = substitute(file, '^.*"\(.*\)".*$', '\1', '')
+        if match(file, '.\+\.\a\+$') >= 0
+            let candidate = add(candidate, file)
+        endif
+    endfor
 
-  set errorformat=%f
-  cexpr candidate
-  topleft cwindow
-  set errorformat&
-  "wincmd p
-  "execute 'normal! ^6'
+    set errorformat=%f
+    cexpr candidate
+    topleft cwindow
+    set errorformat&
+    "wincmd p
+    "execute 'normal! ^6'
 endfunction
 " }}}
 
 " Quickfix {{{
 function! ToggleQuickfix()
-  let old_last_winnr = winnr('$')
-  topleft cwindow
-  if old_last_winnr == winnr('$')
-    cclose
-  endif
+    let old_last_winnr = winnr('$')
+    topleft cwindow
+    if old_last_winnr == winnr('$')
+        cclose
+    endif
 endfunction
 " }}}
 
 " Locationlist {{{
 function! ToggleLocationlist()
-  let old_last_winnr = winnr('$')
-  rightbelow lwindow
-  if old_last_winnr == winnr('$')
-    lclose
-  endif
+    let old_last_winnr = winnr('$')
+    rightbelow lwindow
+    if old_last_winnr == winnr('$')
+        lclose
+    endif
 endfunction
 " }}}
 
 " Search {{{
 function! Find(type, ...)
-  let find_cmd = 'fd --type ' . a:type . ' --ignore-case --hidden --ignore-file ~/.gitconfig.d/.gitignore --exclude .git '
-  set errorformat=%f
+    if executable('fd')
+        let find_cmd = 'fd --type ' . a:type . ' --ignore-case --hidden --ignore-file ~/.gitconfig.d/.gitignore --exclude .git '
+    else
+        if a:type == 'file'
+            let type = 'f'
+        elseif a:type == 'directory'
+            let type = 'd'
+        endif
+        let find_cmd = 'find . -type ' . type . ' -name '
+    endif
 
-  if a:0 >=1
-    let cmd = find_cmd . join(a:000, '')
-  else
-    let cmd = find_cmd
-  endif
+    set errorformat=%f
 
-  cexpr system(cmd)
-  topleft cwindow
-  set errorformat&
+    if a:0 >=1
+        let cmd = find_cmd . join(a:000, '')
+    else
+        let cmd = find_cmd
+    endif
+
+    cexpr system(cmd)
+    topleft cwindow
+    set errorformat&
 endfunction
 " }}}
 
 " Completion {{{
 function! Omnifunc()
-  if &l:omnifunc == ''
-    setlocal omnifunc=syntaxcomplete#Complete
-  endif
+    if &l:omnifunc == ''
+        setlocal omnifunc=syntaxcomplete#Complete
+    endif
 endfunction
 " }}}
 
 " Viminfo {{{
 function! Oldfiles(...)
-  let files = execute('filter /' . join(a:000, '') . '/ oldfiles')
-  let files = files[1:]
-  let files = split(files, '\n')
+    let files = execute('filter /' . join(a:000, '') . '/ oldfiles')
+    let files = files[1:]
+    let files = split(files, '\n')
 
-  let rel_path = fnamemodify(getcwd(), ':~')
+    let rel_path = fnamemodify(getcwd(), ':~')
 
-  let candidate = []
-  for file in files
-    let file = split(file, ' ')[1]
-    if stridx(file, rel_path) >= 0 && match(file, '.\+\.\a\+$') >= 0
-      let candidate = add(candidate, file)
-    endif
-  endfor
+    let candidate = []
+    for file in files
+        let file = split(file, ' ')[1]
+        if stridx(file, rel_path) >= 0 && match(file, '.\+\.\a\+$') >= 0
+            let candidate = add(candidate, file)
+        endif
+    endfor
 
-  set errorformat=%f
-  cexpr candidate
-  topleft cwindow
-  set errorformat&
-  "wincmd p
+    set errorformat=%f
+    cexpr candidate
+    topleft cwindow
+    set errorformat&
+    "wincmd p
 endfunction
 " }}}
 
 " StatusLine {{{
 function! StatusLine(mode_name) abort
-  if a:mode_name == ''
-    let line = ' B:%n F:%t %M %R%= C:%c L:%l/%L %p%% '
-  elseif a:mode_name == 'INSERT'
-    let line = ' INSERT B:%n F:%t %M %R%= C:%c L:%l/%L %p%% '
-  elseif a:mode_name == 'QUICKFIX'
-    let line = ' B:%n ' . a:mode_name . ' Hits:%l/%L %p%% M:%M %R '
-  else
-    let line = ' B:%n ' . a:mode_name . ' C:%c L:%l/%L %p%% M:%M %R '
-  endif
+    if a:mode_name == ''
+        let line = ' B:%n F:%t %M %R%= C:%c L:%l/%L %p%% '
+    elseif a:mode_name == 'INSERT'
+        let line = ' INSERT B:%n F:%t %M %R%= C:%c L:%l/%L %p%% '
+    elseif a:mode_name == 'QUICKFIX'
+        let line = ' B:%n ' . a:mode_name . ' Hits:%l/%L %p%% M:%M %R '
+    else
+        let line = ' B:%n ' . a:mode_name . ' C:%c L:%l/%L %p%% M:%M %R '
+    endif
 
-  return line
+    return line
 endfunction
 " }}}
 
 " Replace {{{
 function! Replace(pattern, string)
-  execute '%substitute/' . a:pattern . '/' . a:string . '/ecgl'
+    execute '%substitute/' . a:pattern . '/' . a:string . '/ecgl'
 endfunction
 " }}}
 
 " Diff {{{
 function! DiffOrig()
-  vertical new
-  setlocal buftype=nofile
-  setlocal noswapfile
-  read ++edit #
-  0d_
-  diffthis
-  wincmd p
-  diffthis
+    vertical new
+    setlocal buftype=nofile
+    setlocal noswapfile
+    read ++edit #
+    0d_
+    diffthis
+    wincmd p
+    diffthis
 endfunction
 " }}}
 
@@ -186,21 +196,21 @@ function! Fzf()
     "let file = execute('!fzf-tmux')
     "echo file
     "echo 'file'
-   " redraw!
+    " redraw!
 endfunction
 " }}}
 
 " Others {{{
 function! Gitcd() abort
-  let s:gitdir = system('git rev-parse --show-toplevel')
-  execute 'lcd ' . s:gitdir
-  execute 'pwd'
+    let s:gitdir = system('git rev-parse --show-toplevel')
+    execute 'lcd ' . s:gitdir
+    execute 'pwd'
 endfunction
 
 function! ImeOff()
-  if has('mac')
-    call system('osascript -e "tell application \"System Events\" to key code 102"')
-  endif
+    if has('mac')
+        call system('osascript -e "tell application \"System Events\" to key code 102"')
+    endif
 endfunction
 " }}}
 
