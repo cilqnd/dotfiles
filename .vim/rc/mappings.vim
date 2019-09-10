@@ -124,11 +124,6 @@ nnoremap <Leader>ff :<C-u>Files<Space>
 nnoremap <Leader>fd :<C-u>Dirs<Space>
 " }}}
 
-" Diff {{{
-nnoremap <silent> [d :<C-u>DiffOrig<CR>
-nnoremap <silent> ]d :<C-u>diffoff!<CR>:wincmd p<CR>:close<CR>
-" }}}
-
 " Quickfix {{{
 nnoremap <silent> <C-p> :<C-u>cprevious<CR>
 nnoremap <silent> [q :<C-u>cfirst<CR>
@@ -168,6 +163,14 @@ nnoremap <Leader>tt :<C-u>silent !tig --all<CR>:redraw!<CR>
 nnoremap <Leader>tb :<C-u>silent !tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
 nnoremap <Leader>tl :<C-u>silent !tig %<CR>:redraw!<CR>
 nnoremap <Leader>ts :<C-u>" %<HOME>silent !tig -S"
+" }}}
+
+" Diff {{{
+nnoremap <silent> [d :<C-u>!git difftool %<CR>:redraw!<CR>
+nnoremap <silent> ]d :<C-u>cquit<CR>
+
+nnoremap <silent> [D :<C-u>DiffOrig<CR>
+nnoremap <silent> ]D :<C-u>diffoff!<CR>:wincmd p<CR>:close<CR>
 " }}}
 
 " Docker {{{
