@@ -6,6 +6,11 @@ bind generic E     view-grep
 bind generic @Y    @sh -c "echo %(commit) | pbcopy"
 bind generic @D    >git difftool %(commit)^!
 
+bind generic @f    ?>git fetch
+bind generic @pl   ?>git pull
+bind generic @ps   ?>git push
+bind generic @pf   ?>git pf
+
 bind main    G     move-last-line
 bind main    @C    ?git co %(commit)
 bind main    @F    >git ci --fixup %(commit) --no-verify
