@@ -1,5 +1,5 @@
 augroup AutoCmd
-  autocmd!
+    autocmd!
 augroup END
 
 " Vim {{{

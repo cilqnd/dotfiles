@@ -167,7 +167,9 @@ nnoremap <Leader>ts :<C-u>" %<HOME>silent !tig -S"
 
 " Diff {{{
 nnoremap <silent> [d :<C-u>!git difftool %<CR>:redraw!<CR>
-nnoremap <silent> ]d :<C-u>cquit<CR>
+if &diff
+    nnoremap <silent> ]d :<C-u>cquit<CR>
+endif
 
 nnoremap <silent> [D :<C-u>DiffOrig<CR>
 nnoremap <silent> ]D :<C-u>diffoff!<CR>:wincmd p<CR>:close<CR>
