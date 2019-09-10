@@ -5,8 +5,8 @@ bind -x '"\C-bv": "vim"'
 bind -m vi-command '"\C-bv": "i\C-bv\e"'
 
 #このキーバインドでrangerを起動し、Shift-Sでshellに入った時、PS1がおかしくなる。
-#bind -x '"\C-br": "ranger"'
-#bind -m vi-command '"\C-br": "i\C-br\e"'
+bind -x '"\C-br": "ranger"'
+bind -m vi-command '"\C-br": "i\C-br\e"'
 
 bind -x '"\C-bs": "source $HOME/.bashrc"'
 bind -m vi-command '"\C-bs": "i\C-bs\e"'

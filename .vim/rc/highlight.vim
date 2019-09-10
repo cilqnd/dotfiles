@@ -53,6 +53,13 @@ highlight ExtraWhitespace ctermbg=darkred
 match ExtraWhitespace /\s\+$/
 " }}}
 
+" Diff {{{
+highlight DiffAdd    cterm=none gui=none ctermfg=NONE ctermbg=22 guifg=NONE    guibg=#005f00
+highlight DiffChange cterm=none gui=none ctermfg=NONE ctermbg=17 guifg=NONE    guibg=#00005f
+highlight DiffDelete cterm=bold gui=bold ctermfg=197  ctermbg=52 guifg=#ff005f guibg=#5f0000
+highlight DiffText   cterm=bold gui=bold ctermfg=NONE ctermbg=21 guifg=NONE    guibg=#0000ff
+" }}}
+
 " Others {{{
 highlight Search ctermfg=15 ctermbg=135 guifg=#ffffff guibg=#af5fff
 "highlight Identifier cterm=none ctermfg=14 "highlight Directory term=bold ctermfg=63

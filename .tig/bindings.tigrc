@@ -4,6 +4,7 @@ bind generic g     move-first-line
 bind generic G     move-last-line
 bind generic E     view-grep
 bind generic @Y    @sh -c "echo %(commit) | pbcopy"
+bind generic @d    >git difftool
 bind generic @D    >git difftool %(commit)^!
 
 bind generic @f    ?>git fetch
