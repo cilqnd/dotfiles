@@ -184,6 +184,10 @@ nnoremap <Leader>rr :call RangerExplorer()<CR>
 "nnoremap <Leader>xf :call Fzf()<CR>
 " }}}
 
+" Memo {{{
+nnoremap <Leader>mm :<C-u>edit ~/memo<CR>
+" }}}
+
 " Others {{{
 "cnoremap <C-a> <HOME>
 "cnoremap <C-e> <END>
