@@ -28,12 +28,6 @@
 [interactive]
     diffFilter = diff-highlight
 
-[diff]
-    tool = vimdiff
-    algorithm = histogram
-    compactionHeuristic = true
-    prompt = false
-
 [merge]
     tool = vimdiff
 
@@ -45,4 +39,5 @@
     path = ~/.gitconfig.d/core.gitconfig
     path = ~/.gitconfig.d/alias.gitconfig
     path = ~/.gitconfig.d/color.gitconfig
+    path = ~/.gitconfig.d/diff.gitconfig
     path = ~/.gitconfig.local
