@@ -1,6 +1,3 @@
 [submodule ".vim/bundle/vimdoc-ja"]
 	path = .vim/pack/bundle/opt/vimdoc-ja
 	url = https://github.com/vim-jp/vimdoc-ja.git
-[submodule ".config/ranger/colorschemes"]
-	path = .config/ranger/colorschemes
-	url = https://github.com/ranger/colorschemes.git
