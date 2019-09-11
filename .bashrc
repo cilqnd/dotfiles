@@ -10,5 +10,6 @@ source $BASH_CONF/prompts.bash
 source $BASH_CONF/fzf.bash
 source $BASH_CONF/bindings.bash
 source $BASH_CONF/functions.bash
+source $BASH_CONF/ranger-cd.bash
 
 #[ -f ~/.fzf.bash ] && source ~/.fzf.bash
