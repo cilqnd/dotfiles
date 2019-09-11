@@ -4,6 +4,7 @@ export TMUX_CONF=$HOME/.tmux
 export LYNX_LSS=$HOME/.lynx/.lynx.lss
 
 export YDIFF_OPTIONS='-s -w0 --wrap'
+export LESS='-iMNRSX'
 
 #export LC_ALL=en_US.UTF-8
 
