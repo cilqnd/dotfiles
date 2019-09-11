@@ -2,8 +2,6 @@
 
 export TMUX_CONF=$HOME/.tmux
 export LYNX_LSS=$HOME/.lynx/.lynx.lss
-export RIPGREP_CONFIG_PATH=$HOME/.ripgreprc
-#export RANGER_LOAD_DEFAULT_RC=$HOME/.rc.conf
 
 export YDIFF_OPTIONS='-s -w0 --wrap'
 
