@@ -8,6 +8,9 @@ bind -m vi-command '"\C-bv": "i\C-bv\e"'
 bind -x '"\C-br": "ranger"'
 bind -m vi-command '"\C-br": "i\C-br\e"'
 
+bind -x '"\C-bl": "lazydocker"'
+bind -m vi-command '"\C-bl": "i\C-bl\e"'
+
 bind -x '"\C-bs": "source $HOME/.bashrc"'
 bind -m vi-command '"\C-bs": "i\C-bs\e"'
 
