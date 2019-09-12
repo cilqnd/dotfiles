@@ -23,7 +23,7 @@ set -g renumber-windows on
 set -g display-panes-time 2000
 
 set -g pane-border-status bottom
-set -g pane-border-format ' C:#{pane_current_command} '
+set -g pane-border-format '#[fg=colour015,bg=colour063,bold] C:#{pane_current_command} '
 set -g pane-border-style fg="colour238",bg="colour235"
 set -g pane-active-border-style fg="colour063",bg="colour236"
 
