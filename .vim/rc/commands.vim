@@ -66,6 +66,7 @@ command! DiffOrig call DiffOrig()
 " Others {{{
 command! Gitcd call Gitcd()
 "autocmd AutoCmd InsertLeave * call ImeOff()
+command! -nargs=0 Memo call Memo()
 " }}}
 
 " vim: foldmethod=marker

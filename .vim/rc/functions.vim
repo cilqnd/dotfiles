@@ -212,6 +212,18 @@ function! ImeOff()
         call system('osascript -e "tell application \"System Events\" to key code 102"')
     endif
 endfunction
+
+function! Memo()
+    let l:memo_dir = $HOME . '/.memo' . strftime('/%Y/%m')
+    if !isdirectory(l:memo_dir)
+        call mkdir(l:memo_dir, 'p')
+    endif
+
+    let l:filename = input('Set memo file extention: ', l:memo_dir.strftime('/%Y-%m-%d-%H%M%S.'))
+    if l:filename != ''
+        execute 'tabedit ' . l:filename
+    endif
+endfunction
 " }}}
 
 " vim: foldmethod=marker

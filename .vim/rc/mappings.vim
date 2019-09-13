@@ -190,7 +190,7 @@ nnoremap <Leader>rr :call RangerExplorer()<CR>
 " }}}
 
 " Memo {{{
-nnoremap <Leader>mm :<C-u>edit ~/memo<CR>
+nnoremap <Leader>mm :<C-u>Memo<CR>
 " }}}
 
 " Others {{{
