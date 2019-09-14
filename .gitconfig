@@ -1,3 +1,6 @@
+[init]
+    templateDir = ~/.gitconfig.d/.gittemplate
+
 [help]
     autocorrect = 1
 
