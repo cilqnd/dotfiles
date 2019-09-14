@@ -7,4 +7,6 @@ setw -g window-status-current-format "#[fg=colour015,bg=colour063,bold] #I: #W#{
 setw -g visual-bell on
 setw -g monitor-activity on
 
+setw -g pane-base-index 1
+
 # vim: ft=config

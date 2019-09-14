@@ -11,7 +11,8 @@ export LESS='-iMNRSX'
 HISTSIZE=10000
 HISTFILESIZE=10000
 HISTCONTROL=ignoreboth:erasedups
-HISTIGNORE=history:ls
+HISTIGNORE="!(+(*\ *))"
+#HISTIGNORE=history:ls
 PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
 
 export EDITOR=vim

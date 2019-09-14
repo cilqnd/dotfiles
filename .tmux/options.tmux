@@ -30,4 +30,6 @@ set -g pane-active-border-style fg="colour063",bg="colour236"
 set -g automatic-rename on
 set -g automatic-rename-format '#{b:pane_current_path}'
 
+set -g base-index 1
+
 # vim: ft=config
