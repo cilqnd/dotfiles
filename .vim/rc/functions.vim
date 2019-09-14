@@ -221,7 +221,7 @@ function! Memo()
 
     let l:filename = input('Set memo file extention: ', l:memo_dir.strftime('/%Y-%m-%d-%H%M%S.'))
     if l:filename != ''
-        execute 'tabedit ' . l:filename
+        execute 'edit ' . l:filename
     endif
 endfunction
 " }}}
