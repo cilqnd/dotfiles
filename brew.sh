@@ -6,7 +6,6 @@ brew update
 brew upgrade
 
 # CLI
-
 brew install ack
 brew install atool
 brew install bash
@@ -43,20 +42,20 @@ brew install ydiff
 
 # yabai
 brew tap koekeishiya/formulae
-brew install skhd
 brew install yabai
-brew services start skhd
+brew install skhd
+sudo yabai --install-sa
 brew services start yabai
+brew services start skhd
 
 # diff-highlight
 ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
 
 # GUI
-
 brew cask install alacritty
-brew cask install amethyst
-brew cask install iterm2
-brew cask install xquartz
+brew cask install launchcontrol
+brew cask install iterm2 # alacrittyあるからいらないかも. 日本語入力であるといいかも.
+brew cask install xquartz # ranger関連でいれたのかな.
 
 # font
 brew tap caskroom/fonts
