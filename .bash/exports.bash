@@ -36,6 +36,7 @@ PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
 export EDITOR=vim
 
 export CLICOLOR=1
-export LSCOLORS=Cxfxcxdxbxegedabagacad
+export LSCOLORS=gxGxcxdxCxegedabagacad
+#export LSCOLORS=Cxfxcxdxbxegedabagacad
 
 export PROMPT_DIRTRIM=2
