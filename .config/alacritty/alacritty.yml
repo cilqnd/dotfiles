@@ -61,6 +61,7 @@ window:
   # Values for `startup_mode` (macOS only):
   #   - SimpleFullscreen
   startup_mode: Windowed
+  #startup_mode: SimpleFullscreen
 
   # Window title
   #title: Alacritty
@@ -101,8 +102,7 @@ tabspaces: 4
 # Font configuration (changes require restart)
 font:
   # Normal (roman) font face
-  #normal:
-  #normal:
+  normal:
     # Font family
     #
     # Default:
@@ -110,15 +110,15 @@ font:
     #   - (Linux) monospace
     #   - (Windows) Consolas
     #family: monospace
-    #family: 'Pragmata Pro'
+    family: Source Code Pro
 
     # The `style` can be specified to pick a specific face.
     #style: Regular
     #style: Regular
 
   # Bold font face
-  #bold:
-  #bold:
+  bold:
+    family: Source Code Pro
     # Font family
     #
     # If the bold family is not specified, it will fall back to the
@@ -131,8 +131,8 @@ font:
     #style: Bold
 
   # Italic font face
-  #italic:
-  #italic:
+  italic:
+    family: Source Code Pro
     # Font family
     #
     # If the italic family is not specified, it will fall back to the
@@ -145,20 +145,24 @@ font:
     #style: Italic
 
   # Point size
-  size: 12.0
+  size: 11.0
+  #size: 12.0
 
   # Offset is the extra space around each character. `offset.y` can be thought of
   # as modifying the line spacing, and `offset.x` as modifying the letter spacing.
   offset:
     x: 0
-    y: 8
+    y: 0
+    #x: 0
+    #y: 8
 
   # Glyph offset determines the locations of the glyphs within their cells with
   # the default being at the bottom. Increasing `x` moves the glyph to the right,
   # increasing `y` moves the glyph upwards.
   glyph_offset:
     x: 0
-    y: 2
+    #y: 2
+    y: 0
 
   # Thin stroke font rendering (macOS only)
   #
