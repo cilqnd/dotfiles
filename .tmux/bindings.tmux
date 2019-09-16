@@ -3,7 +3,7 @@ bind C-t send-prefix
 bind r source-file ~/.tmux.conf \; display 'RELOADED'
 
 bind % split-window -h -c '#{pane_current_path}'
-bind '"' split-window -c '#{pane_current_path}'
+bind '"' split-window -v -c '#{pane_current_path}'
 
 bind a setw synchronize-panes \; display 'synchronize-panes #{?pane_synchronized,on,off}'
 
