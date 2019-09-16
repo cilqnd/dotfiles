@@ -41,25 +41,27 @@ brew install vim
 brew install xpdf
 brew install ydiff
 
-#brew tap koekeishiya/formulae
-#brew install yabai
-#brew services start koekeishiya/formulae/yabai
-#
-#brew install koekeishiya/formulae/skhd
-#brew services start skhd
+# yabai
+brew tap koekeishiya/formulae
+brew install skhd
+brew install yabai
+brew services start skhd
+brew services start yabai
 
-#ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
+# diff-highlight
+ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
 
 # GUI
-brew cask install alacritty
-#brew cask install amethyst
 
-#brew cask install iterm2
+brew cask install alacritty
+brew cask install amethyst
+brew cask install iterm2
 brew cask install xquartz
 
+# font
 brew tap caskroom/fonts
 brew cask install font-source-code-pro
 
 # Mac
-#defaults write -g InitialKeyRepeat -int 12
-#defaults write -g KeyRepeat -int 1
+defaults write -g InitialKeyRepeat -int 12
+defaults write -g KeyRepeat -int 1
