@@ -4,7 +4,24 @@ export TMUX_CONF=$HOME/.tmux
 export LYNX_LSS=$HOME/.lynx/.lynx.lss
 
 export YDIFF_OPTIONS='-s -w0 --wrap'
-export LESS='-iMNRSX'
+
+# less
+#export LESS='-iMNRSX'
+export LESS=-R
+export LESS_TERMCAP_mb=$'\e[1;31m'
+export LESS_TERMCAP_md=$'\e[1;36m'
+export LESS_TERMCAP_me=$'\e[0m'
+export LESS_TERMCAP_so=$'\e[01;44;37m'
+export LESS_TERMCAP_se=$'\e[0m'
+export LESS_TERMCAP_us=$'\e[01;32m'
+export LESS_TERMCAP_ue=$'\e[0m'
+
+# nnn
+export NNN_USE_EDITOR=1
+export NNN_CONTEXT_COLORS='1234'
+#export NNN_NO_AUTOSELECT=1
+#export NNN_RESTRICT_NAV_OPEN=1
+export NNN_TRASH=1
 
 #export LC_ALL=en_US.UTF-8
 
