@@ -1,17 +1,18 @@
-bind -x '"\C-bt": "tig --all"'
+bind '"\C-bt": "tig --all\C-m"'
 bind -m vi-command '"\C-bt": "i\C-bt\e"'
 
-bind -x '"\C-bv": "vim"'
+bind '"\C-bv": "vim\C-m"'
 bind -m vi-command '"\C-bv": "i\C-bv\e"'
 
-#このキーバインドでrangerを起動し、Shift-Sでshellに入った時、PS1がおかしくなる。
-bind -x '"\C-br": "ranger"'
+# -xでbindしないのは、rangerからshellに入った時、promptがおかしくなるため。
+bind '"\C-br": "ranger\C-m"'
 bind -m vi-command '"\C-br": "i\C-br\e"'
 
-bind -x '"\C-bn": "nnn -d -H"'
+# -xでbindしないのは、nnnからshellに入った時、promptがおかしくなるため。
+bind '"\C-bn": "nnn -d -H\C-m"'
 bind -m vi-command '"\C-bn": "i\C-bn\e"'
 
-bind -x '"\C-bl": "lazydocker"'
+bind '"\C-bl": "lazydocker\C-m"'
 bind -m vi-command '"\C-bl": "i\C-bl\e"'
 
 bind -x '"\C-bs": "source $HOME/.bashrc"'
