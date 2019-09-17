@@ -4,9 +4,10 @@ set -g visual-activity on
 set -g bell-action any
 
 set -g status on
+#set -g status off
 set -g status-bg "colour238"
 set -g status-fg "colour255"
-set -g status-position top
+#set -g status-position top
 set -g status-justify right
 set -g status-interval 1
 
