@@ -66,7 +66,8 @@ window:
   #startup_mode: SimpleFullscreen
 
   # Window title
-  title: Alacritty
+  #title: Alacritty
+  title: Terminal
 
   # Window class (Linux only):
   #class: Alacritty
@@ -385,6 +386,7 @@ live_config_reload: true
 #  program: /bin/bash
 #  args:
 #    - --login
+#    #- --command=tmux
 
 # Startup directory
 #
