@@ -44,8 +44,6 @@ yabai -m config window_gap                   10
 
 # rules
 yabai -m rule   --add app="^Alacritty$" space=^1
-#yabai -m signal --add app="^Alacritty$" event=application_launched   action="yabai -m space --create"
-#yabai -m signal --add app="^Alacritty$" event=application_terminated action="yabai -m space --destroy"
 
 yabai -m rule   --add app="^Google Chrome$" space=^2
 yabai -m signal --add app="^Google Chrome$" event=application_launched   action="yabai -m space --create"
