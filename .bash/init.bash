@@ -4,16 +4,6 @@
 
 [[ -t 0 ]] && stty -ixon
 
-#set +o history
-
-#if [ -z "$RANGER_LEVEL" ]; then
-#    ranger
-#fi
-
-#if [ -z "$TMUX" ]; then
-#    tmux
-#fi
-
 # FIXME
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

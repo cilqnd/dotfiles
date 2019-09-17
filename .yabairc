@@ -3,16 +3,11 @@
 # bar settings
 yabai -m config status_bar                   on
 yabai -m config status_bar_text_font         "SourceCodePro:Regular:12.0"
-#yabai -m config status_bar_icon_font         "FontAwesome:Regular:12.0"
 yabai -m config status_bar_icon_font         "SourceCodePro:Regular:12.0"
-#yabai -m config status_bar_background_color  0xff1C1C1C
-#yabai -m config status_bar_foreground_color  0xffbcbcbc
 yabai -m config status_bar_background_color  0xff202020
 yabai -m config status_bar_foreground_color  0xffa8a8a8
 yabai -m config status_bar_space_icon_strip  1 2 3 4 5 6 7 8 9 0
 yabai -m config status_bar_space_icon        x
-#yabai -m config status_bar_power_icon_strip  🔋 🔌
-#yabai -m config status_bar_clock_icon        ⏰
 yabai -m config status_bar_power_icon_strip  - +
 yabai -m config status_bar_clock_icon        T
 
@@ -28,12 +23,7 @@ yabai -m config window_opacity_duration      0.0
 yabai -m config window_shadow                float
 yabai -m config window_border                on
 yabai -m config window_border_width          4
-#yabai -m config active_window_border_color   0xff775759
-#yabai -m config normal_window_border_color   0xff505050
-#yabai -m config active_window_border_color   0xff5f5fff
-#yabai -m config active_window_border_color   0xff
 yabai -m config active_window_border_color   0xff5f5faf
-#yabai -m config active_window_border_color   0xffdfffff
 yabai -m config normal_window_border_color   0xff444444
 yabai -m config insert_window_border_color   0xffd75f5f
 yabai -m config split_ratio                  0.5
@@ -49,9 +39,3 @@ yabai -m config bottom_padding               0
 yabai -m config left_padding                 0
 yabai -m config right_padding                0
 yabai -m config window_gap                   4
-
-# rules
-#yabai -m rule --add app="^Alacritty$" space=1
-#yabai -m rule --add app="^Google Chrome$" space=2
-#yabai -m rule --add app="^System Preferences$" space=3
-#yabai -m rule --add app="^Activity Monitor$" space=4
