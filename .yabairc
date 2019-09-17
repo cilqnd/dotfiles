@@ -7,7 +7,7 @@ yabai -m config status_bar_text_font         "SourceCodePro:Regular:11.0"
 yabai -m config status_bar_icon_font         "SourceCodePro:Regular:11.0"
 yabai -m config status_bar_background_color  0xff202020
 yabai -m config status_bar_foreground_color  0xffa8a8a8
-yabai -m config status_bar_space_icon_strip 1 2 3 4 5 6 7 8 9 0
+yabai -m config status_bar_space_icon_strip  1 2 3 4 5 6 7 8 9 0
 #yabai -m config status_bar_space_icon_strip  Terminal Chrome 3 4 5 6 7 8 9 0
 yabai -m config status_bar_space_icon        x
 yabai -m config status_bar_power_icon_strip  - +
@@ -46,9 +46,9 @@ yabai -m config window_gap                   10
 yabai -m rule   --add app="^Alacritty$" space=^1
 
 yabai -m rule   --add app="^Google Chrome$" space=^2
-yabai -m signal --add app="^Google Chrome$" event=application_launched   action="yabai -m space --create"
-yabai -m signal --add app="^Google Chrome$" event=application_terminated action="yabai -m space --destroy"
-
-yabai -m rule --add app="^iTerm$" display=^2
+#yabai -m signal --add app="^Google Chrome$" event=application_launched   action="yabai -m space --create"
+#yabai -m signal --add app="^Google Chrome$" event=application_terminated action="yabai -m space --destroy"
+#
+#yabai -m rule --add app="^iTerm$" display=^2
 yabai -m rule --add app="^Activity Monitor$" manage=off
 yabai -m rule --add app="^System Preferences$" manage=off
