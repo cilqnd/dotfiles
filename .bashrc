@@ -10,3 +10,6 @@ source $BASH_CONF/prompts.bash
 source $BASH_CONF/fzf.bash
 source $BASH_CONF/bindings.bash
 source $BASH_CONF/functions.bash
+
+# auto start tmux.
+[ -z "$TMUX"  ] && { tmux attach || exec tmux new-session;}
