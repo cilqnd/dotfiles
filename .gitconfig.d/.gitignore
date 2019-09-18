@@ -20,5 +20,6 @@ viminfo
 /.config/*
 !/.config/ranger/
 !/.config/alacritty/
+#!/.config/ubersicht/
 
 tags
