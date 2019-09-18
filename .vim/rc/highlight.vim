@@ -51,6 +51,8 @@ highlight StatusLineNC                      ctermfg=255 ctermbg=238 guifg=#44444
 " Whitespace {{{
 highlight ExtraWhitespace ctermbg=darkred
 match ExtraWhitespace /\s\+$/
+highlight IdeographicSpace ctermbg=darkred
+match IdeographicSpace /　/
 " }}}
 
 " Diff {{{
