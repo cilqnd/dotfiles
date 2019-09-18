@@ -64,3 +64,4 @@ brew cask install font-source-code-pro
 # Mac
 defaults write -g InitialKeyRepeat -int 12
 defaults write -g KeyRepeat -int 1
+defaults write com.apple.screencapture location ~/Pictures/;killall SystemUIServer
