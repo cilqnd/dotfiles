@@ -8,7 +8,7 @@
 *.un~
 *.orig
 viminfo
-#.netrwhist
+.netrwhist
 /.vim/undo/*
 !/.vim/undo/.gitkeep
 /.vim/sessions/*
