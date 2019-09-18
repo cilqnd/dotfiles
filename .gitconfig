@@ -11,6 +11,9 @@
 [push]
     default = simple
 
+[fetch]
+    prune = true
+
 [pull]
     rebase = true
 
@@ -18,7 +21,11 @@
     mergeoptions = --no-ff
 
 [merge]
+    ff = only
     conflictstyle = diff3
+
+[commit]
+    verbose = true
 
 [rebase]
     autosquash = true
