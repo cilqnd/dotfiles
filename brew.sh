@@ -53,9 +53,12 @@ ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local
 
 # GUI
 brew cask install alacritty
+#brew cask install firefox
+brew cask install kitty
 brew cask install launchcontrol
 brew cask install iterm2 # alacrittyあるからいらないかも. 日本語入力であるといいかも.
 #brew cask install ubersicht
+brew cask install qutebrowser
 brew cask install xquartz # ranger関連でいれたのかな.
 
 # font

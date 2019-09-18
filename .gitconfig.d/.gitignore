@@ -21,5 +21,6 @@ viminfo
 !/.config/ranger/
 !/.config/alacritty/
 #!/.config/ubersicht/
+!/.config/kitty/
 
 tags
