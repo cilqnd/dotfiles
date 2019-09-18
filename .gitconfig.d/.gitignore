@@ -22,5 +22,6 @@ viminfo
 !/.config/alacritty/
 #!/.config/ubersicht/
 !/.config/kitty/
+!/.config/qutebrowser/
 
 tags
