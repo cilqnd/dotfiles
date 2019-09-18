@@ -18,8 +18,8 @@ window:
   # Specified in number of columns/lines, not pixels.
   # If both are `0`, this setting is ignored.
   dimensions:
-    columns: 0
-    lines: 0
+    columns: 80
+    lines: 25
 
   # Window position (changes require restart)
   #
@@ -34,8 +34,8 @@ window:
   # Blank space added around the window in pixels. This padding is scaled
   # by DPI and the specified value is always added at both opposing sides.
   padding:
-    x: 0
-    y: 0
+    x: 8
+    y: 8
 
   # Spread additional padding evenly around the terminal content.
   dynamic_padding: false
@@ -117,7 +117,7 @@ font:
 
     # The `style` can be specified to pick a specific face.
     #style: Regular
-    #style: Regular
+    style: Regular
 
   # Bold font face
   bold:
@@ -131,7 +131,7 @@ font:
 
     # The `style` can be specified to pick a specific face.
     #style: Bold
-    #style: Bold
+    style: Bold
 
   # Italic font face
   italic:
@@ -145,7 +145,7 @@ font:
 
     # The `style` can be specified to pick a specific face.
     #style: Italic
-    #style: Italic
+    style: Italic
 
   # Point size
   size: 11.0
