@@ -4,12 +4,17 @@
 yabai -m config status_bar                   on
 yabai -m config status_bar_text_font         "SourceCodePro:Regular:11.0"
 yabai -m config status_bar_icon_font         "SourceCodePro:Regular:11.0"
+#yabai -m config status_bar_icon_font         "Font Awesome 5 Free:Solid:12"
 yabai -m config status_bar_background_color  0xff202020
 yabai -m config status_bar_foreground_color  0xffa8a8a8
 yabai -m config status_bar_space_icon_strip  1 2 3 4 5 6 7 8 9 0
 yabai -m config status_bar_space_icon        *
 yabai -m config status_bar_power_icon_strip  - +
 yabai -m config status_bar_clock_icon        
+#yabai -m config status_bar_space_icon_strip          
+#yabai -m config status_bar_power_icon_strip   
+#yabai -m config status_bar_space_icon        
+#yabai -m config status_bar_clock_icon        
 
 # global settings
 yabai -m config mouse_follows_focus          on
@@ -42,13 +47,11 @@ yabai -m config window_gap                   10
 
 # rules
 #yabai -m rule   --add app="^Alacritty$" space=^1
-yabai -m rule --add app="^Google Chrome$" space=^2
-yabai -m rule --add app="^iTerm$" space=^3
-yabai -m rule --add app="^Activity Monitor$" space=^4 manage=off
-yabai -m rule --add app="^System Preferences$" space=^4 manage=off
+yabai -m rule --add label="Google Chrome" app="^Google Chrome$" space=^2
+yabai -m rule --add label="iTerm" app="^iTerm$" space=^3
+yabai -m rule --add label="Activity Monitor" app="^Activity Monitor$" space=^4 manage=off
+yabai -m rule --add label="System Preferences" app="^System Preferences$" space=^4 manage=off
 
 # signals
 yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
 yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
-
-echo "yabai configuration loaded.."
