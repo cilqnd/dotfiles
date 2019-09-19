@@ -1,5 +1,5 @@
 [core]
-    editor        = $EDITOR
+    editor        = vim
     excludesfile  = ~/.gitconfig.d/.gitignore
     preloadindex  = true
     ignorecase    = false
