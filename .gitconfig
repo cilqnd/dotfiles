@@ -21,7 +21,7 @@
     mergeoptions = --no-ff
 
 [merge]
-    ff = only
+    #ff = only
     conflictstyle = diff3
 
 [commit]

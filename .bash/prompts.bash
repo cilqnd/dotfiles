@@ -23,15 +23,19 @@ GREY93="\[\e[1;38;5;255m\]"
 GREY39="\[\e[0;38;5;241m\]"
 ROYALBLUE1="\[\e[1;38;5;063m\]"
 LIGHTSTEELBLUE="\[\e[1;38;5;147m\]"
+LIGHTGOLDENROD2="\[\e[1;38;5;222m\]"
 
 GITPS='$(__git_ps1 "\[\e[0;38;5;015m\] on\[\e[1;38;5;222m\] %s")'
 
 PS1="\[\e]0;\w\007\]"
-PS1+="$LIGHTSLATEBLUE\$"
-PS1+="$WHITE in"
-PS1+="$SKYBLUE1 \w"
-PS1+="$GITPS"
-PS1+='$(if test "\j" -ne "0"; then echo -e "\[\e[0;38;5;241m\] \j\[\e[0;38;5;015m\] jobs"; fi)'
-[ -n "$RANGER_LEVEL" ] && PS1+="$WHITE in$ROYALBLUE1 RANGER"
-[ -n "$NNNLVL" ] && PS1+="$WHITE in$ROYALBLUE1 NNN"
-PS1+="\n$GREY93 > $RESET"
+#PS1+="$LIGHTSLATEBLUE\$"
+#PS1+="$WHITE in"
+#PS1+="$SKYBLUE1 \w"
+#PS1+="$GITPS"
+#PS1+='$(if test "\j" -ne "0"; then echo -e "\[\e[0;38;5;241m\] \j\[\e[0;38;5;015m\] jobs"; fi)'
+#[ -n "$RANGER_LEVEL" ] && PS1+="$WHITE in$ROYALBLUE1 RANGER"
+#[ -n "$NNNLVL" ] && PS1+="$WHITE in$ROYALBLUE1 NNN"
+[ -n "$RANGER_LEVEL" ] && PS1+="$GREY93 >$ORANGE3 RANGER"
+[ -n "$NNNLVL" ] && PS1+="$GREY93 >$RED1 NNN"
+#PS1+="\n$GREY93 > $RESET"
+PS1+="$GREY93 > $RESET"
