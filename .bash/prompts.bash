@@ -24,6 +24,8 @@ GREY39="\[\e[0;38;5;241m\]"
 ROYALBLUE1="\[\e[1;38;5;063m\]"
 LIGHTSTEELBLUE="\[\e[1;38;5;147m\]"
 LIGHTGOLDENROD2="\[\e[1;38;5;222m\]"
+DARKCYAN="\[\e[1;38;5;036m\]"
+DARKRED="\[\e[1;38;5;052m\]"
 
 GITPS='$(__git_ps1 "\[\e[0;38;5;015m\] on\[\e[1;38;5;222m\] %s")'
 
@@ -35,7 +37,8 @@ PS1="\[\e]0;\w\007\]"
 #PS1+='$(if test "\j" -ne "0"; then echo -e "\[\e[0;38;5;241m\] \j\[\e[0;38;5;015m\] jobs"; fi)'
 #[ -n "$RANGER_LEVEL" ] && PS1+="$WHITE in$ROYALBLUE1 RANGER"
 #[ -n "$NNNLVL" ] && PS1+="$WHITE in$ROYALBLUE1 NNN"
-[ -n "$RANGER_LEVEL" ] && PS1+="$GREY93 >$ORANGE3 RANGER"
+[ -n "$VIM_TERMINAL" ] && PS1+="$GREY93 >$DARKCYAN VIM"
+[ -n "$RANGER_LEVEL" ] && PS1+="$GREY93 >$DARKORANGE RANGER"
 [ -n "$NNNLVL" ] && PS1+="$GREY93 >$RED1 NNN"
 #PS1+="\n$GREY93 > $RESET"
 PS1+="$GREY93 > $RESET"

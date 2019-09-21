@@ -19,12 +19,12 @@ highlight PmenuSel         cterm=NONE    ctermfg=15   ctermbg=63                
 highlight Search                         ctermfg=15   ctermbg=135                   guifg=#ffffff guibg=#af5fff
 highlight StatusLine       cterm=NONE    ctermfg=160  ctermbg=231     gui=underline guifg=#6C6C6C guibg=#262626
 highlight StatusLineNC     cterm=NONE    ctermfg=160  ctermbg=231     gui=underline guifg=#444444 guibg=#262626
-highlight StatusLineTerm                 ctermfg=15   ctermbg=75                    guifg=#ffffff guibg=#5f5fff
-highlight StatusLineTermNC               ctermfg=255  ctermbg=238                   guifg=#eeeeee guibg=#444444
+highlight StatusLineTerm   cterm=NONE    ctermfg=160  ctermbg=231     gui=underline guifg=#6C6C6C guibg=#262626
+highlight StatusLineTermNC cterm=NONE    ctermfg=160  ctermbg=231     gui=underline guifg=#444444 guibg=#262626
 highlight TabLine          cterm=NONE    ctermfg=101  ctermbg=238     gui=underline guifg=#6C6C6C guibg=#262626
 highlight TabLineFill      cterm=NONE    ctermfg=238  ctermbg=238     gui=underline guifg=#6C6C6C guibg=#262626
 highlight TabLineSel       cterm=NONE    ctermfg=235  ctermbg=101     gui=underline guifg=#BCBCBC guibg=#444444
-highlight Terminal                       ctermfg=NONE ctermbg=NONE                  guifg=NONE    guibg=#191919
+highlight Terminal         cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE      guifg=NONE    guibg=#191919
 highlight Title            cterm=NONE    ctermfg=231  ctermbg=NONE    gui=bold      guifg=#ffffff guibg=NONE
 highlight VertSplit        cterm=NONE    ctermfg=238  ctermbg=238     gui=NONE      guifg=#444444 guibg=#262626
 highlight Visual           cterm=reverse                                                          guibg=#303030

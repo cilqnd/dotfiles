@@ -11,6 +11,6 @@ hfix() {
     rm ~/.tmp$$
 }
 
-ranger() {
-    [ -n "$RANGER_LEVEL" ] && exit || command ranger "$@";
-}
+#ranger() {
+#    [ -n "$RANGER_LEVEL" ] && exit || command ranger "$@";
+#}
