@@ -5,7 +5,9 @@ highlight Normal  ctermbg=NONE guibg=NONE
 
 " VertSplit {{{
 "highlight VertSplit ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
-highlight VertSplit ctermfg=NONE ctermbg=NONE guifg=#191919 guibg=#5f5fff
+"highlight VertSplit ctermfg=NONE ctermbg=NONE guifg=#191919 guibg=#5f5fff
+highlight VertSplit ctermfg=NONE ctermbg=NONE guifg=#191919 guibg=#5f5faf
+"highlight VertSplit ctermfg=NONE ctermbg=NONE guifg=#5f5faf guibg=NONE
 "highlight VertSplit cterm=bold ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
 "highlight VertSplit ctermfg=63 ctermbg=236 guifg=#262626 guibg=#5f5fff
 " }}}
@@ -36,7 +38,8 @@ highlight PmenuSel cterm=NONE ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5ff
 
 " TabLine {{{
 "highlight TabLineSel  term=bold cterm=bold ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5fff
-highlight TabLineSel  term=NONE cterm=NONE ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5fff
+"highlight TabLineSel  term=NONE cterm=NONE ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5fff
+highlight TabLineSel  term=NONE cterm=NONE ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5faf
 highlight TabLine     term=NONE cterm=NONE ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
 highlight TabLineFill term=NONE cterm=NONE ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
 "highlight TabLineSel  term=bold cterm=bold ctermfg=15  ctermbg=63  guifg=#eeeeee guibg=NONE
@@ -47,7 +50,8 @@ highlight TabLineFill term=NONE cterm=NONE ctermfg=255 ctermbg=238 guifg=#eeeeee
 " StatusLine {{{
 "highlight StatusLine   term=bold cterm=bold ctermfg=15  ctermbg=75  guifg=#ffffff guibg=#5f5fff
 "highlight StatusLineNC                      ctermfg=255 ctermbg=238 guifg=#444444 guibg=#eeeeee
-highlight StatusLine   term=NONE cterm=NONE ctermfg=15  ctermbg=75  guifg=#ffffff guibg=#5f5fff
+"highlight StatusLine   term=NONE cterm=NONE ctermfg=15  ctermbg=75  guifg=#ffffff guibg=#5f5fff
+highlight StatusLine   term=NONE cterm=NONE ctermfg=15  ctermbg=61  guifg=#ffffff guibg=#5f5faf
 highlight StatusLineNC ctermfg=255 ctermbg=238 guifg=#444444 guibg=#eeeeee
 "highlight StatusLine   term=bold cterm=bold ctermfg=15  ctermbg=75  guifg=#eeeeee guibg=NONE
 "highlight StatusLineNC                      ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE

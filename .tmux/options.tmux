@@ -39,7 +39,8 @@ set -g pane-border-format ' C:#{pane_current_command} '
 #set -g pane-active-border-style fg="colour063",bg="colour236"
 #set -g pane-active-border-style fg="colour10"
 set -g pane-border-style fg="colour238"
-set -g pane-active-border-style fg="colour063"
+#set -g pane-active-border-style fg="colour063"
+set -g pane-active-border-style fg="colour061"
 #set -g pane-active-border-fg colour10
 
 set -g automatic-rename on
