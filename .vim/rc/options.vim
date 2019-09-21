@@ -105,7 +105,8 @@ set nonumber
 set splitbelow
 set splitright
 set noequalalways
-set fillchars& fillchars+=vert:\ ,fold:-,diff:-
+"set fillchars& fillchars+=vert:\ ,fold:-,diff:-
+set fillchars& fillchars+=vert:\│,fold:-,diff:-
 "set fillchars+=vert:\│
 "set fillchars+=vert:\|
 "set fillchars+=stl:^,stlnc:=,vert:\ ,fold:-,diff:-
@@ -165,7 +166,7 @@ set ttimeoutlen=50
 " }}}
 
 " Others {{{
-set background=dark
+"set background=dark
 set whichwrap=b,s,h,l,<,>,[,]
 set ttyfast
 set lazyredraw
@@ -176,6 +177,12 @@ set history=100
 set virtualedit& virtualedit+=block
 set synmaxcol=256
 " }}}
+
+"set noshowmode
+"set noruler
+"set laststatus=0
+"set noshowcmd
+"set cmdheight=1
 
 " Netrw {{{
 let g:netrw_banner = 0
