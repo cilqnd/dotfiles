@@ -39,6 +39,8 @@ set backupdir=$HOME/.vim/backup
 set directory=$HOME/.vim/swap
 set undofile
 set undodir=$HOME/.vim/undo
+set undolevels=1000
+set undoreload=10000
 set viminfo& viminfo+=n$HOME/.vim/viminfo
 "set patchmode=.orig
 " }}}
@@ -140,7 +142,7 @@ set shortmess& shortmess+=I
 
 " Scroll {{{
 set nostartofline
-"set scrolloff=3
+set scrolloff=999
 " }}}
 
 " Grep {{{
@@ -166,7 +168,7 @@ set ttimeoutlen=50
 " }}}
 
 " Others {{{
-"set background=dark
+set background=dark
 set whichwrap=b,s,h,l,<,>,[,]
 set ttyfast
 set lazyredraw
@@ -176,6 +178,7 @@ set clipboard& clipboard+=unnamed,autoselect
 set history=100
 set virtualedit& virtualedit+=block
 set synmaxcol=256
+set nojoinspaces
 " }}}
 
 "set noshowmode
