@@ -1,26 +1,15 @@
 " Background {{{
-"highlight NonText ctermbg=NONE guibg=NONE
-"highlight Normal  ctermbg=NONE guibg=NONE
 highlight Normal cterm=NONE ctermfg=242 ctermbg=234 gui=NONE guifg=#bcbcbc guibg=NONE
 " }}}
 
 " VertSplit {{{
-"highlight VertSplit ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
-"highlight VertSplit ctermfg=NONE ctermbg=NONE guifg=#191919 guibg=#5f5fff
-"highlight VertSplit ctermfg=NONE ctermbg=NONE guifg=#191919 guibg=#5f5faf
 highlight VertSplit cterm=NONE ctermfg=238 ctermbg=238 gui=NONE guifg=#444444 guibg=#262626
-"highlight VertSplit ctermfg=NONE ctermbg=NONE guifg=#5f5faf guibg=NONE
-"highlight VertSplit cterm=bold ctermfg=63 ctermbg=236 guifg=#5f5fff guibg=#262626
-"highlight VertSplit ctermfg=63 ctermbg=236 guifg=#262626 guibg=#5f5fff
 " }}}
 
 " Cursor {{{
-"highlight CursorLine   cterm=bold
-"highlight CursorLineNr cterm=bold
-"highlight CursorColumn cterm=bold
-"highlight clear CursorLine
-"highlight CursorColumn cterm=bold ctermbg=63 guibg=#5f5fff
-"highlight Cursor guifg=Red guibg=Red
+highlight CursorLine   cterm=bold
+highlight CursorLineNr cterm=bold
+highlight CursorColumn cterm=bold
 " }}}
 
 " Visual {{{
@@ -39,45 +28,25 @@ highlight PmenuSel cterm=NONE ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5ff
 " }}}
 
 " TabLine {{{
-"highlight TabLineSel  term=bold cterm=bold ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5fff
-"highlight TabLineSel  term=NONE cterm=NONE ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5fff
-"highlight TabLineSel  term=NONE cterm=NONE ctermfg=15  ctermbg=63  guifg=#ffffff guibg=#5f5faf
-"highlight TabLine     term=NONE cterm=NONE ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
-"highlight TabLineFill term=NONE cterm=NONE ctermfg=255 ctermbg=238 guifg=#eeeeee guibg=#444444
 highlight TabLine     cterm=NONE ctermfg=101 ctermbg=238 gui=underline guifg=#6C6C6C guibg=#262626
 highlight TabLineFill cterm=NONE ctermfg=238 ctermbg=238 gui=underline guifg=#6C6C6C guibg=#262626
 highlight TabLineSel  cterm=NONE ctermfg=235 ctermbg=101 gui=underline guifg=#BCBCBC guibg=#444444
-"highlight TabLineSel  term=bold cterm=bold ctermfg=15  ctermbg=63  guifg=#eeeeee guibg=NONE
-"highlight TabLine     term=NONE cterm=NONE ctermfg=255 ctermbg=NONE guifg=#eeeeee guibg=NONE
-"highlight TabLineFill term=NONE cterm=NONE ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
 " }}}
 
 " StatusLine {{{
-"highlight StatusLine   term=bold cterm=bold ctermfg=15  ctermbg=75  guifg=#ffffff guibg=#5f5fff
-"highlight StatusLineNC                      ctermfg=255 ctermbg=238 guifg=#444444 guibg=#eeeeee
-"highlight StatusLine   term=NONE cterm=NONE ctermfg=15  ctermbg=75  guifg=#ffffff guibg=#5f5fff
-"highlight StatusLine   term=NONE cterm=NONE ctermfg=15  ctermbg=61  guifg=#ffffff guibg=#5f5faf gui=UNDERLINE
-"highlight StatusLineNC ctermfg=255 ctermbg=238 guifg=#444444 guibg=#eeeeee gui=UNDERLINE
 highlight StatusLine   cterm=NONE ctermfg=160 ctermbg=231 gui=underline guifg=#6C6C6C guibg=#262626
 highlight StatusLineNC cterm=NONE ctermfg=160 ctermbg=231 gui=underline guifg=#444444 guibg=#262626
-"highlight StatusLine   term=bold cterm=bold ctermfg=15  ctermbg=75  guifg=#eeeeee guibg=NONE
-"highlight StatusLineNC                      ctermfg=NONE ctermbg=NONE guifg=NONE guibg=NONE
 " }}}
 
 " Fold {{{
-highlight Folded     cterm=NONE ctermfg=242 ctermbg=234 gui=NONE guifg=#6c6c6c guibg=NONE   
+highlight Folded     cterm=NONE ctermfg=242 ctermbg=234 gui=NONE guifg=#6c6c6c guibg=NONE
 highlight FoldColumn cterm=NONE ctermfg=242 ctermbg=234 gui=NONE guifg=#6c6c6c guibg=#262626
 " }}}
 
-" Column {{{
-"highlight clear FoldColumn
-"highlight clear SignColumn
-" }}}
-
 " Whitespace {{{
-highlight ExtraWhitespace ctermbg=DarkRed
+highlight ExtraWhitespace ctermbg=DarkRed guibg=DarkRed
 match     ExtraWhitespace /\s\+$/
-highlight IdeographicSpace ctermbg=DarkRed
+highlight IdeographicSpace ctermbg=DarkRed guibg=DarkRed
 match     IdeographicSpace /　/
 " }}}
 
@@ -90,7 +59,6 @@ highlight DiffText   cterm=bold ctermfg=NONE ctermbg=21 gui=bold guifg=NONE    g
 
 " Others {{{
 highlight Search ctermfg=15 ctermbg=135 guifg=#ffffff guibg=#af5fff
-"highlight Identifier cterm=NONE ctermfg=14 "highlight Directory term=bold ctermfg=63
 highlight LineNr cterm=NONE ctermfg=242 ctermbg=234 gui=NONE guifg=#6c6c6c guibg=#262626
 highlight Title cterm=NONE ctermfg=231 ctermbg=NONE gui=bold guifg=#ffffff guibg=NONE
 highlight EndOfBuffer cterm=NONE ctermfg=240 ctermbg=NONE gui=NONE guifg=#444444 guibg=NONE
