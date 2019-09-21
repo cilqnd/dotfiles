@@ -13,7 +13,7 @@ highlight FoldColumn       cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE  
 highlight IdeographicSpace                            ctermbg=DarkRed                             guibg=DarkRed
 highlight LineNr           cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE      guifg=#6c6c6c guibg=#262626
 highlight ModeMsg          cterm=NONE    ctermfg=235  ctermbg=108     gui=bold      guifg=#5FAFAF guibg=#262626
-highlight Normal           cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE      guifg=#bcbcbc guibg=NONE
+highlight Normal           cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE      guifg=NONE    guibg=NONE
 highlight Pmenu            cterm=NONE    ctermfg=255  ctermbg=238                   guifg=#eeeeee guibg=#444444
 highlight PmenuSel         cterm=NONE    ctermfg=15   ctermbg=63                    guifg=#ffffff guibg=#5f5fff
 highlight Search                         ctermfg=15   ctermbg=135                   guifg=#ffffff guibg=#af5fff

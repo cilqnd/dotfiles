@@ -181,8 +181,6 @@ nnoremap <Leader>dd :<C-u>tab terminal ++close lazydocker<CR>
 
 " Ranger {{{
 nnoremap <Leader>rr :call RangerExplorer()<CR>
-"nnoremap <Leader>x :<C-u>silent !ranger <C-r>=expand('%:p:h')<CR><CR>:redraw!<CR>
-"nnoremap <Leader>x :<C-u>tab terminal ++close ranger <C-r>=expand('%:p:h')<CR><CR>
 " }}}
 
 " Fzf {{{

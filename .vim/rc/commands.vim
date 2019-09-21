@@ -3,10 +3,6 @@ augroup AutoCmd
 augroup END
 
 " Vim {{{
-"autocmd AutoCmd VimEnter * if expand("%") == "" | Explore | endif
-"autocmd AutoCmd VimEnter * if expand("%") == "" | Lexplore | endif
-"autocmd AutoCmd VimEnter * if expand("%") == "" | 15Lexplore | endif
-
 autocmd AutoCmd FileType help setlocal statusline=%!StatusLine('HELP')
 autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')
 
@@ -18,15 +14,9 @@ autocmd AutoCmd InsertLeave * setlocal statusline&
 command! -nargs=? -complete=file Buffers call Buffers(<f-args>)
 " }}}
 
-" Netrw {{{
-" previewを右に出したいけど、どうやればいいかわからない。
-"autocmd AutoCmd BufEnter,BufLeave netrw setglobal splitbelow! splitright!
-"autocmd AutoCmd BufLeave netrw setlocal splitbelow splitright
-" }}}
-
 " Terminal {{{
 " %!は:help statusline
-autocmd AutoCmd TerminalOpen * setlocal statusline=%!StatusLine('TERMNINAL')
+autocmd AutoCmd TerminalOpen * setlocal statusline=%!StatusLine('TERMINAL')
 " }}}
 
 " Quickfix {{{
@@ -65,7 +55,6 @@ command! DiffOrig call DiffOrig()
 
 " Others {{{
 command! Gitcd call Gitcd()
-"autocmd AutoCmd InsertLeave * call ImeOff()
 command! -nargs=0 Memo call Memo()
 " }}}
 
