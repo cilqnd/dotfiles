@@ -31,8 +31,8 @@ highlight Visual           cterm=reverse                                        
 " }}}
 
 " match {{{
-match ExtraWhitespace  /\s\+$/
-match IdeographicSpace /　/
+call matchadd('ExtraWhitespace', '\s\+$')
+call matchadd('IdeographicSpace', '　')
 " }}}
 
 " vim: foldmethod=marker

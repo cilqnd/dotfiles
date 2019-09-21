@@ -142,7 +142,7 @@ set shortmess& shortmess+=I
 
 " Scroll {{{
 set nostartofline
-set scrolloff=999
+"set scrolloff=999
 " }}}
 
 " Grep {{{
@@ -168,7 +168,7 @@ set ttimeoutlen=50
 " }}}
 
 " Others {{{
-set background=dark
+"set background=dark
 set whichwrap=b,s,h,l,<,>,[,]
 set ttyfast
 set lazyredraw
