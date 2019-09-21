@@ -13,6 +13,7 @@ set -g status-bg "colour238"
 set -g status-interval 1
 
 #set -g status-left '#{?client_prefix,#[reverse],}#[fg=colour255,bg=colour241] S:#S I:#I P:#P #(tmux show-option -g mouse | grep -q on && echo "MOUSE MODE ")#[default]'
+#set -g status-left '#{?client_prefix,#[reverse],}S:#S I:#I P:#P #(tmux show-option -g mouse | grep -q on && echo "MOUSE MODE ")#[default]'
 set -g status-left ''
 #set -g status-left-length 90
 
