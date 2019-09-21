@@ -25,6 +25,7 @@ set -g status-fg white
 set -g status-bg default
 
 set -g default-terminal xterm-256color
+#set-option -g default-terminal "screen-256color"
 set -s escape-time 1
 set -g set-titles on
 set -g renumber-windows on
