@@ -3,7 +3,7 @@ source $BASH_CONF/fzf-colors.bash
 FZF_DEFAULT_COLORS=$ONEDARK
 
 FZF_BASE_OPTS="\
-  --margin 1,1% \
+  --margin 0,1% \
   --inline-info \
   --extended \
   --ansi \
@@ -11,7 +11,7 @@ FZF_BASE_OPTS="\
   --cycle
 "
 
-FZF_HEIGHT="--height 100%"
+FZF_HEIGHT="--height 50%"
 
 export FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid --line-range :100"
 export FZF_PREVIEW_DIR_COMMAND="tree -a -C"
