@@ -2,6 +2,7 @@ bind C-t send-prefix
 
 bind r source-file ~/.tmux.conf \; display 'RELOADED'
 
+bind c new-window -c $HOME
 bind % split-window -h -c '#{pane_current_path}'
 bind '"' split-window -v -c '#{pane_current_path}'
 
