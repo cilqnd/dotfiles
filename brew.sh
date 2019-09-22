@@ -40,6 +40,7 @@ brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
 brew install xpdf
 brew install ydiff
+brew install zsh
 
 # yabai
 brew tap koekeishiya/formulae
