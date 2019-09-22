@@ -1,22 +1,18 @@
 #!/usr/bin/env sh
 
-# bar settings
+# bar settings {{{
 yabai -m config status_bar                   on
 yabai -m config status_bar_text_font         "SourceCodePro:Regular:11.0"
 yabai -m config status_bar_icon_font         "SourceCodePro:Regular:11.0"
-#yabai -m config status_bar_icon_font         "Font Awesome 5 Free:Solid:12"
 yabai -m config status_bar_background_color  0xff202020
 yabai -m config status_bar_foreground_color  0xffa8a8a8
 yabai -m config status_bar_space_icon_strip  1 2 3 4 5 6 7 8 9 0
 yabai -m config status_bar_space_icon        *
 yabai -m config status_bar_power_icon_strip  - +
 yabai -m config status_bar_clock_icon        
-#yabai -m config status_bar_space_icon_strip          
-#yabai -m config status_bar_power_icon_strip   
-#yabai -m config status_bar_space_icon        
-#yabai -m config status_bar_clock_icon        
+# }}}
 
-# global settings
+# global settings {{{
 yabai -m config mouse_follows_focus          on
 yabai -m config focus_follows_mouse          autoraise
 yabai -m config window_placement             second_child
@@ -36,22 +32,28 @@ yabai -m config auto_balance                 off
 yabai -m config mouse_modifier               fn
 yabai -m config mouse_action1                move
 yabai -m config mouse_action2                resize
+# }}}
 
-# general space settings
+# general space settings {{{
 yabai -m config layout                       bsp
 yabai -m config top_padding                  20
 yabai -m config bottom_padding               20
 yabai -m config left_padding                 20
 yabai -m config right_padding                20
 yabai -m config window_gap                   10
+# }}}
 
-# rules
+# rules {{{
 #yabai -m rule   --add app="^Alacritty$" space=^1
 #yabai -m rule --add label="Google Chrome" app="^Google Chrome$" space=^2
 #yabai -m rule --add label="iTerm" app="^iTerm$" space=^3
 #yabai -m rule --add label="Activity Monitor" app="^Activity Monitor$" space=^4 manage=off
 #yabai -m rule --add label="System Preferences" app="^System Preferences$" space=^4 manage=off
+# }}}
 
-# signals
-yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
-yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+# signals {{{
+#yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+#yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+# }}}
+
+# vim: foldmethod=marker
