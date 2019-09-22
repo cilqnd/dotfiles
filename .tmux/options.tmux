@@ -22,7 +22,7 @@ set -g display-panes-time 2000
 set -g pane-border-status bottom
 set -g pane-border-format '#[,,bold] C:#{pane_current_command} #(source $HOME/.bash_profile && tmux_pane_border #{pane_current_path})'
 set -g pane-border-style fg="colour238"
-set -g pane-active-border-style fg="colour061"
+set -g pane-active-border-style fg="colour147"
 
 set -g automatic-rename on
 set -g automatic-rename-format '#{b:pane_current_path}'
