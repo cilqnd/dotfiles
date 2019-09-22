@@ -38,7 +38,6 @@ window:
     y: 4
 
   # Spread additional padding evenly around the terminal content.
-  #dynamic_padding: false
   dynamic_padding: false
 
   # Window decorations
@@ -50,10 +49,7 @@ window:
   # Values for `decorations` (macOS only):
   #     - transparent: Title bar, transparent background and title bar buttons
   #     - buttonless: Title bar, transparent background, but no title bar buttons
-  #decorations: full
-  #decorations: buttonless
   decorations: none
-  #decorations: transparent
 
   # Startup Mode (changes require restart)
   #
@@ -65,10 +61,8 @@ window:
   # Values for `startup_mode` (macOS only):
   #   - SimpleFullscreen
   startup_mode: Windowed
-  #startup_mode: SimpleFullscreen
 
   # Window title
-  #title: Alacritty
   title: Terminal
 
   # Window class (Linux only):
@@ -114,43 +108,35 @@ font:
     #   - (macOS) Menlo
     #   - (Linux) monospace
     #   - (Windows) Consolas
-    #family: monospace
     family: Source Code Pro
 
     # The `style` can be specified to pick a specific face.
-    #style: Regular
     style: Regular
 
   # Bold font face
   bold:
-    family: Source Code Pro
     # Font family
     #
     # If the bold family is not specified, it will fall back to the
     # value specified for the normal font.
-    #family: monospace
-    #family: 'Pragmata Pro'
+    family: Source Code Pro
 
     # The `style` can be specified to pick a specific face.
-    #style: Bold
     style: Bold
 
   # Italic font face
   italic:
-    family: Source Code Pro
     # Font family
     #
     # If the italic family is not specified, it will fall back to the
     # value specified for the normal font.
-    #family: monospace
-    #family: 'Pragmata Pro'
+    family: Source Code Pro
 
     # The `style` can be specified to pick a specific face.
-    #style: Italic
     style: Italic
 
   # Point size
-  size: 18.0
+  size: 13.0
 
   # Offset is the extra space around each character. `offset.y` can be thought of
   # as modifying the line spacing, and `offset.x` as modifying the letter spacing.
