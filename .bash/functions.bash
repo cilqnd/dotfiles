@@ -11,6 +11,6 @@ hfix() {
         rm ~/.tmp$$
 }
 
-#ranger() {
-#    [ -n "$RANGER_LEVEL" ] && exit || command ranger "$@";
-#}
+tmux_pane_border() {
+    cd $1 && __git_ps1 "G:%s "
+}
