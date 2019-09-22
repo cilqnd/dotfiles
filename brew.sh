@@ -10,6 +10,7 @@ brew install ack
 brew install atool
 brew install bash
 brew install bat
+brew install buku
 brew install exa
 brew install fd
 brew install fzf
