@@ -18,7 +18,7 @@ set -g renumber-windows on
 set -g display-panes-time 2000
 
 set -g pane-border-status bottom
-set -g pane-border-format " C:#{pane_current_command}#(cd #{pane_current_path} && source $HOME/.bash_profile && __git_ps1) "
+set -g pane-border-format "#[,,bold] C:#{pane_current_command}#(cd #{pane_current_path} && source $HOME/.bash_profile && __git_ps1) "
 set -g pane-border-style fg="colour238"
 set -g pane-active-border-style fg="colour061"
 
