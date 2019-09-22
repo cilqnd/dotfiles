@@ -117,8 +117,8 @@ cursor:
 
 live_config_reload: true
 
-shell:
-  program: /bin/bash
+#shell:
+  #program: /bin/bash
   #program: /usr/local/bin/zsh
 #  args:
 #    - --login
