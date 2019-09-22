@@ -6,10 +6,12 @@ set -g bell-action any
 set -g status on
 set -g status-position bottom
 set -g status-justify centre
+set -g status-fg white
 set -g status-bg default
 set -g status-interval 1
-set -g status-left ''
+set -g status-left '#(tmux show-option -g mouse | grep -q on && echo "MOUSE MODE")'
 set -g status-right ''
+
 
 set -g default-terminal xterm-256color
 set -s escape-time 1

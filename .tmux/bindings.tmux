@@ -11,7 +11,6 @@ bind a setw synchronize-panes \; display 'synchronize-panes #{?pane_synchronized
 bind m set -g mouse
 
 bind C-q confirm-before kill-session
-#bind C-n new-window \; source $TMUX_CONF/session.tmux
 
 bind h select-pane -L
 bind j select-pane -D
