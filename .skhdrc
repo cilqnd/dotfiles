@@ -47,7 +47,6 @@ shift + cmd - 0 : yabai -m window --space 10; yabai -m space --focus 10
 
 shift + cmd - b : yabai -m space --layout bsp
 shift + cmd - f : yabai -m window --toggle native-fullscreen
-shift + cmd - r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
 # }}}
 
 # ALT {{{
@@ -86,5 +85,10 @@ ctrl + alt - l  : yabai -m display --focus last
 ctrl + alt - n  : yabai -m display --focus next
 ctrl + alt - p  : yabai -m display --focus prev
 # }}}
+
+# CTRL + shift + CMD + ALT {{{
+ctrl + shift + cmd + alt - r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
+# }}}
+
 
 # vim: foldmethod=marker
