@@ -10,7 +10,3 @@ hfix() {
         history -w &&
         rm ~/.tmp$$
 }
-
-tmux_pane_border() {
-    cd $1 && __git_ps1 "G:%s "
-}
