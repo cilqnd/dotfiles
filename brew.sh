@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
@@ -6,46 +6,48 @@ brew update
 brew upgrade
 
 # CLI
-brew install ack
-brew install atool
-brew install bash
-brew install bat
-brew install buku
-brew install exa
+#brew install ack
+#brew install atool
+#brew install bash
+#brew install bat
+#brew install buku
+#brew install exa
 brew install fd
 brew install fzf
 brew install git
-brew install hexyl
+#brew install hexyl
 brew install highlight
 brew install htop
 brew install httpie
-brew install imlib2
+#brew install imlib2
 brew install jq
-brew install lazydocker
-brew install lazygit
-brew install libcaca
-brew install lynx
-brew install mediainfo
-brew install ncdu
-brew install neofetch
-brew install prettyping
+#brew install lazygit
+#brew install libcaca
+#brew install lynx
+#brew install mediainfo
+#brew install ncdu
+#brew install neofetch
+#brew install prettyping
 brew install ranger
-brew install reattach-to-user-namespace
+#brew install reattach-to-user-namespace
 brew install ripgrep
 brew install tig
 brew install tmux
-brew install tokei
-brew install the_silver_searcher
+#brew install tokei
+#brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
-brew install xpdf
-brew install ydiff
+#brew install xpdf
+#brew install ydiff
 brew install zsh
 
+# tap
+brew install jesseduffield/lazydocker/lazydocker
+brew install koekeishiya/formulae/yabai
+brew install koekeishiya/formulae/skhd
+brew install skanehira/docui/docui
+
 # yabai
-brew tap koekeishiya/formulae
-brew install yabai
-brew install skhd
 sudo yabai --install-sa
 brew services start yabai
 brew services start skhd
@@ -56,16 +58,15 @@ ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local
 # GUI
 brew cask install alacritty
 #brew cask install firefox
-brew cask install kitty
-brew cask install launchcontrol
-brew cask install iterm2 # alacrittyあるからいらないかも. 日本語入力であるといいかも.
+#brew cask install kitty
+#brew cask install launchcontrol
+#brew cask install iterm2 # alacrittyあるからいらないかも. 日本語入力であるといいかも.
 #brew cask install ubersicht
-brew cask install qutebrowser
-brew cask install xquartz # ranger関連でいれたのかな.
+#brew cask install qutebrowser
+#brew cask install xquartz # ranger関連でいれたのかな.
 
-# font
-brew tap caskroom/fonts
-brew cask install font-source-code-pro
+# tap
+brew cask install caskroom/fonts/font-source-code-pro
 
 # Mac
 defaults write -g InitialKeyRepeat -int 12
