@@ -6,7 +6,8 @@ ctrl + cmd - j : yabai -m window --focus south
 ctrl + cmd - k : yabai -m window --focus north
 ctrl + cmd - l : yabai -m window --focus east
 
-ctrl + cmd - c : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:6:6
+#ctrl + cmd - c : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:6:6
+ctrl + cmd - c : yabai -m window --toggle float; yabai -m window --grid 4:4:1:1:2:2
 
 ctrl + cmd - n : yabai -m space --create && \
                  index="$(yabai -m query --spaces --display | jq 'map(select(."native-fullscreen" == 0))[-1].index')" && \
