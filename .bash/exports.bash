@@ -7,7 +7,7 @@ export YDIFF_OPTIONS='-s -w0 --wrap'
 
 # less
 #export LESS='-iMNRSX'
-export LESS=-R
+#export LESS=-R
 export LESS_TERMCAP_mb=$'\e[1;31m'
 export LESS_TERMCAP_md=$'\e[1;36m'
 export LESS_TERMCAP_me=$'\e[0m'
