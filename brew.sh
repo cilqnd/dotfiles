@@ -8,11 +8,12 @@ brew upgrade
 # CLI
 #brew install ack
 #brew install atool
-#brew install bash
+brew install bash
 #brew install bat
 #brew install buku
 #brew install exa
 brew install fd
+brew install fish
 brew install fzf
 brew install git
 #brew install hexyl
@@ -37,6 +38,7 @@ brew install tmux
 #brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
+#brew install w3m
 #brew install xpdf
 #brew install ydiff
 brew install zsh
