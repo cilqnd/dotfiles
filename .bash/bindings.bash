@@ -57,20 +57,25 @@ bind -m emacs      '"\C-bc": "\C-be\C-bc\C-be"'
 # }}}
 
 # toggle editing mode {{{
-bind -m vi-insert  '"jj"   : vi-movement-mode'
+bind -m vi-insert  '"jj": vi-movement-mode'
 bind -m vi-insert  '"\C-be": emacs-editing-mode'
 bind -m vi-command '"\C-be": emacs-editing-mode'
 bind -m emacs      '"\C-be": vi-editing-mode'
 # }}}
 
 # history-search {{{
-bind -m vi-insert  '"\C-n": history-search-forward'
-bind -m vi-command '"j"   : history-search-forward'
-bind -m emacs      '"\C-n": history-search-forward'
+bind -m vi-insert '"\C-n": next-history'
+bind -m vi-insert '"\C-p": previous-history'
 
-bind -m vi-insert  '"\C-p": history-search-backward'
-bind -m vi-command '"k"   : history-search-backward'
-bind -m emacs      '"\C-p": history-search-backward'
+#bind -m vi-insert  '"\C-s": history-search-forward'
+bind -m vi-command '"j": history-search-forward'
+#bind -m vi-command '"\C-s": history-search-forward'
+#bind -m emacs      '"\C-s": history-search-forward'
+
+#bind -m vi-insert  '"\C-r": history-search-backward'
+bind -m vi-command '"k": history-search-backward'
+#bind -m vi-command '"\C-r": history-search-backward'
+#bind -m emacs      '"\C-r": history-search-backward'
 # }}}
 
 # vi-insert {{{
@@ -80,10 +85,6 @@ bind -m emacs      '"\C-p": history-search-backward'
 #bind -m vi-insert '"\C-e": end-of-line'
 #bind -m vi-insert '"\C-f": forward-char'
 #bind -m vi-insert '"\C-k": kill-line'
-#bind -m vi-insert '"\C-n": next-history'
-#bind -m vi-insert '"\C-p": previous-history'
-#bind -m vi-insert '"\C-s": history-search-forward'
-#bind -m vi-insert '"\C-r": history-search-backward'
 # }}}
 
 bind '"\C-x\C-r": re-read-init-file'
