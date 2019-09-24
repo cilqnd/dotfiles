@@ -214,7 +214,7 @@ function! ImeOff()
 endfunction
 
 function! Memo()
-    let l:memo_dir = $HOME . '/.memo' . strftime('/%Y/%m')
+    let l:memo_dir = $HOME . '/memo' . strftime('/%Y/%m')
     if !isdirectory(l:memo_dir)
         call mkdir(l:memo_dir, 'p')
     endif
