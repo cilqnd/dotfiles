@@ -3,7 +3,7 @@ source $BASH_CONF/fzf-colors.bash
 FZF_DEFAULT_COLORS=$ONEDARK
 
 FZF_BASE_OPTS="\
-  --margin 0,1% \
+  --margin 0,0% \
   --inline-info \
   --extended \
   --ansi \
