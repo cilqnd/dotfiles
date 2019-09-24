@@ -87,10 +87,13 @@ bind -m vi-command '"k": history-search-backward'
 #bind -m vi-insert '"\C-k": kill-line'
 # }}}
 
+# others {{{
+bind '"\C-i": menu-complete'
+bind '"\e[Z": menu-complete-backward'
 bind '"\C-x\C-r": re-read-init-file'
 bind '"\C-l": clear-screen'
-
 bind '"\er": redraw-current-line'
 bind '"\es": shell-expand-line'
+# }}}
 
 # vim: foldmethod=marker
