@@ -12,6 +12,7 @@ brew install bash
 #brew install bat
 #brew install buku
 #brew install exa
+brew install fasd
 brew install fd
 brew install fish
 brew install fzf

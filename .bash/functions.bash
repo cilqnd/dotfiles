@@ -10,3 +10,5 @@ hfix() {
         history -w &&
         rm ~/.tmp$$
 }
+
+ranger() { [ -n "$RANGER_LEVEL" ] && exit || command ranger "$@"; }
