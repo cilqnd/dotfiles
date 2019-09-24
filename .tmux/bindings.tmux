@@ -1,33 +1,33 @@
-bind C-t send-prefix
+bind-key C-t send-prefix
 
-bind r source-file ~/.tmux.conf \; display 'RELOADED'
+bind-key r source-file ~/.tmux.conf \; display 'RELOADED'
 
-bind c new-window -c $HOME
-bind % split-window -h -c '#{pane_current_path}'
-bind '"' split-window -v -c '#{pane_current_path}'
+bind-key c new-window -c $HOME
+bind-key % split-window -h -c '#{pane_current_path}'
+bind-key '"' split-window -v -c '#{pane_current_path}'
 
-bind a setw synchronize-panes \; display 'synchronize-panes #{?pane_synchronized,on,off}'
+bind-key a setw synchronize-panes \; display 'synchronize-panes #{?pane_synchronized,on,off}'
 
-bind m set -g mouse
+bind-key m set -g mouse
 
-bind C-q confirm-before kill-session
+bind-key C-q confirm-before kill-session
 
-bind h select-pane -L
-bind j select-pane -D
-bind k select-pane -U
-bind l select-pane -R
+bind-key h select-pane -L
+bind-key j select-pane -D
+bind-key k select-pane -U
+bind-key l select-pane -R
 
-bind -T copy-mode-vi v send-keys -X begin-selection
-bind -T copy-mode-vi V send-keys -X select-line
-bind -T copy-mode-vi C-v send-keys -X rectangle-toggle
-bind -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel 'pbcopy'
-bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'pbcopy'
+bind-key -T copy-mode-vi v send-keys -X begin-selection
+bind-key -T copy-mode-vi V send-keys -X select-line
+bind-key -T copy-mode-vi C-v send-keys -X rectangle-toggle
+bind-key -T copy-mode-vi Enter send-keys -X copy-pipe-and-cancel 'pbcopy'
+bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'pbcopy'
 
-bind -r H resize-pane -L
-bind -r J resize-pane -D
-bind -r K resize-pane -U
-bind -r L resize-pane -R
+bind-key -r H resize-pane -L
+bind-key -r J resize-pane -D
+bind-key -r K resize-pane -U
+bind-key -r L resize-pane -R
 
-unbind C-b
+unbind-key C-b
 
 # vim: ft=config

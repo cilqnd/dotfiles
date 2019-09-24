@@ -1,32 +1,35 @@
-set -g prefix C-t
+set-option -g prefix C-t
 
-set -g visual-activity on
-set -g bell-action any
+#set-option -g default-shell /usr/local/bin/bash
+#set-option -g default-command /usr/local/bin/bash
 
-set -g status on
-set -g status-position bottom
-set -g status-justify centre
-set -g status-fg white
-set -g status-bg default
-set -g status-interval 1
-set -g status-left '#(tmux show-option -g mouse | grep -q on && echo "MOUSE MODE")'
-set -g status-right ''
+set-option -g visual-activity on
+set-option -g bell-action any
+
+set-option -g status on
+set-option -g status-position bottom
+set-option -g status-justify centre
+set-option -g status-fg white
+set-option -g status-bg default
+set-option -g status-interval 1
+set-option -g status-left '#(tmux show-option -g mouse | grep -q on && echo "MOUSE MODE")'
+set-option -g status-right ''
 
 
-set -g default-terminal xterm-256color
-set -s escape-time 1
-set -g set-titles on
-set -g renumber-windows on
-set -g display-panes-time 2000
+set-option -g default-terminal xterm-256color
+set-option -s escape-time 1
+set-option -g set-titles on
+set-option -g renumber-windows on
+set-option -g display-panes-time 2000
 
-set -g pane-border-status bottom
-set -g pane-border-format ' C:#{pane_current_command} #($HOME/.tmux/tmux-pane-border.sh #{pane_current_path})'
-set -g pane-border-style fg="colour238"
-set -g pane-active-border-style fg="colour147"
+set-option -g pane-border-status bottom
+set-option -g pane-border-format ' C:#{pane_current_command} #($HOME/.tmux/bin/pane-border #{pane_current_path})'
+set-option -g pane-border-style fg="colour238"
+set-option -g pane-active-border-style fg="colour147"
 
-set -g automatic-rename on
-set -g automatic-rename-format '#{b:pane_current_path}'
+set-option -g automatic-rename on
+set-option -g automatic-rename-format '#{b:pane_current_path}'
 
-set -g base-index 1
+set-option -g base-index 1
 
 # vim: ft=config
