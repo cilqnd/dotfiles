@@ -4,7 +4,7 @@
 
 [[ -t 0 ]] && stty -ixon
 
-eval "$(fasd --init auto)"
+#eval "$(fasd --init auto)"
 
 # FIXME
 export NVM_DIR="$HOME/.nvm"
