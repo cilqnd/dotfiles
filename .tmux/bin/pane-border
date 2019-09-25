@@ -1,19 +1,15 @@
 #!/usr/bin/env sh
 
-pane_border() {
-    cd $1
+cd $1
 
-    source $HOME/.bash/git-prompt.bash
+source $HOME/.bash/git-prompt.bash
 
-    GIT_PS1_DESCRIBE_STYLE=default
-    GIT_PS1_SHOWCOLORHINTS=1
-    GIT_PS1_SHOWDIRTYSTATE=1
-    GIT_PS1_SHOWSTASHSTATE=1
-    GIT_PS1_SHOWUNTRACKEDFILES=1
-    GIT_PS1_SHOWUPSTREAM=verbose
-    GIT_PS1_STATESEPARATOR="|"
+GIT_PS1_DESCRIBE_STYLE=default
+GIT_PS1_SHOWCOLORHINTS=1
+GIT_PS1_SHOWDIRTYSTATE=1
+GIT_PS1_SHOWSTASHSTATE=1
+GIT_PS1_SHOWUNTRACKEDFILES=1
+GIT_PS1_SHOWUPSTREAM=verbose
+GIT_PS1_STATESEPARATOR="|"
 
-    __git_ps1 "G:%s "
-}
-
-pane_border $1
+__git_ps1 "G:%s "
