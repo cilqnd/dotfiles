@@ -1,1 +1,1 @@
-autocmd BufRead,BufNewFile *.{ts,tsx} setfiletype typescript
+autocmd BufNewFile,BufRead *.tsx set filetype=typescript.tsx
