@@ -49,8 +49,6 @@ set viminfo& viminfo+=n$HOME/.vim/viminfo
 set wildcharm=<C-z>
 set wildmenu
 set wildmode=full
-"set wildmode=list,full
-"set wildmode=longest,full
 set wildignorecase
 
 " Git {{{
@@ -90,7 +88,6 @@ set autoread
 set autowrite
 set hidden
 set switchbuf=useopen
-"set switchbuf=useopen,usetab
 " }}}
 
 " Session {{{
@@ -107,11 +104,7 @@ set nonumber
 set splitbelow
 set splitright
 set noequalalways
-"set fillchars& fillchars+=vert:\ ,fold:-,diff:-
 set fillchars& fillchars+=vert:\│,fold:-,diff:-
-"set fillchars+=vert:\│
-"set fillchars+=vert:\|
-"set fillchars+=stl:^,stlnc:=,vert:\ ,fold:-,diff:-
 " }}}
 
 " Match {{{
@@ -130,7 +123,6 @@ set cmdheight=2
 set showmode
 set modeline
 set ruler
-"set rulerformat=%m%r%=%c\ (%l/%L)\ %p%%
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
 set signcolumn=auto
 set display=lastline,uhex
@@ -153,7 +145,6 @@ endif
 " }}}
 
 " Ctags {{{
-"set tags&
 set tags=./tags,tags;
 " }}}
 
@@ -181,12 +172,6 @@ set synmaxcol=256
 set nojoinspaces
 " }}}
 
-"set noshowmode
-"set noruler
-"set laststatus=0
-"set noshowcmd
-"set cmdheight=1
-
 " Netrw {{{
 let g:netrw_banner = 0
 let g:netrw_liststyle = 0
@@ -206,9 +191,7 @@ let g:netrw_special_syntax = 1
 " }}}
 
 " Leader {{{
-" Space, ,, s, t, m
 let g:mapleader = "\<Space>"
-"let g:maplocalleader = ','
 " }}}
 
 " vim: foldmethod=marker
