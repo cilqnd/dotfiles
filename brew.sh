@@ -42,6 +42,7 @@ brew install vim
 #brew install w3m
 #brew install xpdf
 #brew install ydiff
+brew install z
 brew install zsh
 
 # tap
