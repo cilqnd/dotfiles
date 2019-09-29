@@ -189,22 +189,40 @@ endfunction
 " }}}
 
 " Fzf {{{
-function! Fzf()
+function! FzfFiles()
     let fzf_bind = $FZF_BIND
     let fzf_preview_file_command = $FZF_PREVIEW_FILE_COMMAND
     let cmd = 'fzf --height=100 --multi --exit-0 --select-1 --bind ' . fzf_bind . ' --preview "' . fzf_preview_file_command . ' {}"'
-    execute 'silent !' . cmd . ' > /tmp/vim_fzf_target_file'
-    "execute 'terminal ' . cmd . ' > /tmp/vim_fzf_target_file'
-    "let filename = execute('terminal ++close ' . cmd)
-    "execute 'edit ' . filename
+    execute 'silent !' . cmd . ' > /tmp/vim_fzf_files'
 
-    if filereadable('/tmp/vim_fzf_target_file')
-        for file in split(system('cat /tmp/vim_fzf_target_file'), '\n')
+    if filereadable('/tmp/vim_fzf_files')
+        for file in split(system('cat /tmp/vim_fzf_files'), '\n')
             execute 'edit ' . file
         endfor
-        call system('rm /tmp/vim_fzf_target_file')
+        call system('rm /tmp/vim_fzf_files')
     endif
     redraw!
+endfunction
+
+function! FzfGrep()
+    let fzf_bind = $FZF_BIND
+    let fzf_grep_command = 'ag --color --color-path="0;38;5;015" --color-line-number="0;38;5;255" --color-match="0;38;5;069" --hidden --parallel --noheading --ignore-dir .git .'
+    let fzf_preview_file_command = $FZF_PREVIEW_FILE_COMMAND
+    let fzf_preview_option = "echo {} | awk -F: '{print $1}' | xargs " . fzf_preview_file_command
+    let cmd = fzf_grep_command.' | fzf --delimiter=: --nth=2.. --exit-0 --select-1 --bind '.fzf_bind.' --preview "'.fzf_preview_option.'"' . " | awk -F: '{print $1, $2}'"
+
+    echo cmd
+    execute '!'.cmd
+
+    "execute 'silent !' . cmd . ' > /tmp/vim_fzf_grep'
+
+    "if filereadable('/tmp/vim_fzf_grep')
+    "    for file in split(system('cat /tmp/vim_fzf_grep'), '\n')
+    "        execute 'edit ' . file
+    "    endfor
+    "    call system('rm /tmp/vim_fzf_grep')
+    "endif
+    "redraw!
 endfunction
 " }}}
 
