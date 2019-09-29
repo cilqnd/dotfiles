@@ -29,6 +29,7 @@ brew install jq
 #brew install mediainfo
 #brew install ncdu
 #brew install neofetch
+brew install neovim
 #brew install prettyping
 brew install ranger
 #brew install reattach-to-user-namespace
