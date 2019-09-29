@@ -1,11 +1,22 @@
-set main-view  = date id author:email-user commit-title:graph=yes,refs=yes
-set blame-view = date:default author:email-user id:yes,color line-number:yes,interval=1 text
-set pager-view = line-number:yes,interval=1 text
-set stage-view = line-number:yes,interval=1 text
-set log-view   = line-number:yes,interval=1 text
-set blob-view  = line-number:yes,interval=1 text
-set diff-view  = line-number:yes,interval=1 text:yes,commit-title-overflow=no
-set grep-view  = file-name:no line-number:yes,interval=1 text
+set main-view              = id date author commit-title
+set main-view-date         = custom
+set main-view-date-format  = "%Y-%m-%d"
+set main-view-author       = email-user
+set main-view-commit-title = graph=yes,refs=yes
+
+set blame-view             = id date author line-number text
+set blame-view-id          = yes,color
+set blame-view-date        = custom
+set blame-view-date-format = "%Y-%m-%d"
+set blame-view-author      = email-user
+set blame-view-line-number = yes,interval=1
+
+#set pager-view = line-number:yes,interval=1 text
+#set stage-view = line-number:yes,interval=1 text
+#set log-view   = line-number:yes,interval=1 text
+#set blob-view  = line-number:yes,interval=1 text
+#set diff-view  = line-number:yes,interval=1 text:yes,commit-title-overflow=no
+#set grep-view  = file-name:no line-number:yes,interval=1 text
 
 set wrap-lines = true
 set line-graphics = utf-8
@@ -13,7 +24,7 @@ set editor-line-number = true
 set tab-size = 4
 set commit-order = topo
 
-set git-colors = no 
+set git-colors = no
 set diff-highlight = true
 set diff-options = -m --first-parent
 set diff-context = 1
@@ -23,8 +34,11 @@ set split-view-height = 80%
 
 set history-size = 0
 set ignore-case = true
+set ignore-space = at-eol
 
 set refresh-mode = auto
 set refresh-interval = 1
+
+set mouse = yes
 
 # vim: ft=config
