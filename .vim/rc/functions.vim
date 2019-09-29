@@ -179,24 +179,23 @@ endfunction
 
 " Ranger {{{
 function! RangerExplorer()
-    exec "silent !ranger --choosefile=/tmp/vim_ranger_current_file " . expand("%:p:h")
+    execute "silent !ranger --choosefile=/tmp/vim_ranger_current_file " . expand("%:p:h")
     if filereadable('/tmp/vim_ranger_current_file')
-        exec 'edit ' . system('cat /tmp/vim_ranger_current_file')
+        execute 'edit ' . system('cat /tmp/vim_ranger_current_file')
         call system('rm /tmp/vim_ranger_current_file')
     endif
-    "execute 'silent !ranger ' . expand('%:p:h')
     redraw!
 endfunction
 " }}}
 
 " Fzf {{{
 function! Fzf()
-    "nnoremap <Leader>X :<C-u>silent !fzf-tmux<CR>
-    "let file = execute('terminal ++close fzf-tmux')
-    "let file = execute('!fzf-tmux')
-    "echo file
-    "echo 'file'
-    " redraw!
+    execute 'silent !fzf > /tmp/vim_fzf_target_file'
+    if filereadable('/tmp/vim_fzf_target_file')
+        execute 'edit ' . system('cat /tmp/vim_fzf_target_file')
+        call system('rm /tmp/vim_fzf_target_file')
+    endif
+    redraw!
 endfunction
 " }}}
 

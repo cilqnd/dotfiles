@@ -184,7 +184,7 @@ nnoremap <Leader>rr :call RangerExplorer()<CR>
 " }}}
 
 " Fzf {{{
-"nnoremap <Leader>xf :call Fzf()<CR>
+nnoremap <Leader>zf :call Fzf()<CR>
 " }}}
 
 " Memo {{{
