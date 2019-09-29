@@ -14,6 +14,7 @@ brew install bat
 #brew install exa
 #brew install fasd
 brew install fd
+brew install ffmpegthumbnailer
 brew install fish
 brew install fzf
 brew install git
