@@ -13,7 +13,7 @@ FZF_BASE_OPTS="\
 
 FZF_HEIGHT="--height 50%"
 
-export FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid --line-range :100"
+export FZF_PREVIEW_FILE_COMMAND="bat --color=always --style=header,grid,numbers,changes --line-range :50"
 export FZF_PREVIEW_DIR_COMMAND="tree -a -C"
 
 export FZF_FIND_FILE_COMMAND="\
