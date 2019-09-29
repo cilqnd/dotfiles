@@ -190,9 +190,13 @@ endfunction
 
 " Fzf {{{
 function! Fzf()
-    execute 'silent !fzf > /tmp/vim_fzf_target_file'
+    let cmd = 'fzf --height=100 --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+    execute 'silent !' . cmd . ' > /tmp/vim_fzf_target_file'
+
     if filereadable('/tmp/vim_fzf_target_file')
-        execute 'edit ' . system('cat /tmp/vim_fzf_target_file')
+        for file in split(system('cat /tmp/vim_fzf_target_file'), '\n')
+            execute 'edit ' . file
+        endfor
         call system('rm /tmp/vim_fzf_target_file')
     endif
     redraw!
