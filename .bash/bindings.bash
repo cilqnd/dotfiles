@@ -35,23 +35,23 @@ bind -m emacs        '"\C-bs": "\C-be\C-bs\C-be"'
 # }}}
 
 # fzf {{{
-bind -m vi-insert  '"\C-bf": "\eddi`_ff`\es\er\C-m"'
+bind -m vi-insert  '"\C-bf": "\eddi`_ff`\es\er"'
 bind -m vi-command '"\C-bf": "i\C-bf\e"'
 bind -m emacs      '"\C-bf": "\C-be\C-bf\C-be"'
 
-bind -m vi-insert  '"\C-bd": "\eddi`_fd`\es\er\C-m"'
+bind -m vi-insert  '"\C-bd": "\eddi`_fd`\es\er"'
 bind -m vi-command '"\C-bd": "i\C-bd\e"'
 bind -m emacs      '"\C-bd": "\C-be\C-bd\C-be"'
 
-bind -m vi-insert  '"\C-bg": "\eddi`_fg`\es\er\C-m"'
+bind -m vi-insert  '"\C-bg": "\eddi`_fg`\es\er"'
 bind -m vi-command '"\C-bg": "i\C-bg\e"'
 bind -m emacs      '"\C-bg": "\C-be\C-bg\C-be"'
 
-bind -m vi-insert  '"\C-bh": "\eddi`_fh`\es\er\C-m"'
+bind -m vi-insert  '"\C-bh": "\eddi`_fh`\es\er"'
 bind -m vi-command '"\C-bh": "i\C-bh\e"'
 bind -m emacs      '"\C-bh": "\C-be\C-bh\C-be"'
 
-bind -m vi-insert  '"\C-bc": "\eddi`_fc`\es\er\C-m"'
+bind -m vi-insert  '"\C-bc": "\eddi`_fc`\es\er"'
 bind -m vi-command '"\C-bc": "i\C-bc\e"'
 bind -m emacs      '"\C-bc": "\C-be\C-bc\C-be"'
 # }}}
