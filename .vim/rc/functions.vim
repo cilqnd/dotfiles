@@ -190,8 +190,13 @@ endfunction
 
 " Fzf {{{
 function! Fzf()
-    let cmd = 'fzf --height=100 --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+    let fzf_bind = $FZF_BIND
+    let fzf_preview_file_command = $FZF_PREVIEW_FILE_COMMAND
+    let cmd = 'fzf --height=100 --multi --exit-0 --select-1 --bind ' . fzf_bind . ' --preview "' . fzf_preview_file_command . ' {}"'
     execute 'silent !' . cmd . ' > /tmp/vim_fzf_target_file'
+    "execute 'terminal ' . cmd . ' > /tmp/vim_fzf_target_file'
+    "let filename = execute('terminal ++close ' . cmd)
+    "execute 'edit ' . filename
 
     if filereadable('/tmp/vim_fzf_target_file')
         for file in split(system('cat /tmp/vim_fzf_target_file'), '\n')
