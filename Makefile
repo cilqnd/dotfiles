@@ -21,7 +21,7 @@ clean:
 update:
 	git pull origin master
 	git submodule init
-	git submoule update
+	git submodule update
 	git submodule foreach git pull origin master
 
 install: update deploy
