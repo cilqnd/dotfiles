@@ -9,10 +9,10 @@ brew upgrade
 #brew install ack
 #brew install atool
 brew install bash
-#brew install bat
+brew install bat
 #brew install buku
 #brew install exa
-brew install fasd
+#brew install fasd
 brew install fd
 brew install fish
 brew install fzf
@@ -29,7 +29,7 @@ brew install jq
 #brew install mediainfo
 #brew install ncdu
 #brew install neofetch
-brew install neovim
+#brew install neovim
 #brew install prettyping
 brew install ranger
 #brew install reattach-to-user-namespace
@@ -43,14 +43,14 @@ brew install vim
 #brew install w3m
 #brew install xpdf
 #brew install ydiff
-brew install z
-brew install zsh
+#brew install z
+#brew install zsh
 
 # tap
 brew install jesseduffield/lazydocker/lazydocker
 brew install koekeishiya/formulae/yabai
 brew install koekeishiya/formulae/skhd
-brew install skanehira/docui/docui
+#brew install skanehira/docui/docui
 
 # yabai
 sudo yabai --install-sa
