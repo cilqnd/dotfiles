@@ -232,7 +232,6 @@ function! FzfCtags()
         execute 'silent !' . cmd . ' > /tmp/vim_fzf_ctags'
 
         if filereadable('/tmp/vim_fzf_ctags')
-            let line = system('cat /tmp/vim_fzf_ctags')
             let file = system('cut -f3 /tmp/vim_fzf_ctags')
             let tag = system('cut -f2 /tmp/vim_fzf_ctags')
             execute 'edit +silent\ tag\ ' . tag . ' ' . file
