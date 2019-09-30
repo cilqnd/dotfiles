@@ -17,13 +17,13 @@ viminfo
 
 /.docker/*
 
-/.config/*
-!/.config/alacritty/
-!/.config/fish/
-!/.config/kitty/
-!/.config/nvim/
-!/.config/ranger/
-#!/.config/ubersicht/
+/.config/configstore
+#/.config/*
+#!/.config/alacritty/
+#!/.config/fish/
+#!/.config/kitty/
+#!/.config/nvim/
+#!/.config/ranger/
 
 /.qutebrowser/*
 !/.qutebrowser/config.py

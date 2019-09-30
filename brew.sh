@@ -41,6 +41,7 @@ brew install tmux
 #brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
+brew install wtfutil/wtfutil/wtfutil
 #brew install w3m
 #brew install xpdf
 #brew install ydiff
