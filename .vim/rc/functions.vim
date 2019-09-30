@@ -206,23 +206,23 @@ endfunction
 
 function! FzfGrep()
     let fzf_bind = $FZF_BIND
-    let fzf_grep_command = 'ag --color --color-path="0;38;5;015" --color-line-number="0;38;5;255" --color-match="0;38;5;069" --hidden --parallel --noheading --ignore-dir .git .'
     let fzf_preview_file_command = $FZF_PREVIEW_FILE_COMMAND
-    let fzf_preview_option = "echo {} | awk -F: '{print $1}' | xargs " . fzf_preview_file_command
-    let cmd = fzf_grep_command.' | fzf --delimiter=: --nth=2.. --exit-0 --select-1 --bind '.fzf_bind.' --preview "'.fzf_preview_option.'"' . " | awk -F: '{print $1, $2}'"
+    let fzf_grep_command = 'ag --color --color-path="0;38;5;015" --color-line-number="0;38;5;255" --color-match="0;38;5;069" --hidden --parallel --noheading --ignore-dir .git .'
+    let fzf_preview_option = 'echo {} | awk -F: "{print \$1}" | xargs '.fzf_preview_file_command
+    let cmd = fzf_grep_command." | fzf --height=100 --multi --delimiter : --nth 2.. --exit-0 --select-1 --bind ".fzf_bind." --preview '".fzf_preview_option."' | awk -F: '{print $1, $2}'"
 
-    echo cmd
-    execute '!'.cmd
+    execute 'silent !' . cmd . ' > /tmp/vim_fzf_grep'
 
-    "execute 'silent !' . cmd . ' > /tmp/vim_fzf_grep'
-
-    "if filereadable('/tmp/vim_fzf_grep')
-    "    for file in split(system('cat /tmp/vim_fzf_grep'), '\n')
-    "        execute 'edit ' . file
-    "    endfor
-    "    call system('rm /tmp/vim_fzf_grep')
-    "endif
-    "redraw!
+    if filereadable('/tmp/vim_fzf_grep')
+        for target_file in split(system('cat /tmp/vim_fzf_grep'), '\n')
+            let target_data = split(target_file, '')
+            let file_name = target_data[0]
+            let file_line_number = target_data[1]
+            execute 'edit +' . file_line_number . ' ' . file_name
+        endfor
+        call system('rm /tmp/vim_fzf_grep')
+    endif
+    redraw!
 endfunction
 " }}}
 
