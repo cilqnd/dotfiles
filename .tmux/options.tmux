@@ -1,11 +1,5 @@
 set-option -g prefix C-t
 
-#set-option -g default-shell /usr/local/bin/bash
-#set-option -g default-command /usr/local/bin/bash
-
-#set-option -g visual-activity on
-#set-option -g bell-action any
-
 set-option -g status on
 set-option -g status-position bottom
 set-option -g status-justify centre

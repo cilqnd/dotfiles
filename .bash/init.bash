@@ -4,10 +4,6 @@
 
 [[ -t 0 ]] && stty -ixon
 
-#eval "$(fasd --init auto)"
-
-#[ -f $(brew --prefix)/etc/profile.d/z.sh ] && source $(brew --prefix)/etc/profile.d/z.sh
-
 # FIXME
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
