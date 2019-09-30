@@ -193,6 +193,7 @@ function! FzfFiles()
     let fzf_bind = $FZF_BIND
     let fzf_preview_file_command = $FZF_PREVIEW_FILE_COMMAND
     let cmd = 'fzf --height=100 --multi --exit-0 --select-1 --bind ' . fzf_bind . ' --preview "' . fzf_preview_file_command . ' {}"'
+
     execute 'silent !' . cmd . ' > /tmp/vim_fzf_files'
 
     if filereadable('/tmp/vim_fzf_files')
