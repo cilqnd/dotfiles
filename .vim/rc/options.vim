@@ -96,7 +96,7 @@ set sessionoptions& sessionoptions+=resize
 " }}}
 
 " Terminal {{{
-set termwinkey=<C-w>
+set termwinkey=<C-w> " neovimだとtermkey
 set termguicolors
 " }}}
 
