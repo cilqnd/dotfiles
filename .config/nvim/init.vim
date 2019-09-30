@@ -25,16 +25,12 @@ set softtabstop=4
 set expandtab
 set smarttab
 set autoindent
-"set smartindent
 " }}}
 
 " Fold {{{
 set nofoldenable
 set foldmethod=indent
 set foldlevel=0
-"set foldlevel=1
-"set foldnestmax=2
-"set foldcolumn=2
 " }}}
 
 " Backup {{{
@@ -77,13 +73,10 @@ set wildignore+=tags
 
 " Bell {{{
 set visualbell
-"set errorbells
-"set belloff=all
 " }}}
 
 " Completion {{{
 set pumheight=10
-"set pumwidth=15
 set completeopt& completeopt+=menuone,longest,preview
 " }}}
 
@@ -100,7 +93,6 @@ set sessionoptions& sessionoptions+=resize
 " }}}
 
 " Terminal {{{
-set termwinkey=<C-w>
 set termguicolors
 " }}}
 
@@ -116,7 +108,7 @@ set fillchars& fillchars+=vert:\│,fold:-,diff:-
 set showmatch
 set matchtime=1
 " }}}
-
+"
 " Design {{{
 set wrap
 set textwidth=0
@@ -139,7 +131,6 @@ set shortmess& shortmess+=I
 
 " Scroll {{{
 set nostartofline
-"set scrolloff=999
 " }}}
 
 " Grep {{{
@@ -164,7 +155,6 @@ set ttimeoutlen=50
 " }}}
 
 " Others {{{
-"set background=dark
 set whichwrap=b,s,h,l,<,>,[,]
 set ttyfast
 set lazyredraw
@@ -182,7 +172,6 @@ let g:netrw_banner = 0
 let g:netrw_liststyle = 0
 let g:netrw_preview = 1
 let g:netrw_altfile = 1
-" splitright, splitbelowを有効にしているため、preview時にnetrw_altv, netrw_altoを有効にすると逆になる？
 let g:netrw_altv = 1
 let g:netrw_alto = 1
 let g:netrw_fastbrowse = 0
@@ -190,9 +179,7 @@ let g:netrw_hide = 1
 let g:netrw_list_hide = netrw_gitignore#Hide($HOME . '/.gitconfig.d/.gitignore')
 let g:netrw_sizestyle = 'H'
 let g:netrw_menu = 0
-"let g:netrw_winsize = 50
 let g:netrw_special_syntax = 1
-"let g:netrw_bufsettings = 'noma nomod nowrap ro nobl'
 " }}}
 
 " Leader {{{
@@ -356,21 +343,20 @@ nnoremap <silent> <Leader>nl :<C-u>Lexplore<CR>
 nnoremap <silent> <Leader>ns :<C-u>Sexplore<CR>
 nnoremap <silent> <Leader>nv :<C-u>Vexplore<CR>
 nnoremap <silent> <Leader>nr :<C-u>Rexplore<CR>
-"nnoremap <silent> <Leader>nl :<C-u>Lexplore <C-r>=expand('%:p:h')<CR><CR>
 " }}}
 
 " Tig {{{
-nnoremap <silent> <Leader>tt :<C-u>!tig --all<CR>:redraw!<CR>
-nnoremap <silent> <Leader>tb :<C-u>!tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
-nnoremap <silent> <Leader>tl :<C-u>!tig %<CR>:redraw!<CR>
-nnoremap <Leader>ts :<C-u>" %<HOME>silent !tig -S"
+"nnoremap <silent> <Leader>tt :<C-u>!tig --all<CR>:redraw!<CR>
+"nnoremap <silent> <Leader>tb :<C-u>!tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
+"nnoremap <silent> <Leader>tl :<C-u>!tig %<CR>:redraw!<CR>
+"nnoremap <Leader>ts :<C-u>" %<HOME>silent !tig -S"
 " }}}
 
 " Diff {{{
-nnoremap <silent> [d :<C-u>!git difftool %<CR>:redraw!<CR>
-if &diff
-    nnoremap <silent> ]d :<C-u>cquit<CR>
-endif
+"nnoremap <silent> [d :<C-u>!git difftool %<CR>:redraw!<CR>
+"if &diff
+"    nnoremap <silent> ]d :<C-u>cquit<CR>
+"endif
 
 nnoremap <silent> [D :<C-u>DiffOrig<CR>
 nnoremap <silent> ]D :<C-u>diffoff!<CR>:wincmd p<CR>:close<CR>
@@ -381,7 +367,7 @@ nnoremap <Leader>dd :<C-u>tab terminal ++close lazydocker<CR>
 " }}}
 
 " Ranger {{{
-nnoremap <Leader>rr :call RangerExplorer()<CR>
+"nnoremap <Leader>rr :call RangerExplorer()<CR>
 " }}}
 
 " Fzf {{{
@@ -390,15 +376,6 @@ nnoremap <Leader>rr :call RangerExplorer()<CR>
 
 " Memo {{{
 nnoremap <Leader>mm :<C-u>Memo<CR>
-" }}}
-
-" Others {{{
-"cnoremap <C-a> <HOME>
-"cnoremap <C-e> <END>
-"cnoremap <C-b> <LEFT>
-"cnoremap <C-f> <RIGHT>
-"cnoremap <C-h> <BS>
-"cnoremap <C-d> <DEL>
 " }}}
 
 " highlight {{{
@@ -420,13 +397,13 @@ highlight Normal           cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE  
 highlight Pmenu            cterm=NONE    ctermfg=255  ctermbg=238                   guifg=#eeeeee guibg=#444444
 highlight PmenuSel         cterm=NONE    ctermfg=15   ctermbg=63                    guifg=#ffffff guibg=#5f5fff
 highlight Search                         ctermfg=15   ctermbg=135                   guifg=#ffffff guibg=#af5fff
-highlight StatusLine       cterm=NONE    ctermfg=160  ctermbg=231     gui=underline guifg=#6C6C6C guibg=#262626
-highlight StatusLineNC     cterm=NONE    ctermfg=160  ctermbg=231     gui=underline guifg=#444444 guibg=#262626
-highlight StatusLineTerm   cterm=NONE    ctermfg=160  ctermbg=231     gui=underline guifg=#6C6C6C guibg=#262626
-highlight StatusLineTermNC cterm=NONE    ctermfg=160  ctermbg=231     gui=underline guifg=#444444 guibg=#262626
-highlight TabLine          cterm=NONE    ctermfg=101  ctermbg=238     gui=underline guifg=#6C6C6C guibg=#262626
-highlight TabLineFill      cterm=NONE    ctermfg=238  ctermbg=238     gui=underline guifg=#6C6C6C guibg=#262626
-highlight TabLineSel       cterm=NONE    ctermfg=235  ctermbg=101     gui=underline guifg=#BCBCBC guibg=#444444
+highlight StatusLine       cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=#262626
+highlight StatusLineNC     cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#444444 guibg=#262626
+highlight StatusLineTerm   cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=#262626
+highlight StatusLineTermNC cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#444444 guibg=#262626
+highlight TabLine          cterm=NONE    ctermfg=101  ctermbg=238     gui=NONE guifg=#6C6C6C guibg=#262626
+highlight TabLineFill      cterm=NONE    ctermfg=238  ctermbg=238     gui=NONE guifg=#6C6C6C guibg=#262626
+highlight TabLineSel       cterm=NONE    ctermfg=235  ctermbg=101     gui=NONE guifg=#BCBCBC guibg=#444444
 highlight Terminal         cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE      guifg=NONE    guibg=#191919
 highlight Title            cterm=NONE    ctermfg=231  ctermbg=NONE    gui=bold      guifg=#ffffff guibg=NONE
 highlight VertSplit        cterm=NONE    ctermfg=238  ctermbg=238     gui=NONE      guifg=#444444 guibg=#262626
