@@ -186,6 +186,7 @@ nnoremap <Leader>rr :call RangerExplorer()<CR>
 " Fzf {{{
 nnoremap <Leader>zf :call FzfFiles()<CR>
 nnoremap <Leader>zg :call FzfGrep()<CR>
+nnoremap <Leader>zc :call FzfCtags()<CR>
 " }}}
 
 " Memo {{{

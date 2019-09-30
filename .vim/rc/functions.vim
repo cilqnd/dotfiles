@@ -206,10 +206,9 @@ function! FzfFiles()
 endfunction
 
 function! FzfGrep()
-    let fzf_bind = $FZF_BIND
     let fzf_grep_command = 'ag --color --color-path="0;38;5;015" --color-line-number="0;38;5;255" --color-match="0;38;5;069" --hidden --parallel --noheading --ignore-dir .git .'
     let fzf_preview_option = 'echo {} | set $(awk -F: "{ print \$1,\$2 }") | bat --color=always --style=header,grid,numbers,changes --line-range ${2}: --highlight-line ${2} ${1}'
-    let cmd = fzf_grep_command." | fzf --height=100 --multi --delimiter : --nth 2.. --exit-0 --select-1 --bind ".fzf_bind." --preview '".fzf_preview_option."' | awk -F: '{print $1, $2}'"
+    let cmd = fzf_grep_command." | fzf --height=100 --multi --delimiter : --nth 2.. --exit-0 --select-1 --bind ".$FZF_BIND." --preview '".fzf_preview_option."' | awk -F: '{print $1, $2}'"
 
     execute 'silent !' . cmd . ' > /tmp/vim_fzf_grep'
 
@@ -221,6 +220,24 @@ function! FzfGrep()
             execute 'edit +' . file_line_number . ' ' . file_name
         endfor
         call system('rm /tmp/vim_fzf_grep')
+    endif
+    redraw!
+endfunction
+
+function! FzfCtags()
+    if filereadable('tags')
+        let awk_begin = 'BEGIN { FS="\t" } \!/^\!/ {print toupper($4)"\t"$1"\t"$2"\t"$3}'
+        let cmd = "awk '" . awk_begin . "' tags | fzf --height=100 --nth=1,2 --exit-0 --select-1 --bind " . $FZF_BIND
+
+        execute 'silent !' . cmd . ' > /tmp/vim_fzf_ctags'
+
+        if filereadable('/tmp/vim_fzf_ctags')
+            let line = system('cat /tmp/vim_fzf_ctags')
+            let file = system('cut -f3 /tmp/vim_fzf_ctags')
+            let tag = system('cut -f2 /tmp/vim_fzf_ctags')
+            execute 'edit +silent\ tag\ ' . tag . ' ' . file
+            call system('rm /tmp/vim_fzf_ctags')
+        endif
     endif
     redraw!
 endfunction
