@@ -50,6 +50,7 @@ set wildcharm=<C-z>
 set wildmenu
 set wildmode=full
 set wildignorecase
+set wildoptions=tagfile
 
 " Git {{{
 set wildignore& wildignore+=*/.git/*
