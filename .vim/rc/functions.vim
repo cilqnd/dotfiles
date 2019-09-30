@@ -214,7 +214,7 @@ function! FzfGrep()
 
     if filereadable('/tmp/vim_fzf_grep')
         for target_file in split(system('cat /tmp/vim_fzf_grep'), '\n')
-            let target_data = split(target_file, '')
+            let target_data = split(target_file, ' ')
             let file_name = target_data[0]
             let file_line_number = target_data[1]
             execute 'edit +' . file_line_number . ' ' . file_name
