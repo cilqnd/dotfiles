@@ -18,6 +18,7 @@ viminfo
 /.docker/*
 
 /.config/configstore
+/.config/claws.json
 #/.config/*
 #!/.config/alacritty/
 #!/.config/fish/

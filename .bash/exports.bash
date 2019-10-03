@@ -40,3 +40,6 @@ export LSCOLORS=gxGxcxdxCxegedabagacad
 #export LSCOLORS=Cxfxcxdxbxegedabagacad
 
 export PROMPT_DIRTRIM=2
+
+export GOPATH=$HOME/go
+export GOBIN=$GOPATH/bin
