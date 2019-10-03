@@ -29,4 +29,6 @@ viminfo
 /.qutebrowser/*
 !/.qutebrowser/config.py
 
+/.serverless/
+
 tags
