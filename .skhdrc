@@ -84,14 +84,28 @@ cmd + alt - l : yabai -m window --resize right:-60:0
 # }}}
 
 # CTRL + ALT {{{
+ctrl + alt - r  : yabai -m display --focus recent
 ctrl + alt - l  : yabai -m display --focus last
 ctrl + alt - n  : yabai -m display --focus next
 ctrl + alt - p  : yabai -m display --focus prev
+
+ctrl + alt - 1  : yabai -m display --focus 1
+ctrl + alt - 2  : yabai -m display --focus 2
+ctrl + alt - 3  : yabai -m display --focus 3
+# }}}
+
+# CTRL + SHIFT + ALT {{{
+ctrl + shift + alt - r  : yabai -m window --display recent; yabai -m display --focus recent
+ctrl + shift + alt - p  : yabai -m window --display prev; yabai -m display --focus prev
+ctrl + shift + alt - n  : yabai -m window --display next; yabai -m display --focus next
+
+ctrl + shift + alt - 1  : yabai -m window --display 1; yabai -m display --focus 1
+ctrl + shift + alt - 2  : yabai -m window --display 2; yabai -m display --focus 2
+ctrl + shift + alt - 3  : yabai -m window --display 3; yabai -m display --focus 3
 # }}}
 
 # CTRL + SHIFT + CMD + ALT {{{
 ctrl + shift + cmd + alt - r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
 # }}}
-
 
 # vim: foldmethod=marker
