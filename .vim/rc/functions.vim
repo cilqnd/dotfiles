@@ -276,8 +276,8 @@ function! ToggleComment() range
     if strlen(end) > 0
         let firstline_text = getline(a:firstline)
 
-        if match(firstline_text, '^' . start) >= 0
-            call setline(a:firstline, substitute(firstline_text, '^' . start, '', ''))
+        if match(firstline_text, escape('^' . start, '/*')) >= 0
+            call setline(a:firstline, substitute(firstline_text, escape('^' . start, '/*'), '', ''))
         else
             call setline(a:firstline, substitute(firstline_text, '^', start, ''))
         endif
