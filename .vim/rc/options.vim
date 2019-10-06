@@ -25,8 +25,10 @@ set smartindent
 
 " Fold {{{
 set nofoldenable
-set foldmethod=indent
-set foldlevel=0
+"set foldmethod=indent
+set foldmethod=marker
+"set foldmarker={{{,}}}
+"set foldlevel=0
 "set foldlevel=1
 "set foldnestmax=2
 "set foldcolumn=2

@@ -266,6 +266,23 @@ function! Memo()
         execute 'edit ' . l:filename
     endif
 endfunction
+
+function! ToggleComment() range
+    let commentstring = substitute(&commentstring, '%s', '', '')
+
+    for n in range(a:firstline, a:lastline)
+        let line = getline(n)
+
+        if match(line, '^'.commentstring) >= 0
+            call setline(n, substitute(line, '^'.commentstring, '', ''))
+        else
+            call setline(n, substitute(line, '^', commentstring, ''))
+        endif
+    endfor
+
+    "execute 'silent ' . a:firstline . ',' . a:lastline . 'substitute/^/' . commentstring . '/'
+endfunction
+
 " }}}
 
 " vim: foldmethod=marker

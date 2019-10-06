@@ -50,6 +50,11 @@ nnoremap <Leader>vr :<C-u>Replace<Space>
 nnoremap <Leader>vt :<C-u>RemoveTrailingWhiteSpace<CR>
 " }}}
 
+" Comment {{{
+nnoremap <silent> <Leader>vc :call ToggleComment()<CR>
+vnoremap <silent> <Leader>vc :call ToggleComment()<CR>
+" }}}
+
 nnoremap Y y$
 
 nnoremap x "_x
