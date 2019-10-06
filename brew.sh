@@ -18,6 +18,7 @@ brew install ffmpegthumbnailer
 brew install fish
 brew install fzf
 brew install git
+#brew install grv
 #brew install hexyl
 brew install highlight
 brew install htop

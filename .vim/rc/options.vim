@@ -18,9 +18,9 @@ set tabstop=4
 set shiftwidth=4
 set softtabstop=4
 set expandtab
-set smarttab
 set autoindent
-"set smartindent
+set smarttab
+set smartindent
 " }}}
 
 " Fold {{{
@@ -42,6 +42,7 @@ set undodir=$HOME/.vim/undo
 set undolevels=1000
 set undoreload=10000
 set viminfo& viminfo+=n$HOME/.vim/viminfo
+set updatetime=100
 "set patchmode=.orig
 " }}}
 
