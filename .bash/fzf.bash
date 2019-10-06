@@ -82,10 +82,12 @@ _fh() {
 
 # fzf grep
 _fg() {
+  fzf_preview_option='echo {} | set $(awk -F: "{ print \$1,\$2 }") | bat --color=always --style=header,grid,numbers,changes --line-range ${2}: --highlight-line ${2} ${1}'
+
   read -r file line <<<"$($FZF_GREP_COMMAND |
     fzf-tmux --delimiter=: --nth=2.. --exit-0 --select-1 --bind $FZF_BIND \
-      --preview "echo {} | awk -F: '{print \$1}' | xargs $FZF_PREVIEW_FILE_COMMAND" |
-        awk -F: '{print $1, $2}')"
+      --preview "$fzf_preview_option" |
+      awk -F: '{print $1, $2}')"
 
   [[ -n $file ]] && echo "${EDITOR:-vim} $file +$line"
 }
