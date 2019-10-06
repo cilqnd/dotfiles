@@ -268,19 +268,38 @@ function! Memo()
 endfunction
 
 function! ToggleComment() range
-    let commentstring = substitute(&commentstring, '%s', '', '')
+    let commentstring = &commentstring
+    let pos = match(commentstring, '%s')
+    let start = commentstring[:pos-1]
+    let end =  commentstring[pos+2:]
 
-    for n in range(a:firstline, a:lastline)
-        let line = getline(n)
+    if strlen(end) > 0
+        let firstline_text = getline(a:firstline)
 
-        if match(line, '^'.commentstring) >= 0
-            call setline(n, substitute(line, '^'.commentstring, '', ''))
+        if match(firstline_text, '^' . start) >= 0
+            call setline(a:firstline, substitute(firstline_text, '^' . start, '', ''))
         else
-            call setline(n, substitute(line, '^', commentstring, ''))
+            call setline(a:firstline, substitute(firstline_text, '^', start, ''))
         endif
-    endfor
 
-    "execute 'silent ' . a:firstline . ',' . a:lastline . 'substitute/^/' . commentstring . '/'
+        let lastline_text = getline(a:lastline)
+
+        if match(lastline_text, end . '$') >= 0
+            call setline(a:lastline, substitute(lastline_text, end . '$', '', ''))
+        else
+            call setline(a:lastline, substitute(lastline_text, '$', end, ''))
+        endif
+    else
+        for n in range(a:firstline, a:lastline)
+            let line = getline(n)
+
+            if match(line, '^' . start) >= 0
+                call setline(n, substitute(line, '^' . start, '', ''))
+            else
+                call setline(n, substitute(line, '^', start, ''))
+            endif
+        endfor
+    endif
 endfunction
 
 " }}}
