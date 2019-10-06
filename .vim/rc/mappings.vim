@@ -51,8 +51,8 @@ nnoremap <Leader>vt :<C-u>RemoveTrailingWhiteSpace<CR>
 " }}}
 
 " Comment {{{
-nnoremap <silent> <Leader>vc :call ToggleComment()<CR>
-vnoremap <silent> <Leader>vc :call ToggleComment()<CR>
+nnoremap <silent> <LocalLeader>c :call ToggleComment()<CR>
+vnoremap <silent> <LocalLeader>c :call ToggleComment()<CR>
 " }}}
 
 nnoremap Y y$

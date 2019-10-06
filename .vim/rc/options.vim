@@ -196,6 +196,7 @@ let g:netrw_special_syntax = 1
 
 " Leader {{{
 let g:mapleader = "\<Space>"
+let g:maplocalleader = ","
 " }}}
 
 " vim: foldmethod=marker
