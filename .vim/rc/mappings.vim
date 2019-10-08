@@ -1,3 +1,8 @@
+" Leader {{{
+let g:mapleader = "\<Space>"
+let g:maplocalleader = ","
+" }}}
+
 " Nop {{{
 nnoremap Q <Nop>
 nnoremap ZQ <Nop>
