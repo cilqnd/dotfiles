@@ -161,11 +161,11 @@ nnoremap g# g#Nzz
 
 " Netrw {{{
 nnoremap <silent> <Leader>ne :<C-u>Explore<CR>
-nnoremap <silent> <Leader>nl :<C-u>Lexplore<CR>
+"nnoremap <silent> <Leader>nl :<C-u>Lexplore<CR>
+nnoremap <silent> <Leader>nl :20Lexplore<CR>
 nnoremap <silent> <Leader>ns :<C-u>Sexplore<CR>
 nnoremap <silent> <Leader>nv :<C-u>Vexplore<CR>
 nnoremap <silent> <Leader>nr :<C-u>Rexplore<CR>
-"nnoremap <silent> <Leader>nl :<C-u>Lexplore <C-r>=expand('%:p:h')<CR><CR>
 " }}}
 
 " Tig {{{
