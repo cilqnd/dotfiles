@@ -16,26 +16,26 @@ function! StarGrep()
 endfunction
 
 function! VimGrep(pattern, path)
-    execute 'silent! vimgrep /' . a:pattern . '/j ' . a:path
+    execute 'silent! noautocmd vimgrep /' . a:pattern . '/j ' . a:path
 endfunction
 
 " @/は*:let-register* *:let-@*
 " Occurという名前はoccur.vim(https://www.vim.org/scripts/script.php?script_id=2262)から。
 function! Occur()
-    execute 'silent! vimgrep /' . @/ . '/j %'
+    execute 'silent! noautocmd vimgrep /' . @/ . '/j %'
 endfunction
 
 function! Moccur()
     cclose
     cexpr ''
-    execute 'bufdo silent! vimgrepadd /' . @/ . '/j %'
+    execute 'bufdo silent! noautocmd vimgrepadd /' . @/ . '/j %'
     topleft cwindow
 endfunction
 
 function! StarOccur()
     cclose
     cexpr ''
-    execute 'bufdo silent! vimgrepadd /' . expand('<cword>') . '/j %'
+    execute 'bufdo silent! noautocmd vimgrepadd /' . expand('<cword>') . '/j %'
     topleft cwindow
 endfunction
 " }}}

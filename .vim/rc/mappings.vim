@@ -118,7 +118,7 @@ nnoremap <Leader>gl :<C-u>GrepLocalDir<Space>
 nnoremap <Leader>gm :<C-u>call MGrep()<CR>
 nnoremap <Leader>g8 :<C-u>call StarGrep()<CR>
 nnoremap <Leader>gG :<C-u>VimGrep<Space>
-nnoremap \ :<C-u>/ %<Home>lvimgrep /
+nnoremap \ :<C-u>/ %<Home>noautocmd lvimgrep /
 nnoremap <Leader>go :<C-u>call Occur()<CR>
 nnoremap <Leader>gM :<C-u>call Moccur()<CR>
 nnoremap <Leader>g* :<C-u>call StarOccur()<CR>
