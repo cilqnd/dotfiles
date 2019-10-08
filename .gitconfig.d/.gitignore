@@ -9,10 +9,10 @@
 *.orig
 viminfo
 .netrwhist
-/.vim/undo/*
-!/.vim/undo/.gitkeep
-/.vim/sessions/*
-!/.vim/sessions/.gitkeep
+/.vim/tmp/undo/*
+!/.vim/tmp/undo/.gitkeep
+/.vim/tmp/sessions/*
+!/.vim/tmp/sessions/.gitkeep
 /.vim/pack/*
 
 /.docker/*

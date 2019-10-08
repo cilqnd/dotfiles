@@ -37,13 +37,13 @@ set foldmethod=marker
 " Backup {{{
 set backup
 set writebackup
-set backupdir=$HOME/.vim/backup
-set directory=$HOME/.vim/swap
+set backupdir=$HOME/.vim/tmp/backup
+set directory=$HOME/.vim/tmp/swap
 set undofile
-set undodir=$HOME/.vim/undo
+set undodir=$HOME/.vim/tmp/undo
 set undolevels=1000
 set undoreload=10000
-set viminfo& viminfo+=n$HOME/.vim/viminfo
+set viminfo& viminfo+=n$HOME/.vim/tmp/viminfo
 set updatetime=100
 "set patchmode=.orig
 " }}}
@@ -65,7 +65,7 @@ set wildignore+=*/node_modules/*
 set wildignore+=.DS_Store
 " }}}
 " Vim {{{
-set wildignore+=*/.vim/pack/*,*/.vim/undo/*,*/.vim/sessions/*
+set wildignore+=*/.vim/pack/*,*/.vim/tmp/undo/*,*/.vim/tmp/sessions/*
 set wildignore+=viminfo,*~,*.tmp,*.un~,*.swp,*.swo,*.swn,*.orig,.netrwhist
 " }}}
 " Ctags {{{
