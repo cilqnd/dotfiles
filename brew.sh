@@ -31,7 +31,9 @@ brew install jq
 #brew install mediainfo
 #brew install ncdu
 #brew install neofetch
+brew install neomutt
 #brew install neovim
+brew install newsboat
 #brew install prettyping
 brew install ranger
 #brew install reattach-to-user-namespace
@@ -42,6 +44,7 @@ brew install tmux
 #brew install the_silver_searcher
 brew install --HEAD universal-ctags/universal-ctags/universal-ctags
 brew install vim
+brew install weechat
 brew install wtfutil/wtfutil/wtfutil
 #brew install w3m
 #brew install xpdf
