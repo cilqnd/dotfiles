@@ -10,6 +10,6 @@ let g:netrw_hide = 1
 let g:netrw_liststyle = 3
 let g:netrw_list_hide = netrw_gitignore#Hide($HOME . '/.gitconfig.d/.gitignore')
 let g:netrw_menu = 0
-let g:netrw_preview = 1
+"let g:netrw_preview = 1
 let g:netrw_sizestyle = 'H'
 let g:netrw_special_syntax = 1
