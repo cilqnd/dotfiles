@@ -29,12 +29,17 @@ brew install jq
 #brew install libcaca
 #brew install lynx
 #brew install mediainfo
+brew install mycli
+brew install mysql
 #brew install ncdu
 #brew install neofetch
 brew install neomutt
 #brew install neovim
 brew install newsboat
+brew install pgcli
+brew install postgresql
 #brew install prettyping
+brew install pspg
 brew install ranger
 #brew install reattach-to-user-namespace
 brew install ripgrep
@@ -83,3 +88,7 @@ brew cask install caskroom/fonts/font-source-code-pro
 defaults write -g InitialKeyRepeat -int 12
 defaults write -g KeyRepeat -int 1
 defaults write com.apple.screencapture location ~/Pictures/;killall SystemUIServer
+
+# pip
+pip3 install mitzasql
+pip3 install sqlcrush
