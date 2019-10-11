@@ -10,8 +10,8 @@ bind-key a setw synchronize-panes \; display 'synchronize-panes #{?pane_synchron
 
 bind-key m set -g mouse
 
-bind-key C-p swap-window -t -1
-bind-key C-n swap-window -t +1
+bind-key -r P swap-window -t -1
+bind-key -r N swap-window -t +1
 
 bind-key h select-pane -L
 bind-key j select-pane -D
