@@ -11,7 +11,7 @@ set-option -g status-right ''
 
 
 set-option -g default-terminal xterm-256color
-set-option -s escape-time 1
+set-option -s escape-time 0
 set-option -g set-titles on
 set-option -g renumber-windows on
 set-option -g display-panes-time 2000
