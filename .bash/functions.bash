@@ -12,3 +12,8 @@ hfix() {
 }
 
 ranger() { [ -n "$RANGER_LEVEL" ] && exit || command ranger "$@"; }
+
+litecli() {
+    pager='pspg -s 17 -X --force-uniborder'
+    PAGER=$pager command litecli "$@";
+}
