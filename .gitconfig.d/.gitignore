@@ -22,6 +22,8 @@ viminfo
 /.config/claws.json
 /.config/pgcli/*
 !/.config/pgcli/config
+/.config/litecli/*
+!/.config/litecli/config
 #/.config/*
 #!/.config/alacritty/
 #!/.config/fish/
