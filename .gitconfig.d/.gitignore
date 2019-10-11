@@ -20,6 +20,8 @@ viminfo
 /.config/configstore/
 /.config/grv/
 /.config/claws.json
+/.config/pgcli/*
+!/.config/pgcli/config
 #/.config/*
 #!/.config/alacritty/
 #!/.config/fish/
