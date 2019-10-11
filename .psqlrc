@@ -1,0 +1,5 @@
+\setenv PAGER 'pspg -s 17 -X --no-mouse'
+
+\pset linestyle unicode
+\pset border 2
+\pset pager always
