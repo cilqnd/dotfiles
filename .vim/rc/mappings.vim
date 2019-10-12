@@ -190,13 +190,13 @@ nnoremap <Leader>dd :<C-u>tab terminal ++close lazydocker<CR>
 " }}}
 
 " Ranger {{{
-nnoremap <silent> <Leader>rr :call Ranger()<CR>
+nnoremap <Leader>rr :call RangerExplorer()<CR>
 " }}}
 
 " Fzf {{{
-nnoremap <silent> <Leader>zf :call FzfFiles()<CR>
-nnoremap <silent> <Leader>zg :call FzfGrep()<CR>
-nnoremap <silent> <Leader>zc :call FzfCtags()<CR>
+nnoremap <Leader>zf :call FzfFiles()<CR>
+nnoremap <Leader>zg :call FzfGrep()<CR>
+nnoremap <Leader>zc :call FzfCtags()<CR>
 " }}}
 
 " Memo {{{
