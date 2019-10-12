@@ -24,6 +24,7 @@ bind-key -r P swap-window -t -1
 bind-key -r N swap-window -t +1
 bind-key -r { swap-pane -U
 bind-key -r } swap-pane -D
+bind-key -r Space next-layout
 
 bind-key -r h select-pane -L
 bind-key -r j select-pane -D
