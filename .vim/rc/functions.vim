@@ -178,7 +178,7 @@ endfunction
 " }}}
 
 " Ranger {{{
-function! RangerExplorer()
+function! Ranger()
     execute "silent !ranger --choosefile=/tmp/vim_ranger_current_file " . expand("%:p:h")
     if filereadable('/tmp/vim_ranger_current_file')
         execute 'edit ' . system('cat /tmp/vim_ranger_current_file')

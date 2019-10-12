@@ -161,7 +161,6 @@ nnoremap g# g#Nzz
 
 " Netrw {{{
 nnoremap <silent> <Leader>ne :<C-u>Explore<CR>
-"nnoremap <silent> <Leader>nl :<C-u>Lexplore<CR>
 nnoremap <silent> <Leader>nl :20Lexplore<CR>
 nnoremap <silent> <Leader>ns :<C-u>Sexplore<CR>
 nnoremap <silent> <Leader>nv :<C-u>Vexplore<CR>
@@ -169,9 +168,9 @@ nnoremap <silent> <Leader>nr :<C-u>Rexplore<CR>
 " }}}
 
 " Tig {{{
-nnoremap <silent> <Leader>tt :<C-u>!tig --all<CR>:redraw!<CR>
-nnoremap <silent> <Leader>tb :<C-u>!tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
-nnoremap <silent> <Leader>tl :<C-u>!tig %<CR>:redraw!<CR>
+nnoremap <silent> <Leader>tt :<C-u>silent !tig --all<CR>:redraw!<CR>
+nnoremap <silent> <Leader>tb :<C-u>silent !tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
+nnoremap <silent> <Leader>tl :<C-u>silent !tig %<CR>:redraw!<CR>
 nnoremap <Leader>ts :<C-u>" %<HOME>silent !tig -S"
 " }}}
 
@@ -186,17 +185,17 @@ nnoremap <silent> ]D :<C-u>diffoff!<CR>:wincmd p<CR>:close<CR>
 " }}}
 
 " Docker {{{
-nnoremap <Leader>dd :<C-u>tab terminal ++close lazydocker<CR>
+nnoremap <silent> <Leader>dd :<C-u>silent !lazydocker<CR>:redraw!<CR>
 " }}}
 
 " Ranger {{{
-nnoremap <Leader>rr :call RangerExplorer()<CR>
+nnoremap <silent> <Leader>rr :call Ranger()<CR>
 " }}}
 
 " Fzf {{{
-nnoremap <Leader>zf :call FzfFiles()<CR>
-nnoremap <Leader>zg :call FzfGrep()<CR>
-nnoremap <Leader>zc :call FzfCtags()<CR>
+nnoremap <silent> <Leader>zf :call FzfFiles()<CR>
+nnoremap <silent> <Leader>zg :call FzfGrep()<CR>
+nnoremap <silent> <Leader>zc :call FzfCtags()<CR>
 " }}}
 
 " Memo {{{
