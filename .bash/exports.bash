@@ -1,5 +1,6 @@
 [ -z "${DOTPATH:-}" ] && DOTPATH=$HOME/.dotfiles; export DOTPATH
 
+export XDG_CONFIG_HOME=$HOME/.config
 export TMUX_CONF=$HOME/.tmux
 export LYNX_LSS=$HOME/.lynx/.lynx.lss
 
