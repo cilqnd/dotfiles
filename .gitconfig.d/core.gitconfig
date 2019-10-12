@@ -1,5 +1,6 @@
 [core]
     editor        = vim
+    pager         = diff-highlight
     excludesfile  = ~/.gitconfig.d/.gitignore
     preloadindex  = true
     ignorecase    = false

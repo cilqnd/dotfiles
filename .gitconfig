@@ -21,7 +21,6 @@
     mergeoptions = --no-ff
 
 [merge]
-    #ff = only
     conflictstyle = diff3
 
 [commit]
@@ -29,11 +28,6 @@
 
 [rebase]
     autosquash = true
-
-[pager]
-    log  = diff-highlight | less -RX
-    show = diff-highlight | less -RX
-    diff = diff-highlight | less -RX
 
 [interactive]
     diffFilter = diff-highlight
