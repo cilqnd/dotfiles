@@ -24,6 +24,7 @@ viminfo
 !/.config/pgcli/config
 /.config/litecli/*
 !/.config/litecli/config
+/.config/jesseduffield/lazydocker/
 #/.config/*
 #!/.config/alacritty/
 #!/.config/fish/
