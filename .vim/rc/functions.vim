@@ -6,7 +6,6 @@ endfunction
 function! GrepLocalDir(args)
     execute 'silent! grep! ' . a:args . ' %:p:h | redraw!'
 endfunction
-
 function! MGrep()
     execute 'silent! grep! ' . @/ . ' | redraw!'
 endfunction
@@ -178,24 +177,27 @@ endfunction
 " }}}
 
 " Ranger {{{
-function! RangerExplorer()
-    execute "silent !ranger --choosefile=/tmp/vim_ranger_current_file " . expand("%:p:h")
-    if filereadable('/tmp/vim_ranger_current_file')
-        execute 'edit ' . system('cat /tmp/vim_ranger_current_file')
-        call system('rm /tmp/vim_ranger_current_file')
-    endif
-    redraw!
+function! Ranger()
+    function! s:ranger_exit_cb(job, status)
+        if filereadable('/tmp/vim_ranger_current_file')
+            execute 'edit ' . system('cat /tmp/vim_ranger_current_file')
+            call system('rm /tmp/vim_ranger_current_file')
+        endif
+"        redraw!
+    endfunction
+
+    function! s:ranger_close_cb(channel)
+    endfunction
+
+    let s:current_buf = bufnr('')
+    let cmd = 'ranger --choosefile=/tmp/vim_ranger_current_file '. expand("%:p:h")
+    let s:bufnr = term_start([&shell, &shellcmdflag, cmd], {'term_name': 'ranger', 'term_finish': 'close', 'curwin': 1, 'exit_cb': function('s:ranger_exit_cb'), 'close_cb': function('s:ranger_close_cb')})
+"    call term_wait(s:bufnr, 20)
 endfunction
 " }}}
 
-" Fzf {{{
-function! FzfFiles()
-    let fzf_bind = $FZF_BIND
-    let fzf_preview_file_command = $FZF_PREVIEW_FILE_COMMAND
-    let cmd = 'fzf --height=100 --multi --exit-0 --select-1 --bind ' . fzf_bind . ' --preview "' . fzf_preview_file_command . ' {}"'
-
-    execute 'silent !' . cmd . ' > /tmp/vim_fzf_files'
-
+" Fzf {{{{{{
+function! s:fzf_files_exit_cb(job, status)
     if filereadable('/tmp/vim_fzf_files')
         for file in split(system('cat /tmp/vim_fzf_files'), '\n')
             execute 'edit ' . file
@@ -203,6 +205,13 @@ function! FzfFiles()
         call system('rm /tmp/vim_fzf_files')
     endif
     redraw!
+endfunction
+
+function! FzfFiles()
+    let fzf_bind = $FZF_BIND
+    let fzf_preview_file_command = $FZF_PREVIEW_FILE_COMMAND
+    let cmd = 'fzf --height=100 --multi --exit-0 --select-1 --bind ' . fzf_bind . ' --preview "' . fzf_preview_file_command . ' {}" > /tmp/vim_fzf_files'
+    let s:bufnr = term_start([&shell, &shellcmdflag, cmd], {'term_name': 'fzf files', 'term_finish': 'close', 'curwin': 1, 'exit_cb': function('s:fzf_files_exit_cb')})
 endfunction
 
 function! FzfGrep()
