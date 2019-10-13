@@ -17,6 +17,8 @@ viminfo
 
 /.docker/*
 
+/.tmux/tmux.history
+
 /.config/configstore/
 /.config/grv/
 /.config/claws.json
@@ -25,12 +27,6 @@ viminfo
 /.config/litecli/*
 !/.config/litecli/config
 /.config/jesseduffield/lazydocker/
-#/.config/*
-#!/.config/alacritty/
-#!/.config/fish/
-#!/.config/kitty/
-#!/.config/nvim/
-#!/.config/ranger/
 
 /.qutebrowser/*
 !/.qutebrowser/config.py

@@ -2,6 +2,7 @@ unbind-key C-b
 
 bind-key C-t send-prefix
 
+unbind r
 bind-key r \
     source-file ~/.tmux.conf \;\
     display-message 'source tmux config files.'
@@ -42,10 +43,17 @@ bind-key -r L resize-pane -R
 bind-key -r > join-pane -t :+
 bind-key -r < join-pane -t :-
 
+
 bind-key -T copy-mode-vi v send-keys -X begin-selection
 bind-key -T copy-mode-vi y send-keys -X copy-selection
 #bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'pbcopy'
 
+bind-key -r C-s set-option status
+
+bind-key C command-prompt -p 'save history to filename:' -I '~/.tmux/tmux.history' 'capture-pane -S -32768 ; save-buffer %1 ; delete-buffer'
+
 bind-key ! break-pane
+bind-key \; last-pane
+bind-key z resize-pane -Z
 
 # vim: ft=config
