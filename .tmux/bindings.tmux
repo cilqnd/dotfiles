@@ -53,7 +53,7 @@ bind-key -r C-s set-option status
 bind-key C command-prompt -p 'save history to filename:' -I '~/.tmux/tmux.history' 'capture-pane -S -32768 ; save-buffer %1 ; delete-buffer'
 
 bind-key ! break-pane
-bind-key -r \; last-pane
+bind-key \; last-pane
 bind-key z resize-pane -Z
 
 # vim: ft=config
