@@ -183,7 +183,7 @@ handle_mime() {
             #    --style="${HIGHLIGHT_STYLE}" --force -- "${FILE_PATH}" && exit 5
             # pygmentize -f "${pygmentize_format}" -O "style=${PYGMENTIZE_STYLE}" -- "${FILE_PATH}" && exit 5
             #env COLORTERM=8bit bat --color=always --style="numbers,changes" "${FILE_PATH}" --line-range :100 && exit 5
-            env COLORTERM=8bit bat --color=always --style="header,grid,numbers,changes" "${FILE_PATH}" --line-range :50  && exit 5
+            env COLORTERM=8bit bat --color=always --style="header,grid,numbers,changes" "${FILE_PATH}" && exit 5
             exit 2;;
 
         # Image

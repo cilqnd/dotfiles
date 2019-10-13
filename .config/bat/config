@@ -1,5 +1,5 @@
 --theme="OneHalfDark"
---style="header,grid,numbers,changes,header"
+--style="header,grid,numbers,changes"
 --pager="less -FRX"
 --map-syntax .ignore:.gitignore
 --color="always"
