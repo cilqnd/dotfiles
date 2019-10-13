@@ -75,10 +75,19 @@ nnoremap <C-M-k> "zdd<Up>"zP
 
 nnoremap <Leader>vo :<C-u>Oldfiles<Space>
 
-nnoremap <M-j> <C-w>+
-nnoremap <M-k> <C-w>-
-nnoremap <M-h> <C-w><
-nnoremap <M-l> <C-w>>
+nnoremap <Up> <C-w>+
+nnoremap <Down> <C-w>-
+nnoremap <Left> <C-w><
+nnoremap <Right> <C-w>>
+
+nnoremap j gj
+nnoremap k gk
+vnoremap j gj
+vnoremap k gk
+nnoremap gj j
+nnoremap gk k
+vnoremap gj j
+vnoremap gk k
 
 vnoremap <C-M-j> "zx"zp`[V`]
 vnoremap <C-M-k> "zx<Up>"zP`[V`]

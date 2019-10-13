@@ -8,6 +8,11 @@ autocmd AutoCmd FileType man setlocal statusline=%!StatusLine('MAN')
 
 autocmd AutoCmd InsertEnter * setlocal statusline=%!StatusLine('INSERT')
 autocmd AutoCmd InsertLeave * setlocal statusline&
+
+autocmd AutoCmd BufReadPost *
+    \ if line("'\"") > 1 && line("'\"") <= line("$") |
+    \   exe "normal! g`\"" |
+    \ endif
 " }}}
 
 " Buffer {{{

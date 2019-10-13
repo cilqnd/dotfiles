@@ -1,8 +1,10 @@
 " Encoding {{{
 set encoding=utf-8
+set termencoding=utf-8
+set fileencoding=utf-8
 set fileencodings=utf-8
-set fileformats=unix,mac,dos
 scriptencoding utf-8
+set fileformats=unix,mac,dos
 " }}}
 
 " Search {{{
@@ -21,6 +23,7 @@ set expandtab
 set autoindent
 set smarttab
 set smartindent
+set shiftround
 " }}}
 
 " Fold {{{
@@ -99,7 +102,7 @@ set sessionoptions& sessionoptions+=resize
 " }}}
 
 " Terminal {{{
-set termwinkey=<C-w> " neovimだとtermkey
+"set termwinkey=<C-w> " neovimだとtermkey
 set termguicolors
 " }}}
 
@@ -110,6 +113,12 @@ set splitright
 set noequalalways
 set fillchars& fillchars+=vert:\│,fold:-,diff:-
 " }}}
+
+" Cmd window {{{
+set cmdwinheight=5
+set noimcmdline
+" }}}
+
 
 " Match {{{
 set showmatch
@@ -162,18 +171,27 @@ set timeoutlen=2000
 set ttimeoutlen=50
 " }}}
 
+" Cursor {{{
+let &t_SI .= "\e[6 q"
+let &t_EI .= "\e[2 q"
+let &t_SR .= "\e[4 q"
+" }}}
+
 " Others {{{
-"set background=dark
+set background=dark
 set whichwrap=b,s,h,l,<,>,[,]
 set ttyfast
 set lazyredraw
 set confirm
 set backspace=2
-set clipboard& clipboard+=unnamed,autoselect
+set clipboard& clipboard+=unnamed
 set history=100
 set virtualedit& virtualedit+=block
 set synmaxcol=256
 set nojoinspaces
+"set breakindent
+"set breakindentopt=shift:-4
+set spelllang& spelllang+=cjk
 " }}}
 
 " vim: foldmethod=marker
