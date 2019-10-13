@@ -23,7 +23,7 @@ set-option -g  display-time 1000
 set-option -g  repeat-time 1000
 
 set-option -g pane-border-status bottom
-set-option -g pane-border-format " T:#T C:#{pane_current_command} #($HOME/.tmux/bin/pane-border #{pane_current_path})"
+set-option -g pane-border-format " C:#{pane_current_command} #($HOME/.tmux/bin/pane-border #{pane_current_path})"
 set-option -g pane-border-style fg="colour238"
 set-option -g pane-active-border-style fg="colour147"
 
