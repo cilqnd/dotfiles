@@ -1,0 +1,5 @@
+--theme="OneHalfDark"
+--style="numbers,changes,header"
+--pager="less -FR"
+--map-syntax .ignore:.gitignore
+--color="always"
