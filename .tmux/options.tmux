@@ -1,5 +1,7 @@
 set-option -g prefix C-t
 
+set-option -g status-keys vi
+
 set-option -g status on
 set-option -g status-position bottom
 set-option -g status-justify centre
@@ -9,15 +11,16 @@ set-option -g status-interval 1
 set-option -g status-left ''
 set-option -g status-right ''
 
+set-option -g  default-terminal "xterm-256color"
+set-option -ga terminal-overrides ",xterm-256color:Tc"
 
-set-option -g default-terminal "xterm-256color"
-#set-option -ga terminal-overrides ",xterm-256color:Tc"
-set-option -sg escape-time 0
 set-option -g set-titles on
 set-option -g renumber-windows on
-set-option -g display-panes-time 2000
-set-option -g display-time 350
-set-option -g repeat-time 350
+
+set-option -sg escape-time 0
+set-option -g  display-panes-time 2000
+set-option -g  display-time 1000
+set-option -g  repeat-time 1000
 
 set-option -g pane-border-status bottom
 set-option -g pane-border-format ' C:#{pane_current_command} #($HOME/.tmux/bin/pane-border #{pane_current_path})'
