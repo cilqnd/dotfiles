@@ -271,7 +271,7 @@ function! ToggleComment() range
     let commentstring = &commentstring
     let pos = match(commentstring, '%s')
     let start = commentstring[:pos-1]
-    let end =  commentstring[pos+2:]
+    let end = commentstring[pos+2:]
 
     if strlen(end) > 0
         let firstline_text = getline(a:firstline)
