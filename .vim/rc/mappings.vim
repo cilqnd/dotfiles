@@ -177,7 +177,7 @@ nnoremap <silent> <Leader>nr :<C-u>Rexplore<CR>
 " }}}
 
 " Tig {{{
-nnoremap <silent> <Leader>tt :<C-u>silent !tig --all<CR>:redraw!<CR>
+nnoremap <silent> <Leader>tt :<C-u>silent !tig<CR>:redraw!<CR>
 nnoremap <silent> <Leader>tb :<C-u>silent !tig blame +<C-r>=line('.')<CR> %<CR>:redraw!<CR>
 nnoremap <silent> <Leader>tl :<C-u>silent !tig %<CR>:redraw!<CR>
 nnoremap <Leader>ts :<C-u>" %<HOME>silent !tig -S"
