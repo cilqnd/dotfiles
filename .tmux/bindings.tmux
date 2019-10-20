@@ -27,11 +27,6 @@ bind-key -r N swap-window -t :+
 bind-key -r { swap-pane -U
 bind-key -r } swap-pane -D
 
-bind-key h select-pane -L
-bind-key j select-pane -D
-bind-key k select-pane -U
-bind-key l select-pane -R
-
 bind-key -r H select-pane -L
 bind-key -r J select-pane -D
 bind-key -r K select-pane -U
