@@ -1,5 +1,5 @@
 # tig {{{
-bind -m vi-insert  '"\C-bt": "\edditig --all\C-m"'
+bind -m vi-insert  '"\C-bt": "\edditig\C-m"'
 bind -m vi-command '"\C-bt": "i\C-bt\e"'
 bind -m emacs      '"\C-bt": "\C-be\C-bt\C-be"'
 # }}}
@@ -43,6 +43,10 @@ bind -m vi-insert  '"\C-bd": "\eddi`_fd`\es\er"'
 bind -m vi-command '"\C-bd": "i\C-bd\e"'
 bind -m emacs      '"\C-bd": "\C-be\C-bd\C-be"'
 
+bind -m vi-insert  '"\C-ba": "\eddi`_fda`\es\er"'
+bind -m vi-command '"\C-ba": "i\C-ba\e"'
+bind -m emacs      '"\C-ba": "\C-be\C-ba\C-be"'
+
 bind -m vi-insert  '"\C-bg": "\eddi`_fg`\es\er"'
 bind -m vi-command '"\C-bg": "i\C-bg\e"'
 bind -m emacs      '"\C-bg": "\C-be\C-bg\C-be"'
@@ -67,24 +71,8 @@ bind -m emacs      '"\C-be": vi-editing-mode'
 bind -m vi-insert '"\C-n": next-history'
 bind -m vi-insert '"\C-p": previous-history'
 
-#bind -m vi-insert  '"\C-s": history-search-forward'
 bind -m vi-command '"j": history-search-forward'
-#bind -m vi-command '"\C-s": history-search-forward'
-#bind -m emacs      '"\C-s": history-search-forward'
-
-#bind -m vi-insert  '"\C-r": history-search-backward'
 bind -m vi-command '"k": history-search-backward'
-#bind -m vi-command '"\C-r": history-search-backward'
-#bind -m emacs      '"\C-r": history-search-backward'
-# }}}
-
-# vi-insert {{{
-#bind -m vi-insert '"\C-a": beginning-of-line'
-#bind -m vi-insert '"\C-b": backward-char'
-#bind -m vi-insert '"\C-d": delete-char'
-#bind -m vi-insert '"\C-e": end-of-line'
-#bind -m vi-insert '"\C-f": forward-char'
-#bind -m vi-insert '"\C-k": kill-line'
 # }}}
 
 # others {{{
@@ -94,6 +82,7 @@ bind '"\C-x\C-r": re-read-init-file'
 bind '"\C-l": clear-screen'
 bind '"\er": redraw-current-line'
 bind '"\es": shell-expand-line'
+bind '"\e^": magic-space'
 # }}}
 
 # vim: foldmethod=marker

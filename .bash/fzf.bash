@@ -74,6 +74,15 @@ _fd() {
     echo "cd $dir"
 }
 
+# fzf cd from anywhere
+_fda() {
+  local dir
+  dir=$(eval $FZF_FIND_DIR_COMMAND . "$HOME" |
+      fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" \
+        --preview "$FZF_PREVIEW_DIR_COMMAND {}") &&
+    echo "cd $dir"
+}
+
 # fzf history
 _fh() {
   read -r cmd <<< $(history | fzf-tmux --tac --tiebreak=index --exit-0 --bind "$FZF_BIND" | awk '{$1=""; print $0}')
