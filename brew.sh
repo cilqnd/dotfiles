@@ -74,13 +74,6 @@ ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local
 
 # GUI
 brew cask install alacritty
-#brew cask install firefox
-#brew cask install kitty
-#brew cask install launchcontrol
-#brew cask install iterm2 # alacrittyあるからいらないかも. 日本語入力であるといいかも.
-#brew cask install ubersicht
-#brew cask install qutebrowser
-#brew cask install xquartz # ranger関連でいれたのかな.
 
 # tap
 brew cask install caskroom/fonts/font-source-code-pro
@@ -93,3 +86,7 @@ defaults write com.apple.screencapture location ~/Pictures/;killall SystemUIServ
 # pip
 pip3 install mitzasql
 pip3 install sqlcrush
+
+# go
+go get -v -u github.com/asciimoo/wuzz
+go get -v -u howl.moe/claws
