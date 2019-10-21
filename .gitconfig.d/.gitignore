@@ -34,3 +34,6 @@ viminfo
 /.serverless/
 
 tags
+
+curl*.json
+wuzz*.json
