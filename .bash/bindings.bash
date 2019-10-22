@@ -1,39 +1,3 @@
-# tig {{{
-bind -m vi-insert  '"\C-bt": "\edditig\C-m"'
-bind -m vi-command '"\C-bt": "i\C-bt\e"'
-bind -m emacs      '"\C-bt": "\C-be\C-bt\C-be"'
-# }}}
-
-# vim {{{
-bind -m vi-insert  '"\C-bv": "\eddivim\C-m"'
-bind -m vi-command '"\C-bv": "i\C-bv\e"'
-bind -m emacs      '"\C-bv": "\C-be\C-bv\C-be"'
-# }}}
-
-# ranger {{{
-bind -m vi-insert  '"\C-br": "\eddiranger\C-m"'
-bind -m vi-command '"\C-br": "i\C-br\e"'
-bind -m emacs      '"\C-br": "\C-be\C-br\C-be"'
-# }}}
-
-# nnn {{{
-bind -m vi-insert  '"\C-bn": "\eddinnn -d -H\C-m"'
-bind -m vi-command '"\C-bn": "i\C-bn\e"'
-bind -m emacs      '"\C-bn": "\C-be\C-bn\C-be"'
-# }}}
-
-# lazydocker {{{
-bind -m vi-insert  '"\C-bl": "\eddilazydocker\C-m"'
-bind -m vi-command '"\C-bl": "i\C-bl\e"'
-bind -m emacs      '"\C-bl": "\C-be\C-bl\C-be"'
-# }}}
-
-# source {{{
-bind -m vi-insert -x '"\C-bs": "source $HOME/.bashrc"'
-bind -m vi-command   '"\C-bs": "i\C-bs\e"'
-bind -m emacs        '"\C-bs": "\C-be\C-bs\C-be"'
-# }}}
-
 # fzf {{{
 bind -m vi-insert  '"\C-bf": "\eddi`_ff`\es\er"'
 bind -m vi-command '"\C-bf": "i\C-bf\e"'
@@ -58,6 +22,48 @@ bind -m emacs      '"\C-bh": "\C-be\C-bh\C-be"'
 bind -m vi-insert  '"\C-bc": "\eddi`_fc`\es\er"'
 bind -m vi-command '"\C-bc": "i\C-bc\e"'
 bind -m emacs      '"\C-bc": "\C-be\C-bc\C-be"'
+# }}}
+
+# lazydocker {{{
+bind -m vi-insert  '"\C-bl": "\eddilazydocker\C-m"'
+bind -m vi-command '"\C-bl": "i\C-bl\e"'
+bind -m emacs      '"\C-bl": "\C-be\C-bl\C-be"'
+# }}}
+
+# nnn {{{
+bind -m vi-insert  '"\C-bn": "\eddinnn -d -H\C-m"'
+bind -m vi-command '"\C-bn": "i\C-bn\e"'
+bind -m emacs      '"\C-bn": "\C-be\C-bn\C-be"'
+# }}}
+
+# ranger {{{
+bind -m vi-insert  '"\C-br": "\eddiranger\C-m"'
+bind -m vi-command '"\C-br": "i\C-br\e"'
+bind -m emacs      '"\C-br": "\C-be\C-br\C-be"'
+# }}}
+
+# tig {{{
+bind -m vi-insert  '"\C-bt": "\edditig\C-m"'
+bind -m vi-command '"\C-bt": "i\C-bt\e"'
+bind -m emacs      '"\C-bt": "\C-be\C-bt\C-be"'
+# }}}
+
+# vim {{{
+bind -m vi-insert  '"\C-bv": "\eddivim\C-m"'
+bind -m vi-command '"\C-bv": "i\C-bv\e"'
+bind -m emacs      '"\C-bv": "\C-be\C-bv\C-be"'
+# }}}
+
+# wuzz {{{
+bind -m vi-insert  '"\C-bw": "\eddiwuzz\C-m"'
+bind -m vi-command '"\C-bw": "i\C-bw\e"'
+bind -m emacs      '"\C-bw": "\C-be\C-bw\C-be"'
+# }}}
+
+# source {{{
+bind -m vi-insert -x '"\C-bs": "source $HOME/.bashrc"'
+bind -m vi-command   '"\C-bs": "i\C-bs\e"'
+bind -m emacs        '"\C-bs": "\C-be\C-bs\C-be"'
 # }}}
 
 # toggle editing mode {{{
