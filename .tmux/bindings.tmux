@@ -18,8 +18,8 @@ bind-key -r c   new-window -c $HOME
 bind-key -r %   split-window -h -c '#{pane_current_path}'
 bind-key -r '"' split-window -v -c '#{pane_current_path}'
 
-bind-key -r p previous-window
-bind-key -r n next-window
+bind-key p previous-window
+bind-key n next-window
 
 bind-key -r P swap-window -t :-
 bind-key -r N swap-window -t :+
@@ -43,7 +43,7 @@ bind-key -r < join-pane -t :-
 bind-key ! break-pane
 bind-key \; last-pane
 bind-key z resize-pane -Z
-bind-key -r Space next-layout
+bind-key Space next-layout
 
 bind-key -T copy-mode-vi v send-keys -X begin-selection
 bind-key -T copy-mode-vi y send-keys -X copy-selection
