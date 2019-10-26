@@ -49,7 +49,7 @@ yabai -m signal --add event=application_terminated action="yabai -m query --wind
 # }}}
 
 # rules {{{
-yabai -m rule --add app=Alacritty border=off space=^1
+yabai -m rule --add app=Alacritty border=on space=^1
 yabai -m rule --add app="^Google Chrome$" space=^2
 # }}}
 
