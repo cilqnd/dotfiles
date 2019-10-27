@@ -36,6 +36,12 @@ bind -m vi-command '"\C-bn": "i\C-bn\e"'
 bind -m emacs      '"\C-bn": "\C-be\C-bn\C-be"'
 # }}}
 
+# pst {{{
+bind -m vi-insert  '"\C-bp": "\eddipst\C-m"'
+bind -m vi-command '"\C-bp": "i\C-bp\e"'
+bind -m emacs      '"\C-bp": "\C-be\C-bp\C-be"'
+# }}}
+
 # ranger {{{
 bind -m vi-insert  '"\C-br": "\eddiranger\C-m"'
 bind -m vi-command '"\C-br": "i\C-br\e"'

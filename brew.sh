@@ -89,4 +89,5 @@ pip3 install sqlcrush
 
 # go
 go get -v -u github.com/asciimoo/wuzz
+go get -v -u github.com/skanehira/pst
 go get -v -u howl.moe/claws

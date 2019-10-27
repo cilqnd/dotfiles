@@ -25,7 +25,8 @@ export NNN_USE_EDITOR=1
 #export NNN_TRASH=1
 
 #export LC_ALL=en_US.UTF-8
-export LANG=ja_JP.UTF-8
+#export LANG="ja_JP.UTF-8"
+export LC_CTYPE="en_US.UTF-8"
 
 HISTSIZE=10000
 HISTFILESIZE=10000
