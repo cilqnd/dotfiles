@@ -304,9 +304,12 @@ endfunction
 
 function! FormatJson()
     if &filetype == 'json'
-        execute("%!jq '.'")
+        if executable('jq')
+            execute("%!jq '.'")
+        else
+            echo "jqコマンドが見つかりません。"
     else
-        echo "has not been executed FormatJson, this file doen't json."
+        echo "JSONファイルではないため、実行されませんでした。"
     endif
 endfunction
 
