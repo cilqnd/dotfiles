@@ -308,6 +308,7 @@ function! FormatJson()
             execute("%!jq '.'")
         else
             echo "jqコマンドが見つかりません。"
+        endif
     else
         echo "JSONファイルではないため、実行されませんでした。"
     endif
