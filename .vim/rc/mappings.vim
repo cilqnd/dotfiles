@@ -211,6 +211,10 @@ nnoremap <silent> <Leader>zc :call FzfCtags()<CR>
 nnoremap <Leader>mm :<C-u>Memo<CR>
 " }}}
 
+" jq {{{
+nnoremap <Leader>jj :call FormatJson()<CR>
+" }}}
+
 " Others {{{
 "cnoremap <C-a> <HOME>
 "cnoremap <C-e> <END>

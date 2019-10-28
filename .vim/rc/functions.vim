@@ -302,6 +302,14 @@ function! ToggleComment() range
     endif
 endfunction
 
+function! FormatJson()
+    if &filetype == 'json'
+        execute("%!jq '.'")
+    else
+        echo "has not been executed FormatJson, this file doen't json."
+    endif
+endfunction
+
 " }}}
 
 " vim: foldmethod=marker
