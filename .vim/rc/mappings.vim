@@ -11,8 +11,8 @@ nnoremap ZQ <Nop>
 " Escape {{{
 inoremap jj <ESC>
 onoremap jj <ESC>
-vnoremap <C-j><C-j> <ESC>
-tnoremap <C-j><C-j> <C-\><C-n>
+"vnoremap <C-j><C-j> <ESC>
+"tnoremap <C-j><C-j> <C-\><C-n>
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
 
 inoremap j<Space> j
