@@ -1,7 +1,7 @@
 " highlight {{{
-highlight CursorColumn     cterm=bold
-highlight CursorLine       cterm=bold
-highlight CursorLineNr     cterm=bold    ctermfg=NONE ctermbg=NONE    gui=NONE guifg=NONE    guibg=NONE
+highlight CursorColumn     cterm=NONE
+highlight CursorLine       cterm=NONE
+highlight CursorLineNr     cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE guifg=NONE    guibg=NONE
 highlight DiffAdd          cterm=NONE    ctermfg=NONE ctermbg=22      gui=NONE guifg=NONE    guibg=#005f00
 highlight DiffChange       cterm=NONE    ctermfg=NONE ctermbg=17      gui=NONE guifg=NONE    guibg=#00005f
 highlight DiffDelete       cterm=bold    ctermfg=197  ctermbg=52      gui=bold guifg=#ff005f guibg=#5f0000
