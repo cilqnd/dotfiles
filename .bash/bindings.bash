@@ -54,6 +54,12 @@ bind -m vi-command '"\C-bt": "i\C-bt\e"'
 bind -m emacs      '"\C-bt": "\C-be\C-bt\C-be"'
 # }}}
 
+# tmux {{{
+bind -m vi-insert  '"\C-bx": "\edditmux\C-m"'
+bind -m vi-command '"\C-bx": "i\C-bx\e"'
+bind -m emacs      '"\C-bx": "\C-be\C-bx\C-be"'
+# }}}
+
 # vim {{{
 bind -m vi-insert  '"\C-bv": "\eddivim\C-m"'
 bind -m vi-command '"\C-bv": "i\C-bv\e"'
