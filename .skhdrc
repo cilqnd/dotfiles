@@ -1,5 +1,6 @@
 # CTRL {{{
 ctrl - return : open -a "Alacritty"
+ctrl + cmd - return : open -a "Google Chrome"
 # }}}
 
 # CTRL + CMD {{{
