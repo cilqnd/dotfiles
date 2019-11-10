@@ -16,6 +16,7 @@ brew install bat
 brew install fd
 brew install ffmpegthumbnailer
 brew install fish
+brew install fx
 brew install fzf
 brew install git
 #brew install grv
