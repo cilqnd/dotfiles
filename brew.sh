@@ -20,6 +20,7 @@ brew install fx
 brew install fzf
 brew install git
 #brew install grv
+brew install grpcurl
 #brew install hexyl
 brew install highlight
 brew install htop
