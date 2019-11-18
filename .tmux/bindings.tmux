@@ -45,8 +45,11 @@ bind-key \; last-pane
 bind-key z resize-pane -Z
 bind-key Space next-layout
 
+bind-key h select-layout even-horizontal
+bind-key v select-layout even-vertical
+bind-key t select-layout tiled
+
 bind-key -T copy-mode-vi v send-keys -X begin-selection
-#bind-key -T copy-mode-vi y send-keys -X copy-selection
 bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'pbcopy'
 
 bind-key S set-option status

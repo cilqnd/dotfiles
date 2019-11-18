@@ -60,6 +60,7 @@ brew install wtfutil/wtfutil/wtfutil
 #brew install zsh
 
 # tap
+brew install amalkh5/telsocket/telsocket
 brew install dbcli/tap/litecli
 brew install jesseduffield/lazydocker/lazydocker
 brew install koekeishiya/formulae/yabai
