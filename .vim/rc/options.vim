@@ -110,7 +110,7 @@ set termguicolors
 set nonumber
 set splitbelow
 set splitright
-set noequalalways
+set equalalways
 set fillchars& fillchars+=vert:\│,fold:-,diff:-
 " }}}
 
