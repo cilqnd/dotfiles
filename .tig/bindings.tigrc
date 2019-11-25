@@ -6,7 +6,6 @@ bind generic E     view-grep
 bind generic @Y    @sh -c "echo %(commit) | pbcopy"
 bind generic @d    >git difftool
 bind generic @D    >git difftool %(commit)^!
-
 bind generic @f    ?>git fetch
 bind generic @pl   ?>git pull
 bind generic @ps   ?>git push
@@ -20,6 +19,7 @@ bind main    @R    ?git revert %(commit)
 bind main    @S    ?git ci --squash %(commit) --no-verify
 bind main    @U    ?git uncommit
 bind main    @A    ?git amend
+bind main    @T    ?git stash
 
 bind diff    <C-n> :/^@@
 bind diff    <C-p> :?^@@
