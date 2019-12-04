@@ -152,11 +152,11 @@ nnoremap <script> <silent> <Leader>qt :<C-u>call ToggleQuickfix()<CR>
 " }}}
 
 " Locationlist {{{
-nnoremap <silent> <C-M-p> :<C-u>lprevious<CR>
+nnoremap <silent> <C-P> :<C-u>lprevious<CR>
 nnoremap <silent> [Q :<C-u>lfirst<CR>
-nnoremap <silent> <C-M-n> :<C-u>lnext<CR>
+nnoremap <silent> <C-N> :<C-u>lnext<CR>
 nnoremap <silent> ]Q :<C-u>llast<CR>
-nnoremap <script> <silent> <Leader>ll :<C-u>call ToggleLocationlist()<CR>
+nnoremap <script> <silent> <Leader>lt :<C-u>call ToggleLocationlist()<CR>
 " }}}
 
 " Search {{{
