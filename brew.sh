@@ -94,3 +94,6 @@ pip3 install sqlcrush
 go get -v -u github.com/asciimoo/wuzz
 go get -v -u github.com/skanehira/pst
 go get -v -u howl.moe/claws
+
+# ranger_devicons
+cd ~/.config/ranger/plugins/ranger_devicons && make install && cd -

@@ -27,13 +27,13 @@ tabspaces: 4
 
 font:
   normal:
-    family: Source Code Pro
+    family: Hack Nerd Font
     style: Regular
   bold:
-    family: Source Code Pro
+    family: Hack Nerd Font
     style: Bold
   italic:
-    family: Source Code Pro
+    family: Hack Nerd Font
     style: Italic
   size: 13.0
   offset:
