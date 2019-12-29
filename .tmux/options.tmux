@@ -35,4 +35,6 @@ set-option -g automatic-rename-format '#{b:pane_current_path}'
 
 set-option -g base-index 1
 
+set-option -g history-limit 10000
+
 # vim: ft=config
