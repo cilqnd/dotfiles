@@ -225,9 +225,9 @@ function! FzfGrep()
 endfunction
 
 function! FzfCtags()
-    if filereadable('tags')
+    if filereadable('.tags')
         let awk_begin = 'BEGIN { FS="\t" } \!/^\!/ {print toupper($4)"\t"$1"\t"$2"\t"$3}'
-        let cmd = "awk '" . awk_begin . "' tags | fzf --height=100 --nth=1,2 --exit-0 --select-1 --bind " . $FZF_BIND
+        let cmd = "awk '" . awk_begin . "' .tags | fzf --height=100 --nth=1,2 --exit-0 --select-1 --bind " . $FZF_BIND
 
         execute 'silent !' . cmd . ' > /tmp/vim_fzf_ctags'
 

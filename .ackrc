@@ -9,7 +9,7 @@
 
 --ignore-dir=node_modules
 
---ignore-file=is:tags
+--ignore-file=is:.tags
 --ignore-file=match:/\.log$/
 
 # vim: ft=config

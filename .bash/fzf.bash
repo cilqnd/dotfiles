@@ -104,8 +104,8 @@ _fg() {
 # fzf ctags
 _fc() {
   local line
-  [ -e tags ] &&
-      line=$(awk 'BEGIN { FS="\t" } !/^!/ {print toupper($4)"\t"$1"\t"$2"\t"$3}' tags |
+  [ -e .tags ] &&
+      line=$(awk 'BEGIN { FS="\t" } !/^!/ {print toupper($4)"\t"$1"\t"$2"\t"$3}' .tags |
         fzf-tmux --nth=1,2 --exit-0 --select-1 --bind "$FZF_BIND")
 
   [[ -n $line ]] &&

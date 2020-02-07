@@ -66,7 +66,7 @@ set wildignore+=*/.vim/pack/*,*/.vim/undo/*,*/.vim/sessions/*
 set wildignore+=viminfo,*~,*.tmp,*.un~,*.swp,*.swo,*.swn,*.orig,.netrwhist
 " }}}
 " Ctags {{{
-set wildignore+=tags
+set wildignore+=.tags
 " }}}
 
 " }}}
@@ -141,7 +141,7 @@ endif
 " }}}
 
 " Ctags {{{
-set tags=./tags,tags;
+set tags=./.tags,.tags;
 " }}}
 
 " Diff {{{
