@@ -40,3 +40,5 @@ curl*.json
 wuzz*.json
 
 *.pyo
+
+.vim/plugged/*
