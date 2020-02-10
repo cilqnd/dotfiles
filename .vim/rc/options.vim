@@ -141,6 +141,11 @@ set signcolumn=auto
 set display=lastline,uhex
 " }}}
 
+" Mouse {{{
+set ttymouse=xterm2
+set mouse=a
+" }}}
+
 " Short Message {{{
 set shortmess& shortmess+=I
 " }}}
