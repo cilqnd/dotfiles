@@ -42,7 +42,7 @@ command! -nargs=* -complete=file Dirs call Find('directory', <f-args>)
 " }}}
 
 " Completion {{{
-autocmd AutoCmd FileType * call Omnifunc()
+" autocmd AutoCmd FileType * call Omnifunc()
 " }}}
 
 " Viminfo {{{

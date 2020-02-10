@@ -111,11 +111,11 @@ endfunction
 " }}}
 
 " Completion {{{
-function! Omnifunc()
-    if &l:omnifunc == ''
-        setlocal omnifunc=syntaxcomplete#Complete
-    endif
-endfunction
+" function! Omnifunc()
+"     if &l:omnifunc == ''
+"         setlocal omnifunc=syntaxcomplete#Complete
+"     endif
+" endfunction
 " }}}
 
 " Viminfo {{{
