@@ -212,7 +212,7 @@ nnoremap <Leader>mm :<C-u>Memo<CR>
 " }}}
 
 " jq {{{
-nnoremap <Leader>jj :call FormatJson()<CR>
+nnoremap <Leader>JJ :call FormatJson()<CR>
 " }}}
 
 " Others {{{
