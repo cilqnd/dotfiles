@@ -10,6 +10,7 @@ brew upgrade
 #brew install atool
 brew install bash
 brew install bat
+brew install bindfs
 #brew install buku
 #brew install exa
 #brew install fasd
@@ -77,6 +78,7 @@ ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local
 
 # GUI
 brew cask install alacritty
+brew cask install osxfuse
 
 # tap
 brew cask install caskroom/fonts/font-source-code-pro
