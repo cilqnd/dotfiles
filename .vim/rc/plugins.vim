@@ -55,6 +55,20 @@ let g:lsp_log_verbose = 1
 let g:lsp_log_file = expand('~/vim-lsp.log')
 let g:asyncomplete_log_file = expand('~/asyncomplete.log')
 
+"let g:lsp_settings = {
+"\  'gopls': {
+"\     'workspace_config': {
+"\       'staticcheck': v:true,
+"\       'completeUnimported': v:true,
+"\       'caseSensitiveCompletion': v:true,
+"\       'usePlaceholders': v:true,
+"\       'completionDocumentation': v:true,
+"\       'watchFileChanges': v:true,
+"\       'hoverKind': 'SingleLine',
+"\     }
+"\  }
+"\}
+
 "highlight link LspErrorHighlight Error
 "highlight LspErrorHighlight term=underline cterm=underline gui=underline
 " }}}
