@@ -17,6 +17,7 @@ highlight Normal           cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE g
 highlight Pmenu            cterm=NONE    ctermfg=255  ctermbg=238              guifg=#eeeeee guibg=#444444
 highlight PmenuSel         cterm=NONE    ctermfg=15   ctermbg=63               guifg=#ffffff guibg=#5f5fff
 highlight Search                         ctermfg=15   ctermbg=135              guifg=#ffffff guibg=#af5fff
+highlight SignColumn                                                                         guibg=#262626
 highlight StatusLine       cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=#262626
 highlight StatusLineNC     cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#444444 guibg=#262626
 highlight StatusLineTerm   cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=#262626

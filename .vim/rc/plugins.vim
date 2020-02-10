@@ -26,23 +26,37 @@ call plug#end()
 " LSP {{{
 function! s:on_lsp_buffer_enabled() abort
   setlocal omnifunc=lsp#complete
-  setlocal signcolumn=yes
-
-  nmap <buffer> gd <plug>(lsp-definition)
-  nmap <buffer> <f2> <plug>(lsp-rename)
+  "setlocal signcolumn=yes
+  "set foldmethod=expr
+  "  \ foldexpr=lsp#ui#vim#folding#foldexpr()
+  "  \ foldtext=lsp#ui#vim#folding#foldtext()
 endfunction
 
 augroup lsp_install
-  au!
+  autocmd!
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
+
+nnoremap <silent> <Leader>ld :LspDefinition<CR>
+nnoremap <silent> <Leader><f2> :LspRename<CR>
+nnoremap <silent> <Leader>lt :LspTypeDefinition<CR>
+nnoremap <silent> <Leader>lr :LspReferences<CR>
+nnoremap <silent> <Leader>li :LspImplementation<CR>
+nnoremap <silent> <Leader>lh :LspHover<CR>
 
 let g:lsp_diagnostics_enabled = 1
 let g:lsp_diagnostics_echo_cursor = 1
 let g:lsp_text_edit_enabled = 1
 let g:asyncomplete_auto_popup = 1
 let g:asyncomplete_auto_completeopt = 1
-let g:asyncomplete_popup_delay = 200
+let g:asyncomplete_popup_delay = 100
+
+let g:lsp_log_verbose = 1
+let g:lsp_log_file = expand('~/vim-lsp.log')
+let g:asyncomplete_log_file = expand('~/asyncomplete.log')
+
+"highlight link LspErrorHighlight Error
+"highlight LspErrorHighlight term=underline cterm=underline gui=underline
 " }}}
 
 " Others {{{

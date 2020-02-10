@@ -45,3 +45,5 @@ export PROMPT_DIRTRIM=2
 
 export GOPATH=$HOME/go
 export GOBIN=$GOPATH/bin
+
+#export NODE_PATH=/usr/local/lib/node_modules
