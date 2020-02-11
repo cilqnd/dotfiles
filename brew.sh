@@ -20,6 +20,7 @@ brew install fish
 brew install fx
 brew install fzf
 brew install git
+brew install graphviz
 #brew install grv
 brew install grpcurl
 #brew install hexyl
@@ -99,3 +100,6 @@ go get -v -u howl.moe/claws
 
 # ranger_devicons
 cd ~/.config/ranger/plugins/ranger_devicons && make install && cd -
+
+# madge
+npm -g install madge
