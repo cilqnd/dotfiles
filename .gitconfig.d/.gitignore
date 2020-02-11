@@ -44,3 +44,4 @@ wuzz*.json
 .vim/plugged/*
 
 graph.svg
+graph.png
