@@ -42,3 +42,5 @@ wuzz*.json
 *.pyo
 
 .vim/plugged/*
+
+graph.svg
