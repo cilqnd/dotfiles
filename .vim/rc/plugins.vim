@@ -43,6 +43,8 @@ nnoremap <silent> <Leader>lt :LspTypeDefinition<CR>
 nnoremap <silent> <Leader>lr :LspReferences<CR>
 nnoremap <silent> <Leader>li :LspImplementation<CR>
 nnoremap <silent> <Leader>lh :LspHover<CR>
+nnoremap <silent> <Leader>ln :LspNextDiagnostic<CR>
+nnoremap <silent> <Leader>lp :LspPreviousDiagnostic<CR>
 
 let g:lsp_diagnostics_enabled = 1
 let g:lsp_diagnostics_echo_cursor = 1
