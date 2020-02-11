@@ -43,5 +43,6 @@ wuzz*.json
 
 .vim/plugged/*
 
+.madgerc
 graph.svg
 graph.png
