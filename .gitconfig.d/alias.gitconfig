@@ -10,7 +10,8 @@
     branch-root    = merge-base master HEAD
     current-branch = symbolic-ref --quiet --short HEAD
     amend          = ci --amend -C HEAD
-    empty          = ci --allow-empty -m 'Empty commit.'
+    empty          = ci --allow-empty -m 'Empty commit'
+    initial        = ci --allow-empty -m 'Initial commit'
     uncommit       = reset HEAD~
     review         = !tig --no-walk -w $(git branch-root)..HEAD
     today          = log --oneline --since='12 hour ago'
