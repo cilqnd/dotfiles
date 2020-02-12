@@ -43,22 +43,22 @@ function! s:on_lsp_buffer_enabled() abort
   nmap <buffer> <Leader>ln <plug>(lsp-next-diagnostic)
   nmap <buffer> <Leader>lp <plug>(lsp-previous-diagnostic)
   nmap <buffer> <Leader>lf <plug>(lsp-preview-focus)
-
-  let g:lsp_diagnostics_enabled = 1
-  let g:lsp_diagnostics_echo_cursor = 1
-  let g:lsp_text_edit_enabled = 1
-
-  let g:asyncomplete_auto_popup = 1
-  let g:asyncomplete_auto_completeopt = 1
-  let g:asyncomplete_popup_delay = 200
-
-  let g:lsp_log_verbose = 1
 endfunction
 
 augroup lsp_install
   autocmd!
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
+
+let g:lsp_diagnostics_enabled = 1
+let g:lsp_diagnostics_echo_cursor = 1
+let g:lsp_text_edit_enabled = 1
+
+let g:asyncomplete_auto_popup = 1
+let g:asyncomplete_auto_completeopt = 1
+let g:asyncomplete_popup_delay = 200
+
+let g:lsp_log_verbose = 1
 " }}}
 
 " Others {{{
