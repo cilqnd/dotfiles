@@ -15,11 +15,17 @@ if empty(glob('~/.vim/autoload/plug.vim'))
 endif
 
 call plug#begin('~/.vim/plugged')
+" LSP {{{
 Plug 'prabirshrestha/async.vim'
 Plug 'prabirshrestha/asyncomplete.vim'
 Plug 'prabirshrestha/asyncomplete-lsp.vim'
 Plug 'prabirshrestha/vim-lsp'
 Plug 'mattn/vim-lsp-settings'
+" }}}
+
+" syntax highlight {{{
+Plug 'sheerun/vim-polyglot'
+" }}}
 call plug#end()
 " }}}
 
@@ -31,8 +37,6 @@ function! s:on_lsp_buffer_enabled() abort
   nmap <buffer> <Leader>lc <plug>(lsp-code-action)
   nmap <buffer> <Leader>lh <plug>(lsp-hover)
   nmap <buffer> <Leader>lr <plug>(lsp-references)
-  "nmap <buffer> <Leader>lln <plug>(lsp-next-reference)
-  "nmap <buffer> <Leader>llp <plug>(lsp-previous-reference)
   nmap <buffer> <Leader>ldc <plug>(lsp-declaration)
   nmap <buffer> <Leader>ldf <plug>(lsp-definition)
   nmap <buffer> <Leader>li <plug>(lsp-implementation)
