@@ -25,6 +25,7 @@ Plug 'mattn/vim-lsp-settings'
 
 " syntax highlight {{{
 Plug 'sheerun/vim-polyglot'
+Plug 'styled-components/vim-styled-components', { 'branch': 'main' }
 " }}}
 call plug#end()
 " }}}
