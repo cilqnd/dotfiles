@@ -64,7 +64,23 @@ let g:asyncomplete_auto_popup = 1
 let g:asyncomplete_auto_completeopt = 1
 let g:asyncomplete_popup_delay = 200
 
+"let g:lsp_log_file = expand('~/vim-lsp.log')
 let g:lsp_log_verbose = 1
+
+let g:lsp_settings = {
+\  'gopls': {
+\     'workspace_config': {
+\       'staticcheck': v:true,
+\       'completeUnimported': v:true,
+\       'caseSensitiveCompletion': v:true,
+\       'usePlaceholders': v:true,
+\       'completionDocumentation': v:true,
+\       'watchFileChanges': v:true,
+\       'hoverKind': 'SingleLine',
+\     }
+\  }
+\}
+
 " }}}
 
 " Others {{{
