@@ -197,6 +197,7 @@ set nojoinspaces
 "set breakindent
 "set breakindentopt=shift:-4
 set spelllang& spelllang+=cjk
+set autochdir
 " }}}
 
 " vim: foldmethod=marker

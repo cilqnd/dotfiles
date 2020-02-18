@@ -67,6 +67,19 @@ let g:asyncomplete_popup_delay = 200
 "let g:lsp_log_file = expand('~/vim-lsp.log')
 let g:lsp_log_verbose = 1
 
+"if executable('typescript-language-server')
+"  augroup vimlsp_settings_typescript_language_server
+"    au!
+"    au User lsp_setup call lsp#register_server({
+"        \ 'name': 'typescript-language-server',
+"        \ 'cmd': {server_info->[&shell, &shellcmdflag, 'typescript-language-server --stdio']},
+"        \ 'initialization_options': {"diagnostics": "true"},
+"        \ 'root_uri':{server_info->lsp#utils#path_to_uri(lsp#utils#find_nearest_parent_file_directory(lsp#utils#get_buffer_path(), 'tsconfig.json'))},
+"        \ 'whitelist': ['typescript', 'typescript.tsx'],
+"        \ })
+"  augroup END
+"endif
+
 let g:lsp_settings = {
 \  'gopls': {
 \     'workspace_config': {
