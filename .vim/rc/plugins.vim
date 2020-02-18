@@ -56,29 +56,20 @@ augroup lsp_install
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
 
-let g:lsp_diagnostics_enabled = 1
-let g:lsp_diagnostics_echo_cursor = 1
-let g:lsp_text_edit_enabled = 1
-
-let g:asyncomplete_auto_popup = 1
 let g:asyncomplete_auto_completeopt = 1
-let g:asyncomplete_popup_delay = 200
+let g:asyncomplete_auto_popup = 1
+let g:asyncomplete_popup_delay = 100
 
+let g:lsp_diagnostics_echo_cursor = 1
+let g:lsp_diagnostics_echo_delay = 100
+let g:lsp_diagnostics_enabled = 1
+let g:lsp_diagnostics_float_cursor = 1
+let g:lsp_diagnostics_float_delay = 100
+let g:lsp_highlight_references_enabled = 1
 "let g:lsp_log_file = expand('~/vim-lsp.log')
 let g:lsp_log_verbose = 1
-
-"if executable('typescript-language-server')
-"  augroup vimlsp_settings_typescript_language_server
-"    au!
-"    au User lsp_setup call lsp#register_server({
-"        \ 'name': 'typescript-language-server',
-"        \ 'cmd': {server_info->[&shell, &shellcmdflag, 'typescript-language-server --stdio']},
-"        \ 'initialization_options': {"diagnostics": "true"},
-"        \ 'root_uri':{server_info->lsp#utils#path_to_uri(lsp#utils#find_nearest_parent_file_directory(lsp#utils#get_buffer_path(), 'tsconfig.json'))},
-"        \ 'whitelist': ['typescript', 'typescript.tsx'],
-"        \ })
-"  augroup END
-"endif
+let g:lsp_semantic_enable = 1
+let g:lsp_text_edit_enabled = 1
 
 let g:lsp_settings = {
 \  'gopls': {
