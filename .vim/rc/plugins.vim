@@ -24,10 +24,15 @@ Plug 'mattn/vim-lsp-settings'
 " }}}
 
 " syntax highlight {{{
-Plug 'sheerun/vim-polyglot'
+"Plug 'sheerun/vim-polyglot' { 'on': [] }
 Plug 'styled-components/vim-styled-components', { 'branch': 'main' }
 " }}}
 call plug#end()
+" }}}
+
+" vim-polyglot {{{
+" typescriptのindentがバグってるためオフにする.
+"let g:polyglot_disabled = ['typescript']
 " }}}
 
 " LSP {{{
@@ -69,7 +74,7 @@ let g:lsp_highlight_references_enabled = 1
 "let g:lsp_log_file = expand('~/vim-lsp.log')
 let g:lsp_log_verbose = 1
 let g:lsp_semantic_enable = 1
-let g:lsp_text_edit_enabled = 1
+let g:lsp_text_edit_enabled = 0
 
 let g:lsp_settings = {
 \  'gopls': {
