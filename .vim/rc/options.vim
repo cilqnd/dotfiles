@@ -200,4 +200,8 @@ set spelllang& spelllang+=cjk
 "set autochdir
 " }}}
 
+"let g:tex_fast= ""
+"syntax sync minlines=500
+"set redrawtime=10000
+
 " vim: foldmethod=marker
