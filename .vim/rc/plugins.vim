@@ -46,13 +46,13 @@ function! s:on_lsp_buffer_enabled() abort
   nnoremap <buffer> <Leader>ldc   :<C-u>LspDeclaration<CR>
   nnoremap <buffer> <Leader>ldf   :<C-u>LspDefinition<CR>
   nnoremap <buffer> <Leader>li    :<C-u>LspImplementation<CR>
-  nnoremap <buffer> <Leader>ltd   :<C-u>LspTypeDefinition<CR>
-  nnoremap <buffer> <Leader>lpdc  :<C-u>LspPeekDeclaration<CR>
-  nnoremap <buffer> <Leader>lpdf  :<C-u>LspPeekDefinition<CR>
-  nnoremap <buffer> <Leader>lpi   :<C-u>LspPeekImplementation<CR>
-  nnoremap <buffer> <Leader>lptd  :<C-u>LspPeekTypeDefinition<CR>
-  nnoremap <buffer> <Leader>ln    :<C-u>LspNextDiagnostic<CR>
-  nnoremap <buffer> <Leader>lp    :<C-u>LspPreviousDiagnostic<CR>
+  nnoremap <buffer> <Leader>lt    :<C-u>LspTypeDefinition<CR>
+"  nnoremap <buffer> <Leader>lpdc  :<C-u>LspPeekDeclaration<CR>
+"  nnoremap <buffer> <Leader>lpdf  :<C-u>LspPeekDefinition<CR>
+"  nnoremap <buffer> <Leader>lpi   :<C-u>LspPeekImplementation<CR>
+"  nnoremap <buffer> <Leader>lptd  :<C-u>LspPeekTypeDefinition<CR>
+  nnoremap <buffer> <Leader>ln   :<C-u>LspNextDiagnostic<CR>
+  nnoremap <buffer> <Leader>lp   :<C-u>LspPreviousDiagnostic<CR>
 "  nnoremap <buffer> <Leader>lf    :<C-u>LspPreviewFocus<CR>
 "  nnoremap <buffer> <Leader>l<f2> <plug>(lsp-rename)
 "  nnoremap <buffer> <Leader>lc <plug>(lsp-code-action)
