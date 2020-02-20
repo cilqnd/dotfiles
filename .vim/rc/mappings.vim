@@ -156,7 +156,7 @@ nnoremap <silent> <C-M-p> :<C-u>lprevious<CR>
 nnoremap <silent> [Q :<C-u>lfirst<CR>
 nnoremap <silent> <C-M-n> :<C-u>lnext<CR>
 nnoremap <silent> ]Q :<C-u>llast<CR>
-nnoremap <script> <silent> <Leader>lt :<C-u>call ToggleLocationlist()<CR>
+nnoremap <script> <silent> <Leader>llt :<C-u>call ToggleLocationlist()<CR>
 " }}}
 
 " Search {{{
