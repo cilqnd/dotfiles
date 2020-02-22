@@ -70,15 +70,28 @@ nnoremap - <C-x>
 
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
-nnoremap <C-M-j> "zdd"zp
-nnoremap <C-M-k> "zdd<Up>"zP
-
 nnoremap <Leader>vo :<C-u>Oldfiles<Space>
 
-nnoremap <Up> <C-w>+
-nnoremap <Down> <C-w>-
-nnoremap <Left> <C-w><
-nnoremap <Right> <C-w>>
+execute "set <M-k>=\ek"
+execute "set <M-j>=\ej"
+execute "set <M-l>=\el"
+execute "set <M-h>=\eh"
+
+execute "set <M-K>=\eK"
+execute "set <M-J>=\eJ"
+execute "set <M-L>=\eL"
+execute "set <M-H>=\eH"
+
+nnoremap <M-k> <C-w>+
+nnoremap <M-j> <C-w>-
+nnoremap <M-l> <C-w><
+nnoremap <M-h> <C-w>>
+
+nnoremap <Up> "zdd<Up>"zP
+nnoremap <Down> "zdd"zp
+
+vnoremap <Up> "zx<Up>"zP`[V`]
+vnoremap <Down> "zx"zp`[V`]
 
 nnoremap j gj
 nnoremap k gk
@@ -88,9 +101,6 @@ nnoremap gj j
 nnoremap gk k
 vnoremap gj j
 vnoremap gk k
-
-vnoremap <C-M-j> "zx"zp`[V`]
-vnoremap <C-M-k> "zx<Up>"zP`[V`]
 
 vnoremap / "zy/<C-r>z<CR>N
 " }}}
