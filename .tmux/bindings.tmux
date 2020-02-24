@@ -24,8 +24,8 @@ bind-key n next-window
 bind-key -r P swap-window -t :-
 bind-key -r N swap-window -t :+
 
-bind-key -r { swap-pane -U
-bind-key -r } swap-pane -D
+bind-key -r \{ swap-pane -U
+bind-key -r \} swap-pane -D
 
 bind-key -r H select-pane -L
 bind-key -r J select-pane -D
