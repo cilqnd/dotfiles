@@ -39,14 +39,15 @@ function! s:on_lsp_buffer_enabled() abort
   nnoremap <buffer> <Leader>lr    :<C-u>LspReferences<CR>
   nnoremap <buffer> <Leader>ldc   :<C-u>LspDeclaration<CR>
   nnoremap <buffer> <Leader>ldf   :<C-u>LspDefinition<CR>
+  nnoremap <buffer> <Leader>ldd   :<C-u>LspDocumentDiagnostics<CR>
   nnoremap <buffer> <Leader>li    :<C-u>LspImplementation<CR>
   nnoremap <buffer> <Leader>lt    :<C-u>LspTypeDefinition<CR>
-  nnoremap <buffer> <Leader>lpdc  :<C-u>LspPeekDeclaration<CR>
-  nnoremap <buffer> <Leader>lpdf  :<C-u>LspPeekDefinition<CR>
-  nnoremap <buffer> <Leader>lpi   :<C-u>LspPeekImplementation<CR>
-  nnoremap <buffer> <Leader>lptd  :<C-u>LspPeekTypeDefinition<CR>
-  nnoremap <buffer> <Leader>ln   :<C-u>LspNextDiagnostic<CR>
-  nnoremap <buffer> <Leader>lp   :<C-u>LspPreviousDiagnostic<CR>
+  nnoremap <buffer> <Leader>ln    :<C-u>LspNextDiagnostic<CR>
+  nnoremap <buffer> <Leader>lp    :<C-u>LspPreviousDiagnostic<CR>
+  "nnoremap <buffer> <Leader>lpdc  :<C-u>LspPeekDeclaration<CR>
+  "nnoremap <buffer> <Leader>lpdf  :<C-u>LspPeekDefinition<CR>
+  "nnoremap <buffer> <Leader>lpi   :<C-u>LspPeekImplementation<CR>
+  "nnoremap <buffer> <Leader>lptd  :<C-u>LspPeekTypeDefinition<CR>
 endfunction
 
 augroup lsp_install
@@ -64,7 +65,7 @@ let g:lsp_diagnostics_enabled = 1
 let g:lsp_diagnostics_float_cursor = 0
 let g:lsp_diagnostics_float_delay = 100
 let g:lsp_highlight_references_enabled = 0
-let g:lsp_log_file = expand('~/vim-lsp.log')
+"let g:lsp_log_file = expand('~/vim-lsp.log')
 let g:lsp_log_verbose = 1
 let g:lsp_semantic_enable = 0
 let g:lsp_text_edit_enabled = 0
