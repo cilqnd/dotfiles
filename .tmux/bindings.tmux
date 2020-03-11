@@ -21,8 +21,8 @@ bind-key -r '"' split-window -v -c '#{pane_current_path}'
 bind-key p previous-window
 bind-key n next-window
 
-bind-key -r P swap-window -t :-
-bind-key -r N swap-window -t :+
+bind-key -r P swap-window -t :- \; select-window -t :-
+bind-key -r N swap-window -t :+ \; select-window -t :+
 
 bind-key -r \{ swap-pane -U
 bind-key -r \} swap-pane -D
@@ -31,11 +31,6 @@ bind-key -r H select-pane -L
 bind-key -r J select-pane -D
 bind-key -r K select-pane -U
 bind-key -r L select-pane -R
-
-#bind-key -r Up    resize-pane -U
-#bind-key -r Down  resize-pane -D
-#bind-key -r Left  resize-pane -L
-#bind-key -r Right resize-pane -R
 
 bind-key -r M-k resize-pane -U
 bind-key -r M-j resize-pane -D
