@@ -107,7 +107,7 @@ set termguicolors
 " }}}
 
 " Window {{{
-set nonumber
+set number
 set splitbelow
 set splitright
 set equalalways
@@ -137,7 +137,7 @@ set showmode
 set modeline
 set ruler
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
-set signcolumn=auto
+set signcolumn=number
 set display=lastline,uhex
 " }}}
 
