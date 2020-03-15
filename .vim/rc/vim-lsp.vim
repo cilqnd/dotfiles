@@ -24,7 +24,7 @@ augroup lsp_install
 augroup END
 
 let g:asyncomplete_auto_completeopt = 1
-let g:asyncomplete_auto_popup = 1 " たまにすごく重い時がある。
+let g:asyncomplete_auto_popup = 1 " 型を入力するときにすごく重い時があるためオフにしようか悩んでいる。
 let g:asyncomplete_popup_delay = 200
 
 let g:lsp_diagnostics_echo_cursor = 1
