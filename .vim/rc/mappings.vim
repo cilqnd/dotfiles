@@ -1,6 +1,57 @@
 " Leader {{{
 let g:mapleader = "\<Space>"
 let g:maplocalleader = ","
+
+nnoremap [lsp] <Nop>
+nmap <Leader>l [lsp]
+
+"nnoremap [toggle] <Nop>
+"nmap <Leader>o [toggle]
+"
+"nnoremap [vim] <Nop>
+"nmap <Leader>v [vim]
+"
+"nnoremap [buffer] <Nop>
+"nmap <Leader>b [buffer]
+"
+"nnoremap [grep] <Nop>
+"nmap <Leader>g [grep]
+"
+"nnoremap [find] <Nop>
+"nmap <Leader>f [find]
+"
+"nnoremap [quickfix] <Nop>
+"nmap <Leader>q [quickfix]
+"
+"nnoremap [locationlist] <Nop>
+"nmap <Leader>l [locationlist]
+"
+"nnoremap [search] <Nop>
+"nmap <Leader>s [search]
+"
+"nnoremap [netrw] <Nop>
+"nmap <Leader>n [netrw]
+"
+"nnoremap [tig] <Nop>
+"nmap <Leader>t [tig]
+"
+"nnoremap [diff] <Nop>
+"nmap <Leader>d [diff]
+"
+"nnoremap [docker] <Nop>
+"nmap <Leader>d [docker]
+"
+"nnoremap [ranger] <Nop>
+"nmap <Leader>r [ranger]
+"
+"nnoremap [fzf] <Nop>
+"nmap <Leader>z [fzf]
+"
+"nnoremap [memo] <Nop>
+"nmap <Leader>m [memo]
+"
+"nnoremap [jq] <Nop>
+"nmap <Leader>j [jq]
 " }}}
 
 " Nop {{{

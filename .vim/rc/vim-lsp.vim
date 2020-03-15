@@ -1,31 +1,45 @@
-function! s:on_lsp_buffer_enabled() abort
-  setlocal omnifunc=lsp#complete
-
-  nnoremap <buffer> <Leader>l<f2> :<C-u>LspRename<CR>
-  nnoremap <buffer> <Leader>lc    :<C-u>LspCodeAction<CR>
-  nnoremap <buffer> <Leader>lh    :<C-u>LspHover<CR>
-  nnoremap <buffer> <Leader>lr    :<C-u>LspReferences<CR>
-  nnoremap <buffer> <Leader>ldc   :<C-u>LspDeclaration<CR>
-  nnoremap <buffer> <Leader>ldf   :<C-u>LspDefinition<CR>
-  nnoremap <buffer> <Leader>ldd   :<C-u>LspDocumentDiagnostics<CR>
-  nnoremap <buffer> <Leader>li    :<C-u>LspImplementation<CR>
-  nnoremap <buffer> <Leader>lt    :<C-u>LspTypeDefinition<CR>
-  nnoremap <buffer> <Leader>ln    :<C-u>LspNextDiagnostic<CR>
-  nnoremap <buffer> <Leader>lp    :<C-u>LspPreviousDiagnostic<CR>
-  "nnoremap <buffer> <Leader>lpdc  :<C-u>LspPeekDeclaration<CR>
-  "nnoremap <buffer> <Leader>lpdf  :<C-u>LspPeekDefinition<CR>
-  "nnoremap <buffer> <Leader>lpi   :<C-u>LspPeekImplementation<CR>
-  "nnoremap <buffer> <Leader>lptd  :<C-u>LspPeekTypeDefinition<CR>
-endfunction
-
-augroup lsp_install
+augroup Lsp
   autocmd!
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
 
+autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif
+
+function! s:check_back_space() abort
+    let col = col('.') - 1
+    return !col || getline('.')[col - 1]  =~ '\s'
+endfunction
+
+function! s:on_lsp_buffer_enabled() abort
+  setlocal omnifunc=lsp#complete
+
+  nmap <buffer> [lsp]<f2> <Plug>(lsp-rename)
+  nmap <buffer> [lsp]c    <Plug>(lsp-code-action)
+  nmap <buffer> [lsp]h    <Plug>(lsp-hover)
+  nmap <buffer> [lsp]r    <Plug>(lsp-references)
+  nmap <buffer> [lsp]dc   <Plug>(lsp-declaration)
+  nmap <buffer> [lsp]df   <Plug>(lsp-definition)
+  nmap <buffer> [lsp]dd   <Plug>(lsp-document-diagnostics)
+  nmap <buffer> [lsp]i    <Plug>(lsp-implementation)
+  nmap <buffer> [lsp]t    <Plug>(lsp-type-definition)
+  nmap <buffer> [lsp]n    <Plug>(lsp-next-diagnostic)
+  nmap <buffer> [lsp]p    <Plug>(lsp-previous-diagnostic)
+
+  inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+  inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+  inoremap <expr> <CR>    pumvisible() ? "\<C-y>" : "\<CR>"
+
+  inoremap <silent><expr> <Tab>
+    \ pumvisible() ? "\<C-n>" :
+    \ <SID>check_back_space() ? "\<Tab>" :
+    \ asyncomplete#force_refresh()
+
+  inoremap <expr><S-Tab> pumvisible() ? "\<C-p>" : "\<C-h>"
+endfunction
+
 let g:asyncomplete_auto_completeopt = 1
-let g:asyncomplete_auto_popup = 1 " 型を入力するときにすごく重い時があるためオフにしようか悩んでいる。
-let g:asyncomplete_popup_delay = 200
+let g:asyncomplete_auto_popup = 0 " 型を入力するときにすごく重い時があるためオフにしようか悩んでいる。
+let g:asyncomplete_popup_delay = 30
 
 let g:lsp_diagnostics_echo_cursor = 1
 let g:lsp_diagnostics_echo_delay = 200
