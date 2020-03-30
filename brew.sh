@@ -45,6 +45,7 @@ brew install postgresql
 #brew install prettyping
 brew install pspg
 brew install ranger
+brew install redis
 #brew install reattach-to-user-namespace
 brew install ripgrep
 brew install tig
