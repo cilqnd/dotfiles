@@ -81,6 +81,7 @@ ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local
 # GUI
 brew cask install alacritty
 brew cask install osxfuse
+brew cask install nosql-workbench-for-amazon-dynamodb
 
 # tap
 brew cask install caskroom/fonts/font-source-code-pro
