@@ -1,1 +1,1 @@
-autocmd BufRead,BufNewFile *.jsx set filetype=javascript.jsx
+autocmd BufRead,BufNewFile *.jsx set filetype=javascriptreact
