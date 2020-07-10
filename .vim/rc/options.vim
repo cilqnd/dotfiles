@@ -107,7 +107,7 @@ set termguicolors
 " }}}
 
 " Window {{{
-set number
+set nonumber
 set splitbelow
 set splitright
 set equalalways
