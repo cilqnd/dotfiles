@@ -40,6 +40,7 @@ brew install mysql
 brew install neomutt
 #brew install neovim
 brew install newsboat
+brew install openjdk
 brew install pgcli
 brew install postgresql
 #brew install prettyping
