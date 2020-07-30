@@ -70,6 +70,7 @@ brew install jesseduffield/lazydocker/lazydocker
 brew install koekeishiya/formulae/yabai
 brew install koekeishiya/formulae/skhd
 #brew install skanehira/docui/docui
+brew install cmacrae/formulae/spacebar
 
 # yabai
 sudo yabai --install-sa
