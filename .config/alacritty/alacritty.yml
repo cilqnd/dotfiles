@@ -10,7 +10,7 @@ window:
 #     y: 0
   padding:
     x: 10
-    y: 10
+    y: 3
   dynamic_padding: true
   decorations: none
   startup_mode: Windowed
