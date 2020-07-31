@@ -1,7 +1,7 @@
 # CTRL {{{
 ctrl - return : open -a "Alacritty"
-ctrl - y : yabai
-ctrl + cmd - y : ps aux | grep yabai | grep -v grep | awk '{ print $2 }' | xargs kill -9
+ctrl + cmd - y : yabai
+ctrl + cmd + shift - y : ps aux | grep yabai | grep -v grep | awk '{ print $2 }' | xargs kill -9
 ctrl + shift + cmd + alt - r : ps aux | grep yabai | grep -v grep | awk '{ print $2 }' | xargs kill -9 && yabai
 ctrl + cmd - return : open -a "Google Chrome"
 # }}}
