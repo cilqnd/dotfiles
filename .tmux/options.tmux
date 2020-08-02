@@ -26,7 +26,7 @@ set-option -g window-style 'bg=colour236'
 set-option -g window-active-style 'bg=colour234'
 
 set-option -g pane-border-status bottom
-set-option -g pane-border-format " C:#{pane_current_command} #($HOME/.tmux/bin/pane-border #{pane_current_path})"
+set-option -g pane-border-format " C:#{pane_current_command} P:#T #($HOME/.tmux/bin/pane-border #{pane_current_path})"
 set-option -g pane-border-style fg="colour238"
 set-option -g pane-active-border-style fg="colour147"
 
