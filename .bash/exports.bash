@@ -48,6 +48,8 @@ export GOBIN=$GOPATH/bin
 
 export RUSTBIN="$HOME/.cargo/bin"
 
+export GEMPATH="$HOME/.gem/ruby/2.3.0/bin"
+
 #export NODE_PATH=/usr/local/lib/node_modules
 
-export PATH="/usr/local/opt/openjdk/bin:$PATH"
+export PATH="/usr/local/opt/openjdk/bin:$PATH:$GEMPATH"
