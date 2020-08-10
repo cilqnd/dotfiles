@@ -100,11 +100,12 @@ nnoremap <silent> <Leader>ow :<C-u>setlocal wrapscan! wrapscan?<CR>
 nnoremap <silent> <Leader>ve :<C-u>edit $VIM_CONF<CR>
 nnoremap <silent> <Leader>vs :<C-u>update<CR>:<C-u>source $MYVIMRC<CR>:<C-u>nohlsearch<CR>
 nnoremap <silent> <Leader>vu :<C-u>update<CR>
-nnoremap <silent> <Leader>vT :<C-u>tabedit<CR>
+"nnoremap <silent> <Leader>vT :<C-u>tabedit<CR>
+nnoremap <silent> <Leader>vt :<C-u>tab split<CR>
 
 " Replace {{{
-nnoremap <Leader>vr :<C-u>Replace<Space>
-nnoremap <Leader>vt :<C-u>RemoveTrailingWhiteSpace<CR>
+nnoremap <Leader>vR :<C-u>Replace<Space>
+nnoremap <Leader>vT :<C-u>RemoveTrailingWhiteSpace<CR>
 " }}}
 
 " Comment {{{

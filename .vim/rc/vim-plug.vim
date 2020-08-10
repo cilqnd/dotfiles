@@ -11,4 +11,5 @@ Plug 'prabirshrestha/asyncomplete-lsp.vim'
 Plug 'prabirshrestha/vim-lsp'
 Plug 'mattn/vim-lsp-settings'
 Plug 'styled-components/vim-styled-components', { 'branch': 'main' }
+Plug 'delphinus/vim-firestore'
 call plug#end()
