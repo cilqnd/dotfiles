@@ -125,20 +125,20 @@ nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
 nnoremap <Leader>vo :<C-u>Oldfiles<Space>
 
-execute "set <M-k>=\ek"
-execute "set <M-j>=\ej"
-execute "set <M-l>=\el"
-execute "set <M-h>=\eh"
-
-execute "set <M-K>=\eK"
-execute "set <M-J>=\eJ"
-execute "set <M-L>=\eL"
-execute "set <M-H>=\eH"
-
-nnoremap <M-k> <C-w>+
-nnoremap <M-j> <C-w>-
-nnoremap <M-l> <C-w><
-nnoremap <M-h> <C-w>>
+"execute "set <M-k>=\ek"
+"execute "set <M-j>=\ej"
+"execute "set <M-l>=\el"
+"execute "set <M-h>=\eh"
+"
+"execute "set <M-K>=\eK"
+"execute "set <M-J>=\eJ"
+"execute "set <M-L>=\eL"
+"execute "set <M-H>=\eH"
+"
+"nnoremap <M-k> <C-w>+
+"nnoremap <M-j> <C-w>-
+"nnoremap <M-l> <C-w><
+"nnoremap <M-h> <C-w>>
 
 nnoremap <Up> "zdd<Up>"zP
 nnoremap <Down> "zdd"zp
