@@ -19,7 +19,6 @@
              #prettyping \
              #reattach-to-user-namespace \
              #tokei \
-             #the_silver_searcher \
              #universal-ctags/universal-ctags/universal-ctags \
              #w3m \
              #xpdf \
@@ -29,6 +28,13 @@
              #skanehira/docui/docui \
 
 # brew packages
+brew cask install \
+                  alacritty \
+                  homebrew/cask-fonts/font-hack-nerd-font \
+                  homebrew/cask-fonts/font-source-code-pro \
+                  nosql-workbench-for-amazon-dynamodb \
+                  osxfuse
+
 brew install \
              bash \
              bat \
@@ -58,23 +64,18 @@ brew install \
              ranger \
              redis \
              ripgrep \
+             the_silver_searcher \
              tig \
              tmux \
              vim \
              weechat \
-             wtfutil/wtfutil/wtfutil \
              amalkh5/telsocket/telsocket \
+             cmacrae/formulae/spacebar \
              dbcli/tap/litecli \
              jesseduffield/lazydocker/lazydocker \
-             koekeishiya/formulae/yabai \
              koekeishiya/formulae/skhd \
-             cmacrae/formulae/spacebar
-
-brew cask install \
-                  alacritty \
-                  osxfuse \
-                  nosql-workbench-for-amazon-dynamodb \
-                  caskroom/fonts/font-source-code-pro
+             koekeishiya/formulae/yabai \
+             wtfutil/wtfutil/wtfutil
 
 # start services
 brew services start yabai
@@ -96,11 +97,11 @@ npm -g install madge
 # # ranger_devicons
 # cd ~/.config/ranger/plugins/ranger_devicons && make install && cd -
 #
-# # yabai
-# sudo yabai --install-sa
-#
 # # diff-highlight
 # ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
+#
+# # yabai
+# sudo yabai --install-sa
 #
 # # install brew
 # /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
