@@ -1,15 +1,38 @@
 #!/usr/bin/env sh
 
-# brew packages
-brew install \
+#brew install \
              #ack \
              #atool \
-             bash \
-             bat \
-             bindfs \
              #buku \
              #exa \
              #fasd \
+             #grv \
+             #hexyl \
+             #imlib2 \
+             #lazygit \
+             #libcaca \
+             #lynx \
+             #mediainfo \
+             #ncdu \
+             #neofetch \
+             #neovim \
+             #prettyping \
+             #reattach-to-user-namespace \
+             #tokei \
+             #the_silver_searcher \
+             #universal-ctags/universal-ctags/universal-ctags \
+             #w3m \
+             #xpdf \
+             #ydiff \
+             #z \
+             #zsh \
+             #skanehira/docui/docui \
+
+# brew packages
+brew install \
+             bash \
+             bat \
+             bindfs \
              fd \
              ffmpegthumbnailer \
              fish \
@@ -18,54 +41,33 @@ brew install \
              git \
              go \
              graphviz \
-             #grv \
              grpcurl \
-             #hexyl \
              highlight \
              htop \
              httpie \
-             #imlib2 \
              jq \
-             #lazygit \
-             #libcaca \
-             #lynx \
-             #mediainfo \
              mycli \
              mysql \
-             #ncdu \
-             #neofetch \
              neomutt \
-             #neovim \
              newsboat \
              node \
              openjdk \
              pgcli \
              postgresql \
-             #prettyping \
              pspg \
              ranger \
              redis \
-             #reattach-to-user-namespace \
              ripgrep \
              tig \
              tmux \
-             #tokei \
-             #the_silver_searcher \
-             #brew install --HEAD universal-ctags/universal-ctags/universal-ctags \
              vim \
              weechat \
              wtfutil/wtfutil/wtfutil \
-             #w3m \
-             #xpdf \
-             #ydiff \
-             #z \
-             #zsh \
              amalkh5/telsocket/telsocket \
              dbcli/tap/litecli \
              jesseduffield/lazydocker/lazydocker \
              koekeishiya/formulae/yabai \
              koekeishiya/formulae/skhd \
-             #skanehira/docui/docui \
              cmacrae/formulae/spacebar
 
 brew cask install \
