@@ -1,39 +1,43 @@
 #!/usr/bin/env sh
 
-#brew install \
-             #ack \
-             #atool \
-             #buku \
-             #exa \
-             #fasd \
-             #grv \
-             #hexyl \
-             #imlib2 \
-             #lazygit \
-             #libcaca \
-             #lynx \
-             #mediainfo \
-             #ncdu \
-             #neofetch \
-             #neovim \
-             #prettyping \
-             #reattach-to-user-namespace \
-             #tokei \
-             #universal-ctags/universal-ctags/universal-ctags \
-             #w3m \
-             #xpdf \
-             #ydiff \
-             #z \
-             #zsh \
-             #skanehira/docui/docui \
-
 # brew packages
+# brew install \
+#              ack \
+#              atool \
+#              buku \
+#              exa \
+#              fasd \
+#              grv \
+#              hexyl \
+#              imlib2 \
+#              lazygit \
+#              libcaca \
+#              lynx \
+#              mediainfo \
+#              ncdu \
+#              neofetch \
+#              neovim \
+#              prettyping \
+#              reattach-to-user-namespace \
+#              tokei \
+#              universal-ctags/universal-ctags/universal-ctags \
+#              w3m \
+#              xpdf \
+#              ydiff \
+#              z \
+#              zsh \
+#              skanehira/docui/docui \
+
 brew cask install \
                   alacritty \
+                  docker \
+                  google-chrome \
+                  google-japanese-ime \
                   homebrew/cask-fonts/font-hack-nerd-font \
                   homebrew/cask-fonts/font-source-code-pro \
                   nosql-workbench-for-amazon-dynamodb \
-                  osxfuse
+                  osxfuse \
+                  vlc
 
 brew install \
              bash \
@@ -67,8 +71,10 @@ brew install \
              the_silver_searcher \
              tig \
              tmux \
+             tree \
              vim \
              weechat \
+             wget \
              amalkh5/telsocket/telsocket \
              cmacrae/formulae/spacebar \
              dbcli/tap/litecli \
