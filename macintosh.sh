@@ -5,7 +5,7 @@ defaults write -g InitialKeyRepeat -int 12
 defaults write -g KeyRepeat -int 1
 
 # スクリーンショットの保存先を変更
-defaults write com.apple.screencapture location ~/Pictures/;killall SystemUIServer
+defaults write com.apple.screencapture location ~/Pictures/
 
 # メニューバーを自動的に隠す
 defaults write -globalDomain _HIHideMenuBar -bool true
@@ -28,6 +28,7 @@ defaults -currentHost write com.apple.screensaver idleTime -int 0
 # デスクトップのアイコンを非表示
 defaults write com.apple.finder CreateDesktop -boolean false
 
+killall SystemUIServer
 killall Finder
 
 # 壁紙変更
