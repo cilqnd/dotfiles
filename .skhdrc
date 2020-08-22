@@ -172,8 +172,7 @@ alt - o : yabai -m window --toggle topmost
 alt - b : yabai -m window --toggle border
 
 # toggle picture-in-picture
-alt - p : yabai -m window --toggle border && \
-          yabai -m window --toggle pip
+alt - p : yabai -m window --toggle pip
 
 # change layout of desktop
 ctrl + alt - a : yabai -m space --layout bsp
