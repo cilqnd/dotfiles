@@ -1,3 +1,5 @@
+#!/usr/bin/env sh
+
 # キー入力速度変更
 defaults write -g InitialKeyRepeat -int 12
 defaults write -g KeyRepeat -int 1
