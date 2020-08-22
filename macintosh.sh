@@ -25,5 +25,10 @@ defaults write com.apple.dock persistent-apps -array
 # スクリーンセーバーを開始しない
 defaults -currentHost write com.apple.screensaver idleTime -int 0
 
+# デスクトップのアイコンを非表示
+defaults write com.apple.finder CreateDesktop -boolean false
+
+killall Finder
+
 # 壁紙変更
 # osascript -e 'tell application "Finder" to set desktop picture to POSIX file "/Library/Desktop Pictures/Solid Colors/Solid Gray Dark.png"'
