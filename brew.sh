@@ -20,6 +20,7 @@ brew install fish
 brew install fx
 brew install fzf
 brew install git
+brew install go
 brew install graphviz
 #brew install grv
 brew install grpcurl
@@ -76,6 +77,7 @@ brew install cmacrae/formulae/spacebar
 sudo yabai --install-sa
 brew services start yabai
 brew services start skhd
+brew services start spacebar
 
 # diff-highlight
 ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
@@ -89,9 +91,33 @@ brew cask install nosql-workbench-for-amazon-dynamodb
 brew cask install caskroom/fonts/font-source-code-pro
 
 # Mac
+# キー入力速度変更
 defaults write -g InitialKeyRepeat -int 12
 defaults write -g KeyRepeat -int 1
+
+# スクリーンショットの保存先を変更
 defaults write com.apple.screencapture location ~/Pictures/;killall SystemUIServer
+
+# メニューバーを自動的に隠す
+defaults write -globalDomain _HIHideMenuBar -bool true
+
+# Dockを自動的に隠す
+defaults write com.apple.dock autohide -bool true
+
+# 隠しファイルを表示する
+defaults write com.apple.finder AppleShowAllFiles -boolean true
+
+# 通知センター停止
+launchctl unload -w /System/Library/LaunchAgents/com.apple.notificationcenterui.plist
+
+# Dock に標準で入っている全てのアプリを消す
+defaults write com.apple.dock persistent-apps -array
+
+# スクリーンセーバーを開始しない
+defaults -currentHost write com.apple.screensaver idleTime -int 0
+
+# 壁紙変更
+osascript -e 'tell application "Finder" to set desktop picture to POSIX file "/Library/Desktop Pictures/Solid Colors/Solid Gray Dark.png"'
 
 # pip
 pip3 install mitzasql
