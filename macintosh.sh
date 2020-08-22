@@ -17,7 +17,7 @@ defaults write com.apple.dock autohide -bool true
 defaults write com.apple.finder AppleShowAllFiles -boolean true
 
 # 通知センター停止
-launchctl unload -w /System/Library/LaunchAgents/com.apple.notificationcenterui.plist
+# launchctl unload -w /System/Library/LaunchAgents/com.apple.notificationcenterui.plist
 
 # Dock に標準で入っている全てのアプリを消す
 defaults write com.apple.dock persistent-apps -array
@@ -26,4 +26,4 @@ defaults write com.apple.dock persistent-apps -array
 defaults -currentHost write com.apple.screensaver idleTime -int 0
 
 # 壁紙変更
-osascript -e 'tell application "Finder" to set desktop picture to POSIX file "/Library/Desktop Pictures/Solid Colors/Solid Gray Dark.png"'
+# osascript -e 'tell application "Finder" to set desktop picture to POSIX file "/Library/Desktop Pictures/Solid Colors/Solid Gray Dark.png"'
