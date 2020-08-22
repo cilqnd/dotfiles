@@ -16,6 +16,7 @@ window:
   startup_mode: Windowed
   title: Terminal
   #class: Alacritty
+  dynamic_title: true
 
 scrolling:
   history: 10000
@@ -84,7 +85,7 @@ colors:
   #  white:   '0x9a9a9a'
   indexed_colors: []
 
-visual_bell:
+bell:
   animation: EaseOutExpo
   duration: 0
   color: '0xffffff'
@@ -108,8 +109,6 @@ mouse:
 selection:
   semantic_escape_chars: ",│`|:\"' ()[]{}<>"
   save_to_clipboard: false
-
-dynamic_title: true
 
 cursor:
   style: Block
