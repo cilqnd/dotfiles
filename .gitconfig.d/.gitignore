@@ -47,3 +47,5 @@ wuzz*.json
 .madgerc
 graph.svg
 graph.png
+
+.tmux/resurrect
