@@ -38,5 +38,6 @@ set-option -g base-index 1
 set-option -g history-limit 10000
 
 set-option -g mouse on
+set-option -g focus-events on
 
 # vim: ft=config
