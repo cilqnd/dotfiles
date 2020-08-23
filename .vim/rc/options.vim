@@ -126,6 +126,7 @@ set matchtime=1
 " }}}
 
 " Design {{{
+"set ambiwidth=double
 set wrap
 set textwidth=0
 set laststatus=2
