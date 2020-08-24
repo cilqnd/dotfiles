@@ -111,7 +111,7 @@ set nonumber
 set splitbelow
 set splitright
 set equalalways
-set fillchars& fillchars+=vert:\│,fold:-,diff:-
+set fillchars& fillchars+=vert:\ ,fold:-,diff:-
 " }}}
 
 " Cmd window {{{
