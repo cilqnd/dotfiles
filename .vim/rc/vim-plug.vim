@@ -9,15 +9,15 @@ Plug 'prabirshrestha/async.vim'
 Plug 'prabirshrestha/asyncomplete.vim'
 Plug 'prabirshrestha/asyncomplete-lsp.vim'
 Plug 'prabirshrestha/vim-lsp'
-
-Plug 'mattn/vim-lsp-settings'
 Plug 'mattn/vim-lsp-icons'
+Plug 'mattn/vim-lsp-settings'
+
+Plug 'delphinus/vim-firestore'
+Plug 'styled-components/vim-styled-components', { 'branch': 'main' }
 
 Plug 'hrsh7th/vim-vsnip'
 Plug 'hrsh7th/vim-vsnip-integ'
-
-Plug 'styled-components/vim-styled-components', { 'branch': 'main' }
-Plug 'delphinus/vim-firestore'
-
+Plug 'mattn/vim-sonictemplate'
+Plug 'thinca/vim-quickrun'
 Plug 'tpope/vim-obsession'
 call plug#end()
