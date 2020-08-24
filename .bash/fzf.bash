@@ -9,7 +9,8 @@ FZF_BASE_OPTS="\
   --ansi \
   --reverse \
   --cycle \
-  --exact
+  --exact \
+  -i
 "
 
 FZF_HEIGHT="--height 50%"
