@@ -16,6 +16,7 @@ source $VIM_CONF/functions.vim
 source $VIM_CONF/vim-plug.vim
 source $VIM_CONF/vim-lsp.vim
 source $VIM_CONF/vim-vsnip.vim
+source $VIM_CONF/vim-obsession.vim
 " }}}
 
 set secure

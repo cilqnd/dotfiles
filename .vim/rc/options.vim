@@ -68,7 +68,7 @@ set wildignore+=*/node_modules/*
 set wildignore+=.DS_Store
 " }}}
 " Vim {{{
-set wildignore+=*/.vim/pack/*,*/.vim/tmp/undo/*,*/.vim/tmp/sessions/*
+set wildignore+=*/.vim/pack/*,*/.vim/tmp/undo/*
 set wildignore+=viminfo,*~,*.tmp,*.un~,*.swp,*.swo,*.swn,*.orig,.netrwhist
 " }}}
 " Ctags {{{
