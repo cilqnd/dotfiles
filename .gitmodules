@@ -1,4 +1,4 @@
-[submodule ".vim/bundle/vimdoc-ja"]
+[submodule ".vim/pack/bundle/opt/vimdoc-ja"]
 	path = .vim/pack/bundle/opt/vimdoc-ja
 	url = https://github.com/vim-jp/vimdoc-ja.git
 [submodule ".config/ranger/plugins/ranger_devicons"]
