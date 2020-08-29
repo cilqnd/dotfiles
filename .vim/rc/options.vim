@@ -198,6 +198,7 @@ set nojoinspaces
 "set breakindentopt=shift:-4
 set spelllang& spelllang+=cjk
 "set autochdir
+set helplang=ja,en
 " }}}
 
 "let g:tex_fast= ""
