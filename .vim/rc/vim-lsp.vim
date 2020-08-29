@@ -1,8 +1,3 @@
-augroup Lsp
-  autocmd!
-  autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
-augroup END
-
 autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif
 
 function! s:check_back_space() abort
@@ -12,6 +7,10 @@ endfunction
 
 function! s:on_lsp_buffer_enabled() abort
   setlocal omnifunc=lsp#complete
+
+  "setlocal foldmethod=expr " 文字列入力がラグくなる
+  "  \ foldexpr=lsp#ui#vim#folding#foldexpr()
+  "  \ foldtext=lsp#ui#vim#folding#foldtext()
 
   nmap <buffer> [lsp]<f2> <Plug>(lsp-rename)
   nmap <buffer> [lsp]c    <Plug>(lsp-code-action)
@@ -36,6 +35,11 @@ function! s:on_lsp_buffer_enabled() abort
 
   inoremap <expr><S-Tab> pumvisible() ? "\<C-p>" : "\<C-h>"
 endfunction
+
+augroup Lsp
+  autocmd!
+  autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
+augroup END
 
 let g:asyncomplete_auto_completeopt = 1
 let g:asyncomplete_auto_popup = 0 " 型を入力するときにすごく重い時があるためオフにしようか悩んでいる。

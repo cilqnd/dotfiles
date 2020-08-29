@@ -27,9 +27,9 @@ set shiftround
 " }}}
 
 " Fold {{{
-set nofoldenable
+"set nofoldenable
 "set foldmethod=indent
-set foldmethod=marker
+"set foldmethod=marker
 "set foldmarker={{{,}}}
 "set foldlevel=0
 "set foldlevel=1
