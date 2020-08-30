@@ -60,3 +60,111 @@ class my_edit(Command):
         # This is a generic tab-completion function that iterates through the
         # content of the current directory.
         return self._tab_directory_content()
+
+
+class fzf_file(Command):
+    def execute(self):
+        import subprocess
+        import os.path
+
+        command = 'fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+
+        fzf = self.fm.execute_command(
+                command, universal_newlines=True, stdout=subprocess.PIPE)
+
+        stdout, stderr = fzf.communicate()
+
+        if fzf.returncode == 0:
+            fzf_file = os.path.abspath(stdout.rstrip('\n'))
+            if os.path.isdir(fzf_file):
+                self.fm.cd(fzf_file)
+            else:
+                self.fm.select_file(fzf_file)
+
+
+class fzf_directory(Command):
+    def execute(self):
+        import subprocess
+        import os.path
+
+        command = 'eval $FZF_FIND_DIR_COMMAND | fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_DIR_COMMAND {}"'
+
+        fzf = self.fm.execute_command(
+                command, universal_newlines=True, stdout=subprocess.PIPE)
+
+        stdout, stderr = fzf.communicate()
+
+        if fzf.returncode == 0:
+            fzf_file = os.path.abspath(stdout.rstrip('\n'))
+            if os.path.isdir(fzf_file):
+                self.fm.cd(fzf_file)
+            else:
+                self.fm.select_file(fzf_file)
+
+
+class fzf_file_anywhere(Command):
+    def execute(self):
+        import subprocess
+        import os.path
+
+        command = 'eval $FZF_FIND_FILE_COMMAND . "$HOME" | fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+
+        fzf = self.fm.execute_command(
+                command, universal_newlines=True, stdout=subprocess.PIPE)
+
+        stdout, stderr = fzf.communicate()
+
+        if fzf.returncode == 0:
+            fzf_file = os.path.abspath(stdout.rstrip('\n'))
+            if os.path.isdir(fzf_file):
+                self.fm.cd(fzf_file)
+            else:
+                self.fm.select_file(fzf_file)
+
+
+class fzf_directory_anywhere(Command):
+    def execute(self):
+        import subprocess
+        import os.path
+
+        command = 'eval $FZF_FIND_DIR_COMMAND . "$HOME" | fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_DIR_COMMAND {}"'
+
+        fzf = self.fm.execute_command(
+                command, universal_newlines=True, stdout=subprocess.PIPE)
+
+        stdout, stderr = fzf.communicate()
+
+        if fzf.returncode == 0:
+            fzf_file = os.path.abspath(stdout.rstrip('\n'))
+            if os.path.isdir(fzf_file):
+                self.fm.cd(fzf_file)
+            else:
+                self.fm.select_file(fzf_file)
+
+
+class show_files_in_finder(Command):
+    """
+    :show_files_in_finder
+
+    Present selected files in finder
+    """
+
+    def execute(self):
+        import subprocess
+        files = ",".join(['"{0}" as POSIX file'.format(file.path) for file in self.fm.thistab.get_selection()])
+        reveal_script = "tell application \"Finder\" to reveal {{{0}}}".format(files)
+        activate_script = "tell application \"Finder\" to set frontmost to true"
+        script = "osascript -e '{0}' -e '{1}'".format(reveal_script, activate_script)
+        self.fm.notify(script)
+        subprocess.check_output(["osascript", "-e", reveal_script, "-e", activate_script])
+
+
+# class show_files_in_finder(Command):
+#     """
+#     :show_files_in_finder
+#
+#     Present selected files in finder
+#     """
+#
+#     def execute(self):
+#         self.fm.run('open .', flags='f')
