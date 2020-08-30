@@ -11,20 +11,20 @@ highlight ExtraWhitespace                             ctermbg=DarkRed           
 highlight Folded           cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE guifg=#6c6c6c guibg=NONE
 highlight FoldColumn       cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE guifg=#6c6c6c guibg=#262626
 highlight IdeographicSpace                            ctermbg=DarkRed                        guibg=DarkRed
-highlight LineNr           cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE guifg=#6c6c6c guibg=#262626
+highlight LineNr           cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE guifg=#6c6c6c guibg=NONE
 highlight ModeMsg          cterm=NONE    ctermfg=235  ctermbg=108     gui=bold guifg=#5FAFAF guibg=#262626
 highlight Normal           cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE guifg=NONE    guibg=NONE
 highlight Pmenu            cterm=NONE    ctermfg=255  ctermbg=238              guifg=#eeeeee guibg=#444444
 highlight PmenuSel         cterm=NONE    ctermfg=15   ctermbg=63               guifg=#ffffff guibg=#5f5fff
 highlight Search                         ctermfg=15   ctermbg=135              guifg=#ffffff guibg=#af5fff
 highlight SignColumn                                                                         guibg=#262626
-highlight StatusLine       cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=#262626
-highlight StatusLineNC     cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#444444 guibg=#262626
-highlight StatusLineTerm   cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=#262626
-highlight StatusLineTermNC cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#444444 guibg=#262626
-highlight TabLine          cterm=NONE    ctermfg=101  ctermbg=238     gui=NONE guifg=#6C6C6C guibg=#262626
-highlight TabLineFill      cterm=NONE    ctermfg=238  ctermbg=238     gui=NONE guifg=#6C6C6C guibg=#262626
-highlight TabLineSel       cterm=NONE    ctermfg=235  ctermbg=101     gui=NONE guifg=#BCBCBC guibg=#444444
+highlight StatusLine       cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=NONE
+highlight StatusLineNC     cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#444444 guibg=NONE
+highlight StatusLineTerm   cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=NONE
+highlight StatusLineTermNC cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#444444 guibg=NONE
+highlight TabLine          cterm=NONE    ctermfg=101  ctermbg=238     gui=NONE guifg=#444444 guibg=NONE
+highlight TabLineFill      cterm=NONE    ctermfg=238  ctermbg=238     gui=NONE guifg=#6C6C6C guibg=NONE
+highlight TabLineSel       cterm=NONE    ctermfg=235  ctermbg=101     gui=NONE guifg=#6C6C6C guibg=NONE
 highlight Terminal         cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE guifg=NONE    guibg=#191919
 highlight Title            cterm=NONE    ctermfg=231  ctermbg=NONE    gui=bold guifg=#ffffff guibg=NONE
 highlight VertSplit        cterm=NONE    ctermfg=238  ctermbg=238     gui=NONE guifg=#444444 guibg=#262626
@@ -36,4 +36,7 @@ call matchadd('ExtraWhitespace', '\s\+$')
 call matchadd('IdeographicSpace', '　')
 " }}}
 
-" vim: foldmethod=marker
+" let nroff_space_errors = 1
+"
+" hi def nroffDefinition term=italic cterm=italic gui=reverse
+" hi def nroffDefSpecial term=italic,bold cterm=italic,bold gui=reverse,bold
