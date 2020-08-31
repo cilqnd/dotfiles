@@ -47,10 +47,10 @@ export FZF_GREP_COMMAND="\
     --hidden \
     --parallel \
     --noheading \
-    --ignore-dir .git .
+    --ignore-dir .git
 "
 
-export FZF_BIND="ctrl-f:page-down,ctrl-b:page-up,ctrl-d:half-page-down,ctrl-u:half-page-up,ctrl-g:top"
+export FZF_BIND="ctrl-j:down"
 
 export FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
 
@@ -76,6 +76,15 @@ _fd() {
     echo "cd $dir"
 }
 
+# fzf select file from anywhere
+_ffa() {
+  local file
+  files=$(eval $FZF_FIND_FILE_COMMAND . "$HOME" |
+    fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" \
+    --preview "$FZF_PREVIEW_FILE_COMMAND {}")
+  [[ -n $files ]] && echo "${EDITOR:-vim} $files"
+}
+
 # fzf cd from anywhere
 _fda() {
   local dir
@@ -95,7 +104,19 @@ _fh() {
 _fg() {
   fzf_preview_option='echo {} | set $(awk -F: "{ print \$1,\$2 }") | bat --color=always --style=header,grid,numbers,changes --line-range ${2}: --highlight-line ${2} ${1}'
 
-  read -r file line <<<"$($FZF_GREP_COMMAND |
+  read -r file line <<<"$($FZF_GREP_COMMAND . |
+    fzf-tmux --delimiter=: --nth=2.. --exit-0 --select-1 --bind $FZF_BIND \
+      --preview "$fzf_preview_option" |
+      awk -F: '{print $1, $2}')"
+
+  [[ -n $file ]] && echo "${EDITOR:-vim} $file +$line"
+}
+
+# fzf grep from anywhere
+_fga() {
+  fzf_preview_option='echo {} | set $(awk -F: "{ print \$1,\$2 }") | bat --color=always --style=header,grid,numbers,changes --line-range ${2}: --highlight-line ${2} ${1}'
+
+  read -r file line <<<"$($FZF_GREP_COMMAND . $HOME |
     fzf-tmux --delimiter=: --nth=2.. --exit-0 --select-1 --bind $FZF_BIND \
       --preview "$fzf_preview_option" |
       awk -F: '{print $1, $2}')"

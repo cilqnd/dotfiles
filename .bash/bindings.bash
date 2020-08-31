@@ -7,13 +7,21 @@ bind -m vi-insert  '"\C-bd": "\eddi`_fd`\es\er"'
 bind -m vi-command '"\C-bd": "i\C-bd\e"'
 bind -m emacs      '"\C-bd": "\C-be\C-bd\C-be"'
 
-bind -m vi-insert  '"\C-ba": "\eddi`_fda`\es\er"'
-bind -m vi-command '"\C-ba": "i\C-ba\e"'
-bind -m emacs      '"\C-ba": "\C-be\C-ba\C-be"'
+bind -m vi-insert  '"\C-bF": "\eddi`_ffa`\es\er"'
+bind -m vi-command '"\C-bF": "i\C-bF\e"'
+bind -m emacs      '"\C-bF": "\C-be\C-bF\C-be"'
+
+bind -m vi-insert  '"\C-bD": "\eddi`_fda`\es\er"'
+bind -m vi-command '"\C-bD": "i\C-bD\e"'
+bind -m emacs      '"\C-bD": "\C-be\C-bD\C-be"'
 
 bind -m vi-insert  '"\C-bg": "\eddi`_fg`\es\er"'
 bind -m vi-command '"\C-bg": "i\C-bg\e"'
 bind -m emacs      '"\C-bg": "\C-be\C-bg\C-be"'
+
+bind -m vi-insert  '"\C-bG": "\eddi`_fga`\es\er"'
+bind -m vi-command '"\C-bG": "i\C-bG\e"'
+bind -m emacs      '"\C-bG": "\C-be\C-bG\C-be"'
 
 bind -m vi-insert  '"\C-bh": "\eddi`_fh`\es\er"'
 bind -m vi-command '"\C-bh": "i\C-bh\e"'
