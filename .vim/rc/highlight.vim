@@ -27,7 +27,7 @@ highlight TabLineFill      cterm=NONE    ctermfg=238  ctermbg=238     gui=NONE g
 highlight TabLineSel       cterm=NONE    ctermfg=235  ctermbg=101     gui=NONE guifg=#6C6C6C guibg=NONE
 highlight Terminal         cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE guifg=NONE    guibg=#191919
 highlight Title            cterm=NONE    ctermfg=231  ctermbg=NONE    gui=bold guifg=#ffffff guibg=NONE
-highlight VertSplit        cterm=NONE    ctermfg=238  ctermbg=238     gui=NONE guifg=#444444 guibg=#262626
+highlight VertSplit        cterm=NONE    ctermfg=238  ctermbg=NONE    gui=NONE guifg=#444444 guibg=NONE
 highlight Visual           cterm=reverse                                                     guibg=#303030
 " }}}
 
