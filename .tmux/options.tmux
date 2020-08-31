@@ -8,8 +8,10 @@ set-option -g status-justify centre
 set-option -g status-fg white
 set-option -g status-bg default
 set-option -g status-interval 1
-set-option -g status-left ''
-set-option -g status-right ''
+set-option -g status-left '#{?client_prefix,CLIENT PREFIX,}'
+set-option -g status-left-length 13
+set-option -g status-right '#{?client_prefix,CLIENT PREFIX,}'
+set-option -g status-right-length 13
 
 set-option -g  default-terminal "xterm-256color"
 set-option -ga terminal-overrides ",xterm-256color:Tc"
