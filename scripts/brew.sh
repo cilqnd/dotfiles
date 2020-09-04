@@ -1,33 +1,5 @@
 #!/usr/bin/env sh
 
-# brew packages
-# brew install \
-#              ack \
-#              atool \
-#              buku \
-#              exa \
-#              fasd \
-#              grv \
-#              hexyl \
-#              imlib2 \
-#              lazygit \
-#              libcaca \
-#              lynx \
-#              mediainfo \
-#              ncdu \
-#              neofetch \
-#              neovim \
-#              prettyping \
-#              reattach-to-user-namespace \
-#              tokei \
-#              universal-ctags/universal-ctags/universal-ctags \
-#              w3m \
-#              xpdf \
-#              ydiff \
-#              z \
-#              zsh \
-#              skanehira/docui/docui \
-
 brew cask install \
                   alacritty \
                   docker \
@@ -60,6 +32,7 @@ brew install \
              mysql \
              neomutt \
              newsboat \
+             nkf \
              node \
              openjdk \
              pgcli \
@@ -84,30 +57,30 @@ brew install \
              wtfutil/wtfutil/wtfutil
 
 # start services
-brew services start yabai
-brew services start skhd
-brew services start spacebar
+# brew services start yabai
+# brew services start skhd
+# brew services start spacebar
 
 # python packages
-pip3 install mitzasql
-pip3 install sqlcrush
+# pip3 install mitzasql
+# pip3 install sqlcrush
 
 # golang packages
-go get -v -u github.com/asciimoo/wuzz
-go get -v -u github.com/skanehira/pst
-go get -v -u howl.moe/claws
+# go get -v -u github.com/asciimoo/wuzz
+# go get -v -u github.com/skanehira/pst
+# go get -v -u howl.moe/claws
 
 # node packages
-npm -g install madge
+# cd ~/.config/yarn && yarn
 
-# # ranger_devicons
+# ranger_devicons
 # cd ~/.config/ranger/plugins/ranger_devicons && make install && cd -
 #
-# # diff-highlight
+# diff-highlight
 # ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
 #
-# # yabai
+# yabai sa
 # sudo yabai --install-sa
 #
-# # install brew
+# brew
 # /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
