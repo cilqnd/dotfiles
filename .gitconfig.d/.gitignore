@@ -30,6 +30,8 @@ viminfo
 !/.config/jesseduffield/lazydocker/config.yml
 /.config/gcloud
 
+node_modules
+
 /.qutebrowser/*
 !/.qutebrowser/config.py
 
