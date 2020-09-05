@@ -48,3 +48,4 @@ yabai -m rule --add app="^Google Chrome$" space=2
 yabai -m rule --add app="^Finder$" space=9
 #yabai -m rule --add app="^Safari$" space=7 grid=1:1:0:0:1:1 manage=off
 yabai -m rule --add app="^System Preferences$" manage=off
+yabai -m rule --add app="^VLC$" display=2
