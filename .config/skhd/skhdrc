@@ -1,8 +1,11 @@
 # open terminal
-cmd - return : open -a "Alacritty"
+cmd - return : open -na "Alacritty"
 
 # open browser
-cmd + ctrl - b : open -a "Google Chrome"
+cmd + ctrl - b : open -na "Google Chrome"
+
+# open mpv with url from clipboard
+cmd + ctrl - m : open -na "mpv" "$(pbpaste)"
 
 # start yabai
 cmd + ctrl - y : yabai
