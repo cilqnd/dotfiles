@@ -1,10 +1,10 @@
 [core]
     editor        = vim
     pager         = diff-highlight | less -RX
-    excludesfile  = ~/.gitconfig.d/.gitignore
+    excludesfile  = ~/.config/git/.gitignore
     preloadindex  = true
     ignorecase    = false
     quotepath     = false
     safecrlf      = true
     autocrlf      = false
-    attributeFile = ~/.gitconfig.d/.gitattributes
+    attributeFile = ~/.config/git/.gitattributes

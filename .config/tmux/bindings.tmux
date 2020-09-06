@@ -3,7 +3,7 @@ unbind-key C-b
 bind-key C-t send-prefix
 
 bind-key r \
-    source-file ~/.tmux.conf \;\
+    source-file $XDG_CONFIG_HOME/tmux/tmux.conf \;\
     display-message 'source tmux config.'
 
 bind-key a \
@@ -54,6 +54,6 @@ bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'pbcopy'
 
 bind-key S set-option status
 bind-key M display-message
-bind-key C command-prompt -p 'save history to filename:' -I '~/.tmux/tmux.history' 'capture-pane -S -32768 ; save-buffer %1 ; delete-buffer'
+bind-key C command-prompt -p 'save history to filename:' -I '$XDG_CONFIG_HOME/tmux/tmux.history' 'capture-pane -S -32768 ; save-buffer %1 ; delete-buffer'
 
 # vim: ft=config

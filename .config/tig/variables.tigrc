@@ -11,13 +11,6 @@ set blame-view-date-format = "%Y-%m-%d"
 set blame-view-author      = email-user
 set blame-view-line-number = yes,interval=1
 
-#set pager-view = line-number:yes,interval=1 text
-#set stage-view = line-number:yes,interval=1 text
-#set log-view   = line-number:yes,interval=1 text
-#set blob-view  = line-number:yes,interval=1 text
-#set diff-view  = line-number:yes,interval=1 text:yes,commit-title-overflow=no
-#set grep-view  = file-name:no line-number:yes,interval=1 text
-
 set wrap-lines = true
 set line-graphics = utf-8
 set editor-line-number = true

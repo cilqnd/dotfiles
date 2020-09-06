@@ -30,7 +30,7 @@ set-option -g window-style 'fg=colour250'
 set-option -g window-active-style 'fg=colour255'
 
 set-option -g pane-border-status bottom
-set-option -g pane-border-format " C:#{pane_current_command} P:#T #($HOME/.tmux/bin/pane-border #{pane_current_path})"
+set-option -g pane-border-format " C:#{pane_current_command} P:#T #($XDG_CONFIG_HOME/tmux/bin/pane-border #{pane_current_path})"
 set-option -g pane-border-style fg="colour238"
 set-option -g pane-active-border-style fg="colour147"
 

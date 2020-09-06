@@ -1,5 +1,0 @@
-source ~/.tig/variables.tigrc
-source ~/.tig/colors.tigrc
-source ~/.tig/bindings.tigrc
-
-# vim: ft=config

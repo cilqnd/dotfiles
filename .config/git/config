@@ -1,5 +1,5 @@
 [init]
-    templateDir = ~/.gitconfig.d/.gittemplate
+    templateDir = ~/.config/git/.gittemplate
 
 [help]
     autocorrect = 1
@@ -39,9 +39,9 @@
     helper = osxkeychain
 
 [include]
-    path = ~/.gitconfig.d/user.gitconfig
-    path = ~/.gitconfig.d/core.gitconfig
-    path = ~/.gitconfig.d/alias.gitconfig
-    path = ~/.gitconfig.d/color.gitconfig
-    path = ~/.gitconfig.d/diff.gitconfig
+    path = ~/.config/git/user.gitconfig
+    path = ~/.config/git/core.gitconfig
+    path = ~/.config/git/alias.gitconfig
+    path = ~/.config/git/color.gitconfig
+    path = ~/.config/git/diff.gitconfig
     path = ~/.gitconfig.local
