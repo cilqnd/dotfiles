@@ -86,7 +86,7 @@ endfunction
 " Search {{{
 function! Find(type, ...)
     if executable('fd')
-        let find_cmd = 'fd --type ' . a:type . ' --ignore-case --hidden --ignore-file ~/.gitconfig.d/.gitignore --exclude .git '
+        let find_cmd = 'fd --type ' . a:type . ' --ignore-case --hidden --ignore-file ~/.config/git/.gitignore --exclude .git '
     else
         if a:type == 'file'
             let type = 'f'

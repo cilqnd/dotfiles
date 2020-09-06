@@ -137,7 +137,7 @@ set showmode
 set modeline
 set ruler
 set listchars=tab:>-,trail:-,nbsp:%,extends:>,precedes:<,eol:<
-set signcolumn=number
+set signcolumn=auto
 set display=lastline,uhex
 " }}}
 
@@ -157,7 +157,7 @@ set nostartofline
 
 " Grep {{{
 if executable('rg')
-    set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ ~/.gitconfig.d/.gitignore\ --glob\ '!.git'
+    set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ ~/.config/git/.gitignore\ --glob\ '!.git'
     set grepformat=%f:%l:%c:%m
 endif
 " }}}

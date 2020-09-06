@@ -23,7 +23,7 @@ export FZF_FIND_FILE_COMMAND="\
     --type file \
     --ignore-case \
     --hidden \
-    --ignore-file ~/.gitconfig.d/.gitignore \
+    --ignore-file $XDG_CONFIG_HOME/git/.gitignore \
     --follow \
     --exclude .git
 "
@@ -33,7 +33,7 @@ export FZF_FIND_DIR_COMMAND="\
     --type directory \
     --ignore-case \
     --hidden \
-    --ignore-file ~/.gitconfig.d/.gitignore \
+    --ignore-file $XDG_CONFIG_HOME/git/.gitignore \
     --follow \
     --exclude .git
 "

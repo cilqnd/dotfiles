@@ -8,7 +8,7 @@ let g:netrw_bufsettings .= ' buftype=nofile bufhidden=wipe'
 let g:netrw_fastbrowse = 0
 let g:netrw_hide = 1
 let g:netrw_liststyle = 0
-let g:netrw_list_hide = netrw_gitignore#Hide($HOME . '/.gitconfig.d/.gitignore')
+let g:netrw_list_hide = netrw_gitignore#Hide($HOME . '/.config/git/.gitignore')
 let g:netrw_menu = 0
 "let g:netrw_preview = 1
 let g:netrw_sizestyle = 'H'
