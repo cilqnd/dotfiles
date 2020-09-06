@@ -7,39 +7,27 @@ brew cask install \
                   google-japanese-ime \
                   homebrew/cask-fonts/font-hack-nerd-font \
                   homebrew/cask-fonts/font-source-code-pro \
-                  nosql-workbench-for-amazon-dynamodb \
-                  osxfuse \
                   vlc
 
 brew install \
              bash \
              bat \
-             bindfs \
              fd \
-             ffmpegthumbnailer \
-             fish \
              fx \
              fzf \
              git \
              go \
-             graphviz \
              grpcurl \
              highlight \
-             htop \
              httpie \
              jq \
              mycli \
-             mysql \
-             neomutt \
-             newsboat \
              nkf \
              node \
              openjdk \
              pgcli \
-             postgresql \
              pspg \
              ranger \
-             redis \
              ripgrep \
              the_silver_searcher \
              tig \
@@ -53,8 +41,7 @@ brew install \
              dbcli/tap/litecli \
              jesseduffield/lazydocker/lazydocker \
              koekeishiya/formulae/skhd \
-             koekeishiya/formulae/yabai \
-             wtfutil/wtfutil/wtfutil
+             koekeishiya/formulae/yabai
 
 # start services
 # brew services start yabai
