@@ -1,5 +1,8 @@
 #!/usr/bin/env sh
 
+# install Command Line Developer Tools
+xcode-select --install
+
 # install brew
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
