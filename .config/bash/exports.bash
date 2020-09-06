@@ -1,3 +1,5 @@
+export ASDF_CONFIG_FILE="${XDG_CONFIG_HOME}/asdf/asdfrc"
+
 export YDIFF_OPTIONS='-s -w0 --wrap'
 
 export LESS_TERMCAP_mb=$'\e[1;31m'
