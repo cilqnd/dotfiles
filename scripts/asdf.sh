@@ -1,11 +1,15 @@
 #!/usr/bin/env sh
 
+# golang
+asdf plugin-add golang
+asdf install golang 1.15.1
+asdf global golang 1.15.1
+asdf reshim golang
+
 # java
 asdf plugin-add java
 asdf install java openjdk-15
 asdf global java openjdk-15
-
-## reshim
 asdf reshim java
 
 # node
@@ -19,13 +23,16 @@ npm i -g yarn
 yarn global add ts-node
 yarn global add typescript
 
-## reshim
 asdf reshim nodejs
 
 # python
 asdf plugin-add python
 asdf install python 3.8.5
 asdf global python 3.8.5
-
-## reshim
 asdf reshim python
+
+# rust
+asdf plugin-add rust https://github.com/asdf-community/asdf-rust.git
+asdf install rust 1.46.0
+asdf global rust 1.46.0
+asdf reshim rust
