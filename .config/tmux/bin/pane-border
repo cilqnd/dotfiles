@@ -2,7 +2,7 @@
 
 cd $1
 
-source $XDG_CONFIG_HOME/bash/git-prompt.bash
+source /usr/local/etc/bash_completion.d/git-prompt.sh
 
 GIT_PS1_DESCRIBE_STYLE=default
 GIT_PS1_SHOWCOLORHINTS=1
