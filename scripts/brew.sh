@@ -48,15 +48,6 @@ brew install \
 # brew services start skhd
 # brew services start spacebar
 
-# python packages
-# pip3 install mitzasql
-# pip3 install sqlcrush
-
-# golang packages
-# go get -v -u github.com/asciimoo/wuzz
-# go get -v -u github.com/skanehira/pst
-# go get -v -u howl.moe/claws
-
 # node packages
 # cd ~/.config/yarn && yarn
 
