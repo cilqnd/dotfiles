@@ -38,18 +38,6 @@ bind -m vi-command '"\C-bl": "i\C-bl\e"'
 bind -m emacs      '"\C-bl": "\C-be\C-bl\C-be"'
 # }}}
 
-# nnn {{{
-bind -m vi-insert  '"\C-bn": "\eddinnn -d -H\C-m"'
-bind -m vi-command '"\C-bn": "i\C-bn\e"'
-bind -m emacs      '"\C-bn": "\C-be\C-bn\C-be"'
-# }}}
-
-# pst {{{
-bind -m vi-insert  '"\C-bp": "\eddipst\C-m"'
-bind -m vi-command '"\C-bp": "i\C-bp\e"'
-bind -m emacs      '"\C-bp": "\C-be\C-bp\C-be"'
-# }}}
-
 # ranger {{{
 bind -m vi-insert  '"\C-br": "\eddiranger\C-m"'
 bind -m vi-command '"\C-br": "i\C-br\e"'
@@ -72,12 +60,6 @@ bind -m emacs      '"\C-bx": "\C-be\C-bx\C-be"'
 bind -m vi-insert  '"\C-bv": "\eddivim\C-m"'
 bind -m vi-command '"\C-bv": "i\C-bv\e"'
 bind -m emacs      '"\C-bv": "\C-be\C-bv\C-be"'
-# }}}
-
-# wuzz {{{
-bind -m vi-insert  '"\C-bw": "\eddiwuzz\C-m"'
-bind -m vi-command '"\C-bw": "i\C-bw\e"'
-bind -m emacs      '"\C-bw": "\C-be\C-bw\C-be"'
 # }}}
 
 # source {{{
