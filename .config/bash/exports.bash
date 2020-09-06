@@ -1,7 +1,3 @@
-export XDG_CONFIG_HOME=$HOME/.config
-export XDG_DATA_HOME=$HOME/.local/share
-export XDG_CACHE_HOME=$HOME/.cache
-
 export YDIFF_OPTIONS='-s -w0 --wrap'
 
 export LESS_TERMCAP_mb=$'\e[1;31m'
@@ -27,9 +23,13 @@ export LSCOLORS=gxGxcxdxCxegedabagacad
 
 export PROMPT_DIRTRIM=2
 
-export GOPATH=$HOME/go
-export GOBIN=$GOPATH/bin
+export GOPATH="$HOME/go"
+export GOBIN="$GOPATH/bin"
 
 export RUSTBIN="$HOME/.cargo/bin"
 
 export GEMPATH="$HOME/.gem/ruby/2.3.0/bin"
+
+export COREUTILSPATH="/usr/local/opt/coreutils/libexec/gnubin"
+
+export PATH="/usr/local/bin:$HOME/bin:$GOBIN:$RUSTBIN:$GEMPATH:$PATH"
