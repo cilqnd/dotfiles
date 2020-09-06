@@ -6,6 +6,9 @@
 # install brew packages
 brew bundle
 
+# setting asdf
+./asdf.sh
+
 # install tmux plugins
 ./tmux.sh
 
