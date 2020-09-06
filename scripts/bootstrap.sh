@@ -6,6 +6,27 @@
 # install brew packages
 brew bundle
 
+# install tmux plugins
+./tmux.sh
+
+# install vim plugins
+./vim.sh
+
+# install ranger plugins
+./ranger.sh
+
+# install node packages
+cd ~/.config/yarn/global && yarn
+
+# make ranger_devicons
+cd ~/.config/ranger/plugins/ranger_devicons && make install && cd -
+
+# diff-highlight
+ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
+
+# setting MacOS
+./macintosh.sh
+
 # start services
 brew services start yabai
 brew services start skhd
@@ -13,12 +34,3 @@ brew services start spacebar
 
 # install yabai sa
 sudo yabai --install-sa
-
-# install node packages
-cd ~/.config/yarn && yarn
-
-# install ranger_devicons
-cd ~/.config/ranger/plugins/ranger_devicons && make install && cd -
-
-# diff-highlight
-ln -s /usr/local/share/git-core/contrib/diff-highlight/diff-highlight /usr/local/bin/diff-highlight
