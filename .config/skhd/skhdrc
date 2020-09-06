@@ -153,7 +153,7 @@ alt - d : yabai -m window --toggle zoom-parent
 alt - f : yabai -m window --toggle zoom-fullscreen
 
 # toggle window native fullscreen
-# TODO 動かない. 後にすべてのコマンドをうけつけなくなる
+# TODO: アプリによっては動かない.
 shift + alt - f : yabai -m window --toggle native-fullscreen
 
 # toggle window split type

@@ -33,9 +33,6 @@ yabai -m config right_padding                04
 yabai -m config window_gap                   04
 
 # specific space settings
-#yabai -m config --space 4 layout             stack
-#yabai -m config --space 5 layout             float
-
 yabai -m space 1 --label "Primary"
 
 # signals
@@ -43,9 +40,6 @@ yabai -m signal --add event=window_destroyed action="yabai -m query --windows --
 yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
 
 # window rules
-yabai -m rule --add app="^Alacritty$" space=1
-yabai -m rule --add app="^Google Chrome$" space=2
-yabai -m rule --add app="^Finder$" space=9
-#yabai -m rule --add app="^Safari$" space=7 grid=1:1:0:0:1:1 manage=off
-yabai -m rule --add app="^System Preferences$" manage=off
-yabai -m rule --add app="^VLC$" display=2
+yabai -m rule --add app="^Alacritty$" space=^1
+yabai -m rule --add app="^Google Chrome$" space=^2
+yabai -m rule --add app="^Finder$" space=^9
