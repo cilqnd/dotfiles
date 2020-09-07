@@ -1,9 +1,6 @@
 {
   "entries": {
     "tap": {
-      "caskroom/cask": {
-        "revision": "06c1881d5b2bdb83338fae76bdbde5da8de2fd68"
-      },
       "cmacrae/formulae": {
         "revision": "9118b87b1068d057da5d41ff958e319532e77df9"
       },
@@ -14,13 +11,13 @@
         "revision": "8acd27c0f466a36e749e3a7e55f26c85e43e67b5"
       },
       "homebrew/cask": {
-        "revision": "636fdfc18aaead6230cae98f791e03057d571d90"
+        "revision": "9a40c41596c8f4b94bd7816a5bd489cbfddc71e5"
       },
       "homebrew/cask-fonts": {
-        "revision": "7bbd1a2dcdcd0bdbc638c2d9a57c47fd7e273999"
+        "revision": "ca0d360d68b2f2500cf86f3ef21b1522e7e93ac8"
       },
       "homebrew/core": {
-        "revision": "f8c1ed4cf1abfd9d34c93bcd323e7df6a0d616d8"
+        "revision": "eeadaf93b2367c98c72170408996479e3e96bc80"
       },
       "homebrew/services": {
         "revision": "cddcf1f998b34023b40203a32d8556892e29ed87"
@@ -30,6 +27,9 @@
       },
       "koekeishiya/formulae": {
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
+      },
+      "homebrew/cask-versions": {
+        "revision": "34d66337b53898a00752cc50bdea4998e1a1c79f"
       }
     },
     "brew": {
@@ -695,7 +695,7 @@
         }
       },
       "docker": {
-        "version": "2.3.0.4,46911",
+        "version": "17.06.1-ce-mac24,18950",
         "options": {
           "full_name": "docker"
         }
@@ -735,17 +735,23 @@
         "options": {
           "full_name": "mpv"
         }
+      },
+      "google-chrome": {
+        "version": "85.0.4183.83",
+        "options": {
+          "full_name": "google-chrome"
+        }
       }
     }
   },
   "system": {
     "macos": {
       "mojave": {
-        "HOMEBREW_VERSION": "2.4.16-180-gb2d9594",
+        "HOMEBREW_VERSION": "2.4.16",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "f8c1ed4cf1abfd9d34c93bcd323e7df6a0d616d8",
+        "Homebrew/homebrew-core": "eeadaf93b2367c98c72170408996479e3e96bc80",
         "CLT": "10.3.0.0.1.1562985497",
-        "Xcode": "11.3.1",
+        "Xcode": "10.3",
         "macOS": "10.14.6"
       }
     }
