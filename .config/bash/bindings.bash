@@ -39,7 +39,7 @@ bind -m emacs      '"\C-bl": "\C-be\C-bl\C-be"'
 # }}}
 
 # ranger {{{
-bind -m vi-insert  '"\C-br": "\eddi. ranger\C-m"'
+bind -m vi-insert  '"\C-br": "\eddiranger\C-m"'
 bind -m vi-command '"\C-br": "i\C-br\e"'
 bind -m emacs      '"\C-br": "\C-be\C-br\C-be"'
 # }}}
