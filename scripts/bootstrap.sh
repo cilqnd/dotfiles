@@ -7,7 +7,7 @@ xcode-select --install
 /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
 # install brew packages
-brew bundle
+brew bundle --verbose
 
 # setting asdf
 ./asdf.sh
@@ -20,9 +20,6 @@ brew bundle
 
 # install ranger plugins
 ./ranger.sh
-
-# install node packages
-cd ~/.config/yarn/global && yarn
 
 # make ranger_devicons
 cd ~/.config/ranger/plugins/ranger_devicons && make install && cd -
