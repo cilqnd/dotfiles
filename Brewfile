@@ -1,4 +1,3 @@
-tap "caskroom/cask"
 tap "cmacrae/formulae"
 tap "dbcli/tap"
 tap "homebrew/bundle"

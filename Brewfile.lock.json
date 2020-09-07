@@ -14,13 +14,13 @@
         "revision": "8acd27c0f466a36e749e3a7e55f26c85e43e67b5"
       },
       "homebrew/cask": {
-        "revision": "06c1881d5b2bdb83338fae76bdbde5da8de2fd68"
+        "revision": "636fdfc18aaead6230cae98f791e03057d571d90"
       },
       "homebrew/cask-fonts": {
-        "revision": "f36da9d631cdfad9740997c3336d6ecf21940a83"
+        "revision": "7bbd1a2dcdcd0bdbc638c2d9a57c47fd7e273999"
       },
       "homebrew/core": {
-        "revision": "44470649376fe8b0e769080a34fb313f52651b54"
+        "revision": "f8c1ed4cf1abfd9d34c93bcd323e7df6a0d616d8"
       },
       "homebrew/services": {
         "revision": "cddcf1f998b34023b40203a32d8556892e29ed87"
@@ -681,6 +681,10 @@
             }
           }
         }
+      },
+      "youtube-dl": {
+        "version": "2020.09.06",
+        "bottle": false
       }
     },
     "cask": {
@@ -691,7 +695,7 @@
         }
       },
       "docker": {
-        "version": "17.06.1-ce-mac24,18950",
+        "version": "2.3.0.4,46911",
         "options": {
           "full_name": "docker"
         }
@@ -719,17 +723,29 @@
         "options": {
           "full_name": "google-japanese-ime"
         }
+      },
+      "firefox": {
+        "version": "80.0.1",
+        "options": {
+          "full_name": "firefox"
+        }
+      },
+      "mpv": {
+        "version": "0.32.0",
+        "options": {
+          "full_name": "mpv"
+        }
       }
     }
   },
   "system": {
     "macos": {
       "mojave": {
-        "HOMEBREW_VERSION": "2.4.16",
+        "HOMEBREW_VERSION": "2.4.16-180-gb2d9594",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "44470649376fe8b0e769080a34fb313f52651b54",
+        "Homebrew/homebrew-core": "f8c1ed4cf1abfd9d34c93bcd323e7df6a0d616d8",
         "CLT": "10.3.0.0.1.1562985497",
-        "Xcode": "10.3",
+        "Xcode": "11.3.1",
         "macOS": "10.14.6"
       }
     }
