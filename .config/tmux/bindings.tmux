@@ -44,8 +44,8 @@ bind-key -r > join-pane -t :+
 bind-key -r < join-pane -t :-
 
 bind-key ! break-pane
-bind-key -r \; last-pane
-bind-key -r l last-window
+bind-key \; last-pane
+bind-key l last-window
 bind-key -r z resize-pane -Z
 bind-key -r Space next-layout
 
