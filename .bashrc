@@ -1,6 +1,8 @@
 source $BASH_CONF/init.bash
 
-source /usr/local/etc/bash_completion.d/*
+for file in /usr/local/etc/bash_completion.d/*; do
+  source $file
+done
 
 source /usr/local/opt/asdf/asdf.sh
 source /usr/local/opt/asdf/etc/bash_completion.d/asdf.bash
