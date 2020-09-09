@@ -14,10 +14,7 @@ viminfo
 /.vim/tmp/sessions/*
 !/.vim/tmp/sessions/.gitkeep
 /.vim/pack/*
-
-/.docker/*
-
-/.tmux/tmux.history
+.vim/plugged/*
 
 /.config/configstore/
 /.config/grv/
@@ -43,8 +40,6 @@ curl*.json
 wuzz*.json
 
 *.pyo
-
-.vim/plugged/*
 
 .madgerc
 graph.svg
