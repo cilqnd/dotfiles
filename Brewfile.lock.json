@@ -8,16 +8,16 @@
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "8acd27c0f466a36e749e3a7e55f26c85e43e67b5"
+        "revision": "8771b6031c0593aabd0896cd97ecc818f65b2d21"
       },
       "homebrew/cask": {
-        "revision": "9a40c41596c8f4b94bd7816a5bd489cbfddc71e5"
+        "revision": "aba3a3b6df9b60b89c4ef72b00661bcbb7130992"
       },
       "homebrew/cask-fonts": {
-        "revision": "ca0d360d68b2f2500cf86f3ef21b1522e7e93ac8"
+        "revision": "5572d21d04b4e48eee6f5af62b97c0cccd7b5ee8"
       },
       "homebrew/core": {
-        "revision": "eeadaf93b2367c98c72170408996479e3e96bc80"
+        "revision": "b53bd72c5ea1c32306f456132b23a5ecfa51fcdf"
       },
       "homebrew/services": {
         "revision": "cddcf1f998b34023b40203a32d8556892e29ed87"
@@ -29,7 +29,7 @@
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
       },
       "homebrew/cask-versions": {
-        "revision": "34d66337b53898a00752cc50bdea4998e1a1c79f"
+        "revision": "7a255e87efa8bbd51752f97e6af2c6cbf27cd0a4"
       }
     },
     "brew": {
@@ -616,7 +616,7 @@
       "koekeishiya/formulae/skhd": null,
       "koekeishiya/formulae/yabai": null,
       "asdf": {
-        "version": "0.7.8",
+        "version": "0.8.0",
         "bottle": false
       },
       "gnupg": {
@@ -747,9 +747,9 @@
   "system": {
     "macos": {
       "mojave": {
-        "HOMEBREW_VERSION": "2.4.16",
+        "HOMEBREW_VERSION": "2.5.0",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "eeadaf93b2367c98c72170408996479e3e96bc80",
+        "Homebrew/homebrew-core": "b53bd72c5ea1c32306f456132b23a5ecfa51fcdf",
         "CLT": "10.3.0.0.1.1562985497",
         "Xcode": "10.3",
         "macOS": "10.14.6"
