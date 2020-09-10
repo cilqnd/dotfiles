@@ -7,11 +7,12 @@ endif
 call plug#begin('~/.vim/plugged')
 Plug 'vim-jp/vimdoc-ja'
 
+Plug 'mattn/vim-lsp-settings'
 Plug 'prabirshrestha/async.vim'
 Plug 'prabirshrestha/asyncomplete.vim'
+Plug 'prabirshrestha/asyncomplete-buffer.vim'
 Plug 'prabirshrestha/asyncomplete-lsp.vim'
 Plug 'prabirshrestha/vim-lsp'
-Plug 'mattn/vim-lsp-settings'
 
 Plug 'delphinus/vim-firestore'
 Plug 'styled-components/vim-styled-components', { 'branch': 'main' }

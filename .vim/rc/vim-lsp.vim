@@ -1,16 +1,7 @@
-autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif
-
-function! s:check_back_space() abort
-    let col = col('.') - 1
-    return !col || getline('.')[col - 1]  =~ '\s'
-endfunction
-
 function! s:on_lsp_buffer_enabled() abort
   setlocal omnifunc=lsp#complete
 
-  "setlocal foldmethod=expr " 文字列入力がラグくなる
-  "  \ foldexpr=lsp#ui#vim#folding#foldexpr()
-  "  \ foldtext=lsp#ui#vim#folding#foldtext()
+  if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif
 
   nmap <buffer> [lsp]<f2> <Plug>(lsp-rename)
   nmap <buffer> [lsp]c    <Plug>(lsp-code-action)
@@ -23,17 +14,6 @@ function! s:on_lsp_buffer_enabled() abort
   nmap <buffer> [lsp]t    <Plug>(lsp-type-definition)
   nmap <buffer> [lsp]n    <Plug>(lsp-next-diagnostic)
   nmap <buffer> [lsp]p    <Plug>(lsp-previous-diagnostic)
-
-  inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
-  inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
-  inoremap <expr> <CR>    pumvisible() ? "\<C-y>" : "\<CR>"
-
-  inoremap <silent><expr> <Tab>
-    \ pumvisible() ? "\<C-n>" :
-    \ <SID>check_back_space() ? "\<Tab>" :
-    \ asyncomplete#force_refresh()
-
-  inoremap <expr><S-Tab> pumvisible() ? "\<C-p>" : "\<C-h>"
 endfunction
 
 augroup Lsp
@@ -42,7 +22,7 @@ augroup Lsp
 augroup END
 
 let g:asyncomplete_auto_completeopt = 1
-let g:asyncomplete_auto_popup = 0 " 型を入力するときにすごく重い時があるためオフにしようか悩んでいる。
+let g:asyncomplete_auto_popup = 1 " 型を入力するときにすごく重い時があるためオフにしようか悩んでいる。
 let g:asyncomplete_popup_delay = 30
 
 let g:lsp_diagnostics_echo_cursor = 1

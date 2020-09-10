@@ -278,6 +278,9 @@ nnoremap <Leader>mm :<C-u>Memo<CR>
 nnoremap <Leader>JJ :call FormatJson()<CR>
 " }}}
 
+inoremap <expr> <C-j> ("\<C-n>")
+inoremap <expr> <C-k> ("\<C-p>")
+
 " Others {{{
 "cnoremap <C-a> <HOME>
 "cnoremap <C-e> <END>

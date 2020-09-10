@@ -27,7 +27,7 @@ set shiftround
 " }}}
 
 " Fold {{{
-"set nofoldenable
+set nofoldenable
 "set foldmethod=indent
 "set foldmethod=marker
 "set foldmarker={{{,}}}
@@ -204,5 +204,3 @@ set helplang=ja,en
 "let g:tex_fast= ""
 "syntax sync minlines=500
 "set redrawtime=10000
-
-" vim: foldmethod=marker
