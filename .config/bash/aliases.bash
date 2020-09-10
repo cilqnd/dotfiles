@@ -1,3 +1,1 @@
-#alias ls='exa'
-#alias ll='exa -ahl --git'
-#alias cat='bat'
+alias brew="PATH=/usr/local/sbin:$DEFAULT_PATH brew"
