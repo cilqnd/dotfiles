@@ -16,6 +16,13 @@ viminfo
 /.vim/pack/*
 .vim/plugged/*
 
+/.config/nvim/tmp/undo/*
+!/.config/nvim/tmp/undo/.gitkeep
+/.config/nvim/tmp/sessions/*
+!/.config/nvim/tmp/sessions/.gitkeep
+/.config/nvim/pack/*
+.config/nvim/plugged/*
+
 /.config/configstore/
 /.config/grv/
 /.config/claws.json
