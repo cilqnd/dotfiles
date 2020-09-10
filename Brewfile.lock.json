@@ -11,13 +11,13 @@
         "revision": "811e18749d91a86ffda64f6b254f8b8e6b5754f9"
       },
       "homebrew/cask": {
-        "revision": "4c394d6acbeb7ed4f1ce3f29f7df300c8727b38b"
+        "revision": "d4d99b02c717230c42ad8bda91464ca52d58ab7d"
       },
       "homebrew/cask-fonts": {
         "revision": "4414bae677c4787198fa5ab49ab5d35b9f398cac"
       },
       "homebrew/core": {
-        "revision": "473f27684992c119b3e734ebe7569f21a920a5ac"
+        "revision": "27ee8860c33dbd64fc7ada9bfe18110497b89349"
       },
       "homebrew/services": {
         "revision": "cddcf1f998b34023b40203a32d8556892e29ed87"
@@ -685,6 +685,27 @@
       "youtube-dl": {
         "version": "2020.09.06",
         "bottle": false
+      },
+      "ffmpeg": {
+        "version": "4.3.1",
+        "bottle": {
+          "cellar": "/usr/local/Cellar",
+          "prefix": "/usr/local",
+          "files": {
+            "catalina": {
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1.catalina.bottle.1.tar.gz",
+              "sha256": "a5adcb7dcd68341a08fbc501804153110ca3563c552860aa10da6c663eba068d"
+            },
+            "mojave": {
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1.mojave.bottle.1.tar.gz",
+              "sha256": "2df3b8cc7cfad89d7cef5f7e65ac1dad97fb02962c22795a9b29b1eb95a31a6c"
+            },
+            "high_sierra": {
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1.high_sierra.bottle.1.tar.gz",
+              "sha256": "3f7b11cfc5bd217431a8296bd1b505851b6230376c21b933140edc4247fc9b95"
+            }
+          }
+        }
       }
     },
     "cask": {
@@ -749,7 +770,7 @@
       "mojave": {
         "HOMEBREW_VERSION": "2.5.0",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "473f27684992c119b3e734ebe7569f21a920a5ac",
+        "Homebrew/homebrew-core": "27ee8860c33dbd64fc7ada9bfe18110497b89349",
         "CLT": "10.3.0.0.1.1562985497",
         "Xcode": "10.3",
         "macOS": "10.14.6"
