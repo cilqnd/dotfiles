@@ -8,16 +8,16 @@
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "811e18749d91a86ffda64f6b254f8b8e6b5754f9"
+        "revision": "18a9b3fb62be07865a7d60e7bdcb0404bfb9e8b0"
       },
       "homebrew/cask": {
-        "revision": "1f76b450e712292d53dc19e5cfe8c2f800b643a2"
+        "revision": "1f4f7a831d95aa4c559c65eac00c28e278833c3c"
       },
       "homebrew/cask-fonts": {
         "revision": "4414bae677c4787198fa5ab49ab5d35b9f398cac"
       },
       "homebrew/core": {
-        "revision": "b599f82489f1177cfb69f21f9878eeb3cb562cb5"
+        "revision": "6f4b924977bfa95b097b78b0349bdfe9a61f4cb2"
       },
       "homebrew/services": {
         "revision": "5ba553ecb4d4dad31eabd9535f262212d5098214"
@@ -29,7 +29,7 @@
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
       },
       "homebrew/cask-versions": {
-        "revision": "12aaf9e295f46060e4793562226c6603314e5d94"
+        "revision": "521ff55fffa3a717280449cbdb3d7839dbdca1ea"
       }
     },
     "brew": {
@@ -687,22 +687,22 @@
         "bottle": false
       },
       "ffmpeg": {
-        "version": "4.3.1",
+        "version": "4.3.1_1",
         "bottle": {
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1.catalina.bottle.1.tar.gz",
-              "sha256": "a5adcb7dcd68341a08fbc501804153110ca3563c552860aa10da6c663eba068d"
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_1.catalina.bottle.tar.gz",
+              "sha256": "c6c0e23c31d58dca7f43c6569370cad265042192a35d1cc531f58c006e250a6c"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1.mojave.bottle.1.tar.gz",
-              "sha256": "2df3b8cc7cfad89d7cef5f7e65ac1dad97fb02962c22795a9b29b1eb95a31a6c"
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_1.mojave.bottle.tar.gz",
+              "sha256": "e057176e9169390040367e1431dead835ac93025b1a86d7d40fbcc7e15d89b5c"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1.high_sierra.bottle.1.tar.gz",
-              "sha256": "3f7b11cfc5bd217431a8296bd1b505851b6230376c21b933140edc4247fc9b95"
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_1.high_sierra.bottle.tar.gz",
+              "sha256": "8bd7f692b12049a7a073c00e3201b2e8460a2f4817bc3b5cc47cb5d12d3bfa91"
             }
           }
         }
@@ -726,6 +726,30 @@
               "sha256": "311cdc91d8897b3ebe20ea6b9e62bb2e4bc4bc15c9d2f321567cd010031df78a"
             }
           }
+        }
+      },
+      "transmission-cli": {
+        "version": "3.00",
+        "bottle": {
+          "cellar": "/usr/local/Cellar",
+          "prefix": "/usr/local",
+          "files": {
+            "catalina": {
+              "url": "https://homebrew.bintray.com/bottles/transmission-cli-3.00.catalina.bottle.tar.gz",
+              "sha256": "576f0f5017a86da149292b6da4fde251ad7a77bd9a88e82639ed4fc586cb08e7"
+            },
+            "mojave": {
+              "url": "https://homebrew.bintray.com/bottles/transmission-cli-3.00.mojave.bottle.tar.gz",
+              "sha256": "d56c90e32e206cdcf5ec8591fcb79de80c9b41483946c354fac4b9f09020c236"
+            },
+            "high_sierra": {
+              "url": "https://homebrew.bintray.com/bottles/transmission-cli-3.00.high_sierra.bottle.tar.gz",
+              "sha256": "d8ded603c8aae8b4eaf59c1c078dfdfb44b97191d4ce42439f6b02984ccf16b3"
+            }
+          }
+        },
+        "options": {
+          "restart_service": true
         }
       }
     },
@@ -783,6 +807,12 @@
         "options": {
           "full_name": "google-chrome"
         }
+      },
+      "transmission": {
+        "version": "3.00",
+        "options": {
+          "full_name": "transmission"
+        }
       }
     }
   },
@@ -791,7 +821,7 @@
       "mojave": {
         "HOMEBREW_VERSION": "2.5.0",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "b599f82489f1177cfb69f21f9878eeb3cb562cb5",
+        "Homebrew/homebrew-core": "6f4b924977bfa95b097b78b0349bdfe9a61f4cb2",
         "CLT": "10.3.0.0.1.1562985497",
         "Xcode": "10.3",
         "macOS": "10.14.6"

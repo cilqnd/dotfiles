@@ -4,12 +4,14 @@
 asdf plugin-add golang
 asdf install golang 1.15.1
 asdf global golang 1.15.1
+
 asdf reshim golang
 
 # java
 asdf plugin-add java
 asdf install java openjdk-15
 asdf global java openjdk-15
+
 asdf reshim java
 
 # node
@@ -29,10 +31,16 @@ asdf reshim nodejs
 asdf plugin-add python
 asdf install python 3.8.5
 asdf global python 3.8.5
+
+## install packages
+pip install pipx
+pipx install stig
+
 asdf reshim python
 
 # rust
 asdf plugin-add rust https://github.com/asdf-community/asdf-rust.git
 asdf install rust 1.46.0
 asdf global rust 1.46.0
+
 asdf reshim rust

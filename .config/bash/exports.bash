@@ -33,4 +33,4 @@ export PROMPT_DIRTRIM=2
 
 export DEFAULT_PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
 
-export PATH="/usr/local/sbin:$DEFAULT_PATH"
+export PATH="/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin"
