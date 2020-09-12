@@ -27,6 +27,8 @@ yarn global add typescript
 
 asdf reshim nodejs
 
+# php
+
 # python
 asdf plugin-add python
 asdf install python 3.8.5
@@ -37,6 +39,13 @@ pip install pipx
 pipx install stig
 
 asdf reshim python
+
+# ruby
+asdf plugin-add ruby
+asdf install ruby 2.7.1
+asdf global ruby 2.7.1
+
+asdf reshim ruby
 
 # rust
 asdf plugin-add rust https://github.com/asdf-community/asdf-rust.git
