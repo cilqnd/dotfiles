@@ -153,15 +153,15 @@ endif
 nnoremap [ranger] <Nop>
 nmap <Leader>r [ranger]
 
-nnoremap [ranger]r :RangerOpenCurrentDir<CR>
-nnoremap [ranger]p :RangerOpenProjectRootDir<CR>
+nnoremap <silent> [ranger]r :RangerOpenCurrentDir<CR>
+nnoremap <silent> [ranger]p :RangerOpenProjectRootDir<CR>
 
 " tig-explorer
 nnoremap [tig] <Nop>
 nmap <Leader>t [tig]
 
-nnoremap [tig]t :Tig<CR>
-nnoremap [tig]s :TigStatus<CR>
+nnoremap <silent> [tig]t :Tig<CR>
+nnoremap <silent> [tig]s :TigStatus<CR>
 
 " lightline
 "let g:lightline = { 'colorscheme': 'iceberg' }
@@ -175,8 +175,8 @@ let s:palette.tabline.middle = s:palette.normal.middle
 nnoremap [vim] <Nop>
 nmap <Leader>v [vim]
 
-nnoremap [vim]s :source $MYVIMRC<CR>
-nnoremap [vim]t :terminal<CR>
+nnoremap <silent> [vim]s :source $MYVIMRC<CR>
+nnoremap <silent> [vim]t :terminal<CR>
 
 colorscheme iceberg
 
