@@ -22,12 +22,29 @@ nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 " base options
 set ignorecase
 set clipboard& clipboard+=unnamed
+set cmdheight=2
+set confirm
 set fillchars& fillchars+=vert:\ 
+set mouse=a
 set noshowmode
+set pumheight=10
+set scrolloff=3
 set shortmess& shortmess+=I
+set showmatch
+set smartcase
 set splitbelow
 set splitright
 set undofile
+set virtualedit& virtualedit+=block
+
+"set tabstop=2
+"set shiftwidth=2
+"set softtabstop=2
+"set expandtab
+"set autoindent
+"set smarttab
+"set smartindent
+"set shiftround
 
 " vim-plug
 " install vim-plug
@@ -72,7 +89,7 @@ Plug 'hrsh7th/vim-vsnip'
 Plug 'hrsh7th/vim-vsnip-integ'
 
 " others
-"Plug 'thinca/vim-quickrun'
+Plug 'thinca/vim-quickrun'
 "Plug 'tpope/vim-obsession'
 "Plug 'mattn/vim-sonictemplate'
 "Plug 'vim-jp/vimdoc-ja'
