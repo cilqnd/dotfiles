@@ -21,11 +21,13 @@ vnoremap q; q:
 
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
+" base options
+set ignorecase
+set clipboard& clipboard+=unnamed
+
 " vim-plug
 " install vim-plug
 let autoload_plug_path = stdpath('config') . '/autoload/plug.vim'
-
-echo autoload_plug_path
 
 if !filereadable(autoload_plug_path)
   silent execute '!curl -fL --create-dirs -o ' . autoload_plug_path .
