@@ -24,7 +24,7 @@ HISTCONTROL=ignoreboth:erasedups
 HISTIGNORE="!(+(*\ *))"
 PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
 
-export EDITOR=vim
+export EDITOR=nvim
 
 export CLICOLOR=1
 export LSCOLORS=gxGxcxdxCxegedabagacad
