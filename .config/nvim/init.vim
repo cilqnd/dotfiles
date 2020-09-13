@@ -23,22 +23,20 @@ nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
 " vim-plug
 " install vim-plug
-let plug_install = 0
+let autoload_plug_path = stdpath('config') . '/autoload/plug.vim'
 
-let autoload_plug_path = stdpath('data') . '/autoload/plug.vim'
+echo autoload_plug_path
 
 if !filereadable(autoload_plug_path)
   silent execute '!curl -fL --create-dirs -o ' . autoload_plug_path .
     \ ' https://raw.github.com/junegunn/vim-plug/master/plug.vim'
-  "autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
-  execute 'source ' . fnameescape(autoload_plug_path)
-  let plug_install = 1
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
 endif
 
 unlet autoload_plug_path
 
 " plugins
-call plug#begin(stdpath('config') . '/plugins')
+call plug#begin(stdpath('config') . '/plugged')
 " essential plugins
 Plug 'iberianpig/ranger-explorer.vim'
 Plug 'iberianpig/tig-explorer.vim'
@@ -65,11 +63,5 @@ Plug 'tpope/vim-obsession'
 
 "Plug 'vim-jp/vimdoc-ja'
 call plug#end()
-
-if plug_install
-  PlugInstall --sync
-endif
-
-unlet plug_install
 
 set secure
