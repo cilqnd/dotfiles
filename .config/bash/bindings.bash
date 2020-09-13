@@ -62,6 +62,12 @@ bind -m vi-command '"\C-bv": "i\C-bv\e"'
 bind -m emacs      '"\C-bv": "\C-be\C-bv\C-be"'
 # }}}
 
+# neovim {{{
+bind -m vi-insert  '"\C-bn": "\eddinvim\C-m"'
+bind -m vi-command '"\C-bn": "i\C-bn\e"'
+bind -m emacs      '"\C-bn": "\C-be\C-bn\C-be"'
+# }}}
+
 # source {{{
 bind -m vi-insert -x '"\C-bs": "source $HOME/.bashrc"'
 bind -m vi-command   '"\C-bs": "i\C-bs\e"'
