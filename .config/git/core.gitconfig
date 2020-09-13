@@ -1,5 +1,5 @@
 [core]
-    editor        = vim
+    editor        = nvim
     pager         = diff-highlight | less -RX
     excludesfile  = ~/.config/git/.gitignore
     preloadindex  = true
