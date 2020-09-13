@@ -11,13 +11,13 @@ highlight ExtraWhitespace                             ctermbg=DarkRed           
 highlight Folded           cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE guifg=#6c6c6c guibg=NONE
 highlight FoldColumn       cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE guifg=#6c6c6c guibg=#262626
 highlight IdeographicSpace                            ctermbg=DarkRed                        guibg=DarkRed
-highlight LineNr           cterm=NONE    ctermfg=242  ctermbg=234     gui=NONE guifg=#6c6c6c guibg=NONE
+highlight LineNr           cterm=NONE    ctermfg=242  ctermbg=NONE    gui=NONE guifg=#6c6c6c guibg=NONE
 highlight ModeMsg          cterm=NONE    ctermfg=235  ctermbg=108     gui=bold guifg=#5FAFAF guibg=#262626
 highlight Normal           cterm=NONE    ctermfg=NONE ctermbg=NONE    gui=NONE guifg=NONE    guibg=NONE
 highlight Pmenu            cterm=NONE    ctermfg=255  ctermbg=238              guifg=#eeeeee guibg=#444444
 highlight PmenuSel         cterm=NONE    ctermfg=15   ctermbg=63               guifg=#ffffff guibg=#5f5fff
 highlight Search                         ctermfg=15   ctermbg=135              guifg=#ffffff guibg=#af5fff
-highlight SignColumn                                                                         guibg=#262626
+highlight SignColumn       cterm=NONE                 ctermbg=NONE    gui=NONE               guibg=NONE
 highlight StatusLine       cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=NONE
 highlight StatusLineNC     cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#444444 guibg=NONE
 highlight StatusLineTerm   cterm=NONE    ctermfg=160  ctermbg=231     gui=NONE guifg=#6C6C6C guibg=NONE
