@@ -15,9 +15,9 @@ nnoremap q; q:
 vnoremap : ;
 vnoremap ; :
 vnoremap q; q:
-tnoremap <C-w>: <C-w>;
-tnoremap <C-w>; <C-w>:
-tnoremap <C-w>q; <C-w>:<C-f>
+"tnoremap <C-w>: <C-w>;
+"tnoremap <C-w>; <C-w>:
+"tnoremap <C-w>q; <C-w>:<C-f>
 
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
@@ -55,8 +55,8 @@ Plug 'prabirshrestha/vim-lsp'
 "Plug 'styled-components/vim-styled-components', { 'branch': 'main' }
 
 " others
-Plug 'thinca/vim-quickrun'
-Plug 'tpope/vim-obsession'
+"Plug 'thinca/vim-quickrun'
+"Plug 'tpope/vim-obsession'
 "Plug 'hrsh7th/vim-vsnip'
 "Plug 'hrsh7th/vim-vsnip-integ'
 "Plug 'mattn/vim-sonictemplate'
