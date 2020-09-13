@@ -124,7 +124,7 @@ class fzf_file_anywhere(Command):
         import subprocess
         import os.path
 
-        command = 'eval $FZF_FIND_FILE_COMMAND . "$HOME" | fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+        command = 'eval $FZF_FIND_FILE_COMMAND . / | fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
 
         fzf = self.fm.execute_command(
                 command, universal_newlines=True, stdout=subprocess.PIPE)
@@ -144,7 +144,7 @@ class fzf_directory_anywhere(Command):
         import subprocess
         import os.path
 
-        command = 'eval $FZF_FIND_DIR_COMMAND . "$HOME" | fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_DIR_COMMAND {}"'
+        command = 'eval $FZF_FIND_DIR_COMMAND . / | fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_DIR_COMMAND {}"'
 
         fzf = self.fm.execute_command(
                 command, universal_newlines=True, stdout=subprocess.PIPE)

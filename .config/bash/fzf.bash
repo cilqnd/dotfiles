@@ -79,7 +79,7 @@ _fd() {
 # fzf select file from anywhere
 _ffa() {
   local file
-  files=$(eval $FZF_FIND_FILE_COMMAND . "$HOME" |
+  files=$(eval $FZF_FIND_FILE_COMMAND . / |
     fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" \
     --preview "$FZF_PREVIEW_FILE_COMMAND {}")
   [[ -n $files ]] && echo "${EDITOR:-vim} $files"
@@ -88,7 +88,7 @@ _ffa() {
 # fzf cd from anywhere
 _fda() {
   local dir
-  dir=$(eval $FZF_FIND_DIR_COMMAND . "$HOME" |
+  dir=$(eval $FZF_FIND_DIR_COMMAND . / |
       fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" \
         --preview "$FZF_PREVIEW_DIR_COMMAND {}") &&
     echo "cd $dir"
