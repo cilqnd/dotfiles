@@ -24,6 +24,7 @@ nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 " base options
 set ignorecase
 set clipboard& clipboard+=unnamed
+set shortmess& shortmess+=I
 
 " vim-plug
 " install vim-plug
