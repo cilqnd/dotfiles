@@ -20,10 +20,13 @@ tnoremap <ESC><ESC> <C-\><C-n>
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
 " base options
-set helplang=ja,en
 set ignorecase
 set clipboard& clipboard+=unnamed
+set fillchars& fillchars+=vert:\ 
+set noshowmode
 set shortmess& shortmess+=I
+set splitbelow
+set splitright
 set undofile
 
 " vim-plug
@@ -43,7 +46,7 @@ call plug#begin(stdpath('config') . '/plugged')
 " essential plugins
 Plug 'iberianpig/ranger-explorer.vim'
 Plug 'iberianpig/tig-explorer.vim'
-Plug 'rbgrouleff/bclose.vim' "ranger-explorer, tig-explorerの依存
+Plug 'rbgrouleff/bclose.vim'
 
 " vim-lsp
 Plug 'mattn/vim-lsp-settings'
@@ -53,19 +56,26 @@ Plug 'prabirshrestha/asyncomplete-buffer.vim'
 Plug 'prabirshrestha/asyncomplete-lsp.vim'
 Plug 'prabirshrestha/vim-lsp'
 
-" colorsheme
+" syntax highlight
 Plug 'sheerun/vim-polyglot'
 "Plug 'delphinus/vim-firestore'
 "Plug 'styled-components/vim-styled-components', { 'branch': 'main' }
 
+" colorscheme
+Plug 'cocopon/iceberg.vim'
+
+" statusline
+Plug 'itchyny/lightline.vim'
+
+" snippet
+Plug 'hrsh7th/vim-vsnip'
+Plug 'hrsh7th/vim-vsnip-integ'
+
 " others
 "Plug 'thinca/vim-quickrun'
 "Plug 'tpope/vim-obsession'
-"Plug 'hrsh7th/vim-vsnip'
-"Plug 'hrsh7th/vim-vsnip-integ'
 "Plug 'mattn/vim-sonictemplate'
-
-Plug 'vim-jp/vimdoc-ja'
+"Plug 'vim-jp/vimdoc-ja'
 call plug#end()
 
 " vim-lsp
@@ -95,18 +105,8 @@ augroup Lsp
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
 
-let g:asyncomplete_auto_completeopt = 1
-let g:asyncomplete_auto_popup = 1
-let g:asyncomplete_popup_delay = 30
-
 let g:lsp_diagnostics_echo_cursor = 1
-let g:lsp_diagnostics_echo_delay = 200
-let g:lsp_diagnostics_enabled = 1
-let g:lsp_diagnostics_float_cursor = 1
-let g:lsp_diagnostics_float_delay = 200
 let g:lsp_highlight_references_enabled = 0
-"let g:lsp_log_file = expand('~/vim-lsp.log')
-let g:lsp_log_verbose = 1
 let g:lsp_semantic_enable = 1
 let g:lsp_settings_filetype_javascript = ['typescript-language-server', 'eslint-language-server']
 let g:lsp_settings_filetype_javascriptreact = ['typescript-language-server', 'eslint-language-server']
@@ -116,20 +116,61 @@ let g:lsp_signs_error = {'text': '💩'}
 let g:lsp_signs_warning = {'text': '🤔'}
 let g:lsp_signs_information = {'text': '📘'}
 let g:lsp_signs_hint = {'text': '❓'}
-let g:lsp_text_edit_enabled = 1
+
+" vim-vsnip
+let g:vsnip_snippet_dir = stdpath('config') . '/vsnip'
+
+autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif
+
+if !has('vsvim')
+  imap <expr> <Tab> vsnip#available(1) ? '<Plug>(vsnip-expand-or-jump)' : pumvisible() ? "\<C-n>" : "\<Tab>"
+  smap <expr> <Tab> vsnip#available(1) ? '<Plug>(vsnip-expand-or-jump)' : pumvisible() ? "\<C-n>" : "\<Tab>"
+  imap <expr> <S-Tab> vsnip#available(1) ? '<Plug>(vsnip-jump-prev)' : pumvisible() ? "\<C-p>" : "\<S-Tab>"
+  smap <expr> <S-Tab> vsnip#available(1) ? '<Plug>(vsnip-jump-prev)' : pumvisible() ? "\<C-p>" : "\<S-Tab>"
+  inoremap <expr> <CR> pumvisible() ? asyncomplete#close_popup() : "\<CR>"
+  inoremap <expr> <C-y> pumvisible() ? asyncomplete#close_popup() : "\<C-y>"
+  inoremap <expr> <C-e> pumvisible() ? asyncomplete#cancel_popup() : "\<C-e>"
+endif
 
 " ranger-explorer
 nnoremap [ranger] <Nop>
 nmap <Leader>r [ranger]
 
-nnoremap <silent> [ranger]r :RangerOpenCurrentDir<CR>
-nnoremap <silent> [ranger]p :RangerOpenProjectRootDir<CR>
+nnoremap [ranger]r :RangerOpenCurrentDir<CR>
+nnoremap [ranger]p :RangerOpenProjectRootDir<CR>
 
 " tig-explorer
 nnoremap [tig] <Nop>
 nmap <Leader>t [tig]
 
-nnoremap <silent> [tig]t :Tig<CR>
-nnoremap <silent> [tig]s :TigStatus<CR>
+nnoremap [tig]t :Tig<CR>
+nnoremap [tig]s :TigStatus<CR>
+
+" lightline
+"let g:lightline = { 'colorscheme': 'iceberg' }
+let g:lightline = { 'colorscheme': 'jellybeans' }
+let s:palette = g:lightline#colorscheme#{g:lightline.colorscheme}#palette
+let s:palette.normal.middle = [ [ 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.inactive.middle = s:palette.normal.middle
+let s:palette.tabline.middle = s:palette.normal.middle
+
+" vim
+nnoremap [vim] <Nop>
+nmap <Leader>v [vim]
+
+nnoremap [vim]s :source $MYVIMRC<CR>
+nnoremap [vim]t :terminal<CR>
+
+colorscheme iceberg
+
+" overwrite highlight
+highlight EndOfBuffer ctermbg=NONE
+highlight Folded ctermbg=NONE
+highlight LineNr ctermbg=NONE
+highlight NonText ctermbg=NONE
+highlight Normal ctermbg=NONE
+highlight SignColumn ctermbg=NONE
+highlight VertSplit ctermbg=NONE
+highlight Visual cterm=reverse
 
 set secure
