@@ -15,16 +15,16 @@ nnoremap q; q:
 vnoremap : ;
 vnoremap ; :
 vnoremap q; q:
-"tnoremap <C-w>: <C-w>;
-"tnoremap <C-w>; <C-w>:
-"tnoremap <C-w>q; <C-w>:<C-f>
+tnoremap <ESC><ESC> <C-\><C-n>
 
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
 " base options
+set helplang=ja,en
 set ignorecase
 set clipboard& clipboard+=unnamed
 set shortmess& shortmess+=I
+set undofile
 
 " vim-plug
 " install vim-plug
@@ -65,7 +65,7 @@ Plug 'sheerun/vim-polyglot'
 "Plug 'hrsh7th/vim-vsnip-integ'
 "Plug 'mattn/vim-sonictemplate'
 
-"Plug 'vim-jp/vimdoc-ja'
+Plug 'vim-jp/vimdoc-ja'
 call plug#end()
 
 " vim-lsp
