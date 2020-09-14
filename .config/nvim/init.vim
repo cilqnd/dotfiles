@@ -173,6 +173,17 @@ let s:palette.normal.middle = [ [ 'NONE', 'NONE', 'NONE', 'NONE' ] ]
 let s:palette.inactive.middle = s:palette.normal.middle
 let s:palette.tabline.middle = s:palette.normal.middle
 
+" asyncomplete-buffer
+call asyncomplete#register_source(asyncomplete#sources#buffer#get_source_options({
+  \ 'name': 'buffer',
+  \ 'allowlist': ['*'],
+  \ 'blocklist': ['vim'],
+  \ 'completor': function('asyncomplete#sources#buffer#completor'),
+  \ 'config': {
+  \    'max_buffer_size': 5000000,
+  \  },
+  \ }))
+
 " vim
 nnoremap [vim] <Nop>
 nmap <Leader>v [vim]
@@ -195,6 +206,12 @@ function! Memo()
 endfunction
 
 nnoremap <silent> [vim]m :call Memo()<CR>
+
+if executable('rg')
+  "set grepprg=rg\ --no-heading\ --vimgrep
+  set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ $XDG_CONFIG_HOME/git/.gitignore\ --glob\ '!.git'
+  set grepformat=%f:%l:%c:%m
+endif
 
 " colorscheme
 colorscheme iceberg
