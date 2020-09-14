@@ -61,6 +61,8 @@ unlet autoload_plug_path
 " plugins
 call plug#begin(stdpath('config') . '/plugged')
 " essential plugins
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
 Plug 'iberianpig/ranger-explorer.vim'
 Plug 'iberianpig/tig-explorer.vim'
 Plug 'rbgrouleff/bclose.vim'
