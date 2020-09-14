@@ -191,7 +191,15 @@ endfunction
 
 command! -bang -nargs=? -complete=dir ProjectFiles call fzf#vim#files(<q-args>, fzf#vim#with_preview({'dir': s:find_git_root()}), <bang>0)
 
-command! -bang -nargs=* ProjectRg call fzf#vim#grep("rg --column --line-number --no-heading --color=always --smart-case ".shellescape(<q-args>), 1, fzf#vim#with_preview({'dir': s:find_git_root()}), <bang>0)
+command! -bang -nargs=* ProjectRg
+  \ call fzf#vim#grep(
+  \   'rg --ignore-file $XDG_CONFIG_HOME/git/.gitignore --glob "!.git" --hidden --column --line-number --no-heading --color=always --smart-case '.shellescape(<q-args>),
+  \   1, fzf#vim#with_preview({'dir': s:find_git_root()}), <bang>0)
+
+command! -bang -nargs=* Rg
+  \ call fzf#vim#grep(
+  \   'rg --ignore-file $XDG_CONFIG_HOME/git/.gitignore --glob "!.git" --hidden --column --line-number --no-heading --color=always --smart-case '.shellescape(<q-args>),
+  \   1, fzf#vim#with_preview(), <bang>0)
 
 nnoremap [fzf] <Nop>
 nmap <Leader>f [fzf]
