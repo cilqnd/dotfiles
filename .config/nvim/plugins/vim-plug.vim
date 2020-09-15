@@ -8,7 +8,6 @@ endif
 
 unlet autoload_plug_path
 
-" plugins
 call plug#begin(stdpath('config') . '/plugged')
 " essential plugins
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
@@ -17,7 +16,7 @@ Plug 'iberianpig/ranger-explorer.vim'
 Plug 'iberianpig/tig-explorer.vim'
 Plug 'rbgrouleff/bclose.vim'
 
-" vim-lsp
+" lsp
 Plug 'mattn/vim-lsp-settings'
 Plug 'prabirshrestha/async.vim'
 Plug 'prabirshrestha/asyncomplete.vim'
@@ -33,7 +32,7 @@ Plug 'sheerun/vim-polyglot'
 " colorscheme
 Plug 'cocopon/iceberg.vim'
 
-" statusline
+" status and tabline
 Plug 'itchyny/lightline.vim'
 
 " snippet

@@ -17,7 +17,7 @@ source $plugins_path/tig-explorer.vim
 source $plugins_path/vim-fugitive.vim
 source $plugins_path/vim-gitgutter.vim
 source $plugins_path/vim-lsp.vim
-source $plugins_path/vim-showmarks.vim
+"source $plugins_path/vim-showmarks.vim
 source $plugins_path/vim-vsnip.vim
 
 source $rc_path/highlights.vim
