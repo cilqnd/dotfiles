@@ -34,8 +34,9 @@ set showmatch
 set smartcase
 set splitbelow
 set splitright
+set timeoutlen=1500
 set undofile
-set updatetime=1000
+set updatetime=300
 set virtualedit& virtualedit+=block
 
 "set tabstop=2
