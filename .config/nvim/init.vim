@@ -35,6 +35,7 @@ set smartcase
 set splitbelow
 set splitright
 set undofile
+"set updatetime=100
 set virtualedit& virtualedit+=block
 
 "set tabstop=2
@@ -91,6 +92,8 @@ Plug 'hrsh7th/vim-vsnip'
 Plug 'hrsh7th/vim-vsnip-integ'
 
 " others
+Plug 'airblade/vim-gitgutter'
+
 Plug 'thinca/vim-quickrun'
 "Plug 'tpope/vim-obsession'
 "Plug 'mattn/vim-sonictemplate'
@@ -255,5 +258,11 @@ highlight Normal ctermbg=NONE
 highlight SignColumn ctermbg=NONE
 highlight VertSplit ctermbg=NONE
 highlight Visual cterm=reverse
+
+" vim-gitgutter
+highlight GitGutterAdd ctermbg=NONE
+highlight GitGutterChange ctermbg=NONE
+highlight GitGutterChangeDelete ctermbg=NONE
+highlight GitGutterDelete ctermbg=NONE
 
 set secure
