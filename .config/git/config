@@ -20,9 +20,6 @@
 [branch "master"]
     mergeoptions = --no-ff
 
-[merge]
-    conflictstyle = diff3
-
 [commit]
     verbose = true
 
@@ -33,7 +30,11 @@
     diffFilter = diff-highlight
 
 [merge]
-    tool = vimdiff
+    tool = nvimdiff
+    conflictstyle = diff3
+
+[mergetool "nvimdiff"]
+  cmd = "nvim -d -c \"4wincmd w | wincmd J\" \"$LOCAL\" \"$BASE\" \"$REMOTE\"  \"$MERGED\""
 
 [credential]
     helper = osxkeychain

@@ -1,8 +1,11 @@
 [diff]
-    tool = vimdiff
+    tool = nvimdiff
     algorithm = histogram
     compactionHeuristic = true
 
 [difftool]
     prompt = false
     trustExitCode = true
+
+[difftool "nvimdiff"]
+    cmd = "nvim -R -d -c \"wincmd l\" -d \"$LOCAL\" \"$REMOTE\""
