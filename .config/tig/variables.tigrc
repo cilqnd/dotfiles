@@ -13,7 +13,6 @@ set blame-view-line-number = yes,interval=1
 
 set wrap-lines = true
 set line-graphics = utf-8
-set editor-line-number = true
 set tab-size = 4
 set commit-order = topo
 
