@@ -35,7 +35,7 @@ set smartcase
 set splitbelow
 set splitright
 set undofile
-"set updatetime=100
+set updatetime=1000
 set virtualedit& virtualedit+=block
 
 "set tabstop=2
@@ -93,12 +93,17 @@ Plug 'hrsh7th/vim-vsnip-integ'
 
 " others
 Plug 'airblade/vim-gitgutter'
-
+Plug 'jacquesbh/vim-showmarks'
 Plug 'thinca/vim-quickrun'
-"Plug 'tpope/vim-obsession'
+Plug 'tpope/vim-fugitive'
+"Plug 'junegunn/goyo.vim'
 "Plug 'mattn/vim-sonictemplate'
+"Plug 'tpope/vim-obsession'
 "Plug 'vim-jp/vimdoc-ja'
 call plug#end()
+
+" colorscheme
+colorscheme iceberg
 
 " vim-lsp
 nnoremap [lsp] <Nop>
@@ -212,10 +217,30 @@ nnoremap <silent> [fzf]b :Buffers<CR>
 nnoremap <silent> [fzf]c :History:<CR>
 nnoremap <silent> [fzf]f :Files<CR>
 nnoremap <silent> [fzf]F :ProjectFiles<CR>
+nnoremap <silent> [fzf]g :GFiles<CR>
 nnoremap <silent> [fzf]h :History<CR>
+nnoremap <silent> [fzf]m :Marks<CR>
 nnoremap <silent> [fzf]r :Rg<CR>
 nnoremap <silent> [fzf]R :ProjectRg<CR>
 nnoremap <silent> [fzf]s :History/<CR>
+
+" vim-fugitive
+nnoremap [git] <Nop>
+nmap <Leader>g [git]
+
+nnoremap <silent> [git]d :Gdiffsplit<CR>
+
+" vim-gitgutter
+highlight GitGutterAdd ctermbg=NONE
+highlight GitGutterChange ctermbg=NONE
+highlight GitGutterChangeDelete ctermbg=NONE
+highlight GitGutterDelete ctermbg=NONE
+
+" showmarks
+augroup ShowMarksSync
+  autocmd!
+  autocmd BufReadPost * silent! DoShowMarks
+augroup END
 
 " vim
 nnoremap [vim] <Nop>
@@ -246,9 +271,6 @@ if executable('rg')
   set grepformat=%f:%l:%c:%m
 endif
 
-" colorscheme
-colorscheme iceberg
-
 " overwrite highlight
 highlight EndOfBuffer ctermbg=NONE
 highlight Folded ctermbg=NONE
@@ -258,11 +280,5 @@ highlight Normal ctermbg=NONE
 highlight SignColumn ctermbg=NONE
 highlight VertSplit ctermbg=NONE
 highlight Visual cterm=reverse
-
-" vim-gitgutter
-highlight GitGutterAdd ctermbg=NONE
-highlight GitGutterChange ctermbg=NONE
-highlight GitGutterChangeDelete ctermbg=NONE
-highlight GitGutterDelete ctermbg=NONE
 
 set secure
