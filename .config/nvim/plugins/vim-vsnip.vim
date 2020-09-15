@@ -1,4 +1,4 @@
-let g:vsnip_snippet_dir = stdpath('config') . '/vsnip'
+let g:vsnip_snippet_dir = g:plugins_path . 'vim-vsnip/snippets'
 
 autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif
 
