@@ -41,6 +41,7 @@ Plug 'hrsh7th/vim-vsnip-integ'
 
 " others
 Plug 'airblade/vim-gitgutter'
+Plug 'easymotion/vim-easymotion'
 Plug 'jacquesbh/vim-showmarks'
 Plug 'thinca/vim-quickrun'
 Plug 'tpope/vim-fugitive'
