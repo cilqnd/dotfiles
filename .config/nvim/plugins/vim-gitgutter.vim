@@ -1,0 +1,4 @@
+highlight GitGutterAdd ctermbg=NONE
+highlight GitGutterChange ctermbg=NONE
+highlight GitGutterChangeDelete ctermbg=NONE
+highlight GitGutterDelete ctermbg=NONE
