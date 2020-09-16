@@ -5,10 +5,8 @@ set cmdheight=2
 set confirm
 "set expandtab
 set fillchars& fillchars+=vert:\ 
-if executable('rg')
-  set grepformat=%f:%l:%c:%m
-  set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ $XDG_CONFIG_HOME/git/.gitignore\ --glob\ '!.git'
-endif
+set grepformat=%f:%l:%c:%m
+set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ $XDG_CONFIG_HOME/git/.gitignore\ --glob\ '!.git'
 set mouse=a
 set noshowmode
 "set number
