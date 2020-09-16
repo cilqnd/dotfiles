@@ -45,9 +45,16 @@ Plug 'airblade/vim-gitgutter'
 Plug 'APZelos/blamer.nvim'
 Plug 'tpope/vim-fugitive'
 
-" others
-Plug 'easymotion/vim-easymotion'
+" edit
 Plug 'markonm/traces.vim'
+Plug 'terryma/vim-expand-region'
+Plug 'tpope/vim-commentary'
+Plug 'tpope/vim-surround'
+
+" move
+Plug 'easymotion/vim-easymotion'
 Plug 'simeji/winresizer'
+
+" others
 Plug 'thinca/vim-quickrun'
 call plug#end()
