@@ -1,5 +1,6 @@
-source ~/.config/tig/variables.tigrc
-source ~/.config/tig/colors.tigrc
 source ~/.config/tig/bindings.tigrc
+source ~/.config/tig/colors.tigrc
+# source ~/.config/tig/molokai-like-theme.tigrc
+source ~/.config/tig/variables.tigrc
 
 # vim: ft=config
