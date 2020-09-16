@@ -19,7 +19,6 @@ execute 'source ' . g:plugins_path . 'vim-easymotion.vim'
 execute 'source ' . g:plugins_path . 'vim-fugitive.vim'
 execute 'source ' . g:plugins_path . 'vim-gitgutter.vim'
 execute 'source ' . g:plugins_path . 'vim-lsp.vim'
-"execute 'source ' . g:plugins_path . 'vim-showmarks.vim'
 execute 'source ' . g:plugins_path . 'vim-vsnip.vim'
 
 execute 'source ' . g:rc_path . 'highlights.vim'

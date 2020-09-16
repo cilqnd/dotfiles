@@ -17,6 +17,7 @@ set scrolloff=3
 "set shiftwidth=2
 set shortmess& shortmess+=I
 set showmatch
+set signcolumn=auto:3
 set smartcase
 "set smartindent
 "set smarttab
