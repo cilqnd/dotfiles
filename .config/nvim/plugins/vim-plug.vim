@@ -42,6 +42,7 @@ Plug 'kshenoy/vim-signature'
 
 " git
 Plug 'airblade/vim-gitgutter'
+Plug 'APZelos/blamer.nvim'
 Plug 'tpope/vim-fugitive'
 
 " others

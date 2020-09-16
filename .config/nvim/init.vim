@@ -11,6 +11,7 @@ execute 'source ' . g:rc_path . 'mappings.vim'
 execute 'source ' . g:rc_path . 'options.vim'
 
 execute 'source ' . g:plugins_path . 'asyncomplete-buffer.vim'
+execute 'source ' . g:plugins_path . 'blamer.vim'
 execute 'source ' . g:plugins_path . 'fzf.vim'
 execute 'source ' . g:plugins_path . 'lightline.vim'
 execute 'source ' . g:plugins_path . 'ranger-explorer.vim'
