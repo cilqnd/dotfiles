@@ -46,5 +46,6 @@ Plug 'tpope/vim-fugitive'
 
 " others
 Plug 'easymotion/vim-easymotion'
+Plug 'simeji/winresizer'
 Plug 'thinca/vim-quickrun'
 call plug#end()
