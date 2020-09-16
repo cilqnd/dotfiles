@@ -11,13 +11,14 @@ if executable('rg')
 endif
 set mouse=a
 set noshowmode
+"set number
 set pumheight=10
 set scrolloff=3
 "set shiftround
 "set shiftwidth=2
 set shortmess& shortmess+=I
 set showmatch
-set signcolumn=auto:9
+set signcolumn=auto:3
 set smartcase
 "set smartindent
 "set smarttab
