@@ -4,8 +4,6 @@ bind generic g     move-first-line
 bind generic G     move-last-line
 bind generic E     view-grep
 bind generic @Y    @sh -c "echo %(commit) | pbcopy"
-bind generic @d    >git difftool
-bind generic @D    >git difftool %(commit)^!
 bind generic @f    ?>git fetch
 bind generic @pl   ?>git pull
 bind generic @ps   ?>git push
@@ -28,6 +26,7 @@ bind diff    @F    ?git ci --fixup %(commit) --no-verify
 bind diff    @I    ?git rebase -i %(commit)
 bind diff    @R    ?git revert %(commit)
 bind diff    @S    ?git ci --squash %(commit) --no-verify
+bind diff    D     >git difftool --trust-exit-code --no-prompt %(commit)^! -- %(file)
 
 bind refs    @T    ?git co -t %(branch)
 bind refs    @B    ?git co -b "%(prompt Enter branch name: )" %(branch)
@@ -35,6 +34,7 @@ bind refs    @B    ?git co -b "%(prompt Enter branch name: )" %(branch)
 bind stage   <C-n> :/^@@
 bind stage   <C-p> :?^@@
 bind stage   @     none
+bind stage   D     >sh -c "git difftool --trust-exit-code --no-prompt `expr '%(status)' : 'Staged changes' >/dev/null && echo --cached` -- '%(file)'"
 
 bind status  C     >git ci
 bind status  @R    ?rm %(file)
