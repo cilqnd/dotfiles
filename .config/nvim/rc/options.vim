@@ -29,3 +29,4 @@ set timeoutlen=1500
 set undofile
 set updatetime=300
 set virtualedit& virtualedit+=block
+set whichwrap=b,s,h,l,<,>,~,[,]
