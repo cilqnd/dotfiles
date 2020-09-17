@@ -37,3 +37,6 @@ brew services start spacebar
 
 # install yabai sa
 sudo yabai --install-sa
+
+# clone memo
+git clone https://github.com/cilqnd/memo $HOME/memo
