@@ -4,7 +4,7 @@ set clipboard& clipboard+=unnamed
 set cmdheight=2
 set confirm
 "set expandtab
-set fillchars& fillchars+=vert:\ 
+set fillchars& fillchars+=vert:\│
 set grepformat=%f:%l:%c:%m
 set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ $XDG_CONFIG_HOME/git/.gitignore\ --glob\ '!.git'
 set hidden
