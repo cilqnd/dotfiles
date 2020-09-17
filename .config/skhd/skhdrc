@@ -1,5 +1,5 @@
 # open terminal
-cmd - return : open -na "Alacritty"
+cmd + ctrl - return : open -na "Alacritty"
 
 # open browser
 cmd + ctrl - b : open -na "Google Chrome"
@@ -35,10 +35,10 @@ shift + alt - k : yabai -m window --swap north
 shift + alt - l : yabai -m window --swap east
 
 # move window
-shift + cmd - h : yabai -m window --warp west
-shift + cmd - j : yabai -m window --warp south
-shift + cmd - k : yabai -m window --warp north
-shift + cmd - l : yabai -m window --warp east
+# shift + cmd - h : yabai -m window --warp west
+# shift + cmd - j : yabai -m window --warp south
+# shift + cmd - k : yabai -m window --warp north
+# shift + cmd - l : yabai -m window --warp east
 
 # balance size of windows
 shift + alt - 0 : yabai -m space --balance
@@ -53,10 +53,10 @@ shift + alt - left   : yabai -m window --grid 1:2:0:0:1:1
 shift + alt - right  : yabai -m window --grid 1:2:1:0:1:1
 
 # create desktop, move window and follow focus - uses jq for parsing json (brew install jq)
-shift + cmd - n : yabai -m space --create && \
-                  index="$(yabai -m query --spaces --display | jq 'map(select(."native-fullscreen" == 0))[-1].index')" && \
-                  yabai -m window --space "${index}" && \
-                  yabai -m space --focus "${index}"
+# shift + cmd - n : yabai -m space --create && \
+#                   index="$(yabai -m query --spaces --display | jq 'map(select(."native-fullscreen" == 0))[-1].index')" && \
+#                   yabai -m window --space "${index}" && \
+#                   yabai -m space --focus "${index}"
 
 # create desktop and follow focus - uses jq for parsing json (brew install jq)
 cmd + alt - n : yabai -m space --create && \
@@ -113,10 +113,10 @@ ctrl + cmd - 2  : yabai -m window --display 2 && yabai -m display --focus 2
 ctrl + cmd - 3  : yabai -m window --display 3 && yabai -m display --focus 3
 
 # move window
-shift + ctrl - a : yabai -m window --move rel:-10:0
-shift + ctrl - s : yabai -m window --move rel:0:10
-shift + ctrl - w : yabai -m window --move rel:0:-10
-shift + ctrl - d : yabai -m window --move rel:10:0
+# shift + ctrl - a : yabai -m window --move rel:-10:0
+# shift + ctrl - s : yabai -m window --move rel:0:10
+# shift + ctrl - w : yabai -m window --move rel:0:-10
+# shift + ctrl - d : yabai -m window --move rel:10:0
 
 # increase window size
 shift + alt - a : yabai -m window --resize left:-10:0
