@@ -51,6 +51,19 @@ Plug 'terryma/vim-expand-region'
 Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-surround'
 
+" vim_textobj
+Plug 'glts/vim-textobj-comment'
+Plug 'h1mesuke/textobj-wiw'
+Plug 'kana/vim-textobj-entire'
+Plug 'kana/vim-textobj-indent'
+Plug 'kana/vim-textobj-jabraces'
+Plug 'kana/vim-textobj-line'
+Plug 'kana/vim-textobj-user'
+Plug 'osyo-manga/vim-textobj-blockwise'
+Plug 'saihoooooooo/vim-textobj-space'
+Plug 'sgur/vim-textobj-parameter'
+Plug 'thinca/vim-textobj-between'
+
 " move
 Plug 'easymotion/vim-easymotion'
 Plug 'simeji/winresizer'
