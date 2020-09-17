@@ -9,7 +9,6 @@ FZF_BASE_OPTS="\
   --ansi \
   --reverse \
   --cycle \
-  --exact \
   -i
 "
 
