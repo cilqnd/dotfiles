@@ -6,17 +6,13 @@ function! s:on_lsp_buffer_enabled() abort
 
   if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif
 
-  nmap <buffer> [lsp]<f2> <Plug>(lsp-rename)
-  nmap <buffer> [lsp]c    <Plug>(lsp-code-action)
-  nmap <buffer> [lsp]h    <Plug>(lsp-hover)
-  nmap <buffer> [lsp]r    <Plug>(lsp-references)
-  nmap <buffer> [lsp]dc   <Plug>(lsp-declaration)
-  nmap <buffer> [lsp]df   <Plug>(lsp-definition)
-  nmap <buffer> [lsp]dd   <Plug>(lsp-document-diagnostics)
-  nmap <buffer> [lsp]i    <Plug>(lsp-implementation)
-  nmap <buffer> [lsp]t    <Plug>(lsp-type-definition)
-  nmap <buffer> [lsp]n    <Plug>(lsp-next-diagnostic)
-  nmap <buffer> [lsp]p    <Plug>(lsp-previous-diagnostic)
+  nmap <buffer> [lsp]c <Plug>(lsp-code-action)
+  nmap <buffer> [lsp]d <Plug>(lsp-definition)
+  nmap <buffer> [lsp]D <Plug>(lsp-document-diagnostics)
+  nmap <buffer> [lsp]h <Plug>(lsp-hover)
+  nmap <buffer> [lsp]n <Plug>(lsp-next-diagnostic)
+  nmap <buffer> [lsp]p <Plug>(lsp-previous-diagnostic)
+  nmap <buffer> [lsp]r <Plug>(lsp-references)
 endfunction
 
 augroup Lsp
@@ -24,7 +20,7 @@ augroup Lsp
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
 
-let g:lsp_diagnostics_echo_cursor = 1
+let g:lsp_diagnostics_echo_cursor = 0
 let g:lsp_highlight_references_enabled = 0
 let g:lsp_settings_filetype_javascript = ['typescript-language-server', 'eslint-language-server']
 let g:lsp_settings_filetype_javascriptreact = ['typescript-language-server', 'eslint-language-server']
@@ -40,12 +36,17 @@ let g:lsp_virtual_text_enabled = 0
 let g:lsp_diagnostics_float_cursor = 0
 let g:lsp_text_edit_enabled = 0
 let g:lsp_insert_text_enabled = 0
-let g:lsp_signs_enabled = 1
+let g:lsp_signs_enabled = 0
 let g:lsp_semantic_enable = 0
+let g:lsp_textprop_enabled = 0
+let g:lsp_highlights_enabled = 0
 
-" let g:lsp_signs_priority_map = {
-"       \'LspError': 11,
-"       \'LspWarning': 7,
-"       \'clangd_LspWarning': 11,
-"       \'clangd_LspInformation': 11
-"       \}
+" let g:lsp_signs_priority = 10
+let g:lsp_signs_priority_map = {
+  \ 'LspError': 11,
+  \ 'LspHint': 5,
+  \ 'LspInfo': 6,
+  \ 'LspWarning': 7,
+  \ }
+
+let g:asyncomplete_auto_popup = 0
