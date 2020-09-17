@@ -1,4 +1,4 @@
 nnoremap [git] <Nop>
 nmap <Leader>g [git]
 
-nnoremap <silent> [git]d :Gdiffsplit<CR>
+nnoremap <silent> [git]d :Gvdiffsplit<CR>
