@@ -1,0 +1,11 @@
+memodir = "${HOME}/memo"
+editor = "nvim"
+column = 20
+width = 0
+selectcmd = "fzf"
+grepcmd = "grep -nH ${PATTERN} ${FILES}"
+memotemplate = ""
+assetsdir = "."
+pluginsdir = "${XDG_CONFIG_HOME}/memo/plugins"
+templatedirfile = ""
+templatebodyfile = ""
