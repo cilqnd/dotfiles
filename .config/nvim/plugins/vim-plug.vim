@@ -51,13 +51,15 @@ Plug 'terryma/vim-expand-region'
 Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-surround'
 
-" vim_textobj
+" vim-textobj
+Plug 'anyakichi/vim-textobj-xbrackets'
 Plug 'glts/vim-textobj-comment'
-Plug 'h1mesuke/textobj-wiw'
 Plug 'kana/vim-textobj-entire'
 Plug 'kana/vim-textobj-indent'
 Plug 'kana/vim-textobj-jabraces'
+Plug 'kana/vim-textobj-lastpat'
 Plug 'kana/vim-textobj-line'
+Plug 'kana/vim-textobj-underscore'
 Plug 'kana/vim-textobj-user'
 Plug 'osyo-manga/vim-textobj-blockwise'
 Plug 'saihoooooooo/vim-textobj-space'
