@@ -55,4 +55,4 @@ bind-key -r S set-option status
 bind-key M display-message
 bind-key C command-prompt -p 'save history to filename:' -I '$XDG_CONFIG_HOME/tmux/tmux.history' 'capture-pane -S -32768 ; save-buffer %1 ; delete-buffer'
 
-# vim: ft=config
+# vim: set filetype=tmux :

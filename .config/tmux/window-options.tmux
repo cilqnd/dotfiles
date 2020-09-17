@@ -7,4 +7,4 @@ set-window-option -g visual-bell on
 set-window-option -g aggressive-resize on
 set-window-option -g pane-base-index 1
 
-# vim: ft=config
+# vim: set filetype=tmux :
