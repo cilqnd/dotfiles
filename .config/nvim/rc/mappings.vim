@@ -21,6 +21,4 @@ nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 nnoremap [vim] <Nop>
 nmap <Leader>v [vim]
 
-nnoremap <silent> [vim]m :Memo<CR>
 nnoremap <silent> [vim]s :source $MYVIMRC<CR>
-nnoremap <silent> [vim]t :terminal<CR>
