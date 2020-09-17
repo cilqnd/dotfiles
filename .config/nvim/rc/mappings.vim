@@ -14,7 +14,7 @@ nnoremap q; q:
 vnoremap : ;
 vnoremap ; :
 vnoremap q; q:
-tnoremap <ESC><ESC> <C-\><C-n>
+tnoremap <ESC> <C-\><C-n>
 
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
