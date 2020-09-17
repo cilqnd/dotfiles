@@ -29,6 +29,7 @@ Plug 'sheerun/vim-polyglot'
 
 " colorscheme
 Plug 'cocopon/iceberg.vim'
+Plug 'tmux-plugins/vim-tmux'
 
 " status and tabline
 Plug 'itchyny/lightline.vim'
