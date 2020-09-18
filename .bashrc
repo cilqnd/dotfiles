@@ -7,8 +7,6 @@ done
 source /usr/local/opt/asdf/asdf.sh
 source /usr/local/opt/asdf/etc/bash_completion.d/asdf.bash
 
-source /usr/local/etc/profile.d/z.sh
-
 source $BASH_CONF/aliases.bash
 source $BASH_CONF/options.bash
 source $BASH_CONF/prompts.bash
