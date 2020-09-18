@@ -6,7 +6,7 @@ asdf install golang 1.15.1
 asdf global golang 1.15.1
 
 # install packages
-go get -v github.com/mattn/memo
+go get -u -v github.com/mattn/memo
 
 asdf reshim golang
 
