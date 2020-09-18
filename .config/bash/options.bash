@@ -22,7 +22,7 @@ shopt -s expand_aliases
 shopt -u extdebug
 shopt -s extglob
 shopt -s extquote
-shopt -s failglob
+shopt -u failglob
 shopt -s force_fignore
 shopt -u globasciiranges
 shopt -s globstar
