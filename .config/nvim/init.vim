@@ -10,6 +10,7 @@ execute 'source ' . g:rc_path . 'functions.vim'
 execute 'source ' . g:rc_path . 'mappings.vim'
 execute 'source ' . g:rc_path . 'options.vim'
 
+execute 'source ' . g:plugins_path . 'asyncomplete.vim'
 execute 'source ' . g:plugins_path . 'asyncomplete-buffer.vim'
 execute 'source ' . g:plugins_path . 'blamer.vim'
 execute 'source ' . g:plugins_path . 'fzf.vim'
