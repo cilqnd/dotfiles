@@ -28,6 +28,7 @@ Plug 'prabirshrestha/vim-lsp'
 Plug 'sheerun/vim-polyglot'
 
 " colorscheme
+Plug 'arcticicestudio/nord-vim'
 Plug 'cocopon/iceberg.vim'
 Plug 'tmux-plugins/vim-tmux'
 

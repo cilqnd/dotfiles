@@ -4,7 +4,7 @@ let g:rc_path = g:config_path . '/rc/'
 
 execute 'source ' . g:plugins_path . 'vim-plug.vim'
 
-colorscheme iceberg
+colorscheme nord
 
 execute 'source ' . g:rc_path . 'functions.vim'
 execute 'source ' . g:rc_path . 'mappings.vim'
