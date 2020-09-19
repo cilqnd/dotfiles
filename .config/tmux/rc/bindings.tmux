@@ -27,13 +27,10 @@ bind-key -r N swap-window -t :+ \; select-window -t :+
 bind-key -r \{ swap-pane -U
 bind-key -r \} swap-pane -D
 
-# is_vim="ps -o state= -o comm= -t '#{pane_tty}' \
-#     | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|n?vim?x?)(diff)?$'"
-
-bind-key -r H select-pane -L
-bind-key -r J select-pane -D
-bind-key -r K select-pane -U
-bind-key -r L select-pane -R
+bind-key -r C-h select-pane -L
+bind-key -r C-j select-pane -D
+bind-key -r C-k select-pane -U
+bind-key -r C-l select-pane -R
 
 bind-key -r > join-pane -t :+
 bind-key -r < join-pane -t :-
