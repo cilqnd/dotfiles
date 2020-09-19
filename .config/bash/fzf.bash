@@ -88,4 +88,9 @@ export FZF_ALT_C_OPTS='--exit-0 --select-1 --preview "$FZF_PREVIEW_DIR_COMMAND {
 
 export FZF_CTRL_R_OPTS="--exit-0 --select-1"
 
-# export FZF_COMPLETION_OPTS=""
+export FZF_COMPLETION_TRIGGER=""
+
+export FZF_COMPLETION_OPTS="--exit-0 --select-1"
+
+_fzf_setup_completion path mpv stig t tig v
+_fzf_setup_completion dir r ranger
