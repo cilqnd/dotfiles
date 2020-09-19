@@ -2,6 +2,8 @@ function! s:find_git_root()
   return system('git rev-parse --show-toplevel 2> /dev/null')[:-2]
 endfunction
 
+" command! -bang -nargs=* Rg call fzf#vim#grep("rg --column --line-number --no-heading --color=always --smart-case ".shellescape(<q-args>), 1, {'options': '--delimiter : --nth 4..'}, <bang>0)
+
 command! -bang -nargs=? -complete=dir ProjectFiles call fzf#vim#files(<q-args>, fzf#vim#with_preview({'dir': s:find_git_root()}), <bang>0)
 
 command! -bang -nargs=* ProjectRg
@@ -15,7 +17,26 @@ nmap <Leader>f [fzf]
 nnoremap <silent> [fzf]b :Buffers<CR>
 nnoremap <silent> [fzf]c :History:<CR>
 nnoremap <silent> [fzf]f :GFiles<CR>
-nnoremap <silent> [fzf]g :Ag<CR>
+nnoremap <silent> [fzf]F :Files<CR>
+nnoremap <silent> [fzf]g :Rg<CR>
+nnoremap <silent> [fzf]G :ProjectRg<CR>
 nnoremap <silent> [fzf]h :History<CR>
 nnoremap <silent> [fzf]m :Marks<CR>
 nnoremap <silent> [fzf]s :History/<CR>
+
+let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.9 } }
+
+let g:fzf_colors =
+\ { 'fg':      ['fg', 'Normal'],
+  \ 'bg':      ['bg', 'Normal'],
+  \ 'hl':      ['fg', 'Exception'],
+  \ 'fg+':     ['fg', 'CursorLine', 'CursorColumn', 'Normal'],
+  \ 'bg+':     ['bg', 'CursorLine', 'CursorColumn'],
+  \ 'hl+':     ['fg', 'Statement'],
+  \ 'info':    ['fg', 'PreProc'],
+  \ 'border':  ['fg', 'Ignore'],
+  \ 'prompt':  ['fg', 'Conditional'],
+  \ 'pointer': ['fg', 'Exception'],
+  \ 'marker':  ['fg', 'Keyword'],
+  \ 'spinner': ['fg', 'Label'],
+  \ 'header':  ['fg', 'Comment'] }

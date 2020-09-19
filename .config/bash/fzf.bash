@@ -13,21 +13,24 @@ fi
 source "/usr/local/opt/fzf/shell/key-bindings.bash"
 
 # user
-FZF_CORLOR_NORD="
-  --color fg:#D8DEE9,hl:#A3BE8C,fg+:#D8DEE9,bg+:#434C5E,hl+:#A3BE8C
-  --color pointer:#BF616A,info:#4C566A,spinner:#4C566A,header:#4C566A,prompt:#81A1C1,marker:#EBCB8B
+FZF_COLOR_NORD="
+  --color='fg:#D8DEE9,hl:#A3BE8C,fg+:#D8DEE9,bg+:#434C5E,hl+:#A3BE8C'
+  --color='pointer:#BF616A,info:#4C566A,spinner:#4C566A,header:#4C566A,prompt:#81A1C1,marker:#EBCB8B'
 "
 
-export FZF_DEFAULT_COLORS="$FZF_CORLOR_NORD"
+FZF_COLOR_VIM="
+  --color=bg+:0,border:0,spinner:4,hl:4,header:8,info:4,pointer:4,marker:4,prompt:4,hl+:4
+"
+
+export FZF_DEFAULT_COLOR="$FZF_COLOR_VIM"
 
 export FZF_BASE_OPTS="
-  --margin 0,0%
-  --inline-info
-  --extended
   --ansi
-  --reverse
   --cycle
   --exit-0
+  --extended
+  --inline-info
+  --reverse
   --select-1
   -i
 "
@@ -64,7 +67,7 @@ export FZF_GREP_COMMAND="
     --ignore-dir .git
 "
 
-export FZF_HEIGHT="--height 99%"
+export FZF_HEIGHT="--height='99%'"
 
 export FZF_PREVIEW_FILE_COMMAND="bat"
 
@@ -72,15 +75,15 @@ export FZF_PREVIEW_DIR_COMMAND="tree -aC"
 
 export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {}) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {}) || echo {}"
 
-export FZF_PREVIEW_OPTION="--preview '$FZF_PREVIEW_COMMAND'"
+export FZF_PREVIEW_OPTION="--preview='$FZF_PREVIEW_COMMAND'"
 
 # export FZF_BIND="ctrl-j:down"
 
 export FZF_DEFAULT_COMMAND="$FZF_FIND_FILE_COMMAND"
 
 export FZF_DEFAULT_OPTS="
+  $FZF_DEFAULT_COLOR
   $FZF_BASE_OPTS
-  $FZF_DEFAULT_COLORS
   $FZF_HEIGHT
   $FZF_PREVIEW_OPTION
 "
