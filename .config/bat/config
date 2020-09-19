@@ -1,5 +1,6 @@
---theme="OneHalfDark"
---style="header,grid,numbers,changes"
---pager="less -FRX"
---map-syntax .ignore:.gitignore
 --color="always"
+--theme="Nord"
+--style="full"
+
+--pager="less -FRX"
+--map-syntax=".ignore:.gitignore"
