@@ -11,3 +11,81 @@ fi
 # Key bindings
 # ------------
 source "/usr/local/opt/fzf/shell/key-bindings.bash"
+
+# user
+FZF_CORLOR_NORD="
+  --color fg:#D8DEE9,hl:#A3BE8C,fg+:#D8DEE9,bg+:#434C5E,hl+:#A3BE8C
+  --color pointer:#BF616A,info:#4C566A,spinner:#4C566A,header:#4C566A,prompt:#81A1C1,marker:#EBCB8B
+"
+
+export FZF_DEFAULT_COLORS=$FZF_CORLOR_NORD
+
+export FZF_BASE_OPTS="
+  --margin 0,0%
+  --inline-info
+  --extended
+  --ansi
+  --reverse
+  --cycle
+  -i
+"
+
+export FZF_FIND_FILE_COMMAND="
+  fd \
+    --type file \
+    --ignore-case \
+    --hidden \
+    --ignore-file $XDG_CONFIG_HOME/git/.gitignore \
+    --follow \
+    --exclude .git
+"
+
+export FZF_FIND_DIR_COMMAND="
+  fd \
+    --type directory \
+    --ignore-case \
+    --hidden \
+    --ignore-file $XDG_CONFIG_HOME/git/.gitignore \
+    --follow \
+    --exclude .git
+"
+
+export FZF_GREP_COMMAND="
+  ag \
+    --color \
+    --color-path 0;38;5;015 \
+    --color-line-number 0;38;5;255 \
+    --color-match 0;38;5;069 \
+    --hidden \
+    --parallel \
+    --noheading \
+    --ignore-dir .git
+"
+
+export FZF_HEIGHT="--height 50%"
+
+export FZF_PREVIEW_FILE_COMMAND="bat --color=always"
+
+export FZF_PREVIEW_DIR_COMMAND="tree -a -C"
+
+export FZF_BIND="ctrl-j:down"
+
+export FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
+
+export FZF_DEFAULT_OPTS="
+  $FZF_BASE_OPTS
+  $FZF_DEFAULT_COLORS
+  $FZF_HEIGHT
+"
+
+export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+
+export FZF_CTRL_T_OPTS='--multi --exit-0 --select-1 --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+
+export FZF_ALT_C_COMMAND=$FZF_FIND_DIR_COMMAND
+
+export FZF_ALT_C_OPTS='--exit-0 --select-1 --preview "$FZF_PREVIEW_DIR_COMMAND {}"'
+
+export FZF_CTRL_R_OPTS="--exit-0 --select-1"
+
+# export FZF_COMPLETION_OPTS=""
