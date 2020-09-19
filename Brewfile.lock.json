@@ -11,13 +11,13 @@
         "revision": "b84d4569eafe799c7c46c6c12c63215cb8095b6d"
       },
       "homebrew/cask": {
-        "revision": "f22bb17b16626bc53db1f7d23025150468305262"
+        "revision": "759189af88fce5596c77888ec578f82570c819f0"
       },
       "homebrew/cask-fonts": {
-        "revision": "05ca9a1455a06a2eda4627c80df6c399899af024"
+        "revision": "c722cf4cb4a6b9863466368e4572c5fa481ec228"
       },
       "homebrew/core": {
-        "revision": "fd97e01e95b19887a9c64cf623bfcb5daf92e147"
+        "revision": "31d65b811b8ae686dc28ce388d8fc30d5d893583"
       },
       "homebrew/services": {
         "revision": "5ba553ecb4d4dad31eabd9535f262212d5098214"
@@ -29,7 +29,7 @@
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
       },
       "homebrew/cask-versions": {
-        "revision": "ba290c61b02f5468e389b747ddfac1d10a81466c"
+        "revision": "a6621c005e7229be32191a2e542b0736fb6dcda7"
       }
     },
     "brew": {
@@ -399,22 +399,22 @@
         }
       },
       "pspg": {
-        "version": "3.1.3",
+        "version": "3.1.4",
         "bottle": {
           "cellar": ":any",
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/pspg-3.1.3.catalina.bottle.tar.gz",
-              "sha256": "202cd5e760ac8dd0944678d576466f3663af59d071d22f5deee8a9beb12a5bdd"
+              "url": "https://homebrew.bintray.com/bottles/pspg-3.1.4.catalina.bottle.tar.gz",
+              "sha256": "f34e38bfca35c87d0123abf9c8e5918e798b138e599ff04f0460b9f268856673"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/pspg-3.1.3.mojave.bottle.tar.gz",
-              "sha256": "739a146032e27e1c98ff06e51b26ef237319220d63319145fdc28109b57c1783"
+              "url": "https://homebrew.bintray.com/bottles/pspg-3.1.4.mojave.bottle.tar.gz",
+              "sha256": "1cccf7bdc7938ec157d88c2dd0d5b692905cd6b89aae11c06419ddc086f6ac89"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/pspg-3.1.3.high_sierra.bottle.tar.gz",
-              "sha256": "5a12bd07ee31870e60e5d8f607ab5062e969a5914f88c8727013cea7cdee8c5c"
+              "url": "https://homebrew.bintray.com/bottles/pspg-3.1.4.high_sierra.bottle.tar.gz",
+              "sha256": "a12012984efe2e0783cf08986837b09c393bcabd4eb800fe1286e4e4ad458210"
             }
           }
         }
@@ -755,6 +755,52 @@
       "z": {
         "version": "1.9",
         "bottle": false
+      },
+      "ansifilter": {
+        "version": "2.16",
+        "bottle": {
+          "cellar": ":any_skip_relocation",
+          "prefix": "/usr/local",
+          "files": {
+            "catalina": {
+              "url": "https://homebrew.bintray.com/bottles/ansifilter-2.16.catalina.bottle.tar.gz",
+              "sha256": "29cf09137837f8830ba67d6e8aed9fc2e21192edbdc68531e8c33e5f75b14209"
+            },
+            "mojave": {
+              "url": "https://homebrew.bintray.com/bottles/ansifilter-2.16.mojave.bottle.tar.gz",
+              "sha256": "8498a78c79a4e22b9d644a957508f9641443e10ed00177cb75d8aa9377f7e940"
+            },
+            "high_sierra": {
+              "url": "https://homebrew.bintray.com/bottles/ansifilter-2.16.high_sierra.bottle.tar.gz",
+              "sha256": "0e28ecd7fccb6753e0f2b056f553f1434661cbda4972a82b253e3f696762247e"
+            }
+          }
+        }
+      },
+      "fpp": {
+        "version": "0.9.2_1",
+        "bottle": false
+      },
+      "gawk": {
+        "version": "5.1.0",
+        "bottle": {
+          "cellar": "/usr/local/Cellar",
+          "prefix": "/usr/local",
+          "files": {
+            "catalina": {
+              "url": "https://homebrew.bintray.com/bottles/gawk-5.1.0.catalina.bottle.tar.gz",
+              "sha256": "581b48f781104f0c3233edc30c47628f4eec8c2f1f2e191151f367ce26ec538a"
+            },
+            "mojave": {
+              "url": "https://homebrew.bintray.com/bottles/gawk-5.1.0.mojave.bottle.tar.gz",
+              "sha256": "ddbb56c56d66f375147769a27301e2ffd099abdc07f5dfc16389af22028e185b"
+            },
+            "high_sierra": {
+              "url": "https://homebrew.bintray.com/bottles/gawk-5.1.0.high_sierra.bottle.tar.gz",
+              "sha256": "eac1b8c97c682c32a1b6c589818aa8ffb8f09630258ed6f215c882368540713e"
+            }
+          }
+        }
       }
     },
     "cask": {
@@ -825,7 +871,7 @@
       "mojave": {
         "HOMEBREW_VERSION": "2.5.1",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "fd97e01e95b19887a9c64cf623bfcb5daf92e147",
+        "Homebrew/homebrew-core": "31d65b811b8ae686dc28ce388d8fc30d5d893583",
         "CLT": "10.3.0.0.1.1562985497",
         "Xcode": "10.3",
         "macOS": "10.14.6"
