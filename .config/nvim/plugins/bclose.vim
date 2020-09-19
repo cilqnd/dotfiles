@@ -1,0 +1,1 @@
+silent! unmap <Space>bd

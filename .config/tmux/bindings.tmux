@@ -1,6 +1,6 @@
 unbind-key C-b
 
-bind-key C-t send-prefix
+set-option -g prefix C-t
 
 bind-key r \
     source-file $XDG_CONFIG_HOME/tmux/tmux.conf \;\

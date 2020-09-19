@@ -1,5 +1,2 @@
-nnoremap [ranger] <Nop>
-nmap <Leader>r [ranger]
-
-nnoremap <silent> [ranger]r :RangerOpenCurrentDir<CR>
-nnoremap <silent> [ranger]p :RangerOpenProjectRootDir<CR>
+nnoremap <silent> <Leader>r :RangerOpenCurrentDir<CR>
+nnoremap <silent> <Leader>R :RangerOpenProjectRootDir<CR>
