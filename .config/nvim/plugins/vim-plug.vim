@@ -75,6 +75,6 @@ Plug 'simeji/winresizer'
 
 " others
 Plug 'thinca/vim-quickrun'
-Plug 'ntpeters/vim-better-whitespace'
+Plug 'bronson/vim-trailing-whitespace'
 Plug 'tpope/vim-repeat'
 call plug#end()
