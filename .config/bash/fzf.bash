@@ -105,3 +105,8 @@ export FZF_COMPLETION_OPTS=""
 _fzf_setup_completion path mpv stig t tig v
 
 _fzf_setup_completion dir r ranger
+
+# fzfが設定したC-rのバインディングをデフォルトの機能に戻す
+bind -m emacs-standard '"\C-r": reverse-search-history'
+bind -m vi-command '"\C-r": reverse-search-history'
+bind -m vi-insert '"\C-r": reverse-search-history'
