@@ -29,13 +29,6 @@
 [interactive]
     diffFilter = diff-highlight
 
-[merge]
-    tool = nvimdiff
-    conflictstyle = diff3
-
-[mergetool "nvimdiff"]
-  cmd = "nvim -d -c \"4wincmd w | wincmd J\" \"$LOCAL\" \"$BASE\" \"$REMOTE\"  \"$MERGED\""
-
 [credential]
     helper = osxkeychain
 
@@ -45,4 +38,5 @@
     path = ~/.config/git/alias.gitconfig
     path = ~/.config/git/color.gitconfig
     path = ~/.config/git/diff.gitconfig
+    path = ~/.config/git/merge.gitconfig
     path = ~/.gitconfig.local

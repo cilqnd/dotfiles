@@ -5,7 +5,7 @@
 
 [difftool]
     prompt = false
-    trustExitCode = true
+    trustExitCode = false
 
 [difftool "nvimdiff"]
     cmd = "nvim -R -d -c \"wincmd l\" -d \"$LOCAL\" \"$REMOTE\""

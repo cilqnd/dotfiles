@@ -1,0 +1,7 @@
+[merge]
+    tool = nvimdiff
+    conflictstyle = diff3
+    trustExitCode = false
+
+[mergetool "nvimdiff"]
+  cmd = "nvim -d -c \"4wincmd w | wincmd J\" \"$LOCAL\" \"$BASE\" \"$REMOTE\"  \"$MERGED\""
