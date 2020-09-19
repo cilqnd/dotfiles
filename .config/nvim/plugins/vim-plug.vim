@@ -77,5 +77,6 @@ Plug 'simeji/winresizer'
 Plug 'thinca/vim-quickrun'
 Plug 'bronson/vim-trailing-whitespace'
 Plug 'tpope/vim-repeat'
+Plug 'voldikss/fzf-floaterm'
 Plug 'voldikss/vim-floaterm'
 call plug#end()
