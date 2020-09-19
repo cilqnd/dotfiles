@@ -18,7 +18,7 @@ FZF_CORLOR_NORD="
   --color pointer:#BF616A,info:#4C566A,spinner:#4C566A,header:#4C566A,prompt:#81A1C1,marker:#EBCB8B
 "
 
-export FZF_DEFAULT_COLORS=$FZF_CORLOR_NORD
+export FZF_DEFAULT_COLORS="$FZF_CORLOR_NORD"
 
 export FZF_BASE_OPTS="
   --margin 0,0%
@@ -27,6 +27,8 @@ export FZF_BASE_OPTS="
   --ansi
   --reverse
   --cycle
+  --exit-0
+  --select-1
   -i
 "
 
@@ -62,35 +64,41 @@ export FZF_GREP_COMMAND="
     --ignore-dir .git
 "
 
-export FZF_HEIGHT="--height 50%"
+export FZF_HEIGHT="--height 99%"
 
-export FZF_PREVIEW_FILE_COMMAND="bat --color=always"
+export FZF_PREVIEW_FILE_COMMAND="bat"
 
-export FZF_PREVIEW_DIR_COMMAND="tree -a -C"
+export FZF_PREVIEW_DIR_COMMAND="tree -aC"
 
-export FZF_BIND="ctrl-j:down"
+export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {}) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {}) || echo {}"
 
-export FZF_DEFAULT_COMMAND=$FZF_FIND_FILE_COMMAND
+export FZF_PREVIEW_OPTION="--preview '$FZF_PREVIEW_COMMAND'"
+
+# export FZF_BIND="ctrl-j:down"
+
+export FZF_DEFAULT_COMMAND="$FZF_FIND_FILE_COMMAND"
 
 export FZF_DEFAULT_OPTS="
   $FZF_BASE_OPTS
   $FZF_DEFAULT_COLORS
   $FZF_HEIGHT
+  $FZF_PREVIEW_OPTION
 "
 
-export FZF_CTRL_T_COMMAND=$FZF_DEFAULT_COMMAND
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
-export FZF_CTRL_T_OPTS='--multi --exit-0 --select-1 --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+export FZF_CTRL_T_OPTS="--multi"
 
-export FZF_ALT_C_COMMAND=$FZF_FIND_DIR_COMMAND
+export FZF_ALT_C_COMMAND="$FZF_FIND_DIR_COMMAND"
 
-export FZF_ALT_C_OPTS='--exit-0 --select-1 --preview "$FZF_PREVIEW_DIR_COMMAND {}"'
+export FZF_ALT_C_OPTS=""
 
-export FZF_CTRL_R_OPTS="--exit-0 --select-1"
+export FZF_CTRL_R_OPTS=""
 
 export FZF_COMPLETION_TRIGGER=""
 
-export FZF_COMPLETION_OPTS="--exit-0 --select-1"
+export FZF_COMPLETION_OPTS=""
 
 _fzf_setup_completion path mpv stig t tig v
+
 _fzf_setup_completion dir r ranger
