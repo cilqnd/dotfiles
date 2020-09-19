@@ -1,10 +1,12 @@
-export XDG_CONFIG_HOME=$HOME/.config
-export XDG_DATA_HOME=$HOME/.local/share
-export XDG_CACHE_HOME=$HOME/.cache
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$HOME/.cache"
 
-export BASH_CONF=$XDG_CONFIG_HOME/bash
+export BASH_CONF="$XDG_CONFIG_HOME/bash"
 
-export ASDF_CONFIG_FILE=$XDG_CONFIG_HOME/asdf/asdfrc
+export ASDF_CONFIG_FILE="$XDG_CONFIG_HOME/asdf/asdfrc"
+
+export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/rc"
 
 export LC_CTYPE=en_US.UTF-8
 
@@ -14,12 +16,12 @@ HISTCONTROL=ignoreboth:erasedups
 HISTIGNORE="!(+(*\ *))"
 PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
 
-export EDITOR=nvim
+export EDITOR="nvim"
 
 export PROMPT_DIRTRIM=2
 
-COREUTILS_PATH=/usr/local/opt/coreutils/libexec/gnubin
+COREUTILS_PATH="/usr/local/opt/coreutils/libexec/gnubin"
 
-export DEFAULT_PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export DEFAULT_PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin"
