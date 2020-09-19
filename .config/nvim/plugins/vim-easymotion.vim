@@ -1,4 +1,3 @@
-noremap [easymotion] <Nop>
-map <LocalLeader> [easymotion]
+let g:EasyMotion_do_mapping = 0
 
-map [easymotion] <Plug>(easymotion-prefix)
+map s <Plug>(easymotion-overwin-f)
