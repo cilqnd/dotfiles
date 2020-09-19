@@ -5,7 +5,6 @@ set-option -g @plugin 'jbnicolai/tmux-fpp'
 set-option -g @plugin 'schasse/tmux-jump'
 set-option -g @plugin 'tmux-plugins/tmux-resurrect'
 set-option -g @plugin 'tmux-plugins/tpm'
-set-option -g @plugin 'tmux-plugins/tmux-open'
 set-option -g @plugin 'tmux-plugins/tmux-prefix-highlight'
 set-option -g @plugin 'wfxr/tmux-fzf-url'
 
