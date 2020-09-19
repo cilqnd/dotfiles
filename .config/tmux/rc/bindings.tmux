@@ -2,13 +2,9 @@ unbind-key C-b
 
 set-option -g prefix C-t
 
-bind-key r \
-    source-file $XDG_CONFIG_HOME/tmux/tmux.conf \;\
-    display-message 'source tmux config.'
+bind-key r source-file $XDG_CONFIG_HOME/tmux/tmux.conf
 
-bind-key -r a \
-    set-window-option synchronize-panes \;\
-    display-message 'synchronize-panes #{?pane_synchronized,on,off}'
+bind-key -r a set-window-option synchronize-panes
 
 bind-key -r m \
     set-option -g mouse \;\
