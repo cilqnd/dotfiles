@@ -13,6 +13,6 @@ done
 source /usr/local/opt/asdf/asdf.sh
 source /usr/local/opt/asdf/etc/bash_completion.d/asdf.bash
 
-source $BASH_CONF/fzf.bash
+source $BASH_CONF/dircolors.bash
 
-eval `dircolors $BASH_CONF/dircolors`
+source $BASH_CONF/fzf.bash
