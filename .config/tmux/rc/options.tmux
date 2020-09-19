@@ -28,14 +28,11 @@ set-option -g window-active-style 'fg=colour255'
 set-option -g pane-border-status bottom
 set-option -g pane-border-format ''
 
-set-option -g pane-border-style 'fg=black,bg=black'
-set-option -g pane-active-border-style 'fg=brightblack,bg=black'
+set-option -g pane-border-style 'fg=black'
+set-option -g pane-active-border-style 'fg=brightblack'
 
-set-option -g message-style 'fg=cyan,bg=brightblack'
-set-option -g message-command-style 'fg=cyan,bg=brightblack'
-
-set-option -g display-panes-colour black
-set-option -g display-panes-active-colour brightblack
+set-option -g message-style 'fg=cyan'
+set-option -g message-command-style 'fg=cyan'
 
 set-option -g automatic-rename on
 set-option -g automatic-rename-format '#{b:pane_current_path}'
