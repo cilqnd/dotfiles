@@ -95,7 +95,7 @@ export FZF_ALT_C_OPTS=""
 
 export FZF_CTRL_R_OPTS=""
 
-export FZF_COMPLETION_TRIGGER=""
+# export FZF_COMPLETION_TRIGGER=""
 
 export FZF_COMPLETION_OPTS=""
 
