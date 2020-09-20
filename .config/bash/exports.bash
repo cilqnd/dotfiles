@@ -22,6 +22,8 @@ export PROMPT_DIRTRIM=2
 
 COREUTILS_PATH="/usr/local/opt/coreutils/libexec/gnubin"
 
+CARGO_PATH="$HOME/.cargo/bin"
+
 export DEFAULT_PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
-export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin"
+export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH"

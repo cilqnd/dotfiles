@@ -56,4 +56,7 @@ asdf plugin-add rust https://github.com/asdf-community/asdf-rust.git
 asdf install rust 1.46.0
 asdf global rust 1.46.0
 
+# packages
+cargo install thumbs
+
 asdf reshim rust
