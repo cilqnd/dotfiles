@@ -16,3 +16,5 @@ augroup Cursor
 
   autocmd VimEnter COMMIT_EDITMSG  normal! gg0
 augroup END
+
+autocmd FileType * setlocal formatoptions-=ro
