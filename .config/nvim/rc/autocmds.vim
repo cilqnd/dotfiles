@@ -1,0 +1,18 @@
+augroup AutoCmd
+  autocmd!
+augroup END
+
+augroup Terminal
+  autocmd TermOpen * setlocal nonumber norelativenumber
+augroup END
+
+augroup Cursor
+  autocmd BufReadPost *
+    \ if line("'\"") > 0 && line ("'\"") <= line("$") |
+    \   exe "normal! g'\"" |
+    \ endif
+
+  autocmd VimEnter FileType gitcommit normal! gg0
+
+  autocmd VimEnter COMMIT_EDITMSG  normal! gg0
+augroup END

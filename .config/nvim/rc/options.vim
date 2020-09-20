@@ -19,8 +19,3 @@ set splitright
 set timeoutlen=1500
 set undofile
 set updatetime=300
-
-augroup Terminal
-  autocmd!
-  autocmd TermOpen * setlocal nonumber norelativenumber
-augroup END
