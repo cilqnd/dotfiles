@@ -44,7 +44,7 @@ Plug 'kshenoy/vim-signature'
 
 " git
 Plug 'airblade/vim-gitgutter'
-Plug 'APZelos/blamer.nvim'
+Plug 'rhysd/git-messenger.vim'
 Plug 'tpope/vim-fugitive'
 
 " edit
@@ -64,7 +64,6 @@ Plug 'kana/vim-textobj-underscore'
 Plug 'kana/vim-textobj-user'
 Plug 'mattn/vim-textobj-url'
 Plug 'osyo-manga/vim-textobj-blockwise'
-" Plug 'rhysd/vim-textobj-lastinserted'
 Plug 'saihoooooooo/vim-textobj-space'
 Plug 'sgur/vim-textobj-parameter'
 Plug 'thinca/vim-textobj-between'
