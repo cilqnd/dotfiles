@@ -124,13 +124,13 @@ cursor:
 
 live_config_reload: true
 
-#shell:
-  #program: /bin/bash
-  #program: /usr/local/bin/zsh
-#  args:
-#    - --login
-#    #- --command=tmux
-#
+shell:
+  program: /usr/local/bin/bash
+  args:
+    - -l
+    - -c
+    - "tmux attach || tmux"
+
 working_directory: None
 
 enable_experimental_conpty_backend: false
