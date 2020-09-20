@@ -1,1 +1,1 @@
-set-option -g @fpp-key 'F'
+set-option -g @fpp-key f
