@@ -7,8 +7,8 @@ bind-key r source-file $XDG_CONFIG_HOME/tmux/tmux.conf
 bind-key -r a set-window-option synchronize-panes
 
 bind-key -r m \
-    set-option -g mouse \;\
-    display-message 'mouse #{?mouse,on,off}'
+  set-option -g mouse \;\
+  display-message 'mouse #{?mouse,on,off}'
 
 bind-key -r c   new-window -c $HOME
 bind-key -r %   split-window -h -c '#{pane_current_path}'

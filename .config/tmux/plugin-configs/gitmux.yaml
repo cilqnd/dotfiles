@@ -1,0 +1,25 @@
+tmux:
+  symbols:
+    branch: '⎇ '
+    hashprefix: ':'
+    ahead: '↑·'
+    behind: '↓·'
+    staged: '● '
+    conflict: '✖ '
+    modified: '✚ '
+    untracked: '… '
+    stashed: '⚑ '
+    clean: '✔'
+  styles:
+    state: '#[fg=#3B4252,bold]'
+    branch: '#[fg=#3B4252,bold]'
+    remote: '#[fg=#3B4252]'
+    staged: '#[fg=#3B4252,bold]'
+    conflict: '#[fg=#3B4252,bold]'
+    modified: '#[fg=#3B4252,bold]'
+    untracked: '#[fg=#3B4252,bold]'
+    stashed: '#[fg=#3B4252,bold]'
+    clean: '#[fg=#3B4252,bold]'
+  layout: [' ', branch, ' ', remote-branch, divergence, ' ', flags, ' ']
+  options:
+    branch_max_len: 0

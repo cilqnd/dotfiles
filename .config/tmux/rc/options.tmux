@@ -8,7 +8,7 @@ set-option -g status-fg white
 set-option -g status-bg default
 set-option -g status-style none
 set-option -g status-interval 1
-set-option -g status-left '#[fg=#3B4252,bg=#A3BE8C]#{simple_git_status}'
+set-option -g status-left '#[fg=#3B4252,bg=#A3BE8C]#(gitmux -cfg ~/.config/tmux/plugin-configs/gitmux.yaml "#{pane_current_path}" 2> /dev/null)'
 set-option -g status-left-length 100
 set-option -g status-right '#{prefix_highlight}'
 set-option -g status-right-length 6
