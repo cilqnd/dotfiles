@@ -9,4 +9,4 @@ PS1+='$(if test "\j" -ne "0"; then echo "\[\e[1;38;5;255m\] ❯\[\e[1;38;5;222m\
 [ -n "$VIM_TERMINAL" ] && PS1+="$GREY93 ❯$DARKCYAN VIM"
 [ -n "$RANGER_LEVEL" ] && PS1+="$GREY93 ❯$DARKORANGE RANGER"
 [ -n "$NNNLVL" ] && PS1+="$GREY93 ❯$ORCHID2 NNN"
-PS1+="$GREY93 ❯❯❯ $RESET"
+PS1+="$GREY93 ❯ $RESET"
