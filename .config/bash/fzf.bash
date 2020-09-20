@@ -72,7 +72,7 @@ export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {}) || ([[ 
 
 export FZF_PREVIEW_OPTION="--preview='$FZF_PREVIEW_COMMAND'"
 
-# export FZF_BIND="ctrl-j:down"
+export FZF_BIND_OPTION="--bind='ctrl-s:toggle-all'"
 
 export FZF_DEFAULT_COMMAND="$FZF_FIND_FILE_COMMAND"
 
@@ -81,6 +81,7 @@ export FZF_DEFAULT_OPTS="
   $FZF_BASE_OPTS
   $FZF_HEIGHT
   $FZF_PREVIEW_OPTION
+  $FZF_BIND_OPTION
 "
 
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"

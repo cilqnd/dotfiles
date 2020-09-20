@@ -50,6 +50,7 @@ Plug 'tpope/vim-fugitive'
 " edit
 Plug 'markonm/traces.vim'
 Plug 'terryma/vim-expand-region'
+Plug 'thinca/vim-qfreplace'
 Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-surround'
 
