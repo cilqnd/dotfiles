@@ -2,8 +2,8 @@ tmux:
   symbols:
     branch: ''
     hashprefix: ':'
-    ahead: '↑·'
-    behind: '↓·'
+    ahead: '#[fg=#3B4252,bold]↑·'
+    behind: '#[fg=#3B4252,bold]↓·'
     staged: '● '
     conflict: '✖ '
     modified: '✚ '
@@ -12,7 +12,7 @@ tmux:
     clean: '✔'
   styles:
     state: '#[fg=#3B4252,bold]'
-    branch: '#[fg=#3B4252,bold]'
+    branch: '#[fg=default]#[fg=#3B4252,bold]'
     remote: '#[fg=#3B4252]'
     staged: '#[fg=#3B4252,bold]'
     conflict: '#[fg=#3B4252,bold]'
