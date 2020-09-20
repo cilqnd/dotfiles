@@ -73,6 +73,7 @@ Plug 'easymotion/vim-easymotion'
 Plug 'simeji/winresizer'
 
 " others
+Plug 'machakann/vim-highlightedyank'
 Plug 'thinca/vim-quickrun'
 Plug 'thinca/vim-visualstar'
 Plug 'bronson/vim-trailing-whitespace'

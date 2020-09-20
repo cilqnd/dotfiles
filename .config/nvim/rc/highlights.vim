@@ -1,1 +1,1 @@
-highlight Visual cterm=reverse
+" highlight Visual cterm=reverse

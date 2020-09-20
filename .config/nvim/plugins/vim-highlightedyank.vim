@@ -1,0 +1,1 @@
+highlight HighlightedyankRegion cterm=reverse
