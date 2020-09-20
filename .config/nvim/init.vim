@@ -27,6 +27,7 @@ execute 'source ' . g:plugins_path . 'vim-gitgutter.vim'
 execute 'source ' . g:plugins_path . 'vim-highlightedyank.vim'
 execute 'source ' . g:plugins_path . 'vim-lsp.vim'
 execute 'source ' . g:plugins_path . 'vim-signature.vim'
+execute 'source ' . g:plugins_path . 'vim-trailing-whitespace.vim'
 execute 'source ' . g:plugins_path . 'vim-vsnip.vim'
 execute 'source ' . g:plugins_path . 'winresizer.vim'
 
