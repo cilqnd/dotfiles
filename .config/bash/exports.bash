@@ -8,6 +8,8 @@ export ASDF_CONFIG_FILE="$XDG_CONFIG_HOME/asdf/asdfrc"
 
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/rc"
 
+export FPP_DISABLE_SPLIT=1
+
 export LC_CTYPE=en_US.UTF-8
 
 HISTSIZE=10000
