@@ -1,4 +1,6 @@
-let autoload_plug_path = g:config_path . '/autoload/plug.vim'
+let data_path = stdpath('data')
+
+let autoload_plug_path = data_path . '/site/autoload/plug.vim'
 
 if !filereadable(autoload_plug_path)
   silent execute '!curl -fL --create-dirs -o ' . autoload_plug_path .
@@ -8,7 +10,7 @@ endif
 
 unlet autoload_plug_path
 
-call plug#begin(g:config_path . '/plugged')
+call plug#begin(data_path . '/plugged')
 " essential plugins
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
