@@ -10,14 +10,14 @@ command! -bang -nargs=? -complete=dir ProjectFiles
 
 command! -bang -nargs=* Rg
   \ call fzf#vim#grep(
-  \   'rg --column --line-number --no-heading '.shellescape(<q-args>),
+  \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
   \    1,
   \   fzf#vim#with_preview({'options': '--delimiter : --nth 4..'}),
   \   <bang>0)
 
 command! -bang -nargs=* ProjectRg
   \ call fzf#vim#grep(
-  \   'rg --column --line-number --no-heading '.shellescape(<q-args>),
+  \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
   \   1,
   \   fzf#vim#with_preview({'options': '--delimiter : --nth 4..', 'dir': s:find_git_root()}),
   \   <bang>0)

@@ -3,7 +3,7 @@ set clipboard& clipboard+=unnamed
 set cmdheight=2
 set confirm
 set grepformat=%f:%l:%c:%m
-set grepprg=rg\ --vimgrep\ --no-heading\ --hidden\ --ignore-file\ $XDG_CONFIG_HOME/git/.gitignore\ --glob\ '!.git'
+set grepprg=rg\ --vimgrep\ --no-heading\ --color=never\ --ignore-file=$XDG_CONFIG_HOME/git/.gitignore
 set hidden
 set mouse=a
 set number

@@ -6,6 +6,7 @@
 --colors=match:fg:black
 --colors=match:bg:yellow
 --colors=match:style:nobold
+--glob=!.git/*
 --hidden
 --ignore-file-case-insensitive
---glob=!.git
+--smart-case
