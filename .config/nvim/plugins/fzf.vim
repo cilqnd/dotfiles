@@ -1,4 +1,4 @@
-let $FZF_PREVIEW_COMMAND = "$FZF_PREVIEW_FILE_COMMAND {}"
+" let $FZF_PREVIEW_COMMAND = "$FZF_PREVIEW_FILE_COMMAND {} | head -300"
 
 function! s:find_git_root()
   return system('git rev-parse --show-toplevel 2> /dev/null')[:-2]
