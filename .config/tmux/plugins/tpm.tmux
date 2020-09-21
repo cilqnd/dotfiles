@@ -5,6 +5,7 @@ set-option -g @tpm_plugins ' \
   jbnicolai/tmux-fpp \
   junegunn/tmux-fzf-maccy \
   sainnhe/tmux-fzf \
+  sainnhe/tmux-translator \
   samoshkin/tmux-plugin-sysstat \
   schasse/tmux-jump \
   tmux-plugins/tmux-prefix-highlight \

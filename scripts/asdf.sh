@@ -39,7 +39,9 @@ asdf install python 3.8.5
 asdf global python 3.8.5
 
 ## install packages
+pip install requests
 pip install pipx
+
 pipx install stig
 
 asdf reshim python
