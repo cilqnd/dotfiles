@@ -75,24 +75,20 @@ export FZF_DEFAULT_OPTS="
 "
 
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-
-export FZF_CTRL_T_OPTS="$FZF_PREVIEW_OPTION --multi"
-
 export FZF_ALT_C_COMMAND="$FZF_FIND_DIR_COMMAND"
 
+export FZF_CTRL_T_OPTS="$FZF_PREVIEW_OPTION --multi"
 export FZF_ALT_C_OPTS="$FZF_PREVIEW_OPTION"
-
-export FZF_CTRL_R_OPTS=""
+export FZF_COMPLETION_OPTS="$FZF_PREVIEW_OPTION --multi"
+# export FZF_CTRL_R_OPTS=""
 
 # export FZF_COMPLETION_TRIGGER=""
 
-export FZF_COMPLETION_OPTS="$FZF_PREVIEW_OPTION"
-
-# fzfが設定したC-rのバインディングをデフォルトの機能に戻す
 if is_interactive_shell; then
   _fzf_setup_completion path mpv stig t tig v
   _fzf_setup_completion dir r ranger
 
+  # fzfが設定したC-rのバインディングをデフォルトの機能に戻す
   bind -m emacs-standard '"\C-r": reverse-search-history'
   bind -m vi-command '"\C-r": reverse-search-history'
   bind -m vi-insert '"\C-r": reverse-search-history'
