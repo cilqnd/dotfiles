@@ -1,4 +1,4 @@
-set-option -g prefix C-t
+set-option -g prefix C-Space
 
 set-option -g status-keys vi
 
