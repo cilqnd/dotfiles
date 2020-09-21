@@ -17,10 +17,10 @@ bind-key '"' split-window -v -c '#{pane_current_path}'
 bind-key P swap-window -t :- \; select-window -t :-
 bind-key N swap-window -t :+ \; select-window -t :+
 
-bind-key -r C-h select-pane -L
-bind-key -r C-j select-pane -D
-bind-key -r C-k select-pane -U
-bind-key -r C-l select-pane -R
+bind-key -r H select-pane -L
+bind-key -r J select-pane -D
+bind-key -r K select-pane -U
+bind-key -r L select-pane -R
 
 bind-key > join-pane -t :+
 bind-key < join-pane -t :-
