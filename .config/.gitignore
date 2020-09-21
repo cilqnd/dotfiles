@@ -1,0 +1,14 @@
+configstore
+grv
+gcloud
+
+claws.json
+
+pgcli/*
+!pgcli/config
+
+litecli/*
+!litecli/config
+
+jesseduffield/lazydocker/*
+!jesseduffield/lazydocker/config.yml

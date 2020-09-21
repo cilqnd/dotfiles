@@ -1,0 +1,7 @@
+tmp/undo/*
+!tmp/undo/.gitkeep
+
+tmp/sessions/*
+!tmp/sessions/.gitkeep
+
+plugged

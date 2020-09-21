@@ -9,47 +9,19 @@
 *.orig
 viminfo
 .netrwhist
-/.vim/tmp/undo/*
-!/.vim/tmp/undo/.gitkeep
-/.vim/tmp/sessions/*
-!/.vim/tmp/sessions/.gitkeep
-/.vim/pack/*
-.vim/plugged/*
-
-/.config/nvim/tmp/undo/*
-!/.config/nvim/tmp/undo/.gitkeep
-/.config/nvim/tmp/sessions/*
-!/.config/nvim/tmp/sessions/.gitkeep
-/.config/nvim/pack/*
-.config/nvim/plugged/*
-
-/.config/configstore/
-/.config/grv/
-/.config/claws.json
-/.config/pgcli/*
-!/.config/pgcli/config
-/.config/litecli/*
-!/.config/litecli/config
-/.config/jesseduffield/lazydocker/*
-!/.config/jesseduffield/lazydocker/config.yml
-/.config/gcloud
-
-node_modules
-
-/.qutebrowser/*
-!/.qutebrowser/config.py
-
-/.serverless/
 
 .tags
+
+*.pyo
 
 curl*.json
 wuzz*.json
 
-*.pyo
-
 .madgerc
+
 graph.svg
 graph.png
 
-tmux.history
+node_modules
+
+.serverless
