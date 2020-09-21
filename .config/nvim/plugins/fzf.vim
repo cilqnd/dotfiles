@@ -29,7 +29,7 @@ nmap <Leader>f [fzf]
 
 nnoremap <silent> [fzf]b :Buffers<CR>
 nnoremap <silent> [fzf]c :History:<CR>
-nnoremap <silent> [fzf]f :GFiles<CR>
+nnoremap <silent> [fzf]f :Files<CR>
 nnoremap <silent> [fzf]F :ProjectFiles<CR>
 nnoremap <silent> [fzf]g :Rg<CR>
 nnoremap <silent> [fzf]G :ProjectRg<CR>
