@@ -86,7 +86,7 @@ export FZF_CTRL_R_OPTS=""
 
 # export FZF_COMPLETION_TRIGGER=""
 
-export FZF_COMPLETION_OPTS=""
+export FZF_COMPLETION_OPTS="$FZF_PREVIEW_OPTION"
 
 # fzfが設定したC-rのバインディングをデフォルトの機能に戻す
 if is_interactive_shell; then
