@@ -36,7 +36,7 @@ if is_interactive_shell; then
   bind -m vi-insert -x '"\C-f\C-h": __fzf_history__'
 
   # original: ALT-C - cd into the selected directory
-  bind -m emacs-standard '"\C-f\C-d": "\C-be\C-bd\C-be"'
-  bind -m vi-command '"\C-f\C-d": "i\C-bd\e"'
-  bind -m vi-insert '"\C-f\C-d": "\eddi`__fzf_cd__`\es\er"'
+  bind -m emacs-standard '"\C-f\C-d": " \C-b\C-k \C-u`__fzf_cd__`\e\C-e\er\C-m\C-y\C-h\e \C-y\ey\C-x\C-x\C-d"'
+  bind -m vi-command '"\C-f\C-d": "\C-z\C-f\C-d\C-z"'
+  bind -m vi-insert '"\C-f\C-d": "\C-z\C-f\C-d\C-z"'
 fi
