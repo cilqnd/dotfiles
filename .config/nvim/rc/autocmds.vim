@@ -20,6 +20,6 @@ augroup END
 
 autocmd FileType * setlocal formatoptions-=ro
 
-autocmd FileType gitcommit setlocal spell
+autocmd FileType gitcommit setlocal spell spelllang+=cjk
 
 autocmd FileType qf setlocal nonumber norelativenumber
