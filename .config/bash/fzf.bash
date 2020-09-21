@@ -53,34 +53,13 @@ export FZF_FIND_DIR_COMMAND="
     --exclude .git
 "
 
-# export FZF_GREP_COMMAND="
-#   rg \
-#     --column \
-#     --line-number \
-#     --no-heading \
-#     --ignore-file=$XDG_CONFIG_HOME/git/.gitignore
-# "
-
-# export FZF_GREP_COMMAND="
-#   ag \
-#     --color \
-#     --color-path 0;38;5;015 \
-#     --color-line-number 0;38;5;255 \
-#     --color-match 0;38;5;069 \
-#     --hidden \
-#     --parallel \
-#     --noheading \
-#     --ignore-dir .git
-# "
-
-
 export FZF_HEIGHT="--height='99%'"
 
 export FZF_PREVIEW_FILE_COMMAND="bat"
 
 export FZF_PREVIEW_DIR_COMMAND="tree -aC"
 
-export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {}) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {}) || echo {}"
+export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {} | head -60) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {} | head -60) || echo {} | head -60"
 
 export FZF_PREVIEW_OPTION="--preview='$FZF_PREVIEW_COMMAND'"
 

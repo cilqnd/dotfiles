@@ -2,7 +2,7 @@ memodir = "${HOME}/memo"
 editor = "nvim"
 column = 20
 width = 0
-selectcmd = 'fzf --preview "bat --color=always ${HOME}/memo/{}"'
+selectcmd = 'fzf --preview "bat --color=always ${HOME}/memo/{} | head -60"'
 grepcmd = "grep -nH ${PATTERN} ${FILES}"
 memotemplate = ""
 assetsdir = "."
