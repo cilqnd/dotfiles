@@ -96,4 +96,8 @@ if is_interactive_shell; then
   bind -m emacs-standard '"\C-r": reverse-search-history'
   bind -m vi-command '"\C-r": reverse-search-history'
   bind -m vi-insert '"\C-r": reverse-search-history'
+
+  bind -m emacs-standard '"\C-t": transpose-chars'
+  bind -m vi-command '"\C-t": transpose-chars'
+  bind -m vi-insert '"\C-t": transpose-chars'
 fi
