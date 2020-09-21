@@ -3,6 +3,7 @@ set-environment -g TMUX_PLUGIN_MANAGER_PATH $XDG_DATA_HOME/tmux/plugins
 set-option -g @tpm_plugins ' \
   fcsonline/tmux-thumbs \
   jbnicolai/tmux-fpp \
+  junegunn/tmux-fzf-maccy \
   sainnhe/tmux-fzf \
   schasse/tmux-jump \
   tmux-plugins/tmux-prefix-highlight \
