@@ -13,6 +13,9 @@ fi
 source "/usr/local/opt/fzf/shell/key-bindings.bash"
 
 # user
+export FZF_TMUX=1
+export FZF_TMUX_OPTS='-p'
+
 FZF_COLOR_VIM="
   --color=bg+:0,border:0,spinner:4,hl:4,header:8,info:4,pointer:4,marker:4,prompt:4,hl+:4
 "
@@ -89,17 +92,16 @@ export FZF_DEFAULT_OPTS="
   $FZF_DEFAULT_COLOR
   $FZF_BASE_OPTS
   $FZF_HEIGHT
-  $FZF_PREVIEW_OPTION
   $FZF_BIND_OPTION
 "
 
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
-export FZF_CTRL_T_OPTS="--multi"
+export FZF_CTRL_T_OPTS="$FZF_PREVIEW_OPTION --multi"
 
 export FZF_ALT_C_COMMAND="$FZF_FIND_DIR_COMMAND"
 
-export FZF_ALT_C_OPTS=""
+export FZF_ALT_C_OPTS="$FZF_PREVIEW_OPTION"
 
 export FZF_CTRL_R_OPTS=""
 

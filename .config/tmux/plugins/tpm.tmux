@@ -3,6 +3,7 @@ set-environment -g TMUX_PLUGIN_MANAGER_PATH $XDG_DATA_HOME/tmux/plugins
 set-option -g @tpm_plugins ' \
   fcsonline/tmux-thumbs \
   jbnicolai/tmux-fpp \
+  sainnhe/tmux-fzf \
   schasse/tmux-jump \
   tmux-plugins/tmux-prefix-highlight \
   tmux-plugins/tmux-resurrect \
@@ -11,3 +12,5 @@ set-option -g @tpm_plugins ' \
 '
 
 run-shell $XDG_DATA_HOME/tmux/plugins/tpm/tpm
+
+# vim: set filetype=tmux :

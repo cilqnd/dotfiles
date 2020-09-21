@@ -7,3 +7,5 @@ set-option -g @prefix_highlight_show_copy_mode 'on'
 set-option -g @prefix_highlight_show_sync_mode 'on'
 set-option -g @prefix_highlight_sync_mode_attr 'fg=#3B4252,bg=#BF616A'
 set-option -g @prefix_highlight_sync_prompt 'SYNC'
+
+# vim: set filetype=tmux :

@@ -36,7 +36,7 @@ brew "ripgrep"
 brew "socat"
 brew "the_silver_searcher"
 brew "tig"
-brew "tmux"
+brew "tmux", args: ["HEAD"]
 brew "transmission-cli", restart_service: true
 brew "tree"
 brew "unar"
