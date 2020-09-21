@@ -11,7 +11,7 @@ set-option -g status-interval 1
 set-option -g status-left '#[fg=#3B4252,bg=#A3BE8C]#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.yaml "#{pane_current_path}")'
 set-option -g status-left-length 100
 set-option -g status-right '#{prefix_highlight}'
-set-option -g status-right-length 6
+set-option -g status-right-length 8
 
 set-option -g  default-terminal 'xterm-256color'
 set-option -ga terminal-overrides ',xterm-256color:Tc'
