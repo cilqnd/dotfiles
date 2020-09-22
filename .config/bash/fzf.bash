@@ -14,6 +14,7 @@ source "/usr/local/opt/fzf/shell/key-bindings.bash"
 
 # user
 export FZF_TMUX=1
+
 export FZF_TMUX_OPTS='-p'
 
 FZF_COLOR_VIM="
@@ -22,11 +23,16 @@ FZF_COLOR_VIM="
 
 export FZF_DEFAULT_COLOR="$FZF_COLOR_VIM"
 
+export FZF_HISTORY_OPTION="
+  --history='${XDG_DATA_HOME}/fzf/history'
+  --history-size=100000
+"
+
 export FZF_BASE_OPTS="
   --ansi
   --cycle
   --exit-0
-  --extended
+  --filepath-word
   --inline-info
   --reverse
   --select-1
@@ -63,7 +69,7 @@ export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {} | head -
 
 export FZF_PREVIEW_OPTION="--preview='$FZF_PREVIEW_COMMAND'"
 
-export FZF_BIND_OPTION="--bind='ctrl-s:toggle-all'"
+export FZF_BIND_OPTION="--bind='ctrl-d:deselect-all,ctrl-g:top,ctrl-s:toggle-all'"
 
 export FZF_DEFAULT_COMMAND="$FZF_FIND_FILE_COMMAND"
 
@@ -72,6 +78,7 @@ export FZF_DEFAULT_OPTS="
   $FZF_BASE_OPTS
   $FZF_HEIGHT
   $FZF_BIND_OPTION
+  $FZF_HISTORY_OPTION
 "
 
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
