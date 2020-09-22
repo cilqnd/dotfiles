@@ -71,9 +71,12 @@ export FZF_PREVIEW_DIR_COMMAND="tree -aC"
 
 export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {} | head -60) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {} | head -60) || echo {} | head -60"
 
-export FZF_PREVIEW_OPTION="--preview='$FZF_PREVIEW_COMMAND'"
+export FZF_PREVIEW_OPTION="
+  --preview='$FZF_PREVIEW_COMMAND'
+  --preview-window='right:50%:hidden'
+"
 
-export FZF_BIND_OPTION="--bind='ctrl-d:deselect-all,ctrl-g:top,ctrl-s:toggle-all'"
+export FZF_BIND_OPTION="--bind='ctrl-d:deselect-all,ctrl-g:top,ctrl-s:toggle-all,?:toggle-preview'"
 
 export FZF_DEFAULT_COMMAND="$FZF_FIND_FILE_COMMAND"
 
