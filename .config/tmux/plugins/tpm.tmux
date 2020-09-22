@@ -13,6 +13,7 @@ set-option -g @tpm_plugins ' \
   tmux-plugins/tmux-resurrect \
   tmux-plugins/tpm \
   wfxr/tmux-fzf-url \
+  xamut/tmux-network-bandwidth \
 '
 
 run-shell $XDG_DATA_HOME/tmux/plugins/tpm/tpm
