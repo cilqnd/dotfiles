@@ -23,8 +23,12 @@ FZF_COLOR_VIM="
 
 export FZF_DEFAULT_COLOR="$FZF_COLOR_VIM"
 
+FZF_DATA_PATH="${XDG_DATA_HOME}/fzf"
+
+[ -d $FZF_DATA_PATH ] || mkdir -p $FZF_DATA_PATH
+
 export FZF_HISTORY_OPTION="
-  --history='${XDG_DATA_HOME}/fzf/history'
+  --history='${FZF_DATA_PATH}/history'
   --history-size=100000
 "
 
