@@ -9,6 +9,7 @@ set-option -g @tpm_plugins ' \
   sainnhe/tmux-translator \
   samoshkin/tmux-plugin-sysstat \
   schasse/tmux-jump \
+  tmux-plugins/tmux-open \
   tmux-plugins/tmux-prefix-highlight \
   tmux-plugins/tmux-resurrect \
   tmux-plugins/tpm \
