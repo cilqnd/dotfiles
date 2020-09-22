@@ -1,46 +1,40 @@
 bind generic <C-b> move-page-up
 bind generic <C-f> move-page-down
-bind generic g     move-first-line
+bind generic g     none
+bind generic gg    move-first-line
 bind generic G     move-last-line
-bind generic E     view-grep
-bind generic @Y    @sh -c "echo %(commit) | pbcopy"
+bind generic @g    view-grep
 bind generic @f    >git fetch
 bind generic @pl   ?>git pull
 bind generic @ps   ?>git push
 bind generic @pf   ?>git pf
 
 bind main    G     move-last-line
-bind main    @C    ?git co %(commit)
-bind main    @F    >git ci --fixup %(commit) --no-verify
-bind main    @I    ?git rebase -i %(commit)
-bind main    @R    ?git revert %(commit)
-bind main    @S    ?git ci --squash %(commit) --no-verify
-bind main    @U    ?git uncommit
-bind main    @A    ?git amend
-bind main    @T    ?git stash
+bind main    @c    ?git co %(commit)
+bind main    @f    >git ci --fixup %(commit) --no-verify
+bind main    @i    ?git rebase -i %(commit)
+bind main    @r    ?git revert %(commit)
 
 bind diff    <C-n> :/^@@
 bind diff    <C-p> :?^@@
 bind diff    @     none
-bind diff    @F    ?git ci --fixup %(commit) --no-verify
-bind diff    @I    ?git rebase -i %(commit)
-bind diff    @R    ?git revert %(commit)
-bind diff    @S    ?git ci --squash %(commit) --no-verify
-bind diff    D     >git difftool --no-prompt %(commit)^! -- %(file)
+bind diff    @d    >git difftool --no-prompt %(commit)^! -- %(file)
 
-bind refs    @T    ?git co -t %(branch)
-bind refs    @B    ?git co -b "%(prompt Enter branch name: )" %(branch)
+bind refs    @t    ?git co -t %(branch)
+bind refs    @b    ?git co -b "%(prompt Enter branch name: )" %(branch)
 
 bind stage   <C-n> :/^@@
 bind stage   <C-p> :?^@@
 bind stage   @     none
-bind stage   D     >sh -c "git difftool --no-prompt `expr '%(status)' : 'Staged changes' >/dev/null && echo --cached` -- '%(file)'"
+bind stage   @d    >sh -c "git difftool --no-prompt `expr '%(status)' : 'Staged changes' >/dev/null && echo --cached` -- '%(file)'"
 
 bind status  C     >git ci
-bind status  @R    ?rm %(file)
+bind status  @u    ?>git add .
+bind status  @U    ?>git restore --staged .
+bind status  @!    ?>git restore .
+bind status  @r    ?>rm %(file)
+bind status  @s    ?git stash save "%(prompt Enter stash name: )"
 
-bind log     <C-n> :/^@@
-bind log     <C-p> :?^@@
-bind log     @     none
+bind stash   P     ?>git stash pop %(stash)
 
 # vim: ft=config
