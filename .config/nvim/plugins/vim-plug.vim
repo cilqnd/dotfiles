@@ -74,7 +74,7 @@ Plug 'sgur/vim-textobj-parameter'
 Plug 'thinca/vim-textobj-between'
 
 " move
-" Plug 'easymotion/vim-easymotion'
+Plug 'easymotion/vim-easymotion'
 Plug 'simeji/winresizer'
 
 " others
