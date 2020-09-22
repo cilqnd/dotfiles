@@ -1,24 +1,21 @@
-#color default      250     234
-color 'Author '    15      default
-color 'Commit: '   242     default
-color 'Merge: '    45      default
-color id           167     default
-color date         242     default
-color graph-commit 161     default
-color status       15      default
-color delimiter    90      default
-color cursor       234     7
-color help-group   161     default
-color main-tracked 105     default bold
-color cursor       226     94
-color title-focus  234     250
-color title-blur   234     250
-color diff-stat    45      default
-color diff-index   14      default
-color diff-add     40      default
-color diff-del     161     default
-color diff-header  default red
-color diff-chunk   black   white
-color grep.file    yellow  default
+# 0 # 白よりの黒
+# 1 # red
+# 2 # green
+# 3 # yello
+# 4 # 薄い青
+# 5 # pink
+# 7 # 白
+# 8 # 0より濃い黒
+# 9 # 赤
+# 10 # green
+# 11 # yello
+# 12 # 4より薄い青
+# 14 # greenよりのblue
+# 13 # pink
+# 15 # 白
+
+color cursor default 0
+color title-focus 0 6
+color title-blur 0 2
 
 # vim: ft=config
