@@ -1,7 +1,5 @@
 unbind-key C-b
 
-set-option -g prefix C-t
-
 bind-key r source-file $XDG_CONFIG_HOME/tmux/tmux.conf
 
 bind-key a set-window-option synchronize-panes
