@@ -1,5 +1,5 @@
-set main-view              = id date author commit-title
-set main-view-date         = custom
+set main-view              = id date commit-title
+set main-view-date         = relative-compact
 set main-view-date-format  = "%Y-%m-%d"
 set main-view-author       = email-user
 set main-view-commit-title = graph=yes,refs=yes
@@ -10,6 +10,21 @@ set blame-view-date        = custom
 set blame-view-date-format = "%Y-%m-%d"
 set blame-view-author      = email-user
 set blame-view-line-number = yes,interval=1
+
+# set blame-view	= id:yes,color file-name:auto author:full date:default line-number:yes,interval=1 text
+# set grep-view	= file-name:no line-number:yes,interval=1 text
+# set main-view	= line-number:no,interval=5 id:yes date:relative-compact author:no commit-title:yes,graph,refs,overflow=no
+# set reflog-view	= line-number:no,interval=5 id:yes date:no author:no commit-title:yes,refs,overflow=no
+# set refs-view	= line-number:no id:no date:default author:full ref commit-title
+# set stash-view	= line-number:no,interval=5 id:no date:default author:full commit-title
+# set status-view	= line-number:no,interval=5 status:short file-name
+# set tree-view	= line-number:no,interval=5 mode author:full file-size date:default id:no file-name
+
+# set pager-view	= line-number:no,interval=5 text
+# set stage-view	= line-number:no,interval=5 text
+# set log-view	= line-number:no,interval=5 text
+# set blob-view	= line-number:no,interval=5 text
+# set diff-view	= line-number:no,interval=5 text:yes,commit-title-overflow=no
 
 set wrap-lines = true
 set line-graphics = utf-8
