@@ -62,8 +62,3 @@ asdf global rust 1.46.0
 cargo install thumbs
 
 asdf reshim rust
-
-# tmux
-# asdf plugin-add tmux
-# asdf install tmux 3.2-rc
-# asdf global tmux 3.2-rc
