@@ -24,7 +24,7 @@ set diff-context = 1
 set vertical-split = no
 set split-view-height = 80%
 
-set history-size = 0
+set history-size = 1024
 set ignore-case = true
 set ignore-space = at-eol
 
