@@ -10,7 +10,7 @@ set-option -g status-style none
 set-option -g status-interval 1
 set-option -g status-left '#[fg=#3B4252,bg=#A3BE8C]#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.yaml "#{pane_current_path}")'
 set-option -g status-left-length 100
-set-option -g status-right '#{prefix_highlight} #{net_speed} #{sysstat_cpu} #{sysstat_mem} #{sysstat_swap}'
+set-option -g status-right '#{prefix_highlight}#[fg=#3B4252,bg=#A3BE8C] #{wifi_ssid} #{wifi_icon} #{wifi_strength} #{net_speed}#[default]#{sysstat_cpu}#{sysstat_mem}#{sysstat_swap}'
 set-option -g status-right-length 100
 
 set-option -g  default-terminal 'xterm-256color'
