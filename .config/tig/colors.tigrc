@@ -1,4 +1,4 @@
-color cursor      default 0
+color cursor      default 0 bold
 color title-focus 0       6
 color title-blur  0       2
 
