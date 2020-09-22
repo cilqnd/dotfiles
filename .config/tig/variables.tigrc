@@ -1,4 +1,4 @@
-set main-view              = id date commit-title
+set main-view              = id date author commit-title
 set main-view-date         = relative-compact
 set main-view-date-format  = "%Y-%m-%d"
 set main-view-author       = email-user
