@@ -98,7 +98,7 @@ bell:
   duration: 0
   color: '0xffffff'
 
-background_opacity: 0.95
+background_opacity: 0.97
 
 mouse_bindings:
   - { mouse: Middle, action: PasteSelection }
