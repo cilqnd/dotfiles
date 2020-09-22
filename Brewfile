@@ -37,6 +37,7 @@ brew "socat"
 brew "the_silver_searcher"
 brew "tig"
 brew "tmux", args: ["HEAD"]
+brew "translate-shell"
 brew "transmission-cli", restart_service: true
 brew "tree"
 brew "unar"
