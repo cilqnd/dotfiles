@@ -4,10 +4,6 @@ bind-key r source-file $XDG_CONFIG_HOME/tmux/tmux.conf
 
 bind-key a set-window-option synchronize-panes
 
-# bind-key m \
-#   set-option -g mouse \;\
-#   display-message 'mouse #{?mouse,on,off}'
-
 bind-key c   new-window -c $HOME
 bind-key %   split-window -h -c '#{pane_current_path}'
 bind-key '"' split-window -v -c '#{pane_current_path}'
