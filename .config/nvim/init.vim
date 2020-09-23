@@ -2,35 +2,103 @@ let g:config_path = stdpath('config')
 let g:plugins_path = g:config_path . '/plugins/'
 let g:rc_path = g:config_path . '/rc/'
 
+let g:data_path = stdpath('data')
+
+function! s:is_plugged(name)
+  return exists('g:plugs') && has_key(g:plugs, a:name) && isdirectory(g:plugs[a:name].dir) ? 1 : 0
+endfunction
+
 execute 'source ' . g:plugins_path . 'vim-plug.vim'
 
-colorscheme nord
+if s:is_plugged('nord-vim')
+  colorscheme nord
+endif
 
 execute 'source ' . g:rc_path . 'autocmds.vim'
 execute 'source ' . g:rc_path . 'functions.vim'
 execute 'source ' . g:rc_path . 'mappings.vim'
 execute 'source ' . g:rc_path . 'options.vim'
 
-execute 'source ' . g:plugins_path . 'ack.vim'
-execute 'source ' . g:plugins_path . 'asyncomplete.vim'
-execute 'source ' . g:plugins_path . 'asyncomplete-buffer.vim'
-execute 'source ' . g:plugins_path . 'bclose.vim'
-execute 'source ' . g:plugins_path . 'fzf.vim'
-execute 'source ' . g:plugins_path . 'git-messenger.vim'
-execute 'source ' . g:plugins_path . 'lightline.vim'
-execute 'source ' . g:plugins_path . 'ranger-explorer.vim'
-execute 'source ' . g:plugins_path . 'tig-explorer.vim'
-execute 'source ' . g:plugins_path . 'vim-easymotion.vim'
-execute 'source ' . g:plugins_path . 'vim-easy-align.vim'
-execute 'source ' . g:plugins_path . 'vim-floaterm.vim'
-execute 'source ' . g:plugins_path . 'vim-fugitive.vim'
-execute 'source ' . g:plugins_path . 'vim-gitgutter.vim'
-execute 'source ' . g:plugins_path . 'vim-highlightedyank.vim'
-execute 'source ' . g:plugins_path . 'vim-lsp.vim'
-execute 'source ' . g:plugins_path . 'vim-signature.vim'
-execute 'source ' . g:plugins_path . 'vim-trailing-whitespace.vim'
-execute 'source ' . g:plugins_path . 'vim-vsnip.vim'
-execute 'source ' . g:plugins_path . 'winresizer.vim'
+if s:is_plugged('ack.vim')
+  execute 'source ' . g:plugins_path . 'ack.vim'
+endif
+
+
+if s:is_plugged('asyncomplete.vim')
+  execute 'source ' . g:plugins_path . 'asyncomplete.vim'
+endif
+
+if s:is_plugged('asyncomplete-buffer.vim')
+  execute 'source ' . g:plugins_path . 'asyncomplete-buffer.vim'
+endif
+
+if s:is_plugged('bclose.vim')
+  execute 'source ' . g:plugins_path . 'bclose.vim'
+endif
+
+if s:is_plugged('fzf')
+  execute 'source ' . g:plugins_path . 'fzf.vim'
+endif
+
+if s:is_plugged('git-messenger.vim')
+  execute 'source ' . g:plugins_path . 'git-messenger.vim'
+endif
+
+if s:is_plugged('lightline.vim')
+  execute 'source ' . g:plugins_path . 'lightline.vim'
+endif
+
+if s:is_plugged('ranger-explorer.vim')
+  execute 'source ' . g:plugins_path . 'ranger-explorer.vim'
+endif
+
+if s:is_plugged('tig-explorer.vim')
+  execute 'source ' . g:plugins_path . 'tig-explorer.vim'
+endif
+
+if s:is_plugged('vim-easymotion')
+  execute 'source ' . g:plugins_path . 'vim-easymotion.vim'
+endif
+
+if s:is_plugged('vim-easy-align')
+  execute 'source ' . g:plugins_path . 'vim-easy-align.vim'
+endif
+
+if s:is_plugged('vim-floaterm')
+  execute 'source ' . g:plugins_path . 'vim-floaterm.vim'
+endif
+
+if s:is_plugged('vim-fugitive')
+  execute 'source ' . g:plugins_path . 'vim-fugitive.vim'
+endif
+
+if s:is_plugged('vim-gitgutter')
+  execute 'source ' . g:plugins_path . 'vim-gitgutter.vim'
+endif
+
+if s:is_plugged('vim-highlightedyank')
+  execute 'source ' . g:plugins_path . 'vim-highlightedyank.vim'
+endif
+
+if s:is_plugged('vim-lsp')
+  execute 'source ' . g:plugins_path . 'vim-lsp.vim'
+endif
+
+if s:is_plugged('vim-signature')
+  execute 'source ' . g:plugins_path . 'vim-signature.vim'
+endif
+
+if s:is_plugged('vim-trailing-whitespace')
+  execute 'source ' . g:plugins_path . 'vim-trailing-whitespace.vim'
+endif
+
+if s:is_plugged('vim-vsnip')
+  execute 'source ' . g:plugins_path . 'vim-vsnip.vim'
+endif
+
+if s:is_plugged('winresizer')
+  execute 'source ' . g:plugins_path . 'winresizer.vim'
+endif
 
 execute 'source ' . g:rc_path . 'highlights.vim'
 
