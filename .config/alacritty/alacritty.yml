@@ -129,7 +129,7 @@ shell:
   args:
     - -l
     - -c
-    - "tmux"
+    - "tmux attach || tmux"
 
 working_directory: None
 
