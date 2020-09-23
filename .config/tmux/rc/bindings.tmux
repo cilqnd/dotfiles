@@ -16,6 +16,11 @@ bind-key -r J select-pane -D
 bind-key -r K select-pane -U
 bind-key -r L select-pane -R
 
+bind-key -r C-h resize-pane -L
+bind-key -r C-j resize-pane -D
+bind-key -r C-k resize-pane -U
+bind-key -r C-l resize-pane -R
+
 bind-key > join-pane -t :+
 bind-key < join-pane -t :-
 
