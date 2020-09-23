@@ -13,6 +13,9 @@ map t <Plug>(easymotion-tl)
 map F <Plug>(easymotion-Fl)
 map T <Plug>(easymotion-Tl)
 
+map <LocalLeader>j <Plug>(easymotion-j)
+map <LocalLeader>k <Plug>(easymotion-k)
+
 nmap <LocalLeader> <Plug>(easymotion-s2)
 xmap <LocalLeader> <Plug>(easymotion-s2)
 omap <LocalLeader> <Plug>(easymotion-s2)
