@@ -36,5 +36,6 @@ bind status  @r    ?>rm %(file)
 bind status  @s    ?git stash save "%(prompt Enter stash name: )"
 
 bind stash   P     ?>git stash pop %(stash)
+bind stash   @!    ?>git stash clear
 
 # vim: ft=config
