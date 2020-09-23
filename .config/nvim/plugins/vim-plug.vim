@@ -50,6 +50,7 @@ Plug 'rhysd/git-messenger.vim'
 Plug 'tpope/vim-fugitive'
 
 " edit
+Plug 'jiangmiao/auto-pairs'
 Plug 'junegunn/vim-easy-align'
 Plug 'markonm/traces.vim'
 Plug 'terryma/vim-expand-region'
