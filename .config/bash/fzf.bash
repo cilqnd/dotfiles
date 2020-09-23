@@ -110,4 +110,8 @@ if is_interactive_shell; then
   bind -m emacs-standard '"\C-t": transpose-chars'
   bind -m vi-command '"\C-t": transpose-chars'
   bind -m vi-insert '"\C-t": transpose-chars'
+
+  bind -m emacs-standard '"\ec": capitalize-word'
+  bind -m vi-command '"\ec": capitalize-word'
+  bind -m vi-insert '"\ec": capitalize-word'
 fi
