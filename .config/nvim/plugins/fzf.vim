@@ -6,25 +6,48 @@ function! s:find_git_root()
   return system('git rev-parse --show-toplevel 2> /dev/null')[:-2]
 endfunction
 
+command! -bang -nargs=* -complete=dir Buffers
+  \ call fzf#vim#buffers(<q-args>, fzf#vim#with_preview({}, 'up:50%:wrap'), <bang>0)
+
+command! -bang -nargs=? -complete=dir Files
+  \ call fzf#vim#files(<q-args>, fzf#vim#with_preview({}, 'up:50%:wrap'), <bang>0)
+
 command! -bang -nargs=? -complete=dir ProjectFiles
   \ call fzf#vim#files(
   \   <q-args>,
-  \   fzf#vim#with_preview({'dir': s:find_git_root(), 'options': '--prompt="ProjectFiles> "'}),
+  \   fzf#vim#with_preview(
+  \     {
+  \       'dir': s:find_git_root(),
+  \       'options': '--prompt="ProjectFiles> "',
+  \     },
+  \     'up:50%:wrap',
+  \   ),
   \   <bang>0)
 
 command! -bang -nargs=* Rg
   \ call fzf#vim#grep(
   \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
   \    1,
-  \   fzf#vim#with_preview({'options': '--delimiter : --nth 4..'}),
+  \   fzf#vim#with_preview(
+  \     {'options': '--delimiter : --nth 4..'},
+  \     'up:50%:wrap',
+  \   ),
   \   <bang>0)
 
 command! -bang -nargs=* ProjectRg
   \ call fzf#vim#grep(
   \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
   \   1,
-  \   fzf#vim#with_preview({'options': '--delimiter : --nth 4.. --prompt="ProjectRg> "', 'dir': s:find_git_root()}),
+  \   fzf#vim#with_preview(
+  \     {
+  \       'options': '--delimiter : --nth 4.. --prompt="ProjectRg> "',
+  \       'dir': s:find_git_root(),
+  \     },
+  \     'up:50%:wrap',
+  \   ),
   \   <bang>0)
+
+command! -bang -nargs=* MRU call fzf#vim#history(fzf#vim#with_preview({'options': '--prompt="MRU> "'}, 'up:50%:wrap'), <bang>0)
 
 nnoremap [fzf] <Nop>
 nmap <Leader>f [fzf]
@@ -36,7 +59,7 @@ nnoremap <silent> [fzf]f :Files<CR>
 nnoremap <silent> [fzf]F :ProjectFiles<CR>
 nnoremap <silent> [fzf]g :Rg<CR>
 nnoremap <silent> [fzf]G :ProjectRg<CR>
-nnoremap <silent> [fzf]h :History<CR>
+nnoremap <silent> [fzf]h :MRU<CR>
 nnoremap <silent> [fzf]m :Marks<CR>
 nnoremap <silent> [fzf]s :History/<CR>
 
