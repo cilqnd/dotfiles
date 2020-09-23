@@ -1,4 +1,6 @@
-" let $FZF_PREVIEW_COMMAND = "$FZF_PREVIEW_FILE_COMMAND {} | head -300"
+let g:fzf_buffers_jump = 1
+
+let g:fzf_commands_expect = 'alt-enter'
 
 function! s:find_git_root()
   return system('git rev-parse --show-toplevel 2> /dev/null')[:-2]
@@ -29,6 +31,7 @@ nmap <Leader>f [fzf]
 
 nnoremap <silent> [fzf]b :Buffers<CR>
 nnoremap <silent> [fzf]c :History:<CR>
+nnoremap <silent> [fzf]C :Commands<CR>
 nnoremap <silent> [fzf]f :Files<CR>
 nnoremap <silent> [fzf]F :ProjectFiles<CR>
 nnoremap <silent> [fzf]g :Rg<CR>
