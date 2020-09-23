@@ -1,14 +1,14 @@
 let data_path = stdpath('data')
 
-let autoload_plug_path = data_path . '/site/autoload/plug.vim'
+" let autoload_plug_path = data_path . '/site/autoload/plug.vim'
 
-if !filereadable(autoload_plug_path)
-  silent execute '!curl -fL --create-dirs -o ' . autoload_plug_path .
-    \ ' https://raw.github.com/junegunn/vim-plug/master/plug.vim'
-  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
-endif
+" if !filereadable(autoload_plug_path)
+"   silent execute '!curl -fL --create-dirs -o ' . autoload_plug_path .
+"     \ ' https://raw.github.com/junegunn/vim-plug/master/plug.vim'
+"   autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+" endif
 
-unlet autoload_plug_path
+" unlet autoload_plug_path
 
 call plug#begin(data_path . '/plugged')
 " essential plugins
@@ -50,7 +50,7 @@ Plug 'rhysd/git-messenger.vim'
 Plug 'tpope/vim-fugitive'
 
 " edit
-Plug 'jiangmiao/auto-pairs'
+" Plug 'jiangmiao/auto-pairs'
 Plug 'junegunn/vim-easy-align'
 Plug 'markonm/traces.vim'
 Plug 'terryma/vim-expand-region'
