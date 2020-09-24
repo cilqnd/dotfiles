@@ -8,6 +8,7 @@ asdf global golang 1.15.1
 # install packages
 go get -u -v github.com/arl/gitmux
 go get -u -v github.com/mattn/memo
+go get -u -v github.com/Yash-Handa/logo-ls
 
 asdf reshim golang
 
