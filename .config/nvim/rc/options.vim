@@ -12,7 +12,7 @@ set pumheight=10
 set scrolloff=3
 set shortmess& shortmess+=I
 set showmatch
-set signcolumn=auto
+set signcolumn=yes:1
 set smartcase
 set splitbelow
 set splitright
