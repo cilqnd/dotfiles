@@ -1,69 +1,20 @@
-let g:fzf_buffers_jump = 1
-
-let g:fzf_commands_expect = 'alt-enter'
+function! s:build_quickfix_list(lines)
+  call setqflist(map(copy(a:lines), '{ "filename": v:val }'))
+  copen
+  cc
+endfunction
 
 function! s:find_git_root()
   return system('git rev-parse --show-toplevel 2> /dev/null')[:-2]
 endfunction
 
-command! -bang -nargs=* -complete=dir Buffers
-  \ call fzf#vim#buffers(<q-args>, fzf#vim#with_preview({}, 'up:50%:wrap'), <bang>0)
+let g:fzf_action = {
+  \ 'ctrl-q': function('s:build_quickfix_list'),
+  \ 'ctrl-t': 'tab split',
+  \ 'ctrl-x': 'split',
+  \ 'ctrl-v': 'vsplit' }
 
-command! -bang -nargs=? -complete=dir Files
-  \ call fzf#vim#files(<q-args>, fzf#vim#with_preview({}, 'up:50%:wrap'), <bang>0)
-
-command! -bang -nargs=? -complete=dir ProjectFiles
-  \ call fzf#vim#files(
-  \   <q-args>,
-  \   fzf#vim#with_preview(
-  \     {
-  \       'dir': s:find_git_root(),
-  \       'options': '--prompt="ProjectFiles> "',
-  \     },
-  \     'up:50%:wrap',
-  \   ),
-  \   <bang>0)
-
-command! -bang -nargs=* Rg
-  \ call fzf#vim#grep(
-  \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
-  \    1,
-  \   fzf#vim#with_preview(
-  \     {'options': '--delimiter : --nth 4..'},
-  \     'up:50%:wrap',
-  \   ),
-  \   <bang>0)
-
-command! -bang -nargs=* ProjectRg
-  \ call fzf#vim#grep(
-  \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
-  \   1,
-  \   fzf#vim#with_preview(
-  \     {
-  \       'options': '--delimiter : --nth 4.. --prompt="ProjectRg> "',
-  \       'dir': s:find_git_root(),
-  \     },
-  \     'up:50%:wrap',
-  \   ),
-  \   <bang>0)
-
-command! -bang -nargs=* MRU call fzf#vim#history(fzf#vim#with_preview({'options': '--prompt="MRU> "'}, 'up:50%:wrap'), <bang>0)
-
-nnoremap [fzf] <Nop>
-nmap <Leader>f [fzf]
-
-nnoremap <silent> [fzf]b :Buffers<CR>
-nnoremap <silent> [fzf]c :History:<CR>
-nnoremap <silent> [fzf]C :Commands<CR>
-nnoremap <silent> [fzf]f :Files<CR>
-nnoremap <silent> [fzf]F :ProjectFiles<CR>
-nnoremap <silent> [fzf]g :Rg<CR>
-nnoremap <silent> [fzf]G :ProjectRg<CR>
-nnoremap <silent> [fzf]h :MRU<CR>
-nnoremap <silent> [fzf]m :Marks<CR>
-nnoremap <silent> [fzf]s :History/<CR>
-
-let g:fzf_layout = { 'window': { 'width': 0.5, 'height': 0.5 } }
+let g:fzf_buffers_jump = 1
 
 let g:fzf_colors =
 \ { 'fg':      ['fg', 'Normal'],
@@ -80,14 +31,89 @@ let g:fzf_colors =
   \ 'spinner': ['fg', 'Label'],
   \ 'header':  ['fg', 'Comment'] }
 
-function! s:build_quickfix_list(lines)
-  call setqflist(map(copy(a:lines), '{ "filename": v:val }'))
-  copen
-  cc
-endfunction
+let g:fzf_commands_expect = 'alt-enter'
 
-let g:fzf_action = {
-  \ 'ctrl-q': function('s:build_quickfix_list'),
-  \ 'ctrl-t': 'tab split',
-  \ 'ctrl-x': 'split',
-  \ 'ctrl-v': 'vsplit' }
+let g:fzf_layout = { 'window': { 'width': 0.5, 'height': 0.5 } }
+
+command! -bang -nargs=* -complete=dir Buffers
+  \ call fzf#vim#buffers(
+  \   <q-args>,
+  \   fzf#vim#with_preview(
+  \     {
+  \       'options': '--preview-window=up:50%:wrap',
+  \       'tmux': '-p50%',
+  \     },
+  \   ),
+  \   <bang>0)
+
+command! -bang -nargs=? -complete=dir Files
+  \ call fzf#vim#files(
+  \   <q-args>,
+  \   fzf#vim#with_preview(
+  \     {
+  \       'options': '--preview-window=up:50%:wrap',
+  \       'tmux': '-p50%',
+  \     },
+  \   ),
+  \   <bang>0)
+
+command! -bang -nargs=? -complete=dir ProjectFiles
+  \ call fzf#vim#files(
+  \   <q-args>,
+  \   fzf#vim#with_preview(
+  \     {
+  \       'dir': s:find_git_root(),
+  \       'options': '--prompt="ProjectFiles> " --preview-window=up:50%:wrap',
+  \       'tmux': '-p50%',
+  \     },
+  \   ),
+  \   <bang>0)
+
+command! -bang -nargs=* MRU
+  \ call fzf#vim#history(
+  \   fzf#vim#with_preview(
+  \     {
+  \       'options': '--prompt="MRU> " --preview-window=up:50%:wrap',
+  \       'tmux': '-p50%',
+  \     },
+  \   ),
+  \   <bang>0)
+
+command! -bang -nargs=* Rg
+  \ call fzf#vim#grep(
+  \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
+  \    1,
+  \   fzf#vim#with_preview(
+  \     {
+  \       'options': '--delimiter : --nth 4.. --preview-window=up:50%:wrap',
+  \       'tmux': '-p50%',
+  \     },
+  \   ),
+  \   <bang>0)
+
+command! -bang -nargs=* ProjectRg
+  \ call fzf#vim#grep(
+  \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
+  \   1,
+  \   fzf#vim#with_preview(
+  \     {
+  \       'options': '--delimiter : --nth 4.. --prompt="ProjectRg> " --preview-window=up:50%:wrap',
+  \       'tmux': '-p50%',
+  \       'dir': s:find_git_root(),
+  \     },
+  \   ),
+  \   <bang>0)
+
+nnoremap [fzf] <Nop>
+nmap <Leader>f [fzf]
+
+nnoremap <silent> [fzf]b :Buffers<CR>
+nnoremap <silent> [fzf]c :History:<CR>
+nnoremap <silent> [fzf]C :Commands<CR>
+nnoremap <silent> [fzf]f :Files<CR>
+nnoremap <silent> [fzf]F :ProjectFiles<CR>
+nnoremap <silent> [fzf]g :Rg<CR>
+nnoremap <silent> [fzf]G :ProjectRg<CR>
+nnoremap <silent> [fzf]h :MRU<CR>
+nnoremap <silent> [fzf]m :Marks<CR>
+nnoremap <silent> [fzf]s :History/<CR>
