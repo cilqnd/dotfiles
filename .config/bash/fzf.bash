@@ -73,7 +73,7 @@ export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {} | head -
 
 export FZF_PREVIEW_OPTION="
   --preview='$FZF_PREVIEW_COMMAND'
-  --preview-window='up:50%:wrap'
+  --preview-window='up:20%:wrap'
 "
 
 export FZF_BIND_OPTION="--bind='ctrl-d:deselect-all,ctrl-g:top,ctrl-s:toggle-all,?:toggle-preview'"

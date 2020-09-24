@@ -7,10 +7,10 @@ function! s:find_git_root()
 endfunction
 
 command! -bang -nargs=* -complete=dir Buffers
-  \ call fzf#vim#buffers(<q-args>, fzf#vim#with_preview({}, 'up:50%:wrap'), <bang>0)
+  \ call fzf#vim#buffers(<q-args>, fzf#vim#with_preview({}, 'up:20%:wrap'), <bang>0)
 
 command! -bang -nargs=? -complete=dir Files
-  \ call fzf#vim#files(<q-args>, fzf#vim#with_preview({}, 'up:50%:wrap'), <bang>0)
+  \ call fzf#vim#files(<q-args>, fzf#vim#with_preview({}, 'up:20%:wrap'), <bang>0)
 
 command! -bang -nargs=? -complete=dir ProjectFiles
   \ call fzf#vim#files(
@@ -20,7 +20,7 @@ command! -bang -nargs=? -complete=dir ProjectFiles
   \       'dir': s:find_git_root(),
   \       'options': '--prompt="ProjectFiles> "',
   \     },
-  \     'up:50%:wrap',
+  \     'up:20%:wrap',
   \   ),
   \   <bang>0)
 
@@ -30,7 +30,7 @@ command! -bang -nargs=* Rg
   \    1,
   \   fzf#vim#with_preview(
   \     {'options': '--delimiter : --nth 4..'},
-  \     'up:50%:wrap',
+  \     'up:20%:wrap',
   \   ),
   \   <bang>0)
 
@@ -43,11 +43,11 @@ command! -bang -nargs=* ProjectRg
   \       'options': '--delimiter : --nth 4.. --prompt="ProjectRg> "',
   \       'dir': s:find_git_root(),
   \     },
-  \     'up:50%:wrap',
+  \     'up:20%:wrap',
   \   ),
   \   <bang>0)
 
-command! -bang -nargs=* MRU call fzf#vim#history(fzf#vim#with_preview({'options': '--prompt="MRU> "'}, 'up:50%:wrap'), <bang>0)
+command! -bang -nargs=* MRU call fzf#vim#history(fzf#vim#with_preview({'options': '--prompt="MRU> "'}, 'up:20%:wrap'), <bang>0)
 
 nnoremap [fzf] <Nop>
 nmap <Leader>f [fzf]
