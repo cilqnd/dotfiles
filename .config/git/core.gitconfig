@@ -1,6 +1,6 @@
 [core]
     editor        = nvim
-    pager         = diff-highlight | less -RX
+    pager         = delta
     excludesfile  = ~/.config/git/.gitignore
     preloadindex  = true
     ignorecase    = false

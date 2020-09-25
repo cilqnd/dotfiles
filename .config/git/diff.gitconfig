@@ -1,7 +1,7 @@
 [diff]
-    tool = nvimdiff
-    algorithm = histogram
+    algorithm           = histogram
     compactionHeuristic = true
+    tool                = nvimdiff
 
 [difftool]
     prompt = false

@@ -27,7 +27,7 @@
     autosquash = true
 
 [interactive]
-    diffFilter = diff-highlight
+    diffFilter = delta --color-only
 
 [credential]
     helper = osxkeychain
@@ -39,4 +39,5 @@
     path = ~/.config/git/color.gitconfig
     path = ~/.config/git/diff.gitconfig
     path = ~/.config/git/merge.gitconfig
+    path = ~/.config/git/delta.gitconfig
     path = ~/.gitconfig.local
