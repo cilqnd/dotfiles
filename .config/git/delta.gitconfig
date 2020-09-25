@@ -1,2 +1,3 @@
 [delta]
     features = side-by-side
+    whitespace-error-style = 22 reverse

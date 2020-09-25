@@ -32,7 +32,7 @@ set tab-size = 4
 set commit-order = topo
 
 # set git-colors = no
-set diff-highlight = true
+# set diff-highlight = true
 set diff-options = -m --first-parent
 set diff-context = 1
 

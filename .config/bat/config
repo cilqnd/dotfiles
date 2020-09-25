@@ -1,6 +1,4 @@
 --color="always"
---theme="Nord"
 --style="numbers,changes"
-
 --pager="less -FRX"
 --map-syntax=".ignore:.gitignore"
