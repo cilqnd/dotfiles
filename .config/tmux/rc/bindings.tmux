@@ -33,6 +33,6 @@ bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'pbcopy'
 
 bind-key C command-prompt -p 'save history to filename:' -I '$XDG_DATA_HOME/tmux/tmux.history' 'capture-pane -S -32768 ; save-buffer %1 ; delete-buffer'
 
-bind-key -n C-s popup -d '#{pane_current_path}' -h50% -K -E -R '$SHELL -c "tmux"'
+bind-key t popup -d '#{pane_current_path}' -h50% -K -E -R '$SHELL -c "tmux"'
 
 # vim: set filetype=tmux :
