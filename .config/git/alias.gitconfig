@@ -8,6 +8,7 @@
     current-branch = symbolic-ref --quiet --short HEAD
     d              = diff
     empty          = ci --allow-empty -m 'Empty commit'
+    f              = fetch
     g              = grep
     initial        = ci --allow-empty -m 'Initial commit'
     l              = log
