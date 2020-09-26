@@ -1,7 +1,6 @@
 let g:mapleader = "\<Space>"
 let g:maplocalleader = "\<C-s>"
 
-nnoremap Q <Nop>
 nnoremap ZQ <Nop>
 
 inoremap jj <ESC>
@@ -21,6 +20,8 @@ tnoremap <ESC> <C-\><C-n>
 
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
+nnoremap Q @q
+
 nnoremap n nzz
 nnoremap N Nzz
 nnoremap * *Nzz
@@ -36,6 +37,12 @@ nnoremap ]l :lnext<CR>zz
 
 nnoremap [b :bprevious<CR>
 nnoremap ]b :bnext<CR>
+
+nnoremap [t :tabprevious<CR>
+nnoremap ]t :tabnext<CR>
+
+nnoremap <tab>   <c-w>w
+nnoremap <S-tab> <c-w>W
 
 nnoremap x "_x
 vnoremap x "_x
