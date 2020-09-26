@@ -36,6 +36,10 @@ if s:is_plugged('bclose.vim')
   execute 'source ' . g:plugins_path . 'bclose.vim'
 endif
 
+if s:is_plugged('clever-f.vim')
+  execute 'source ' . g:plugins_path . 'clever-f.vim'
+endif
+
 if s:is_plugged('fzf')
   execute 'source ' . g:plugins_path . 'fzf.vim'
 endif

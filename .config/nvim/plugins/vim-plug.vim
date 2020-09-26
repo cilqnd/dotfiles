@@ -50,6 +50,7 @@ Plug 'sgur/vim-textobj-parameter'
 Plug 'thinca/vim-textobj-between'
 
 Plug 'easymotion/vim-easymotion'
+Plug 'rhysd/clever-f.vim'
 Plug 'simeji/winresizer'
 
 Plug 'machakann/vim-highlightedyank'
