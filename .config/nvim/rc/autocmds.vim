@@ -3,7 +3,7 @@ augroup AutoCmd
 augroup END
 
 augroup Terminal
-  autocmd TermOpen * setlocal nonumber norelativenumber
+  autocmd TermOpen * setlocal nonumber norelativenumber signcolumn=no
 augroup END
 
 augroup Cursor
