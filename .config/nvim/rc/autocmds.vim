@@ -2,10 +2,6 @@ augroup AutoCmd
   autocmd!
 augroup END
 
-augroup Terminal
-  autocmd TermOpen * setlocal nonumber norelativenumber signcolumn=no
-augroup END
-
 augroup Cursor
   autocmd BufReadPost *
     \ if line("'\"") > 0 && line ("'\"") <= line("$") |
@@ -17,11 +13,14 @@ augroup Cursor
   autocmd VimEnter COMMIT_EDITMSG  normal! gg0
 augroup END
 
+augroup Style
+  autocmd TermOpen * setlocal nonumber norelativenumber signcolumn=no
 
-autocmd FileType * setlocal formatoptions-=ro
+  autocmd FileType * setlocal formatoptions-=ro
 
-autocmd FileType gitcommit setlocal spell spelllang+=cjk
+  autocmd FileType gitcommit setlocal spell spelllang+=cjk signcolumn=no colorcolumn=
 
-autocmd FileType qf setlocal nonumber norelativenumber
+  autocmd FileType qf setlocal nonumber norelativenumber colorcolumn=
 
-autocmd CmdwinEnter * setlocal nonumber norelativenumber signcolumn=no colorcolumn=
+  autocmd CmdwinEnter * setlocal nonumber norelativenumber signcolumn=no colorcolumn=
+augroup END
