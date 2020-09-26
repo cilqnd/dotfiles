@@ -48,6 +48,8 @@ nnoremap <S-tab> <c-w>W
 nnoremap x "_x
 vnoremap x "_x
 
+cnoremap <C-x> <C-r>=expand('%:p')<CR>
+
 nnoremap [vim] <Nop>
 nmap <Leader>v [vim]
 
