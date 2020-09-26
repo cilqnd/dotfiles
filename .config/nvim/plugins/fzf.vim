@@ -33,7 +33,11 @@ let g:fzf_colors =
 
 let g:fzf_commands_expect = 'alt-enter'
 
-let g:fzf_layout = { 'window': { 'width': 0.5, 'height': 0.5 } }
+if exists('$TMUX')
+  let g:fzf_layout = { 'tmux': '-p50%,50%' }
+else
+  let g:fzf_layout = { 'window': { 'width': 0.5, 'height': 0.5 } }
+endif
 
 command! -bang -nargs=* -complete=dir Buffers
   \ call fzf#vim#buffers(
@@ -41,7 +45,6 @@ command! -bang -nargs=* -complete=dir Buffers
   \   fzf#vim#with_preview(
   \     {
   \       'options': '--preview-window=up:50%:wrap',
-  \       'tmux': '-p50%',
   \     },
   \   ),
   \   <bang>0)
@@ -52,7 +55,6 @@ command! -bang -nargs=? -complete=dir Files
   \   fzf#vim#with_preview(
   \     {
   \       'options': '--preview-window=up:50%:wrap',
-  \       'tmux': '-p50%',
   \     },
   \   ),
   \   <bang>0)
@@ -64,7 +66,6 @@ command! -bang -nargs=? -complete=dir ProjectFiles
   \     {
   \       'dir': s:find_git_root(),
   \       'options': '--prompt="ProjectFiles> " --preview-window=up:50%:wrap',
-  \       'tmux': '-p50%',
   \     },
   \   ),
   \   <bang>0)
@@ -74,7 +75,6 @@ command! -bang -nargs=* MRU
   \   fzf#vim#with_preview(
   \     {
   \       'options': '--prompt="MRU> " --preview-window=up:50%:wrap',
-  \       'tmux': '-p50%',
   \     },
   \   ),
   \   <bang>0)
@@ -86,7 +86,6 @@ command! -bang -nargs=* Rg
   \   fzf#vim#with_preview(
   \     {
   \       'options': '--delimiter : --nth 4.. --preview-window=up:50%:wrap',
-  \       'tmux': '-p50%',
   \     },
   \   ),
   \   <bang>0)
@@ -98,7 +97,6 @@ command! -bang -nargs=* ProjectRg
   \   fzf#vim#with_preview(
   \     {
   \       'options': '--delimiter : --nth 4.. --prompt="ProjectRg> " --preview-window=up:50%:wrap',
-  \       'tmux': '-p50%',
   \       'dir': s:find_git_root(),
   \     },
   \   ),

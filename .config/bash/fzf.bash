@@ -76,7 +76,7 @@ export FZF_PREVIEW_OPTION="
   --preview-window='up:50%:wrap'
 "
 
-export FZF_BIND_OPTION="--bind='ctrl-d:deselect-all,ctrl-g:top,ctrl-s:toggle-all,?:toggle-preview'"
+export FZF_BIND_OPTION="--bind='ctrl-d:deselect-all,ctrl-g:top,ctrl-s:toggle-all,ctrl-/:toggle-preview'"
 
 export FZF_DEFAULT_COMMAND="$FZF_FIND_FILE_COMMAND"
 

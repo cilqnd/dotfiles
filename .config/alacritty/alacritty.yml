@@ -358,3 +358,5 @@ key_bindings:
   - { key: N,         mods: Command,   action: SpawnNewInstance             } # Spawn new instance
 
   - { key: Q,         mods: Control,   chars: "\x11"                        } # Ctrl-q
+
+  - { key: Slash,     mods: Control,   chars: "\x1f"                        } # Ctrl + /
