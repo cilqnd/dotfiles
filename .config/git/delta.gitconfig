@@ -1,18 +1,18 @@
 [delta]
     features = side-by-side
 
-    minus-style = "#2E3440 #EBCB8B"
-    plus-style = "#2E3440 #A3BE8C"
+    minus-style = "#BF616A reverse"
+    plus-style = "#A3BE8C reverse"
 
-    minus-emph-style = "#2E3440 #81A1C1"
-    plus-emph-style = "#2E3440 #81A1C1"
+    minus-emph-style = "#81A1C1 reverse"
+    plus-emph-style = "#81A1C1 reverse"
 
-    minus-non-emph-style = "#2E3440 #EBCB8B"
-    plus-non-emph-style = "#2E3440 #EBCB8B"
+    minus-non-emph-style = "#EBCB8B reverse"
+    plus-non-emph-style = "#EBCB8B reverse"
 
-    minus-empty-line-marker-style = "#EBCB8B #EBCB8B"
-    plus-empty-line-marker-style = "#EBCB8B #EBCB8B"
-    whitespace-error-style = "#EBCB8B #EBCB8B"
+    minus-empty-line-marker-style = "#BF616A reverse"
+    plus-empty-line-marker-style = "#BF616A reverse"
+    whitespace-error-style = "#BF616A reverse"
 
     line-numbers-minus-style = "#4C566A"
     line-numbers-plus-style = "#4C566A"
