@@ -1,23 +1,8 @@
 [delta]
-    ; features = side-by-side line-numbers decorations
-    ; features = side-by-side navigate
     features = side-by-side
-    ; whitespace-error-style = 22 reverse
-    ; plus-color = "#000"
-    ; minus-color = "#000"
-
-    ; #A3BE8C 緑
-    ; #EBCB8B 黄
-    ; #BF616A 赤
-    ; #81A1C1 青
 
     minus-style = "#2E3440 #EBCB8B"
     plus-style = "#2E3440 #A3BE8C"
-    ; zero-style = "#2E3440 #BF616A"
-
-    ; minus-empty-line-marker-style = "#BF616A #BF616A"
-    ; plus-empty-line-marker-style = "#BF616A #BF616A"
-    ; whitespace-error-style = "#BF616A #BF616A"
 
     minus-emph-style = "#2E3440 #81A1C1"
     plus-emph-style = "#2E3440 #81A1C1"
@@ -25,16 +10,13 @@
     minus-non-emph-style = "#2E3440 #EBCB8B"
     plus-non-emph-style = "#2E3440 #EBCB8B"
 
+    minus-empty-line-marker-style = "#EBCB8B #EBCB8B"
+    plus-empty-line-marker-style = "#EBCB8B #EBCB8B"
+    whitespace-error-style = "#EBCB8B #EBCB8B"
+
     line-numbers-minus-style = "#4C566A"
     line-numbers-plus-style = "#4C566A"
     line-numbers-zero-style = "#4C566A"
 
     line-numbers-left-format = " {nm:>0} "
     line-numbers-right-format = " {np:>0} "
-    ; line-numbers-left-style = ""
-    ; line-numbers-right-style = ""
-
-; [delta "decorations"]
-;     commit-decoration-style = bold yellow box ul
-;     file-style = bold yellow ul
-;     file-decoration-style = none
