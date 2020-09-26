@@ -11,6 +11,7 @@ set list
 set modelines=2
 set mouse=a
 set number
+set numberwidth=1
 set nofixendofline
 set nojoinspaces
 set noshowmode
