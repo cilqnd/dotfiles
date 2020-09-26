@@ -54,3 +54,4 @@ nnoremap [vim] <Nop>
 nmap <Leader>v [vim]
 
 nnoremap <silent> [vim]s :source $MYVIMRC<CR>
+nnoremap <silent> [vim]c :cclose <BAR> lclose<CR>
