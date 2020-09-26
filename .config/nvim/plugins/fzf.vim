@@ -102,8 +102,8 @@ command! -bang -nargs=* ProjectRg
   \   ),
   \   <bang>0)
 
-nnoremap [fzf] <Nop>
-nmap <Leader>f [fzf]
+noremap [fzf] <Nop>
+map <Leader>f [fzf]
 
 nnoremap <silent> [fzf]b :Buffers<CR>
 nnoremap <silent> [fzf]c :History:<CR>
@@ -113,5 +113,9 @@ nnoremap <silent> [fzf]F :ProjectFiles<CR>
 nnoremap <silent> [fzf]g :Rg<CR>
 nnoremap <silent> [fzf]G :ProjectRg<CR>
 nnoremap <silent> [fzf]h :MRU<CR>
+nnoremap <silent> [fzf]l :Lines<CR>
 nnoremap <silent> [fzf]m :Marks<CR>
 nnoremap <silent> [fzf]s :History/<CR>
+nnoremap <silent> [fzf]w :Rg <C-r><C-w><CR>
+nnoremap <silent> [fzf]W :Rg <C-r><C-a><CR>
+xnoremap <silent> [fzf]w y:Rg <C-r>"<CR>

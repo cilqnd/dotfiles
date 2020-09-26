@@ -2,7 +2,10 @@ let g:ackprg = 'rg --vimgrep --no-heading --color=never --ignore-file=$XDG_CONFI
 
 cnoreabbrev Ack Ack!
 
-nnoremap [ack] <Nop>
-nmap <Leader>a [ack]
+noremap [ack] <Nop>
+map <Leader>a [ack]
 
-nnoremap [ack] :Ack!<Space>
+nnoremap [ack]a :Ack!<Space>
+nnoremap [ack]w :Ack! <C-r><C-w><CR>
+nnoremap [ack]W :Ack! <C-r><C-a><CR>
+xnoremap [ack]w y:Ack! <C-r>"<CR>
