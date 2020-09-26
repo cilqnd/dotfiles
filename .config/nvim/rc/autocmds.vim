@@ -23,3 +23,5 @@ autocmd FileType * setlocal formatoptions-=ro
 autocmd FileType gitcommit setlocal spell spelllang+=cjk
 
 autocmd FileType qf setlocal nonumber norelativenumber
+
+autocmd CmdwinEnter * setlocal nonumber norelativenumber signcolumn=no colorcolumn=
