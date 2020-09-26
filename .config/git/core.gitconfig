@@ -1,6 +1,6 @@
 [core]
     editor        = nvim
-    pager         = delta --24-bit-color=never
+    pager         = delta --24-bit-color=always
     excludesfile  = ~/.config/git/.gitignore
     preloadindex  = true
     ignorecase    = false
