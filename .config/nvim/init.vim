@@ -15,7 +15,6 @@ if s:is_plugged('nord-vim')
 endif
 
 execute 'source ' . g:rc_path . 'autocmds.vim'
-execute 'source ' . g:rc_path . 'functions.vim'
 execute 'source ' . g:rc_path . 'mappings.vim'
 execute 'source ' . g:rc_path . 'options.vim'
 
