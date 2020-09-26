@@ -46,6 +46,7 @@ brew "translate-shell"
 brew "transmission-cli", restart_service: true
 brew "tree"
 brew "unar"
+brew "up"
 brew "vim"
 brew "youtube-dl"
 brew "cmacrae/formulae/spacebar"
