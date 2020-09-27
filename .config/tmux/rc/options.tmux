@@ -14,7 +14,7 @@ set-option -g status-right '#{prefix_highlight}#[fg=#3B4252,bg=#81A1C1]#(gitmux 
 set-option -g status-right-length 200
 
 set-option -g  default-terminal 'screen-256color'
-set-option -ga terminal-overrides ',xterm-256color:Tc'
+set-option -ga terminal-overrides ',*256col*:Tc'
 
 set-option -g renumber-windows on
 
