@@ -42,8 +42,8 @@ nnoremap ]b :bnext<CR>
 nnoremap [t :tabprevious<CR>
 nnoremap ]t :tabnext<CR>
 
-nnoremap <tab>   <c-w>w
-nnoremap <S-tab> <c-w>W
+nnoremap <Tab>   <C-w>w
+nnoremap <S-Tab> <C-w>W
 
 nnoremap x "_x
 vnoremap x "_x

@@ -2,8 +2,6 @@ syntax enable
 filetype plugin indent on
 set nocompatible
 
-" colorscheme desert
-
 set encoding=utf-8
 set termencoding=utf-8
 set fileencoding=utf-8
@@ -11,15 +9,19 @@ set fileencodings=utf-8
 scriptencoding utf-8
 set fileformats=unix,mac,dos
 
+set backupdir=$XDG_DATA_HOME/vim/backup | call mkdir(&backupdir, 'p', 0700)
+set directory=$XDG_DATA_HOME/vim/swap   | call mkdir(&directory, 'p', 0700)
+set undodir=$XDG_DATA_HOME/vim/undo     | call mkdir(&undodir, 'p', 0700)
+set viewdir=$XDG_DATA_HOME/vim/view     | call mkdir(&viewdir, 'p', 0700)
+set viminfo+=n$XDG_DATA_HOME/vim/viminfo
+
+set runtimepath=$XDG_CONFIG_HOME/vim,$VIMRUNTIME,$XDG_CONFIG_HOME/vim/after
+
 set backup
 set writebackup
-set backupdir=$HOME/.vim/tmp/backup
-set directory=$HOME/.vim/tmp/swap
 set undofile
-set undodir=$HOME/.vim/tmp/undo
 set undolevels=1000
 set undoreload=10000
-set viminfo& viminfo+=n$HOME/.vim/tmp/viminfo
 
 set ignorecase
 set clipboard& clipboard+=unnamed
@@ -28,9 +30,14 @@ set confirm
 set grepformat=%f:%l:%c:%m
 set grepprg=rg\ --vimgrep\ --no-heading\ --color=never\ --ignore-file=$XDG_CONFIG_HOME/git/.gitignore
 set hidden
+" set list
+set modelines=2
 set mouse=a
 set number
-" set noshowmode
+set numberwidth=1
+set nofixendofline
+set nojoinspaces
+set nostartofline
 set pumheight=10
 set scrolloff=3
 set shortmess& shortmess+=I
@@ -50,9 +57,8 @@ set autoread
 set autowrite
 
 let g:mapleader = "\<Space>"
-let g:maplocalleader = ","
+let g:maplocalleader = "\<C-s>"
 
-nnoremap Q <Nop>
 nnoremap ZQ <Nop>
 
 inoremap jj <ESC>
@@ -64,13 +70,15 @@ onoremap j<Space> j
 
 nnoremap : ;
 nnoremap ; :
-nnoremap q; q:
+" nnoremap q; q:
 vnoremap : ;
 vnoremap ; :
-vnoremap q; q:
+" vnoremap q; q:
 tnoremap <ESC> <C-\><C-n>
 
 nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
+
+nnoremap Q @q
 
 nnoremap n nzz
 nnoremap N Nzz
@@ -88,20 +96,25 @@ nnoremap ]l :lnext<CR>zz
 nnoremap [b :bprevious<CR>
 nnoremap ]b :bnext<CR>
 
+nnoremap [t :tabprevious<CR>
+nnoremap ]t :tabnext<CR>
+
+nnoremap <Tab>   <C-w>w
+nnoremap <S-Tab> <C-w>W
+
 nnoremap x "_x
 vnoremap x "_x
+
+cnoremap <C-x> <C-r>=expand('%:p')<CR>
 
 nnoremap [vim] <Nop>
 nmap <Leader>v [vim]
 
 nnoremap <silent> [vim]s :source $MYVIMRC<CR>
+nnoremap <silent> [vim]c :cclose <BAR> lclose<CR>
 
 augroup AutoCmd
   autocmd!
-augroup END
-
-augroup Terminal
-  autocmd TerminalOpen * setlocal nonumber norelativenumber
 augroup END
 
 augroup Cursor
@@ -115,10 +128,16 @@ augroup Cursor
   autocmd VimEnter COMMIT_EDITMSG  normal! gg0
 augroup END
 
+augroup Style
+  autocmd CmdwinEnter * setlocal nonumber norelativenumber signcolumn=no colorcolumn=
+
+  autocmd FileType gitcommit setlocal spell spelllang+=cjk signcolumn=no colorcolumn=
+
+  autocmd FileType qf setlocal nonumber norelativenumber signcolumn=no colorcolumn=
+
+  autocmd TerminalOpen * setlocal nonumber norelativenumber signcolumn=no
+augroup END
+
 autocmd FileType * setlocal formatoptions-=ro
-
-autocmd FileType gitcommit setlocal spell spelllang+=cjk
-
-autocmd FileType qf setlocal nonumber norelativenumber
 
 set secure

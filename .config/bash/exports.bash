@@ -10,6 +10,8 @@ export BAT_THEME="Nord"
 
 export CURL_HOME="$XDG_CONFIG_HOME/curl"
 
+export EXINIT='let $MYVIMRC="$XDG_CONFIG_HOME/vim/vimrc" | source $MYVIMRC'
+
 export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
 
 export LESSHISTFILE="$XDG_CACHE_HOME/less/history"
