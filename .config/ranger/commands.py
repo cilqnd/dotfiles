@@ -84,7 +84,7 @@ class fzf_file(Command):
         import subprocess
         import os.path
 
-        command = 'fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+        command = 'fzf-tmux -p --multi --preview-window="up:50%:wrap" --preview="$FZF_PREVIEW_FILE_COMMAND {} | head -60"'
 
         fzf = self.fm.execute_command(
                 command, universal_newlines=True, stdout=subprocess.PIPE)
@@ -104,7 +104,7 @@ class fzf_directory(Command):
         import subprocess
         import os.path
 
-        command = 'eval $FZF_FIND_DIR_COMMAND | fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_DIR_COMMAND {}"'
+        command = 'eval $FZF_FIND_DIR_COMMAND | fzf-tmux -p --preview-window="up:50%:wrap" --preview "$FZF_PREVIEW_DIR_COMMAND {} | head -60"'
 
         fzf = self.fm.execute_command(
                 command, universal_newlines=True, stdout=subprocess.PIPE)
@@ -124,7 +124,7 @@ class fzf_file_anywhere(Command):
         import subprocess
         import os.path
 
-        command = 'eval $FZF_FIND_FILE_COMMAND . / | fzf-tmux --multi --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_FILE_COMMAND {}"'
+        command = 'eval $FZF_FIND_FILE_COMMAND . / | fzf-tmux -p --multi --preview-window="up:50%:wrap" --preview="$FZF_PREVIEW_FILE_COMMAND {} | head -60"'
 
         fzf = self.fm.execute_command(
                 command, universal_newlines=True, stdout=subprocess.PIPE)
@@ -144,7 +144,7 @@ class fzf_directory_anywhere(Command):
         import subprocess
         import os.path
 
-        command = 'eval $FZF_FIND_DIR_COMMAND . / | fzf-tmux --exit-0 --select-1 --bind "$FZF_BIND" --preview "$FZF_PREVIEW_DIR_COMMAND {}"'
+        command = 'eval $FZF_FIND_DIR_COMMAND . / | fzf-tmux -p --preview-window="up:50%:wrap" --preview "$FZF_PREVIEW_DIR_COMMAND {} | head -60"'
 
         fzf = self.fm.execute_command(
                 command, universal_newlines=True, stdout=subprocess.PIPE)
