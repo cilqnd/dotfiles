@@ -1,1 +1,1 @@
-eval `dircolors $BASH_CONF/dircolors`
+eval `dircolors $BASH_HOME/dircolors`

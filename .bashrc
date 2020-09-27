@@ -2,11 +2,11 @@
 
 [[ -t 0 ]] && stty -ixon -ixoff
 
-source $BASH_CONF/aliases.bash
-source $BASH_CONF/options.bash
-source $BASH_CONF/prompts.bash
-source $BASH_CONF/functions.bash
-source $BASH_CONF/bindings.bash
+source $BASH_HOME/aliases.bash
+source $BASH_HOME/options.bash
+source $BASH_HOME/prompts.bash
+source $BASH_HOME/functions.bash
+source $BASH_HOME/bindings.bash
 
 for file in /usr/local/etc/bash_completion.d/*; do
   source $file
@@ -15,6 +15,6 @@ done
 source /usr/local/opt/asdf/asdf.sh
 source /usr/local/opt/asdf/etc/bash_completion.d/asdf.bash
 
-source $BASH_CONF/dircolors.bash
+source $BASH_HOME/dircolors.bash
 
-source $BASH_CONF/fzf.bash
+source $BASH_HOME/fzf.bash

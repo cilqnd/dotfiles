@@ -1,5 +1,5 @@
-source ~/.config/bash/exports.bash
+source $HOME/.config/bash/exports.bash
 
-if [ -f ~/.bashrc ]; then
+if [ -f $HOME/.bashrc ]; then
     source ~/.bashrc
 fi

@@ -4,7 +4,7 @@ export XDG_CACHE_HOME="$HOME/.cache"
 
 export ASDF_CONFIG_FILE="$XDG_CONFIG_HOME/asdf/asdfrc"
 
-export BASH_CONF="$XDG_CONFIG_HOME/bash"
+export BASH_HOME="$XDG_CONFIG_HOME/bash"
 
 export BAT_THEME="Nord"
 
@@ -22,6 +22,7 @@ HISTSIZE=10000
 HISTFILESIZE=10000
 HISTCONTROL=ignoreboth:erasedups
 HISTIGNORE="!(+(*\ *))"
+
 PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
 
 export EDITOR="nvim"
