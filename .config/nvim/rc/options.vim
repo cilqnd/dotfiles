@@ -24,6 +24,6 @@ set signcolumn=yes:1
 set smartcase
 set splitbelow
 set splitright
-set timeoutlen=1500
+set timeoutlen=500
 set undofile
 set updatetime=300

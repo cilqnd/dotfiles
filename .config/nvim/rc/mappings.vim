@@ -1,5 +1,5 @@
 let g:mapleader = "\<Space>"
-let g:maplocalleader = "\<C-s>"
+let g:maplocalleader = "\<Space>\<Space>"
 
 nnoremap ZQ <Nop>
 

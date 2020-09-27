@@ -99,6 +99,10 @@ if s:is_plugged('vim-vsnip')
   execute 'source ' . g:plugins_path . 'vim-vsnip.vim'
 endif
 
+if s:is_plugged('vim-which-key')
+  execute 'source ' . g:plugins_path . 'vim-which-key.vim'
+endif
+
 if s:is_plugged('winresizer')
   execute 'source ' . g:plugins_path . 'winresizer.vim'
 endif

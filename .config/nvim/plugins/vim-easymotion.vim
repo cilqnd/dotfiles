@@ -18,26 +18,23 @@ highlight EasyMotionShade  ctermbg=NONE ctermfg=blue
 highlight EasyMotionTarget2First ctermbg=NONE ctermfg=red
 highlight EasyMotionTarget2Second ctermbg=NONE ctermfg=lightred
 
-noremap [easymotion] <Nop>
-map <Leader><Leader> [easymotion]
+map <LocalLeader>f <Plug>(easymotion-fl)
+map <LocalLeader>t <Plug>(easymotion-tl)
+map <LocalLeader>F <Plug>(easymotion-Fl)
+map <LocalLeader>T <Plug>(easymotion-Tl)
 
-map [easymotion]f <Plug>(easymotion-fl)
-map [easymotion]t <Plug>(easymotion-tl)
-map [easymotion]F <Plug>(easymotion-Fl)
-map [easymotion]T <Plug>(easymotion-Tl)
+map <LocalLeader>l <Plug>(easymotion-lineforward)
+map <LocalLeader>j <Plug>(easymotion-j)
+map <LocalLeader>k <Plug>(easymotion-k)
+map <LocalLeader>h <Plug>(easymotion-linebackward)
 
-map [easymotion]l <Plug>(easymotion-lineforward)
-map [easymotion]j <Plug>(easymotion-j)
-map [easymotion]k <Plug>(easymotion-k)
-map [easymotion]h <Plug>(easymotion-linebackward)
+nmap <LocalLeader>s <Plug>(easymotion-s2)
+xmap <LocalLeader>s <Plug>(easymotion-s2)
+omap <LocalLeader>s <Plug>(easymotion-s2)
 
-nmap [easymotion]s <Plug>(easymotion-s2)
-xmap [easymotion]s <Plug>(easymotion-s2)
-omap [easymotion]s <Plug>(easymotion-s2)
+nmap <LocalLeader>/ <Plug>(easymotion-sn)
+xmap <LocalLeader>/ <Plug>(easymotion-sn)
+omap <LocalLeader>/ <Plug>(easymotion-tn)
 
-nmap [easymotion]/ <Plug>(easymotion-sn)
-xmap [easymotion]/ <Plug>(easymotion-sn)
-omap [easymotion]/ <Plug>(easymotion-tn)
-
-map [easymotion]n <Plug>(easymotion-next)
-map [easymotion]N <Plug>(easymotion-prev)
+map <LocalLeader>n <Plug>(easymotion-next)
+map <LocalLeader>N <Plug>(easymotion-prev)
