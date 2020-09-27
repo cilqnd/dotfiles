@@ -9,7 +9,6 @@ $if Bash
     set keyseq-timeout 0
 
     set colored-completion-prefix on
-    #set completion-display-width 1
     set completion-ignore-case on
     set completion-map-case on
     set completion-query-items 200
