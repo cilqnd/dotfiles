@@ -2,15 +2,17 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 
-export BAT_THEME="Nord"
+export ASDF_CONFIG_FILE="$XDG_CONFIG_HOME/asdf/asdfrc"
 
 export BASH_CONF="$XDG_CONFIG_HOME/bash"
 
-export ASDF_CONFIG_FILE="$XDG_CONFIG_HOME/asdf/asdfrc"
+export BAT_THEME="Nord"
 
-export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/rc"
+export CURL_HOME="$XDG_CONFIG_HOME/curl"
 
 export FPP_DISABLE_SPLIT=1
+
+export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/rc"
 
 export LC_CTYPE=en_US.UTF-8
 
