@@ -16,7 +16,7 @@ brew bundle --verbose
 ./tmux.sh
 
 # install vim plugins
-./vim.sh
+./neovim.sh
 
 # install ranger plugins
 ./ranger.sh
