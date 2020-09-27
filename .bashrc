@@ -1,4 +1,6 @@
-source $BASH_CONF/init.bash
+[ -z "$PS1" ] && return
+
+[[ -t 0 ]] && stty -ixon -ixoff
 
 source $BASH_CONF/aliases.bash
 source $BASH_CONF/options.bash

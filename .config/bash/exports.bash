@@ -10,6 +10,8 @@ export BAT_THEME="Nord"
 
 export CURL_HOME="$XDG_CONFIG_HOME/curl"
 
+export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
+
 export FPP_DISABLE_SPLIT=1
 
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/rc"
