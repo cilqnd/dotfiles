@@ -11,13 +11,13 @@
         "revision": "12702c2b9111a447bb89cd887771d20cffab4e63"
       },
       "homebrew/cask": {
-        "revision": "6c78c7a143b85c11d224b9b6e4f0cb44bae1ac5c"
+        "revision": "e0919cf0066439b4fe325414408ebd4b2b35c8ba"
       },
       "homebrew/cask-fonts": {
-        "revision": "e1f9f9ed7ca864f223f903bc8b4abacebe8f2923"
+        "revision": "e9a17550ce404bb47611689c66c75dbe86be5dac"
       },
       "homebrew/core": {
-        "revision": "e6c3cd9afdce1e503aac87bdec6ae3e37fcbf2a9"
+        "revision": "b16b9af25c3fa784bce5844c5bc50e58e0f8fa80"
       },
       "homebrew/services": {
         "revision": "3d59cdac249a3edd554357ecf67785020a17dc08"
@@ -29,7 +29,7 @@
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
       },
       "homebrew/cask-versions": {
-        "revision": "78a46ae15268a21c7ee62abf111ce06f4d91d274"
+        "revision": "3a3eb52a2435d4d109fa7dab61c15194eef8220a"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -927,6 +927,27 @@
             }
           }
         }
+      },
+      "catimg": {
+        "version": "2.7.0",
+        "bottle": {
+          "cellar": ":any_skip_relocation",
+          "prefix": "/usr/local",
+          "files": {
+            "catalina": {
+              "url": "https://homebrew.bintray.com/bottles/catimg-2.7.0.catalina.bottle.tar.gz",
+              "sha256": "076781a169c35bba3b5bac8b4e5ea89497b9e21993da49739b4d3b690c4fad2b"
+            },
+            "mojave": {
+              "url": "https://homebrew.bintray.com/bottles/catimg-2.7.0.mojave.bottle.tar.gz",
+              "sha256": "f680ca7c613325854b5d93185ec4db42a94341d8c4556b9e76adefe90d63eaf9"
+            },
+            "high_sierra": {
+              "url": "https://homebrew.bintray.com/bottles/catimg-2.7.0.high_sierra.bottle.tar.gz",
+              "sha256": "83a6bf89d47c2347c30872201ea5a77c8af18ada90b1992b28838d10882c0c6b"
+            }
+          }
+        }
       }
     },
     "cask": {
@@ -1011,7 +1032,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.2",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "e6c3cd9afdce1e503aac87bdec6ae3e37fcbf2a9",
+        "Homebrew/homebrew-core": "b16b9af25c3fa784bce5844c5bc50e58e0f8fa80",
         "CLT": "12.0.0.0.1.1599194153",
         "Xcode": "12.0",
         "macOS": "10.15.6"
