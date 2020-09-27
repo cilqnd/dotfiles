@@ -12,6 +12,10 @@ highlight default link WhichKeyGroup     Operator
 highlight default link WhichKeyDesc      Operator
 
 augroup WhichKey
-  autocmd FileType which_key set laststatus=0 noshowmode noruler
-  autocmd BufLeave <buffer> set laststatus=2 showmode ruler
+  autocmd FileType which_key set laststatus=0 noruler
+  autocmd BufLeave <buffer> set laststatus=2 ruler
 augroup END
+
+" let g:which_key_map =  {}
+" call which_key#register('<Space>', "g:which_key_map")
+" call which_key#register('<Space><Space>', "g:which_key_map")
