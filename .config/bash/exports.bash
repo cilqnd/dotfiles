@@ -12,11 +12,17 @@ export CURL_HOME="$XDG_CONFIG_HOME/curl"
 
 export EXINIT='let $MYVIMRC="$XDG_CONFIG_HOME/vim/vimrc" | source $MYVIMRC'
 
+export FPP_DISABLE_SPLIT=1
+
 export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
 
 export LESSHISTFILE="$XDG_CACHE_HOME/less/history"
 
-export FPP_DISABLE_SPLIT=1
+export MYSQL_HOME="$XDG_CONFIG_HOME/mysql"
+
+export PSQLRC="$XDG_CONFIG_HOME/pg/psqlrc"
+
+export PSQL_HISTORY="$XDG_CACHE_HOME/pg/history"
 
 export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/rc"
 
