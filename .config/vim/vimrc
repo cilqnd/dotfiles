@@ -46,7 +46,7 @@ set signcolumn=number
 set smartcase
 set splitbelow
 set splitright
-set timeoutlen=1500
+set timeoutlen=500
 set undofile
 set updatetime=300
 
@@ -57,7 +57,7 @@ set autoread
 set autowrite
 
 let g:mapleader = "\<Space>"
-let g:maplocalleader = "\<C-s>"
+let g:maplocalleader = "\<Space>\<Space>"
 
 nnoremap ZQ <Nop>
 
