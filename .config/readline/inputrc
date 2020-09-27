@@ -1,29 +1,24 @@
 $if Bash
-    set editing-mode vi
-
-    set show-mode-in-prompt on
-    set vi-ins-mode-string "\1\e[1;38;5;153m\2I\1\e[0m\2"
-    set vi-cmd-mode-string "\1\e[1;38;5;147m\2N\1\e[0m\2"
-    set emacs-mode-string "\1\e[1;38;5;182m\2E\1\e[0m\2"
-
-    set keyseq-timeout 0
-
-    set colored-completion-prefix on
-    set completion-ignore-case on
-    set completion-map-case on
-    set completion-query-items 200
-    set match-hidden-files on
-    set menu-complete-display-prefix on
-    set page-completions off
-    set show-all-if-ambiguous on
-    set skip-completed-text on
-
-    set colored-stats on
-    set visible-stats on
-    set mark-symlinked-directories on
-
-    set convert-meta off
-    set echo-control-characters off
-    set input-meta on
-    set output-meta on
+  set colored-completion-prefix on
+  set colored-stats on
+  set completion-ignore-case on
+  set completion-map-case on
+  set completion-query-items 200
+  set convert-meta off
+  set echo-control-characters off
+  set editing-mode vi
+  set emacs-mode-string "\1\e[1;38;5;182m\2E\1\e[0m\2"
+  set input-meta on
+  set keyseq-timeout 0
+  set mark-symlinked-directories on
+  set match-hidden-files on
+  set menu-complete-display-prefix on
+  set output-meta on
+  set page-completions off
+  set show-all-if-ambiguous on
+  set show-mode-in-prompt on
+  set skip-completed-text on
+  set visible-stats on
+  set vi-cmd-mode-string "\1\e[1;38;5;147m\2N\1\e[0m\2"
+  set vi-ins-mode-string "\1\e[1;38;5;153m\2I\1\e[0m\2"
 $endif
