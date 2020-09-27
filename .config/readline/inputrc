@@ -22,3 +22,85 @@ $if Bash
   set vi-cmd-mode-string "\1\e[1;38;5;147m\2N\1\e[0m\2"
   set vi-ins-mode-string "\1\e[1;38;5;153m\2I\1\e[0m\2"
 $endif
+
+$if mode=emacs
+$endif
+
+$if mode=vi
+  set keymap vi-command
+  "#": insert-comment
+  ".": "i !*\r"
+  "|": "A | "
+  "D":kill-line
+  "C": "Da"
+  "dw": kill-word
+  "dd": kill-whole-line
+  "db": backward-kill-word
+  "cc": "ddi"
+  "cw": "dwi"
+  "cb": "dbi"
+  "daw": "lbdW"
+  "yaw": "lbyW"
+  "caw": "lbcW"
+  "diw": "lbdw"
+  "yiw": "lbyw"
+  "ciw": "lbcw"
+  "da\"": "lF\"df\""
+  "di\"": "lF\"lmtf\"d`t"
+  "ci\"": "di\"i"
+  "ca\"": "da\"i"
+  "da'": "lF'df'"
+  "di'": "lF'lmtf'd`t"
+  "ci'": "di'i"
+  "ca'": "da'i"
+  "da`": "lF\`df\`"
+  "di`": "lF\`lmtf\`d`t"
+  "ci`": "di`i"
+  "ca`": "da`i"
+  "da(": "lF(df)"
+  "di(": "lF(lmtf)d`t"
+  "ci(": "di(i"
+  "ca(": "da(i"
+  "da)": "lF(df)"
+  "di)": "lF(lmtf)d`t"
+  "ci)": "di(i"
+  "ca)": "da(i"
+  "da{": "lF{df}"
+  "di{": "lF{lmtf}d`t"
+  "ci{": "di{i"
+  "ca{": "da{i"
+  "da}": "lF{df}"
+  "di}": "lF{lmtf}d`t"
+  "ci}": "di}i"
+  "ca}": "da}i"
+  "da[": "lF[df]"
+  "di[": "lF[lmtf]d`t"
+  "ci[": "di[i"
+  "ca[": "da[i"
+  "da]": "lF[df]"
+  "di]": "lF[lmtf]d`t"
+  "ci]": "di]i"
+  "ca]": "da]i"
+  "da<": "lF<df>"
+  "di<": "lF<lmtf>d`t"
+  "ci<": "di<i"
+  "ca<": "da<i"
+  "da>": "lF<df>"
+  "di>": "lF<lmtf>d`t"
+  "ci>": "di>i"
+  "ca>": "da>i"
+  "da/": "lF/df/"
+  "di/": "lF/lmtf/d`t"
+  "ci/": "di/i"
+  "ca/": "da/i"
+  "da:": "lF:df:"
+  "di:": "lF:lmtf:d`t"
+  "ci:": "di:i"
+  "ca:": "da:i"
+  "gg": beginning-of-history
+  "G": end-of-history
+
+  set keymap vi-insert
+  "\C-a": beginning-of-line
+  "\C-e": end-of-line
+$endif
