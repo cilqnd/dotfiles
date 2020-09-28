@@ -1,8 +1,6 @@
-augroup AutoCmd
-  autocmd!
-augroup END
-
 augroup Cursor
+  autocmd!
+
   autocmd BufReadPost *
     \ if line("'\"") > 0 && line ("'\"") <= line("$") |
     \   exe "normal! g'\"" |
@@ -14,6 +12,8 @@ augroup Cursor
 augroup END
 
 augroup Style
+  autocmd!
+
   autocmd CmdwinEnter * setlocal nonumber norelativenumber signcolumn=no colorcolumn=
 
   autocmd FileType gitcommit setlocal spell spelllang+=cjk signcolumn=no colorcolumn=
@@ -23,4 +23,4 @@ augroup Style
   autocmd TermOpen * setlocal nonumber norelativenumber signcolumn=no
 augroup END
 
-autocmd FileType * setlocal formatoptions-=ro
+autocmd! FileType * setlocal formatoptions-=ro
