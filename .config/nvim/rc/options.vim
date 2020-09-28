@@ -14,6 +14,7 @@ set numberwidth=1
 set nofixendofline
 set nojoinspaces
 set noshowmode
+set nowrap
 set nostartofline
 set pumheight=10
 set scrolloff=3
