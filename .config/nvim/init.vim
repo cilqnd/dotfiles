@@ -14,9 +14,7 @@ if s:is_plugged('nord-vim')
   colorscheme nord
 endif
 
-if s:is_plugged('vim-which-key')
-  let g:which_key_map =  {}
-endif
+let g:which_key_map =  {}
 
 execute 'source ' . g:rc_path . 'autocmds.vim'
 execute 'source ' . g:rc_path . 'mappings.vim'
