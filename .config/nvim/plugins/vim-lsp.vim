@@ -17,9 +17,33 @@ augroup Lsp
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
 
-highlight LspErrorHighlight guifg=#dc322f guibg=NONE guisp=#dc322f gui=undercurl cterm=undercurl
-highlight LspInfoHighlight guifg=#2aa198 guibg=NONE guisp=#2aa198 gui=undercurl cterm=undercurl
-highlight LspWarningHighlight guifg=#b58900 guibg=NONE guisp=#b58900 gui=undercurl cterm=undercurl
+highlight LspErrorHighlight cterm=undercurl
+highlight LspErrorText ctermbg=NONE
+highlight LspInfoHighlight cterm=undercurl
+highlight LspWarningHighlight cterm=undercurl
+
+" LSPDiagnosticsWarning xxx ctermfg=3 guifg=#EBCB8B
+" LSPDiagnosticsError xxx ctermfg=1 guifg=#BF616A
+" LSPDiagnosticsInformation xxx ctermfg=6 guifg=#88C0D0
+" LSPDiagnosticsHint xxx ctermfg=12 guifg=#5E81AC
+
+" Error          xxx ctermfg=15 ctermbg=1 guifg=#D8DEE9 guibg=#BF616A
+
+" LspWarningText xxx links to Todo
+" LspInformationText xxx links to Normal
+" LspHintText    xxx links to Normal
+" LspErrorLine   xxx cleared
+" LspWarningLine xxx cleared
+" LspInformationLine xxx cleared
+" LspHintLine    xxx cleared
+" LspInformationHighlight xxx links to Normal
+" LspHintHighlight xxx links to Normal
+" LspUnknownScope xxx cleared
+" SignatureMarkerText xxx ctermfg=10
+" LspErrorVirtual xxx links to LspErrorText
+" LspWarningVirtual xxx links to LspWarningText
+" LspInformationVirtual xxx links to LspInformationText
+" LspHintVirtual xxx links to LspHintText
 
 nnoremap [lsp] <Nop>
 nmap <Leader>l [lsp]
