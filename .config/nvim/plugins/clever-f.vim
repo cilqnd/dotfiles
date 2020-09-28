@@ -11,5 +11,8 @@ let g:clever_f_repeat_last_char_inputs = ["\<CR>"]
 let g:clever_f_smart_case = 1
 let g:clever_f_use_migemo = 1
 
-nmap <ESC> <Plug>(clever-f-reset):redraw<CR>
-xmap <ESC> <Plug>(clever-f-reset):redraw<CR>
+noremap [clever-f] <Nop>
+map <Leader>c [clever-f]
+
+nmap [clever-f] <Plug>(clever-f-reset):redraw<CR>
+xmap [clever-f] <Plug>(clever-f-reset):redraw<CR>
