@@ -11,8 +11,7 @@ let g:clever_f_repeat_last_char_inputs = ["\<CR>"]
 let g:clever_f_smart_case = 1
 let g:clever_f_use_migemo = 1
 
-noremap [clever-f] <Nop>
-map <Leader>c [clever-f]
+nmap <Leader>c <Plug>(clever-f-reset):redraw<CR>
+xmap <Leader>c <Plug>(clever-f-reset):redraw<CR>
 
-nmap [clever-f] <Plug>(clever-f-reset):redraw<CR>
-xmap [clever-f] <Plug>(clever-f-reset):redraw<CR>
+let g:which_key_map.c = 'clever-f reset'

@@ -1,5 +1,4 @@
-nnoremap [git] <Nop>
-nmap <Leader>g [git]
+nnoremap <silent> <Leader>gd :Gvdiffsplit<CR>
+nnoremap <silent> <Leader>gl :Glog -- %<CR>
 
-nnoremap <silent> [git]d :Gvdiffsplit<CR>
-nnoremap <silent> [git]l :Glog -- %<CR>
+let g:which_key_map.g = { 'name' : '+git' }

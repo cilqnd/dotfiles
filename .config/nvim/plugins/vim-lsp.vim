@@ -3,13 +3,15 @@ function! s:on_lsp_buffer_enabled() abort
 
   if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif
 
-  nmap <buffer> [lsp]c <Plug>(lsp-code-action)
-  nmap <buffer> [lsp]d <Plug>(lsp-definition)
-  nmap <buffer> [lsp]D <Plug>(lsp-document-diagnostics)
-  nmap <buffer> [lsp]h <Plug>(lsp-hover)
-  nmap <buffer> [lsp]n <Plug>(lsp-next-diagnostic)
-  nmap <buffer> [lsp]p <Plug>(lsp-previous-diagnostic)
-  nmap <buffer> [lsp]r <Plug>(lsp-references)
+  nmap <buffer> <Leader>lc <Plug>(lsp-code-action)
+  nmap <buffer> <Leader>ld <Plug>(lsp-definition)
+  nmap <buffer> <Leader>lD <Plug>(lsp-document-diagnostics)
+  nmap <buffer> <Leader>lh <Plug>(lsp-hover)
+  nmap <buffer> <Leader>ln <Plug>(lsp-next-diagnostic)
+  nmap <buffer> <Leader>lp <Plug>(lsp-previous-diagnostic)
+  nmap <buffer> <Leader>lr <Plug>(lsp-references)
+
+  let g:which_key_map.l = { 'name' : '+lsp' }
 endfunction
 
 augroup Lsp
@@ -44,9 +46,6 @@ highlight LspWarningHighlight cterm=undercurl
 " LspWarningVirtual xxx links to LspWarningText
 " LspInformationVirtual xxx links to LspInformationText
 " LspHintVirtual xxx links to LspHintText
-
-nnoremap [lsp] <Nop>
-nmap <Leader>l [lsp]
 
 let g:lsp_settings_filetype_javascript = ['typescript-language-server', 'eslint-language-server']
 let g:lsp_settings_filetype_javascriptreact = ['typescript-language-server', 'eslint-language-server']

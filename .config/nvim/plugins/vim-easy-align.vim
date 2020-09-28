@@ -1,5 +1,4 @@
-noremap [easy-align] <Nop>
-map <Leader>e [easy-align]
+nmap <Leader>e <Plug>(EasyAlign)
+xmap <Leader>e <Plug>(EasyAlign)
 
-nmap [easy-align] <Plug>(EasyAlign)
-xmap [easy-align] <Plug>(EasyAlign)
+let g:which_key_map.e = 'easy-align'

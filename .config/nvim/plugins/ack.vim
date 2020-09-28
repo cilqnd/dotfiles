@@ -2,10 +2,9 @@ let g:ackprg = 'rg --vimgrep --no-heading --color=never --ignore-file=$XDG_CONFI
 
 cnoreabbrev Ack Ack!
 
-noremap [ack] <Nop>
-map <Leader>a [ack]
+nnoremap <Leader>aa :Ack!<Space>
+nnoremap <Leader>aw :Ack! <C-r><C-w><CR>
+nnoremap <Leader>aW :Ack! <C-r><C-a><CR>
+xnoremap <Leader>aw y:Ack! <C-r>"<CR>
 
-nnoremap [ack]a :Ack!<Space>
-nnoremap [ack]w :Ack! <C-r><C-w><CR>
-nnoremap [ack]W :Ack! <C-r><C-a><CR>
-xnoremap [ack]w y:Ack! <C-r>"<CR>
+let g:which_key_map.a = { 'name' : '+ack' }

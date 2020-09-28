@@ -1,5 +1,5 @@
 let g:mapleader = "\<Space>"
-let g:maplocalleader = "\<Space>\<Space>"
+" let g:maplocalleader = "\<Space>\<Space>"
 
 nnoremap ZQ <Nop>
 
@@ -53,8 +53,7 @@ cnoremap <C-x> <C-r>=expand('%:p')<CR>
 inoremap <expr> <C-j> ("\<C-n>")
 inoremap <expr> <C-k> ("\<C-p>")
 
-nnoremap [vim] <Nop>
-nmap <Leader>v [vim]
+nnoremap <silent> <Leader>vs :source $MYVIMRC<CR>
+nnoremap <silent> <Leader>vc :cclose <BAR> lclose<CR>
 
-nnoremap <silent> [vim]s :source $MYVIMRC<CR>
-nnoremap <silent> [vim]c :cclose <BAR> lclose<CR>
+let g:which_key_map.v = { 'name' : '+vim' }

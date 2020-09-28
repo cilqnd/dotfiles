@@ -102,20 +102,19 @@ command! -bang -nargs=* ProjectRg
   \   ),
   \   <bang>0)
 
-noremap [fzf] <Nop>
-map <Leader>f [fzf]
+nnoremap <silent> <Leader>fb :Buffers<CR>
+nnoremap <silent> <Leader>fc :History:<CR>
+nnoremap <silent> <Leader>fC :Commands<CR>
+nnoremap <silent> <Leader>ff :Files<CR>
+nnoremap <silent> <Leader>fF :ProjectFiles<CR>
+nnoremap <silent> <Leader>fg :Rg<CR>
+nnoremap <silent> <Leader>fG :ProjectRg<CR>
+nnoremap <silent> <Leader>fh :MRU<CR>
+nnoremap <silent> <Leader>fl :Lines<CR>
+nnoremap <silent> <Leader>fm :Marks<CR>
+nnoremap <silent> <Leader>fs :History/<CR>
+nnoremap <silent> <Leader>fw :Rg <C-r><C-w><CR>
+nnoremap <silent> <Leader>fW :Rg <C-r><C-a><CR>
+xnoremap <silent> <Leader>fw y:Rg <C-r>"<CR>
 
-nnoremap <silent> [fzf]b :Buffers<CR>
-nnoremap <silent> [fzf]c :History:<CR>
-nnoremap <silent> [fzf]C :Commands<CR>
-nnoremap <silent> [fzf]f :Files<CR>
-nnoremap <silent> [fzf]F :ProjectFiles<CR>
-nnoremap <silent> [fzf]g :Rg<CR>
-nnoremap <silent> [fzf]G :ProjectRg<CR>
-nnoremap <silent> [fzf]h :MRU<CR>
-nnoremap <silent> [fzf]l :Lines<CR>
-nnoremap <silent> [fzf]m :Marks<CR>
-nnoremap <silent> [fzf]s :History/<CR>
-nnoremap <silent> [fzf]w :Rg <C-r><C-w><CR>
-nnoremap <silent> [fzf]W :Rg <C-r><C-a><CR>
-xnoremap <silent> [fzf]w y:Rg <C-r>"<CR>
+let g:which_key_map.f = { 'name' : '+fzf' }

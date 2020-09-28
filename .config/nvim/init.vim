@@ -14,6 +14,10 @@ if s:is_plugged('nord-vim')
   colorscheme nord
 endif
 
+if s:is_plugged('vim-which-key')
+  let g:which_key_map =  {}
+endif
+
 execute 'source ' . g:rc_path . 'autocmds.vim'
 execute 'source ' . g:rc_path . 'mappings.vim'
 execute 'source ' . g:rc_path . 'options.vim'
@@ -108,5 +112,9 @@ if s:is_plugged('winresizer')
 endif
 
 execute 'source ' . g:rc_path . 'highlights.vim'
+
+if s:is_plugged('vim-which-key')
+  call which_key#register('<Space>', "g:which_key_map")
+endif
 
 set secure
