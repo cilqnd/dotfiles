@@ -50,6 +50,9 @@ vnoremap x "_x
 
 cnoremap <C-x> <C-r>=expand('%:p')<CR>
 
+inoremap <expr> <C-j> ("\<C-n>")
+inoremap <expr> <C-k> ("\<C-p>")
+
 nnoremap [vim] <Nop>
 nmap <Leader>v [vim]
 

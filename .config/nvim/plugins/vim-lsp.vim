@@ -1,13 +1,3 @@
-autocmd! CompleteDone * if pumvisible() == 0 | pclose | endif
-
-function! s:check_back_space() abort
-    let col = col('.') - 1
-    return !col || getline('.')[col - 1]  =~ '\s'
-endfunction
-
-nnoremap [lsp] <Nop>
-nmap <Leader>l [lsp]
-
 function! s:on_lsp_buffer_enabled() abort
   setlocal omnifunc=lsp#complete
 
@@ -20,22 +10,19 @@ function! s:on_lsp_buffer_enabled() abort
   nmap <buffer> [lsp]n <Plug>(lsp-next-diagnostic)
   nmap <buffer> [lsp]p <Plug>(lsp-previous-diagnostic)
   nmap <buffer> [lsp]r <Plug>(lsp-references)
-  inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
-  inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
-  inoremap <expr> <CR>    pumvisible() ? "\<C-y>" : "\<CR>"
-
-  inoremap <silent><expr> <Tab>
-    \ pumvisible() ? "\<C-n>" :
-    \ <SID>check_back_space() ? "\<Tab>" :
-    \ asyncomplete#force_refresh()
-
-  inoremap <expr><S-Tab> pumvisible() ? "\<C-p>" : "\<C-h>"
 endfunction
 
 augroup Lsp
   autocmd!
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
+
+highlight LspErrorHighlight guifg=#dc322f guibg=NONE guisp=#dc322f gui=undercurl cterm=undercurl
+highlight LspInfoHighlight guifg=#2aa198 guibg=NONE guisp=#2aa198 gui=undercurl cterm=undercurl
+highlight LspWarningHighlight guifg=#b58900 guibg=NONE guisp=#b58900 gui=undercurl cterm=undercurl
+
+nnoremap [lsp] <Nop>
+nmap <Leader>l [lsp]
 
 let g:lsp_settings_filetype_javascript = ['typescript-language-server', 'eslint-language-server']
 let g:lsp_settings_filetype_javascriptreact = ['typescript-language-server', 'eslint-language-server']
