@@ -1,16 +1,3 @@
-augroup Cursor
-  autocmd!
-
-  autocmd BufReadPost *
-    \ if line("'\"") > 0 && line ("'\"") <= line("$") |
-    \   exe "normal! g'\"" |
-    \ endif
-
-  autocmd VimEnter FileType gitcommit normal! gg0
-
-  autocmd VimEnter COMMIT_EDITMSG  normal! gg0
-augroup END
-
 augroup Style
   autocmd!
 
@@ -22,5 +9,7 @@ augroup Style
 
   autocmd TermOpen * setlocal nonumber norelativenumber signcolumn=no
 augroup END
+
+autocmd! BufReadPost * if expand('%:p') !~# '\m/\.git/' && line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
 
 autocmd! FileType * setlocal formatoptions-=ro
