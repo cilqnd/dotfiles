@@ -7,7 +7,6 @@ set foldlevelstart=99
 set grepformat=%f:%l:%c:%m
 set grepprg=rg\ --vimgrep\ --no-heading\ --color=never\ --ignore-file=$XDG_CONFIG_HOME/git/.gitignore
 set hidden
-set list
 set modelines=2
 set mouse=a
 set number
