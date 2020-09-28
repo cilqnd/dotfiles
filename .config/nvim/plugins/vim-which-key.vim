@@ -1,6 +1,10 @@
-let g:which_key_use_floating_win = 1
-let g:which_key_exit = ["\<C-c>", "\<C-[>", "\<Esc>"]
+let g:which_key_align_by_seperator = 1
+let g:which_key_disable_default_offset = 1
 let g:which_key_display_names = { ' ': '<Space>', '<C-H>': 'BS', '<C-I>': 'TAB', '<TAB>': 'TAB' }
+let g:which_key_exit = ["\<C-c>", "\<C-[>", "\<Esc>"]
+let g:which_key_sep = '='
+let g:which_key_sort_horizontal = 1
+let g:which_key_use_floating_win = 1
 
 nnoremap <silent> <Leader> :WhichKey '<Leader>'<CR>
 vnoremap <silent> <Leader> :WhichKeyVisual '<Leader>'<CR>
@@ -8,10 +12,10 @@ vnoremap <silent> <Leader> :WhichKeyVisual '<Leader>'<CR>
 nnoremap <silent> <Leader>, :WhichKey ''<CR>
 vnoremap <silent> <Leader>, :WhichKeyVisual ''<CR>
 
-highlight default link WhichKey          Operator
-highlight default link WhichKeySeperator Operator
-highlight default link WhichKeyGroup     Operator
-highlight default link WhichKeyDesc      Operator
+highlight link WhichKey Operator
+highlight WhichKeySeperator ctermfg=red
+highlight WhichKeyGroup ctermfg=lightred
+highlight WhichKeyDesc ctermfg=green
 
 augroup WhichKey
   autocmd!
