@@ -13,3 +13,7 @@ augroup END
 autocmd! BufReadPost * if expand('%:p') !~# '\m/\.git/' && line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
 
 autocmd! FileType * setlocal formatoptions-=ro
+
+if &diff
+  autocmd! VimEnter,FilterWritePre * setlocal foldcolumn=0 signcolumn=no colorcolumn= | windo wincmd h | setlocal foldcolumn=0 signcolumn=no colorcolumn=
+endif
