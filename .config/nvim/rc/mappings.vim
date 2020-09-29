@@ -50,8 +50,8 @@ vnoremap x "_x
 
 cnoremap <C-x> <C-r>=expand('%:p')<CR>
 
-inoremap <expr> <C-j> ("\<C-n>")
-inoremap <expr> <C-k> ("\<C-p>")
+inoremap <expr> <C-j> pumvisible() ? '<Down>' : '<C-n>'
+inoremap <expr> <C-k> pumvisible() ? '<Up>' : '<C-p>'
 
 nnoremap <silent> <Leader>vs :source $MYVIMRC<CR>
 nnoremap <silent> <Leader>vc :cclose <BAR> lclose<CR>

@@ -2,6 +2,7 @@ set ignorecase
 set clipboard& clipboard+=unnamed
 set cmdheight=2
 set colorcolumn=80
+set completeopt=menuone,noinsert,noselect
 set confirm
 set foldlevelstart=99
 set grepformat=%f:%l:%c:%m

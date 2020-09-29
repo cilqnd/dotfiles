@@ -17,3 +17,5 @@ autocmd! FileType * setlocal formatoptions-=ro
 if &diff
   autocmd! VimEnter,FilterWritePre * setlocal foldcolumn=0 signcolumn=no colorcolumn= | windo wincmd h | setlocal foldcolumn=0 signcolumn=no colorcolumn=
 endif
+
+autocmd! CompleteDone * if !pumvisible() | pclose | endif

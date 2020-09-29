@@ -1,13 +1,13 @@
 {
   "console.log": {
-    "prefix": "console.log",
+    "prefix": "clg",
     "body": [
       "console.log($1);$0"
     ],
     "description": "console.log"
   },
-  "console.log object": {
-    "prefix": "console.log",
+  "consoleLogObject": {
+    "prefix": "clo",
     "body": "console.log('${1:object} :>> ', ${1:object});",
     "description": "Displays an object in the console with its name"
   }

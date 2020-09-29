@@ -1,8 +1,6 @@
 function! s:on_lsp_buffer_enabled() abort
   setlocal omnifunc=lsp#complete
 
-  if exists('+tagfunc') | setlocal tagfunc=lsp#tagfunc | endif
-
   nmap <buffer> <Leader>lc <Plug>(lsp-code-action)
   nmap <buffer> <Leader>ld <Plug>(lsp-definition)
   nmap <buffer> <Leader>lD <Plug>(lsp-document-diagnostics)
@@ -23,29 +21,6 @@ highlight LspErrorHighlight cterm=undercurl
 highlight LspErrorText ctermbg=NONE
 highlight LspInfoHighlight cterm=undercurl
 highlight LspWarningHighlight cterm=undercurl
-
-" LSPDiagnosticsWarning xxx ctermfg=3 guifg=#EBCB8B
-" LSPDiagnosticsError xxx ctermfg=1 guifg=#BF616A
-" LSPDiagnosticsInformation xxx ctermfg=6 guifg=#88C0D0
-" LSPDiagnosticsHint xxx ctermfg=12 guifg=#5E81AC
-
-" Error          xxx ctermfg=15 ctermbg=1 guifg=#D8DEE9 guibg=#BF616A
-
-" LspWarningText xxx links to Todo
-" LspInformationText xxx links to Normal
-" LspHintText    xxx links to Normal
-" LspErrorLine   xxx cleared
-" LspWarningLine xxx cleared
-" LspInformationLine xxx cleared
-" LspHintLine    xxx cleared
-" LspInformationHighlight xxx links to Normal
-" LspHintHighlight xxx links to Normal
-" LspUnknownScope xxx cleared
-" SignatureMarkerText xxx ctermfg=10
-" LspErrorVirtual xxx links to LspErrorText
-" LspWarningVirtual xxx links to LspWarningText
-" LspInformationVirtual xxx links to LspInformationText
-" LspHintVirtual xxx links to LspHintText
 
 let g:lsp_settings_filetype_javascript = ['typescript-language-server', 'eslint-language-server']
 let g:lsp_settings_filetype_javascriptreact = ['typescript-language-server', 'eslint-language-server']
