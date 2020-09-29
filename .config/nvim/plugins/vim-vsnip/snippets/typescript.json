@@ -1,37 +1,452 @@
 {
-  "class": {
-    "prefix": "class",
+  "Class-Inherit": {
+    "prefix": "ts-class-inherit",
     "body": [
-      "class ${1:name} {",
-      "    $0",
+      "class Shape {",
+      "  constructor(protected x: number, protected y: number) {}",
+      "}",
+      "",
+      "class Movable extends Shape {",
+      "  constructor(x: number, y: number) {",
+      "    super(x, y);",
+      "}",
+      "",
+      "  move(dx: number, dy: number) {",
+      "    this.x += dx;",
+      "    this.y += dy;",
+      "  }",
       "}"
     ],
-    "description": "class"
+    "description": "this will create two classes, one class `Movable` inherits from `Shape`"
   },
+  "Class": {
+    "prefix": "ts-class",
+    "body": [
+      "enum CharacterType { Warrior, Mage, Healer };",
+      "",
+      "class Character {",
+      "  constructor(",
+      "    private name: string,",
+      "    private age: number,",
+      "    private type: CharacterType",
+      "  ) {}",
+      "}"
+    ],
+    "description": "this will create a class with a constructor and backing fields"
+  },
+  "Class-Constructor": {
+    "prefix": "ts-class-constructor",
+    "body": [
+      "constructor(",
+      "  private $1: string,",
+      "  private $2: number,",
+      "  private $3: CharacterType",
+      ") {}"
+    ],
+    "description": "this will create a constructor and backing fields"
+  },
+  "Class-Getter": {
+    "prefix": "ts-class-getter",
+    "body": [
+      "private _$1:string",
+      "get $1(): string {",
+      "  return this._$1;",
+      "}"
+    ],
+    "description": "this will create a getter"
+  },
+  "Class-Setter": {
+    "prefix": "ts-class-setter",
+    "body": [
+      "private _$1:string",
+      "set $1(value): string {",
+      "  this._$1= value;",
+      "}"
+    ],
+    "description": "this will create a getter"
+  },
+  "Class-Setter-Getter": {
+    "prefix": "ts-class-setter-getter",
+    "body": [
+      "private _$1:string",
+      "get $1(): string {",
+      "  return this._$1;",
+      "}",
+      "set $1(value): string {",
+      "  this._$1;= value",
+      "}"
+    ],
+    "description": "this will create a getter"
+  },
+  "Interface": {
+    "prefix": "ts-int",
+    "body": [
+      "interface $1 {",
+      " property: string;",
+      "};"
+    ],
+    "description": "this will create an interface"
+  },
+  "Interface impl": {
+    "prefix": "ts-int-impl",
+    "body": [
+      "interface Movable {",
+      " move(x: number, y: number): void",
+      "};",
+      "class Hero implements Movable {",
+      "  move(x:number, y: number) { /* impl me */  }"
+    ],
+    "description": "this will create an interface and a class implementing the interface"
+  },
+  "Template string": {
+    "prefix": "ts-templ",
+    "body": [
+      "const your_name = 'chris noring';",
+      "const twitter = 'chris_noring'",
+      "const str = `Hello my name is \\${your_name\\} and my twitter is \\${twitter\\}`"
+    ],
+    "description": "this will create a template string"
+  },
+  "Tuple": {
+    "prefix": "ts-tuple",
+    "body": [
+      "let tuple: [string, string]",
+      "tuple = ['chris', 'noring']",
+      "console.log(tuple[0]); // outputs 'chris'"
+    ],
+    "description": "this will create an Tuple"
+  },
+  "Enum": {
+    "prefix": "ts-enum",
+    "body": [
+      "enum CharacterClass { Warrior, Mage, Healer }",
+      "let type: CharacterClass;",
+      "type = CharacterClass.Warrior;"
+    ],
+    "description": "this will create an Tuple"
+  },
+  "Function": {
+    "prefix": "ts-func",
+    "body": [
+      "let func: (x: number, y: number) => number;",
+      "func = function(a: number,b: number): number { return a + b; }",
+      "func(1, 2);"
+    ],
+    "description": "creates a function with typed params and return types"
+  },
+  "Function Arrow": {
+    "prefix": "ts-func-arrow",
+    "body": [
+      "let func: (x: number, y: number) => number;",
+      "func = (a: number,b: number) => { return a + b; }",
+      "func(1, 2);"
+    ],
+    "description": "creates an arrow function with typed params and return types"
+  },
+  "Function Rest": {
+    "prefix": "ts-func-rest",
+    "body": [
+      "function buildNames(name: string, ...remainingNames) {",
+      "  return name + ' ' + remainingNames.join(' ')",
+      "}",
+      "const fullName = buildNames('John', 'Fitzgerald', 'Kennedy') // John Fitzgerald Kennedy"
+    ],
+    "description": "creates a function showcasing Rest parameters"
+  },
+  "Generic class constraint": {
+    "prefix": "ts-gen-class-constraint",
+    "body": [
+      "class Hero { name='hero' }",
+      "function factory<T>(classType: { new(): T }) {",
+      "  return new classType();",
+      "}",
+      "factory(Hero).name; // 'hero'"
+    ],
+    "description": "Creates a function with a parameter that can be instantiated"
+  },
+  "Union type": {
+    "prefix": "ts-union",
+    "body": [
+      "type StringOrInt = string | number;",
+      "const numberType: StringOrInt = 1;",
+      "const stringType: StringOrInt = 'a string';",
+      "const booleanType: StringOrInt = false;"
+    ],
+    "description": "Creates a union type and an example usage"
+  },
+  "Intersect type": {
+    "prefix": "ts-intersect",
+    "body": [
+      "function extend<T, U>(first: T, second: U): T & U {",
+      "  let result = <T & U>{};",
+      "  for (let id in first) {",
+      "    (<any>result)[id] = (<any>first)[id];",
+      "  }",
+      "  for (let id in second) {",
+      "      if (!result.hasOwnProperty(id)) {",
+      "          (<any>result)[id] = (<any>second)[id];",
+      "      }",
+      "  }",
+      "  return result;",
+      "}",
+      "",
+      "class Warrior {",
+      "  constructor(public name: string) { }",
+      "}",
+      "interface Magic {",
+      "  castSpell(): void;",
+      "}",
+      "class Wizard implements Magic {",
+      "  castSpell() {",
+      "    console.log('wizard throws a Fireball')",
+      "  }",
+      "}",
+      "var warrior = extend(new Warrior('Aragorn'), new Wizard());",
+      "var warriorName = warrior.name;",
+      "warrior.castSpell();"
+    ],
+    "description": "Creates an intersection type and a mixin function"
+  },
+  "Decorator": {
+    "prefix": "ts-decorator",
+    "body": [
+      "function color(value: string) {",
+      "  return function (target) {",
+      "      target.color = value;",
+      "  }",
+      "}",
+      "",
+      "@color('yellow')",
+      "class Cube {",
+      "  side = 3",
+      "}",
+      "",
+      "const cube = new Cube();",
+      "console.log( Cube['color'] );"
+    ],
+    "description": "Creates a decorator"
+  },
+  "import": {
+    "prefix": "imp",
+    "body": "import ${2:moduleName} from '${1:module}';$0",
+    "description": "Imports entire module statement in ES6 syntax"
+  },
+  "importNoModuleName": {
+    "prefix": "imn",
+    "body": "import '${1:module}';$0",
+    "description": "Imports entire module in ES6 syntax without module name"
+  },
+  "importDestructing": {
+    "prefix": "imd",
+    "body": "import { $2 } from '${1:module}';$0",
+    "description": "Imports only a portion of the module in ES6 syntax"
+  },
+  "importEverything": {
+    "prefix": "ime",
+    "body": "import * as ${2:alias} from '${1:module}';$0",
+    "description": "Imports everything as alias from the module in ES6 syntax"
+  },
+  "importAs": {
+    "prefix": "ima",
+    "body": "import { ${2:originalName} as ${3:alias} } from '${1:module}';$0",
+    "description": "Imports a specific portion of the module by assigning a local alias in ES6 syntax"
+  },
+  "require": {
+    "prefix": "rqr",
+    "body": "require('${1:package}');",
+    "description": "Require a package"
+  },
+  "requireToConst": {
+    "prefix": "req",
+    "body": "const ${1:packageName} = require('${1:package}');$0",
+    "description": "Require a package to const"
+  },
+  "moduleExports": {
+    "prefix": "mde",
+    "body": "module.exports = {\n\t$0\n};\n",
+    "description": "Module exports from Common JS, node syntax at ES6"
+  },
+  "exportNamedVariable": {
+    "prefix": "env",
+    "body": "export const ${1:exportVariable} = ${2:localVariable};\n",
+    "description": "Export named variable in ES6 syntax"
+  },
+  "exportNamedFunction": {
+    "prefix": "enf",
+    "body": "export const ${1:functionName} = (${2:params}) => {\n\t$0\n};\n",
+    "description": "Export named function in ES6 syntax"
+  },
+  "exportDefaultFunction": {
+    "prefix": "edf",
+    "body": "export default function ${1:${TM_FILENAME_BASE}}(${2:params}) {\n\t$0\n};\n",
+    "description": "Export default function in ES6 syntax"
+  },
+  "exportClass": {
+    "prefix": "ecl",
+    "body": "export default class ${1:className} {\n\t$0\n};\n",
+    "description": "Export default class in ES6 syntax"
+  },
+  "exportClassExtends": {
+    "prefix": "ece",
+    "body": "export default class ${1:className} extends ${2:baseclassName} {\n\t$0\n};\n",
+    "description": "Export default class which extends a base one in ES6 syntax"
+  },
+
   "constructor": {
-    "prefix": "constructor",
-    "body": [
-      "constructor($1) {",
-      "    $0",
-      "}"
-    ],
-    "description": "constructor"
+    "prefix": "con",
+    "body": "constructor(${1:params}) {\n\t${0}\n}",
+    "description": "Add default constructor in a class in ES6 syntax"
   },
-  "console.log": {
-    "prefix": "console.log",
-    "body": [
-      "console.log($1);$0"
-    ],
-    "description": "console.log"
+  "method": {
+    "prefix": "met",
+    "body": "${1:methodName}(${2:params}) {\n\t${0}\n}",
+    "description": "Creates a method inside a class in ES6 syntax"
   },
-  "For Loop": {
-    "prefix": "for",
-    "body": [
-        "for (var ${1:index} = 0; ${index} < ${2:array}.length; ${index}++) {",
-        "    let ${3:element} = ${array}[${index}];",
-        "    $0",
-        "}"
-    ],
-    "description": "For Loop"
+  "propertyGet": {
+    "prefix": "pge",
+    "body": "get ${1:propertyName}() {\n\treturn this.${0};\n}",
+    "description": "Creates a getter property inside a class in ES6 syntax"
+  },
+  "propertyset": {
+    "prefix": "pse",
+    "body": "set ${1:propertyName}(${2:value}) {\n\t${0};\n}",
+    "description": "Creates a setter property inside a class in ES6 syntax"
+  },
+
+  "forEach": {
+    "prefix": "fre",
+    "body": "${1:array}.forEach(${2:currentItem} => {\n\t${0}\n});",
+    "description": "Creates a forEach statement in ES6 syntax"
+  },
+  "forOf": {
+    "prefix": "fof",
+    "body": "for (const ${1:item} of ${2:object}) {\n\t${0}\n}",
+    "description": "Iterating over property names of iterable objects"
+  },
+  "forIn": {
+    "prefix": "fin",
+    "body": "for (const ${1:item} in ${2:object}) {\n\t${0}\n}",
+    "description": "Iterating over property values of iterable objects"
+  },
+  "anonymousFunction": {
+    "prefix": "anfn",
+    "body": "(${1:params}) => {\n\t${2}\n}",
+    "description": "Creates an anonymous function in ES6 syntax"
+  },
+  "namedFunction": {
+    "prefix": "nfn",
+    "body": "const ${1:name} = (${2:params}) => {\n\t${3}\n}",
+    "description": "Creates a named function in ES6 syntax"
+  },
+  "destructingObject": {
+    "prefix": "dob",
+    "body": "const {${2:propertyName}} = ${1:objectToDestruct};",
+    "description": "Creates and assigns a local variable using object destructing"
+  },
+  "destructingArray": {
+    "prefix": "dar",
+    "body": "const [${2:propertyName}] = ${1:arrayToDestruct};",
+    "description": "Creates and assigns a local variable using array destructing"
+  },
+  "setInterval": {
+    "prefix": "sti",
+    "body": "setInterval(() => {\n\t${2}\n}, ${0:intervalInms});",
+    "description": "Executes the given function at specified intervals in ES6 syntax"
+  },
+  "setTimeOut": {
+    "prefix": "sto",
+    "body": "setTimeout(() => {\n\t${2}\n}, ${1:delayInms});",
+    "description": "Executes the given function after the specified delay in ES6 syntax"
+  },
+  "promise": {
+    "prefix": "prom",
+    "body": "return new Promise((resolve, reject) => {\n\t${1}\n});",
+    "description": "Creates and returns a new Promise in the standard ES6 syntax"
+  },
+  "thenCatch": {
+    "prefix": "thenc",
+    "body": ".then((${1:result}) => {\n\t${2}\n}).catch((${3:err}) => {\n\t${4}\n});",
+    "description": "Add the .then and .catch methods to handle promises"
+  },
+
+  "consoleAssert": {
+    "prefix": "cas",
+    "body": "console.assert(${1:expression}, ${2:object});",
+    "description": "If the specified expression is false, the message is written to the console along with a stack trace"
+  },
+  "consoleClear": {
+    "prefix": "ccl",
+    "body": "console.clear();",
+    "description": "Clears the console"
+  },
+  "consoleCount": {
+    "prefix": "cco",
+    "body": "console.count(${1:label});",
+    "description": "Writes the the number of times that count() has been invoked at the same line and with the same label"
+  },
+    "consoleDebug": {
+    "prefix": "cdb",
+    "body": "console.debug(${1:object});",
+    "description": "Displays a message in the console. Also display a blue right arrow icon along with the logged message in Safari"
+  },
+  "consoleDir": {
+    "prefix": "cdi",
+    "body": "console.dir(${1:object});",
+    "description": "Prints a JavaScript representation of the specified object"
+  },
+  "consoleError": {
+    "prefix": "cer",
+    "body": "console.error(${1:object});",
+    "description": "Displays a message in the console and also includes a stack trace from where the method was called"
+  },
+  "consoleGroup": {
+    "prefix": "cgr",
+    "body": "console.group('${1:label}');",
+    "description": "Groups and indents all following output by an additional level, until console.groupEnd() is called."
+  },
+  "consoleGroupEnd": {
+    "prefix": "cge",
+    "body": "console.groupEnd();",
+    "description": "Closes out the corresponding console.group()."
+  },
+  "consoleLog": {
+    "prefix": "clg",
+    "body": "console.log(${1:object});",
+    "description": "Displays a message in the console"
+  },
+  "consoleLogObject": {
+    "prefix": "clo",
+    "body": "console.log('${1:object} :>> ', ${1:object});",
+    "description": "Displays an object in the console with its name"
+  },
+  "consoleTrace": {
+    "prefix": "ctr",
+    "body": "console.trace(${1:object});",
+    "description": "Prints a stack trace from the point where the method was called"
+  },
+  "consoleWarn": {
+    "prefix": "cwa",
+    "body": "console.warn(${1:object});",
+    "description": "Displays a message in the console but also displays a yellow warning icon along with the logged message"
+  },
+  "consoleInfo": {
+    "prefix": "cin",
+    "body": "console.info(${1:object});",
+    "description": "Displays a message in the console but also displays a blue information icon along with the logged message"
+  },
+  "consoleTable": {
+    "prefix": "clt",
+    "body": "console.table(${1:object});",
+    "description": "Displays tabular data as a table."
+  },
+  "consoleTime": {
+    "prefix": "cti",
+    "body": "console.time(${1:object});",
+    "description": "Sets starting point for execution time measurement"
+  },
+  "consoleTimeEnd": {
+    "prefix": "cte",
+    "body": "console.timeEnd(${1:object});",
+    "description": "Sets end point for execution time measurement"
   }
 }
