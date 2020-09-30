@@ -2,12 +2,18 @@ function! s:on_lsp_buffer_enabled() abort
   setlocal omnifunc=lsp#complete
 
   nmap <buffer> <Leader>lc <Plug>(lsp-code-action)
-  nmap <buffer> <Leader>ld <Plug>(lsp-definition)
-  nmap <buffer> <Leader>lD <Plug>(lsp-document-diagnostics)
-  nmap <buffer> <Leader>lh <Plug>(lsp-hover)
-  nmap <buffer> <Leader>ln <Plug>(lsp-next-diagnostic)
-  nmap <buffer> <Leader>lp <Plug>(lsp-previous-diagnostic)
-  nmap <buffer> <Leader>lr <Plug>(lsp-references)
+  xmap <buffer> <Leader>lc <Plug>(lsp-code-action)
+  nmap <buffer> gd         <Plug>(lsp-definition)
+  nmap <buffer> <Leader>ld <Plug>(lsp-document-diagnostics)
+  nmap <buffer> <Leader>lf <Plug>(lsp-document-format)
+  xmap <buffer> <Leader>lf <Plug>(lsp-document-range-format)
+  nmap <buffer> K          <Plug>(lsp-hover)
+  nmap <buffer> ]g         <Plug>(lsp-next-diagnostic)
+  nmap <buffer> [g         <Plug>(lsp-previous-diagnostic)
+  nmap <buffer> gr         <Plug>(lsp-references)
+  nmap <buffer> <Leader>lr <plug>(lsp-rename)
+  nmap <buffer> <Leader>ls <Plug>(lsp-document-symbol)
+  nmap <buffer> <Leader>lS <Plug>(lsp-workspace-symbol)
 
   let g:which_key_map.l = { 'name' : '+lsp' }
 endfunction
@@ -35,8 +41,8 @@ let g:lsp_signs_warning = {'text': '!'}
 let g:lsp_signs_information = {'text': 'I'}
 let g:lsp_signs_hint = {'text': '?'}
 
-let g:lsp_diagnostics_echo_cursor = 0
-let g:lsp_diagnostics_float_cursor = 1
+let g:lsp_diagnostics_echo_cursor = 1
+let g:lsp_diagnostics_float_cursor = 0
 let g:lsp_highlight_references_enabled = 0
 let g:lsp_highlights_enabled = 1
 let g:lsp_hover_conceal = 0
