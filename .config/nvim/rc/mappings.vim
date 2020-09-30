@@ -56,13 +56,12 @@ cnoremap <C-x> <C-r>=expand('%:p')<CR>
 inoremap <expr> <C-j> ("\<C-n>")
 inoremap <expr> <C-k> ("\<C-p>")
 
-nnoremap <silent> <Leader>s :source $MYVIMRC<CR>
-let g:which_key_map.s = 'source vimrc'
+nnoremap <silent> <Leader>vs :source $MYVIMRC<CR>
+
+let g:which_key_map.v = { 'name' : '+vim' }
 
 nnoremap <silent> <Leader>w :write<CR>
 let g:which_key_map.w = 'save current buffer'
 
 nnoremap <silent> <Leader>C :cclose <BAR> lclose<CR>
 let g:which_key_map.C = 'close quickfix window or location list'
-
-let g:which_key_map.v = { 'name' : '+vim' }
