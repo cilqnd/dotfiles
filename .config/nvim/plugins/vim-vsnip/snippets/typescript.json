@@ -1,14 +1,23 @@
 {
-  "console.log": {
-    "prefix": "clg",
+  "consoleLog": {
+    "prefix": ["clg", "console.log"],
     "body": [
       "console.log($1);$0"
     ],
-    "description": "console.log"
+    "description": "console log"
   },
   "consoleLogObject": {
-    "prefix": "clo",
+    "prefix": ["clo", "console.log"],
     "body": "console.log('${1:object} :>> ', ${1:object});",
     "description": "Displays an object in the console with its name"
+  },
+  "namedFunc": {
+    "prefix": ["nfc", "const"],
+    "body": [
+      "const ${1:functionName} = (${2:params}: ${3:type}) => {",
+      "  return $4;",
+      "};"
+    ],
+    "description": "named function"
   }
 }
