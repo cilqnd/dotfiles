@@ -1,35 +1,28 @@
 {
-  "import React": {
-    "prefix": "import React",
+  "importReact": {
+    "prefix": "imr",
     "body": [
       "import React from 'react';",
       ""
     ],
-    "description": "import react"
+    "description": "Import react."
   },
-  "createReactSFC": {
-    "prefix": "const",
+  "importDestructuring": {
+    "prefix": "imd",
+    "body": [
+      "import { ${2:} } from '$1';$0",
+      ""
+    ],
+    "description": "Import destructuring."
+  },
+  "ReactFC": {
+    "prefix": "rfc",
     "body": [
       "const ${1:}: React.FunctionComponent = (props) => {",
       "  return $0;",
       "};",
       ""
     ],
-    "description": "Create a react SFC."
-  },
-  "React Stateless Functional Component": {
-    "prefix": "tsrsfc",
-    "body": [
-      "import * as React from 'react';",
-      "",
-      "interface I${1:App}Props {$2",
-      "}",
-      "",
-      "const ${1:}: React.FunctionComponent<I${1:}Props> = (props) => {",
-      "  return $0;",
-      "};",
-      ""
-    ],
-    "description": "Create a React Stateless Functional Component."
+    "description": "Create a react FC."
   }
 }
