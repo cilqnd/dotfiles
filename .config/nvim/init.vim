@@ -33,6 +33,14 @@ if s:is_plugged('asyncomplete-buffer.vim')
   execute 'source ' . g:plugins_path . 'asyncomplete-buffer.vim'
 endif
 
+if s:is_plugged('asyncomplete-emoji.vim')
+  execute 'source ' . g:plugins_path . 'asyncomplete-emoji.vim'
+endif
+
+if s:is_plugged('asyncomplete-file.vim')
+  execute 'source ' . g:plugins_path . 'asyncomplete-file.vim'
+endif
+
 if s:is_plugged('bclose.vim')
   execute 'source ' . g:plugins_path . 'bclose.vim'
 endif
@@ -59,6 +67,10 @@ endif
 
 if s:is_plugged('tig-explorer.vim')
   execute 'source ' . g:plugins_path . 'tig-explorer.vim'
+endif
+
+if s:is_plugged('tmux-complete.vim')
+  execute 'source ' . g:plugins_path . 'tmux-complete.vim'
 endif
 
 if s:is_plugged('vim-easymotion')

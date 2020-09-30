@@ -50,8 +50,11 @@ vnoremap x "_x
 
 cnoremap <C-x> <C-r>=expand('%:p')<CR>
 
-inoremap <expr> <C-j> pumvisible() ? "\<C-n>" : "\<C-j>"
-inoremap <expr> <C-k> pumvisible() ? "\<C-p>" : "\<C-k>"
+" inoremap <expr> <C-j> pumvisible() ? "\<C-n>" : "\<C-j>"
+" inoremap <expr> <C-k> pumvisible() ? "\<C-p>" : "\<C-k>"
+
+inoremap <expr> <C-j> ("\<C-n>")
+inoremap <expr> <C-k> ("\<C-p>")
 
 nnoremap <silent> <Leader>s :source $MYVIMRC<CR>
 let g:which_key_map.s = 'source vimrc'
