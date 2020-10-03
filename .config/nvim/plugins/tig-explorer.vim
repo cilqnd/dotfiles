@@ -1,5 +1,5 @@
-nnoremap <silent> <Leader>t :Tig<CR>
-nnoremap <silent> <Leader>T :TigStatus<CR>
+nnoremap <silent> <Leader>tt :Tig<CR>
+nnoremap <silent> <Leader>tc :TigOpenCurrentFile<CR>
+nnoremap <silent> <Leader>ts :TigStatus<CR>
 
-let g:which_key_map.t = 'tig'
-let g:which_key_map.T = 'tig status'
+let g:which_key_map.t = { 'name': '+tig' }
