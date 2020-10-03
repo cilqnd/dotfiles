@@ -15,6 +15,6 @@ let g:floaterm_winblend = 0
 let g:floaterm_autoclose = 1
 
 nnoremap <silent> <Leader>Fr :FloatermNew ranger<CR>
-nnoremap <silent> <Leader>Ft :FloatermNew tig<CR>
+nnoremap <silent> <Leader>FR :execute 'FloatermNew ranger ' . FindGitRoot()<CR>
 
 let g:which_key_map.F = { 'name' : '+floaterm' }
