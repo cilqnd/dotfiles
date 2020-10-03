@@ -114,6 +114,10 @@ if s:is_plugged('vim-lsp')
   execute 'source ' . g:plugins_path . 'vim-lsp.vim'
 endif
 
+if s:is_plugged('vim-quickrun')
+  execute 'source ' . g:plugins_path . 'vim-quickrun.vim'
+endif
+
 if s:is_plugged('vim-signature')
   execute 'source ' . g:plugins_path . 'vim-signature.vim'
 endif
