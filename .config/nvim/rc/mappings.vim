@@ -51,6 +51,9 @@ cnoremap <C-x> <C-r>=expand('%:p')<CR>
 inoremap <expr> <C-j> ("\<C-n>")
 inoremap <expr> <C-k> ("\<C-p>")
 
+cnoremap <expr> <C-j> pumvisible() ? "\<C-n>" : "\<C-j>"
+cnoremap <expr> <C-k> pumvisible() ? "\<C-p>" : "\<C-k>"
+
 nnoremap <silent> <Leader>vs :source $MYVIMRC<CR>
 
 let g:which_key_map.v = { 'name' : '+vim' }
