@@ -23,10 +23,10 @@ augroup Lsp
   autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
 augroup END
 
-highlight LspErrorHighlight cterm=undercurl
-highlight LspErrorText ctermbg=NONE
-highlight LspInfoHighlight cterm=undercurl
-highlight LspWarningHighlight cterm=undercurl
+highlight LspErrorHighlight cterm=undercurl gui=undercurl
+highlight LspErrorText ctermbg=NONE guibg=NONE
+highlight LspInfoHighlight cterm=undercurl gui=undercurl
+highlight LspWarningHighlight cterm=undercurl gui=undercurl
 
 let g:lsp_settings_filetype_javascript = ['typescript-language-server', 'eslint-language-server']
 let g:lsp_settings_filetype_javascriptreact = ['typescript-language-server', 'eslint-language-server']

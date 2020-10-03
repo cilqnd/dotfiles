@@ -9,10 +9,11 @@ let g:EasyMotion_use_migemo = 1
 let g:EasyMotion_use_smartsign_us = 1
 let g:EasyMotion_use_upper = 1
 
-highlight EasyMotionTarget ctermbg=NONE ctermfg=green
-highlight EasyMotionShade  ctermbg=NONE ctermfg=blue
-highlight EasyMotionTarget2First ctermbg=NONE ctermfg=red
-highlight EasyMotionTarget2Second ctermbg=NONE ctermfg=lightred
+highlight EasyMotionTarget ctermfg=1 guifg=#BF616A
+highlight EasyMotionShade ctermfg=8 guifg=#4C566A
+highlight EasyMotionTarget2First ctermfg=11 guifg=#D08770
+highlight EasyMotionTarget2Second ctermfg=5 guifg=#B48EAD
+highlight EasyMotionIncSearchDefault cterm=bold ctermfg=2 gui=bold guifg=#A3BE8C
 
 map <Leader><Space>f <Plug>(easymotion-fl)
 map <Leader><Space>t <Plug>(easymotion-tl)

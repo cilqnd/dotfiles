@@ -13,9 +13,9 @@ nnoremap <silent> <Leader>, :WhichKey ''<CR>
 vnoremap <silent> <Leader>, :WhichKeyVisual ''<CR>
 
 highlight link WhichKey Operator
-highlight WhichKeySeperator ctermfg=red
-highlight WhichKeyGroup ctermfg=lightred
-highlight WhichKeyDesc ctermfg=green
+highlight WhichKeySeperator ctermfg=5 guifg=#B48EAD
+highlight WhichKeyGroup cterm=bold ctermfg=11 gui=bold guifg=#D08770
+highlight link WhichKeyDesc Operator
 
 augroup WhichKey
   autocmd!

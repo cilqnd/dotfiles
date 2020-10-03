@@ -1,1 +1,1 @@
-highlight SignatureMarkText ctermbg=NONE
+" highlight SignatureMarkText ctermbg=NONE

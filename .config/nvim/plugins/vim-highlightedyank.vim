@@ -1,3 +1,3 @@
-highlight HighlightedyankRegion cterm=reverse
+highlight HighlightedyankRegion cterm=reverse gui=reverse
 
 let g:highlightedyank_highlight_duration = 500

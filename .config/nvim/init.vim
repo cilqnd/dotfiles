@@ -93,6 +93,10 @@ if s:is_plugged('vim-gitgutter')
   execute 'source ' . g:plugins_path . 'vim-gitgutter.vim'
 endif
 
+if s:is_plugged('vim-hexokinase')
+  execute 'source ' . g:plugins_path . 'vim-hexokinase.vim'
+endif
+
 if s:is_plugged('vim-highlightedyank')
   execute 'source ' . g:plugins_path . 'vim-highlightedyank.vim'
 endif

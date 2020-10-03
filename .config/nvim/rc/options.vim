@@ -25,6 +25,7 @@ set signcolumn=yes:1
 set smartcase
 set splitbelow
 set splitright
+set termguicolors
 set timeoutlen=500
 set undofile
 set updatetime=300

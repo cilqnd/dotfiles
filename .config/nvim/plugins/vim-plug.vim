@@ -37,6 +37,7 @@ Plug 'prabirshrestha/vim-lsp'
 Plug 'rbgrouleff/bclose.vim'
 Plug 'rhysd/clever-f.vim'
 Plug 'rhysd/git-messenger.vim'
+Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 Plug 'saihoooooooo/vim-textobj-space'
 Plug 'sgur/vim-textobj-parameter'
 Plug 'sheerun/vim-polyglot'
