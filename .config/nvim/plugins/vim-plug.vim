@@ -1,5 +1,6 @@
 call plug#begin(g:data_path . '/plugged')
 " Plug 'osyo-manga/vim-textobj-blockwise'
+Plug 'Valloric/ListToggle'
 Plug 'airblade/vim-gitgutter'
 Plug 'anyakichi/vim-textobj-xbrackets'
 Plug 'arcticicestudio/nord-vim'

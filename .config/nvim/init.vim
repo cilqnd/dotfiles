@@ -61,6 +61,10 @@ if s:is_plugged('lightline.vim')
   execute 'source ' . g:plugins_path . 'lightline.vim'
 endif
 
+if s:is_plugged('ListToggle')
+  execute 'source ' . g:plugins_path . 'ListToggle.vim'
+endif
+
 if s:is_plugged('ranger-explorer.vim')
   execute 'source ' . g:plugins_path . 'ranger-explorer.vim'
 endif
