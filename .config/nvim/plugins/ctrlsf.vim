@@ -16,7 +16,7 @@ let g:ctrlsf_auto_focus = {
   \ "at": "start"
   \ }
 
-nmap <Leader>cp <Plug>CtrlSFPrompt
+nmap <Leader>cc <Plug>CtrlSFPrompt
 nmap <Leader>cf <Plug>CtrlSFCwordExec
 nmap <Leader>cF <Plug>CtrlSFPwordExec
 vmap <Leader>cf <Plug>CtrlSFVwordExec
