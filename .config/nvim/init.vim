@@ -19,6 +19,7 @@ let g:which_key_map =  {}
 execute 'source ' . g:rc_path . 'autocmds.vim'
 execute 'source ' . g:rc_path . 'mappings.vim'
 execute 'source ' . g:rc_path . 'options.vim'
+execute 'source ' . g:rc_path . 'functions.vim'
 
 if s:is_plugged('ack.vim')
   execute 'source ' . g:plugins_path . 'ack.vim'
