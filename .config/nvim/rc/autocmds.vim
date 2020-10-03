@@ -7,6 +7,8 @@ augroup Style
 
   autocmd FileType qf setlocal nonumber norelativenumber signcolumn=no colorcolumn=
 
+  autocmd FileType ctrlsf setlocal colorcolumn=
+
   autocmd TermOpen * setlocal nonumber norelativenumber signcolumn=no
 augroup END
 
