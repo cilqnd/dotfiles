@@ -4,6 +4,10 @@ set cmdheight=2
 set colorcolumn=80
 set completeopt=menuone,noinsert,noselect
 set confirm
+set diffopt&
+set diffopt+=iwhite
+set diffopt+=algorithm:histogram
+set diffopt+=indent-heuristic
 set foldlevelstart=99
 set grepformat=%f:%l:%c:%m
 set grepprg=rg\ --vimgrep\ --no-heading\ --color=never\ --ignore-file=$XDG_CONFIG_HOME/git/.gitignore
@@ -19,7 +23,8 @@ set nowrap
 set nostartofline
 set pumheight=10
 set scrolloff=3
-set shortmess& shortmess+=I
+set shortmess&
+set shortmess+=I
 set showmatch
 set signcolumn=yes:1
 set smartcase
