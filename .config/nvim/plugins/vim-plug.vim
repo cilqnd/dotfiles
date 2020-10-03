@@ -1,11 +1,11 @@
 call plug#begin(g:data_path . '/plugged')
-" Plug 'osyo-manga/vim-textobj-blockwise'
 Plug 'Valloric/ListToggle'
 Plug 'airblade/vim-gitgutter'
 Plug 'anyakichi/vim-textobj-xbrackets'
 Plug 'arcticicestudio/nord-vim'
 Plug 'bronson/vim-trailing-whitespace'
 Plug 'cocopon/iceberg.vim'
+Plug 'dyng/ctrlsf.vim'
 Plug 'easymotion/vim-easymotion'
 Plug 'glts/vim-textobj-comment'
 Plug 'hrsh7th/vim-vsnip'

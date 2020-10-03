@@ -49,6 +49,10 @@ if s:is_plugged('clever-f.vim')
   execute 'source ' . g:plugins_path . 'clever-f.vim'
 endif
 
+if s:is_plugged('ctrlsf.vim')
+  execute 'source ' . g:plugins_path . 'ctrlsf.vim'
+endif
+
 if s:is_plugged('fzf')
   execute 'source ' . g:plugins_path . 'fzf.vim'
 endif
