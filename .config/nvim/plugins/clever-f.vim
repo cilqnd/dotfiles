@@ -8,10 +8,10 @@ let g:clever_f_repeat_last_char_inputs = ["\<CR>"]
 let g:clever_f_smart_case = 1
 let g:clever_f_use_migemo = 1
 
-highlight ClevereDefaultLabel cterm=bold ctermfg=1 gui=bold guifg=#BF616A
-highlight CleverFCursor cterm=bold ctermfg=1 gui=bold guifg=#BF616A
-highlight CleverFChar cterm=bold ctermfg=1 gui=bold guifg=#BF616A
-highlight CleverFDirect cterm=bold ctermfg=1 gui=bold guifg=#BF616A
+highlight ClevereDefaultLabel ctermfg=1 guifg=#BF616A
+highlight CleverFCursor ctermfg=1 guifg=#BF616A
+highlight CleverFChar ctermfg=1 guifg=#BF616A
+highlight CleverFDirect ctermfg=1 guifg=#BF616A
 
 nmap <Leader>c <Plug>(clever-f-reset):redraw<CR>
 xmap <Leader>c <Plug>(clever-f-reset):redraw<CR>
