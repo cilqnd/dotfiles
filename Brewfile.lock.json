@@ -11,13 +11,13 @@
         "revision": "40a0ca35d884eae0ab220cf60e951acdaea303ac"
       },
       "homebrew/cask": {
-        "revision": "a95e1844775ce40def576eceb7bd41f6931555d8"
+        "revision": "9eff98d43b58f0d7b679f9058cea3cffe4130aa9"
       },
       "homebrew/cask-fonts": {
         "revision": "3e94c38f5bbb302eef37e06ff3d9bd2206f65488"
       },
       "homebrew/core": {
-        "revision": "469ff3cc95c90f9763b49554f1ed25dc1b63ba2b"
+        "revision": "c3450457ec7f7e1ada220c8712ef53f4e73fd3b6"
       },
       "homebrew/services": {
         "revision": "b082342c220c490933caccbeab68504eeb7d7fa1"
@@ -1080,7 +1080,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.2",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "469ff3cc95c90f9763b49554f1ed25dc1b63ba2b",
+        "Homebrew/homebrew-core": "c3450457ec7f7e1ada220c8712ef53f4e73fd3b6",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
