@@ -26,4 +26,4 @@ nmap <Leader>cF <Plug>CtrlSFPwordExec
 vmap <Leader>cf <Plug>CtrlSFVwordExec
 nnoremap <Leader>ct :CtrlSFToggle<CR>
 
-let g:which_key_map.c = { 'name' : '+ctrlsf' }
+let g:which_key_map.c = { 'name': '+ctrlsf' }

@@ -19,7 +19,7 @@ function! s:on_lsp_buffer_enabled() abort
   nmap <buffer> <Leader>ls <Plug>(lsp-document-symbol)
   nmap <buffer> <Leader>lS <Plug>(lsp-workspace-symbol)
 
-  let g:which_key_map.l = { 'name' : '+lsp' }
+  let g:which_key_map.l = { 'name': '+lsp' }
 endfunction
 
 augroup Lsp

@@ -56,4 +56,4 @@ cnoremap <expr> <C-k> pumvisible() ? "\<C-p>" : "\<C-k>"
 
 nnoremap <silent> <Leader>vs :source $MYVIMRC<CR>
 
-let g:which_key_map.v = { 'name' : '+vim' }
+let g:which_key_map.v = { 'name': '+vim' }

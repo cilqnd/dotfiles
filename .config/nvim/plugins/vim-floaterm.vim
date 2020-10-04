@@ -21,4 +21,4 @@ let g:floaterm_autoclose = 1
 nnoremap <silent> <Leader>Fr :FloatermNew ranger<CR>
 nnoremap <silent> <Leader>FR :execute 'FloatermNew ranger ' . FindGitRoot()<CR>
 
-let g:which_key_map.F = { 'name' : '+floaterm' }
+let g:which_key_map.F = { 'name': '+floaterm' }

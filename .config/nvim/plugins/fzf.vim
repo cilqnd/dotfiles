@@ -124,4 +124,4 @@ nnoremap <silent> <Leader>fw :Rg <C-r><C-w><CR>
 nnoremap <silent> <Leader>fW :Rg <C-r><C-a><CR>
 xnoremap <silent> <Leader>fw y:Rg <C-r>"<CR>
 
-let g:which_key_map.f = { 'name' : '+fzf' }
+let g:which_key_map.f = { 'name': '+fzf' }

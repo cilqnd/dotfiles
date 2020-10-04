@@ -40,4 +40,4 @@ omap <Leader><Space>/ <Plug>(easymotion-tn)
 map <Leader><Space>n <Plug>(easymotion-next)
 map <Leader><Space>N <Plug>(easymotion-prev)
 
-let g:which_key_map[' '] = { 'name' : '+easymotion' }
+let g:which_key_map[' '] = { 'name': '+easymotion' }
