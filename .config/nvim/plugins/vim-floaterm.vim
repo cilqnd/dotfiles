@@ -1,3 +1,7 @@
+if !IsPlugged('vim-floaterm')
+  finish
+endif
+
 let g:floaterm_title = '($1/$2)'
 
 let g:floaterm_keymap_toggle = '<F1>'

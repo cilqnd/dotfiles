@@ -1,3 +1,7 @@
+if !IsPlugged('git-messenger.vim')
+  finish
+endif
+
 highlight link gitmessengerHash Special
 
 let g:git_messenger_always_into_popup = v:true

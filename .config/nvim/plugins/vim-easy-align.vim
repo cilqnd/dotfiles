@@ -1,3 +1,7 @@
+if !IsPlugged('vim-easy-align')
+  finish
+endif
+
 nmap <Leader>ee <Plug>(EasyAlign)
 xmap <Leader>ee <Plug>(EasyAlign)
 

@@ -1,3 +1,7 @@
+if !IsPlugged('tmux-complete.vim')
+  finish
+endif
+
 let g:tmuxcomplete#asyncomplete_source_options = {
   \ 'name':      'tmux',
   \ 'whitelist': ['*'],

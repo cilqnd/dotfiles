@@ -1,3 +1,7 @@
+if !IsPlugged('ctrlsf.vim')
+  finish
+endif
+
 " let g:ctrlsf_auto_preview = 1
 let g:ctrlsf_backend = 'rg'
 let g:ctrlsf_context = '-C 5'

@@ -1,3 +1,7 @@
+if !IsPlugged('fzf')
+  finish
+endif
+
 function! s:build_quickfix_list(lines)
   call setqflist(map(copy(a:lines), '{ "filename": v:val }'))
   copen

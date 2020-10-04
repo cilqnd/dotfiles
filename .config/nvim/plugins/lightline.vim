@@ -1,3 +1,7 @@
+if !IsPlugged('lightline.vim')
+  finish
+endif
+
 let g:lightline = {
   \ 'colorscheme': 'nord',
   \ 'separator': { 'left': '', 'right': '' },

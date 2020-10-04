@@ -1,3 +1,7 @@
+if !IsPlugged('vim-which-key')
+  finish
+endif
+
 let g:which_key_align_by_seperator = 1
 let g:which_key_disable_default_offset = 1
 let g:which_key_display_names = { ' ': '<Space>', '<C-H>': '<BS>', '<C-I>': '<TAB>' }

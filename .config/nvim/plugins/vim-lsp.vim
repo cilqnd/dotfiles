@@ -1,3 +1,7 @@
+if !IsPlugged('vim-lsp')
+  finish
+endif
+
 function! s:on_lsp_buffer_enabled() abort
   setlocal omnifunc=lsp#complete
 
