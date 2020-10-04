@@ -110,8 +110,11 @@ nnoremap <silent> <Leader>fF :ProjectFiles<CR>
 nnoremap <silent> <Leader>fg :Rg<CR>
 nnoremap <silent> <Leader>fG :ProjectRg<CR>
 nnoremap <silent> <Leader>fh :MRU<CR>
+nnoremap <silent> <Leader>fH :Helptags<CR>
 nnoremap <silent> <Leader>fl :Lines<CR>
+nnoremap <silent> <Leader>fL :BLines<CR>
 nnoremap <silent> <Leader>fm :Marks<CR>
+nnoremap <silent> <Leader>fM :Maps<CR>
 nnoremap <silent> <Leader>fs :History/<CR>
 nnoremap <silent> <Leader>fw :Rg <C-r><C-w><CR>
 nnoremap <silent> <Leader>fW :Rg <C-r><C-a><CR>
