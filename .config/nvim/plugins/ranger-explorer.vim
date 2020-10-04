@@ -1,4 +1,4 @@
-nnoremap <silent> <Leader>rc :RangerOpenCurrentDir<CR>
-nnoremap <silent> <Leader>rr :RangerOpenProjectRootDir<CR>
+nnoremap <silent> <Leader>rr :RangerOpenCurrentDir<CR>
+nnoremap <silent> <Leader>rp :RangerOpenProjectRootDir<CR>
 
 let g:which_key_map.r = { 'name': '+ranger' }
