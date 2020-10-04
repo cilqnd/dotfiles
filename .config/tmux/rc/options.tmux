@@ -15,6 +15,7 @@ set-option -g status-right-length 200
 
 set-option -g  default-terminal 'screen-256color'
 set-option -ga terminal-overrides ',*256col*:Tc'
+set-option -ga terminal-overrides ',*:Ss=\E[%p1%d q:Se=\E[2 q'
 
 set-option -g renumber-windows on
 
