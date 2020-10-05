@@ -1,5 +1,6 @@
 call plug#begin(g:data_path . '/plugged')
 Plug 'Valloric/ListToggle'
+Plug 'Xuyuanp/scrollbar.nvim'
 Plug 'airblade/vim-gitgutter'
 Plug 'anyakichi/vim-textobj-xbrackets'
 Plug 'arcticicestudio/nord-vim'

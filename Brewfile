@@ -35,7 +35,7 @@ brew "lazygit"
 brew "litecli"
 brew "lsd"
 brew "mycli"
-brew "neovim"
+brew "neovim", args: ["HEAD"]
 brew "nkf"
 brew "pgcli"
 brew "pspg"
