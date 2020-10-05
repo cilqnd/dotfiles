@@ -16,15 +16,15 @@ export FPP_DISABLE_SPLIT=1
 
 export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
 
-export LESS="-R"
+export LESS="--no-init --shift 4 --LONG-PROMPT --RAW-CONTROL-CHARS --quit-if-one-screen --hilite-search --ignore-case --HILITE-UNREAD"
 
-export LESS_TERMCAP_mb=$'\e[1;31m'
-export LESS_TERMCAP_md=$'\e[1;36m'
+export LESS_TERMCAP_mb=$'\e[01;31m'
+export LESS_TERMCAP_md=$'\e[01;38;5;111m'
 export LESS_TERMCAP_me=$'\e[0m'
-export LESS_TERMCAP_so=$'\e[01;44;37m'
 export LESS_TERMCAP_se=$'\e[0m'
-export LESS_TERMCAP_us=$'\e[01;32m'
+export LESS_TERMCAP_so=$'\e[07;38;5;110m'
 export LESS_TERMCAP_ue=$'\e[0m'
+export LESS_TERMCAP_us=$'\e[01;32m'
 
 export LESSHISTFILE="$XDG_CACHE_HOME/less/history"
 
@@ -46,6 +46,8 @@ HISTIGNORE="!(+(*\ *))"
 PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
 
 export EDITOR="nvim"
+
+export PAGER=less
 
 export PROMPT_DIRTRIM=2
 
