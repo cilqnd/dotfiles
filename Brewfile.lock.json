@@ -11,13 +11,13 @@
         "revision": "40a0ca35d884eae0ab220cf60e951acdaea303ac"
       },
       "homebrew/cask": {
-        "revision": "bddbd4d699770deffa91c7bb33fe9217d2a03387"
+        "revision": "3dd3b04483137323c57de938bad2d4f11cfc834d"
       },
       "homebrew/cask-fonts": {
-        "revision": "1499aea0c165142c3a05334be40812222b17da66"
+        "revision": "7870ea547a01b8e0d4149e6b7eb1e15664683454"
       },
       "homebrew/core": {
-        "revision": "fe726aa2d982db0fd069595cdf36c3982394dd03"
+        "revision": "0411a1ad9a251a7397d4afa1f9839dfedee7ad1e"
       },
       "homebrew/services": {
         "revision": "b082342c220c490933caccbeab68504eeb7d7fa1"
@@ -29,7 +29,7 @@
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
       },
       "homebrew/cask-versions": {
-        "revision": "dd7566d2ae9eb438924ce80eb7569b7b83fa0957"
+        "revision": "1d704da5b1eeec4714a2f402f651a56479347c5c"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -67,16 +67,16 @@
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/bat-0.16.0.catalina.bottle.tar.gz",
-              "sha256": "379f270756652f684da4331f9148997647f3f8a71822d21847ed283e92aba260"
+              "url": "https://homebrew.bintray.com/bottles/bat-0.16.0.catalina.bottle.1.tar.gz",
+              "sha256": "4bd522806fe7f6908245788ea041cf0eae32d012c883e57ad1ab137ca7d34fda"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/bat-0.16.0.mojave.bottle.tar.gz",
-              "sha256": "b8e3de0b9a50a3b91b3e2dbc5b6d7653b4be9d8f42e3df03db6ea3bba6645a81"
+              "url": "https://homebrew.bintray.com/bottles/bat-0.16.0.mojave.bottle.1.tar.gz",
+              "sha256": "406537250c9d3c7ea2bfa64ff7cd102c86f9204a5cc731ebe5ce7c6f11e41320"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/bat-0.16.0.high_sierra.bottle.tar.gz",
-              "sha256": "e26f6e0dc0460cfb0e91279308ca1162a08aa816869edc289cb80572ce5f3426"
+              "url": "https://homebrew.bintray.com/bottles/bat-0.16.0.high_sierra.bottle.1.tar.gz",
+              "sha256": "10f22366b885e9a10d47f21de5c658dcb8189301cee8722974294a5451c0d80d"
             }
           }
         }
@@ -546,7 +546,7 @@
         }
       },
       "tmux": {
-        "version": "HEAD-ca5afb3",
+        "version": "HEAD-859a4c3",
         "bottle": false,
         "options": {
           "args": [
@@ -656,24 +656,12 @@
         }
       },
       "neovim": {
-        "version": "0.4.4",
-        "bottle": {
-          "cellar": "/usr/local/Cellar",
-          "prefix": "/usr/local",
-          "files": {
-            "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/neovim-0.4.4.catalina.bottle.tar.gz",
-              "sha256": "ade03fcf189ccd82e8b4627499113aed67a753b0e3ffa9662c15d7037f6ed617"
-            },
-            "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/neovim-0.4.4.mojave.bottle.tar.gz",
-              "sha256": "e68135735b24df7e1318bb71c4fef6461884b2c7a166d756b4a21bd787a329a2"
-            },
-            "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/neovim-0.4.4.high_sierra.bottle.tar.gz",
-              "sha256": "77773fc6e8ad7fd726e881850712f3995feef94548bfd6081599c5b682eb4411"
-            }
-          }
+        "version": "HEAD-e3afb30",
+        "bottle": false,
+        "options": {
+          "args": [
+            "HEAD"
+          ]
         }
       },
       "youtube-dl": {
@@ -1004,7 +992,7 @@
         }
       },
       "docker": {
-        "version": "17.06.1-ce-mac24,18950",
+        "version": "2.3.0.4,46911",
         "options": {
           "full_name": "docker"
         }
@@ -1046,7 +1034,7 @@
         }
       },
       "google-chrome": {
-        "version": "85.0.4183.83",
+        "version": "85.0.4183.121",
         "options": {
           "full_name": "google-chrome"
         }
@@ -1074,9 +1062,9 @@
   "system": {
     "macos": {
       "mojave": {
-        "HOMEBREW_VERSION": "2.5.2-46-g91d58cd",
+        "HOMEBREW_VERSION": "2.5.3",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "fa15b0c40107ee2388aec159cde77d52b36c73c9",
+        "Homebrew/homebrew-core": "0411a1ad9a251a7397d4afa1f9839dfedee7ad1e",
         "CLT": "10.3.0.0.1.1562985497",
         "Xcode": "11.3.1",
         "macOS": "10.14.6"
