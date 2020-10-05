@@ -7,7 +7,12 @@ if [[ ! -n $TMUX ]] && is_login_shell; then
 
   create_new_session="Create New Session"
 
-  ID="${create_new_session}\n$ID"
+  if [[ -n "$ID" ]]; then
+    ID="${create_new_session}\n$ID"
+  else
+    ID="${create_new_session}"
+  fi
+
   ID="`echo -e "$ID" | fzf | cut -d: -f1`"
 
   if [[ "$ID" = "${create_new_session}" ]]; then

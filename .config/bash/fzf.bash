@@ -39,7 +39,6 @@ export FZF_BASE_OPTS="
   --filepath-word
   --inline-info
   --reverse
-  --select-1
   -i
 "
 
