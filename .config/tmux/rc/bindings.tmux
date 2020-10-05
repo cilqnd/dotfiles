@@ -11,16 +11,6 @@ bind-key '"' split-window -v -c '#{pane_current_path}'
 bind-key P swap-window -t :- \; select-window -t :-
 bind-key N swap-window -t :+ \; select-window -t :+
 
-bind-key -r H select-pane -L
-bind-key -r J select-pane -D
-bind-key -r K select-pane -U
-bind-key -r L select-pane -R
-
-bind-key -r C-h resize-pane -L
-bind-key -r C-j resize-pane -D
-bind-key -r C-k resize-pane -U
-bind-key -r C-l resize-pane -R
-
 bind-key > join-pane -t :+
 bind-key < join-pane -t :-
 
@@ -34,5 +24,12 @@ bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'pbcopy'
 bind-key C command-prompt -p 'save history to filename:' -I '$XDG_DATA_HOME/tmux/tmux.history' 'capture-pane -S -32768 ; save-buffer %1 ; delete-buffer'
 
 bind-key t popup -d '#{pane_current_path}' -h50% -K -E -R '$SHELL -c "tmux"'
+
+bind-key -n M-w if-shell "$is_vim" "send-keys M-w" "switch-client -T Resizer"
+
+bind-key -r -T Resizer h resize-pane -L
+bind-key -r -T Resizer j resize-pane -D
+bind-key -r -T Resizer k resize-pane -U
+bind-key -r -T Resizer l resize-pane -R
 
 # vim: set filetype=tmux :
