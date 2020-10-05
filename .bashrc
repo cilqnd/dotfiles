@@ -18,3 +18,5 @@ source /usr/local/opt/asdf/etc/bash_completion.d/asdf.bash
 source $BASH_HOME/dircolors.bash
 
 source $BASH_HOME/fzf.bash
+
+source $BASH_HOME/tmux.bash
