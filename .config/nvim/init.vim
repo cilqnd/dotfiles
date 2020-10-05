@@ -57,8 +57,4 @@ execute 'source ' . g:plugins_path . 'vim-tmux-navigator.vim'
 
 execute 'source ' . g:rc_path . 'highlights.vim'
 
-if IsPlugged('vim-which-key')
-  call which_key#register('<Space>', "g:which_key_map")
-endif
-
 set secure
