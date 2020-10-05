@@ -125,13 +125,10 @@ cursor:
 
 live_config_reload: true
 
-# shell:
-#   program: /usr/local/bin/bash
-#   args:
-#     - -l
-#     - -c
-#     # - "tmux attach || tmux"
-#     - "tmux"
+shell:
+  program: /usr/local/bin/bash
+  args:
+    - --login
 
 working_directory: None
 
