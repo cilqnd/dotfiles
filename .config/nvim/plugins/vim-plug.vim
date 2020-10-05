@@ -56,4 +56,5 @@ Plug 'tpope/vim-surround'
 Plug 'voldikss/fzf-floaterm'
 Plug 'voldikss/vim-floaterm'
 Plug 'wellle/tmux-complete.vim'
+Plug 'wfxr/minimap.vim'
 call plug#end()
