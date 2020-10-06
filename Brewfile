@@ -48,6 +48,7 @@ brew "tig"
 brew "tmux", args: ["HEAD"]
 brew "translate-shell"
 brew "transmission-cli", restart_service: true
+brew "trash-cli"
 brew "tree"
 brew "unar"
 brew "up"
