@@ -30,6 +30,8 @@ is_vim="ps -o state= -o comm= -t '#{pane_tty}' \
 
 bind-key -n C-w if-shell "$is_vim" "send-keys C-w" "switch-client -T NAVIGATOR"
 
+bind-key -T NAVIGATOR C-w send-keys C-w
+
 bind-key -T NAVIGATOR C-h select-pane -L
 bind-key -T NAVIGATOR C-j select-pane -D
 bind-key -T NAVIGATOR C-k select-pane -U
