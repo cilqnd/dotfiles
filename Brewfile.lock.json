@@ -11,13 +11,13 @@
         "revision": "40a0ca35d884eae0ab220cf60e951acdaea303ac"
       },
       "homebrew/cask": {
-        "revision": "3dd3b04483137323c57de938bad2d4f11cfc834d"
+        "revision": "c7b9889ab87b0d1ec38973ceefb6a11e2906f298"
       },
       "homebrew/cask-fonts": {
         "revision": "7870ea547a01b8e0d4149e6b7eb1e15664683454"
       },
       "homebrew/core": {
-        "revision": "0411a1ad9a251a7397d4afa1f9839dfedee7ad1e"
+        "revision": "4390eff5272329c4c9f253de151bde4f9456631a"
       },
       "homebrew/services": {
         "revision": "b082342c220c490933caccbeab68504eeb7d7fa1"
@@ -29,7 +29,7 @@
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
       },
       "homebrew/cask-versions": {
-        "revision": "1d704da5b1eeec4714a2f402f651a56479347c5c"
+        "revision": "caa6d2345e61978fed508fd16edf9073e16b6e99"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -982,7 +982,28 @@
           }
         }
       },
-      "wfxr/code-minimap/code-minimap": null
+      "wfxr/code-minimap/code-minimap": null,
+      "trash-cli": {
+        "version": "0.17.1.14_3",
+        "bottle": {
+          "cellar": ":any_skip_relocation",
+          "prefix": "/usr/local",
+          "files": {
+            "catalina": {
+              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.17.1.14_3.catalina.bottle.1.tar.gz",
+              "sha256": "abef6ba69850e6dfa74ed7ed5d5a21b9c93aa45822fa7561b298e70889a6ca7f"
+            },
+            "mojave": {
+              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.17.1.14_3.mojave.bottle.1.tar.gz",
+              "sha256": "3e1575beadbf5223f948d050b792671755874ad645c852c3ce2f5c3495a5cd21"
+            },
+            "high_sierra": {
+              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.17.1.14_3.high_sierra.bottle.1.tar.gz",
+              "sha256": "14a43467042890dd35c6ae2f832a5a91c5d8b4d7fa0b731c7f9eeb9dee2d8a15"
+            }
+          }
+        }
+      }
     },
     "cask": {
       "alacritty": {
@@ -1062,9 +1083,9 @@
   "system": {
     "macos": {
       "mojave": {
-        "HOMEBREW_VERSION": "2.5.3",
+        "HOMEBREW_VERSION": "2.5.3-16-g569ce08",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "0411a1ad9a251a7397d4afa1f9839dfedee7ad1e",
+        "Homebrew/homebrew-core": "4390eff5272329c4c9f253de151bde4f9456631a",
         "CLT": "10.3.0.0.1.1562985497",
         "Xcode": "11.3.1",
         "macOS": "10.14.6"
