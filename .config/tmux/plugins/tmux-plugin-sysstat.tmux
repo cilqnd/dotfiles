@@ -1,5 +1,5 @@
-set-option -g @sysstat_cpu_view_tmpl '#[fg=magenta,bg=#3B4252]C#[fg=default]:#[fg=#{cpu.color}]#{cpu.pused}'
-set-option -g @sysstat_mem_view_tmpl '#[fg=magenta,bg=#3B4252]M#[fg=default]:#[fg=#{mem.color}]#{mem.pused}'
-set-option -g @sysstat_swap_view_tmpl '#[fg=magenta,bg=#3B4252]S#[fg=default]:#[fg=#{swap.color}]#{swap.pused}'
+set-option -g @sysstat_cpu_view_tmpl '#[fg=#A3BE8C,bg=#3B4252]C#[fg=#81A1C1]:#{cpu.pused}'
+set-option -g @sysstat_mem_view_tmpl '#[fg=#A3BE8C,bg=#3B4252]M#[fg=#81A1C1]:#{mem.pused}'
+set-option -g @sysstat_swap_view_tmpl '#[fg=#A3BE8C,bg=#3B4252]S#[fg=#81A1C1]:#{swap.pused}'
 
 # vim: set filetype=tmux :
