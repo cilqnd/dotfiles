@@ -1,22 +1,24 @@
 [delta]
-    features = side-by-side
+    features                      = side-by-side
 
-    minus-style = "#BF616A reverse"
-    plus-style = "#A3BE8C reverse"
+    ; inspect-raw-lines             = false
 
-    minus-emph-style = "#81A1C1 reverse"
-    plus-emph-style = "#81A1C1 reverse"
+    minus-style                   = "#BF616A reverse"
+    plus-style                    = "#A3BE8C reverse"
 
-    minus-non-emph-style = "#EBCB8B reverse"
-    plus-non-emph-style = "#EBCB8B reverse"
+    minus-emph-style              = "#81A1C1 reverse"
+    plus-emph-style               = "#81A1C1 reverse"
+
+    minus-non-emph-style          = "#EBCB8B reverse"
+    plus-non-emph-style           = "#EBCB8B reverse"
 
     minus-empty-line-marker-style = "#BF616A reverse"
-    plus-empty-line-marker-style = "#BF616A reverse"
-    whitespace-error-style = "#BF616A reverse"
+    plus-empty-line-marker-style  = "#BF616A reverse"
+    whitespace-error-style        = "#BF616A reverse"
 
-    line-numbers-minus-style = "#4C566A"
-    line-numbers-plus-style = "#4C566A"
-    line-numbers-zero-style = "#4C566A"
+    line-numbers-minus-style      = "#BF616A"
+    line-numbers-plus-style       = "#A3BE8C"
+    line-numbers-zero-style       = "#4C566A"
 
-    line-numbers-left-format = " {nm:>0} "
-    line-numbers-right-format = " {np:>0} "
+    line-numbers-left-format      = " {nm:>0} "
+    line-numbers-right-format     = " {np:>0} "

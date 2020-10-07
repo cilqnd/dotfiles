@@ -1,5 +1,6 @@
 [diff]
     algorithm           = histogram
+    colorMoved          = default
     compactionHeuristic = true
     tool                = nvimdiff
 
