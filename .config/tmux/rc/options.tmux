@@ -21,11 +21,6 @@ set-option -g renumber-windows on
 
 set-option -sg escape-time 0
 
-set-option -g window-style 'bg=colour236'
-set-option -g window-active-style 'bg=colour234'
-set-option -g window-style 'fg=colour250'
-set-option -g window-active-style 'fg=colour255'
-
 set-option -g pane-border-status bottom
 set-option -g pane-border-format ''
 
