@@ -1,6 +1,6 @@
 call plug#begin(g:data_path . '/plugged')
-Plug 'Valloric/ListToggle'
 " Plug 'Xuyuanp/scrollbar.nvim'
+Plug 'Valloric/ListToggle'
 Plug 'airblade/vim-gitgutter'
 Plug 'anyakichi/vim-textobj-xbrackets'
 Plug 'arcticicestudio/nord-vim'
@@ -26,6 +26,7 @@ Plug 'kshenoy/vim-signature'
 Plug 'liuchengxu/vim-which-key'
 Plug 'machakann/vim-highlightedyank'
 Plug 'markonm/traces.vim'
+Plug 'mattn/asyncomplete-skk.vim'
 Plug 'mattn/vim-lsp-settings'
 Plug 'mattn/vim-textobj-url'
 Plug 'mileszs/ack.vim'
@@ -59,3 +60,5 @@ Plug 'voldikss/vim-floaterm'
 Plug 'wellle/tmux-complete.vim'
 Plug 'wfxr/minimap.vim'
 call plug#end()
+
+imap <c-\> <plug>(asyncomplete-skk-toggle)
