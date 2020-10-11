@@ -10,6 +10,6 @@ let g:eskk#show_candidates_count = 0
 let g:eskk#start_completion_length = 1
 let g:eskk#tab_select_completion = 1
 
-imap <Leader>j <Plug>(eskk:toggle)
+imap <C-\> <Plug>(eskk:toggle)
 
-let g:which_key_map.j = 'toggle skk'
+let g:which_key_map['\'] = 'toggle skk'
