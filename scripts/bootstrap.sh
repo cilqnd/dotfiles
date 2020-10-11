@@ -22,7 +22,10 @@ brew bundle --verbose
 ./ranger.sh
 
 # make ranger_devicons
-cd ~/.config/ranger/plugins/ranger_devicons && make install && cd -
+cd ~/.config/ranger/plugins/ranger_devicons ; make install ; cd -
+
+# skk dictionary
+cd ~/.config/skk-cli ; curl -fLO http://openlab.jp/skk/dic/SKK-JISYO.L.gz ; gzip -d SKK-JISYO.L.gz ; cd -
 
 # setting MacOS
 ./macintosh.sh
