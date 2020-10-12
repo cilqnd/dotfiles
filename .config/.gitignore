@@ -1,15 +1,3 @@
 configstore
 grv
 gcloud
-skk-cli
-
-claws.json
-
-pgcli/*
-!pgcli/config
-
-litecli/*
-!litecli/config
-
-jesseduffield/lazydocker/*
-!jesseduffield/lazydocker/config.yml
