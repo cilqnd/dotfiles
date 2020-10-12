@@ -26,7 +26,6 @@ Plug 'kana/vim-textobj-line'
 Plug 'kana/vim-textobj-user'
 Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
 Plug 'kshenoy/vim-signature'
-Plug 'laixintao/asyncomplete-gitcommit'
 Plug 'liuchengxu/vim-which-key'
 Plug 'machakann/vim-highlightedyank'
 Plug 'markonm/traces.vim'
