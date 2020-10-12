@@ -1,6 +1,5 @@
-
 if !IsPlugged('asyncomplete-skk.vim')
   finish
 endif
 
-imap <c-\> <plug>(asyncomplete-skk-toggle)
+imap <C-\> <Plug>(asyncomplete-skk-toggle)
