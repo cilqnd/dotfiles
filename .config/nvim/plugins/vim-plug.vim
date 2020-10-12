@@ -24,6 +24,7 @@ Plug 'kana/vim-textobj-indent'
 Plug 'kana/vim-textobj-jabraces'
 Plug 'kana/vim-textobj-line'
 Plug 'kana/vim-textobj-user'
+Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
 Plug 'kshenoy/vim-signature'
 Plug 'liuchengxu/vim-which-key'
 Plug 'machakann/vim-highlightedyank'
