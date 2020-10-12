@@ -16,7 +16,7 @@ export FPP_DISABLE_SPLIT=1
 
 export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
 
-export LESS="--no-init --shift 4 --LONG-PROMPT --RAW-CONTROL-CHARS --quit-if-one-screen --hilite-search --ignore-case --HILITE-UNREAD"
+export LESS="--no-init --shift 4 --LONG-PROMPT --RAW-CONTROL-CHARS --hilite-search --ignore-case --HILITE-UNREAD"
 
 export LESS_TERMCAP_mb=$'\e[01;31m'
 export LESS_TERMCAP_md=$'\e[01;38;5;111m'
