@@ -2,8 +2,8 @@ let g:mapleader = "\<Space>"
 
 nnoremap ZQ <Nop>
 
-inoremap jj <ESC>
-onoremap jj <ESC>
+inoremap <expr> jj eskk#is_enabled() ? eskk#disable() : "\<ESC>"
+onoremap <expr> jj eskk#is_enabled() ? eskk#disable() : "\<ESC>"
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
 
 inoremap j<Space> j
