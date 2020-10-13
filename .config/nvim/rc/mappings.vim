@@ -2,8 +2,14 @@ let g:mapleader = "\<Space>"
 
 nnoremap ZQ <Nop>
 
-inoremap <expr> jj eskk#is_enabled() ? eskk#disable()."\<ESC>" : "\<ESC>"
-onoremap <expr> jj eskk#is_enabled() ? eskk#disable()."\<ESC>" : "\<ESC>"
+if IsPlugged('eskk.vim')
+  inoremap <expr> jj eskk#is_enabled() ? eskk#disable()."\<ESC>" : "\<ESC>"
+  onoremap <expr> jj eskk#is_enabled() ? eskk#disable()."\<ESC>" : "\<ESC>"
+else
+  inoremap jj <ESC>
+  onoremap jj <ESC>
+endif
+
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
 
 inoremap j<Space> j
@@ -56,4 +62,6 @@ cnoremap <C-x> <C-r>=expand('%:p')<CR>
 
 nnoremap <silent> <Leader>vs :source $MYVIMRC<CR>
 
-let g:which_key_map.v = { 'name': '+vim' }
+if IsPlugged('vim-which-key')
+  let g:which_key_map.v = { 'name': '+vim' }
+endif
