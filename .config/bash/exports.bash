@@ -61,4 +61,6 @@ export GOBIN="$GOPATH/bin"
 
 export DEFAULT_PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
-export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH:$GOBIN"
+export MYBIN="$HOME/bin"
+
+export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH:$GOBIN:$MYBIN"

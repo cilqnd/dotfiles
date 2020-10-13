@@ -9,3 +9,7 @@ let g:eskk#show_annotation = 0
 let g:eskk#show_candidates_count = 1
 let g:eskk#start_completion_length = 1
 let g:eskk#tab_select_completion = 0
+let g:eskk#server = {
+  \ 'host': 'localhost',
+  \ 'port': 1178,
+  \ }

@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+mkdir $HOME/bin
+
 # install Command Line Developer Tools
 xcode-select --install
 
@@ -22,10 +24,14 @@ brew bundle --verbose
 ./ranger.sh
 
 # make ranger_devicons
-cd ~/.config/ranger/plugins/ranger_devicons ; make install ; cd -
+cd $XDG_CONFIG_HOME/ranger/plugins/ranger_devicons ; make install ; cd -
 
 # skk dictionary
-cd ~/.config/skk-cli ; curl -fLO http://openlab.jp/skk/dic/SKK-JISYO.L.gz ; gzip -d SKK-JISYO.L.gz ; cd -
+cd $XDG_CONFIG_HOME/.config/skk-cli ; curl -fLO http://openlab.jp/skk/dic/SKK-JISYO.L.gz ; gzip -d SKK-JISYO.L.gz ; cd -
+
+# install yaskkserv2
+git clone https://github.com/wachikun/yaskkserv2.git $HOME/Dev/yaskkserv2 ; cd yaskkserv2 ; cargo build --release ; cp -av target/release/yaskkserv2 $HOME/bin ; cp -av target/release/yaskkserv2_make_dictionary $HOME/bin ; cd -
+$HOME/bin/yaskkserv2_make_dictionary --dictionary-filename=/tmp/dictionary.yaskkserv2 .config/skk-cli/SKK-JISYO.L
 
 # setting MacOS
 ./macintosh.sh
