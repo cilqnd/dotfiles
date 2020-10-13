@@ -3,7 +3,7 @@ if !IsPlugged('asyncomplete.vim')
 endif
 
 let g:asyncomplete_auto_completeopt = 0
-let g:asyncomplete_auto_popup = 1
+let g:asyncomplete_auto_popup = 0
 let g:asyncomplete_remove_duplicates = 1
 let g:asyncomplete_smart_completion = 1
 " let g:eskk#tab_select_completion = 1
