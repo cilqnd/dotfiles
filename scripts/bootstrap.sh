@@ -23,9 +23,6 @@ brew bundle --verbose
 # install ranger plugins
 ./ranger.sh
 
-# make ranger_devicons
-cd $XDG_CONFIG_HOME/ranger/plugins/ranger_devicons ; make install ; cd -
-
 # install skk
 ./skk.sh
 
