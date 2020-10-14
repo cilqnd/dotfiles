@@ -17,7 +17,7 @@
         "revision": "d7d7cdc58d3459c56481d4acf661be45498b7b79"
       },
       "homebrew/core": {
-        "revision": "9682f6fc4ee61ebf9141113770d5a54c0a1fec66"
+        "revision": "2a29c933bfeaaf0567df19b3e281e04659a90968"
       },
       "homebrew/services": {
         "revision": "0448884d8213af19280ee8fab30af89cca20f630"
@@ -546,7 +546,7 @@
         }
       },
       "tmux": {
-        "version": "HEAD-ca5afb3",
+        "version": "HEAD-859a4c3",
         "bottle": false,
         "options": {
           "args": [
@@ -656,7 +656,7 @@
         }
       },
       "neovim": {
-        "version": "HEAD-f7aeac7",
+        "version": "HEAD-e3afb30",
         "bottle": false,
         "options": {
           "args": [
@@ -1013,7 +1013,7 @@
         }
       },
       "docker": {
-        "version": "17.06.1-ce-mac24,18950",
+        "version": "2.3.0.4,46911",
         "options": {
           "full_name": "docker"
         }
@@ -1055,7 +1055,7 @@
         }
       },
       "google-chrome": {
-        "version": "85.0.4183.83",
+        "version": "85.0.4183.121",
         "options": {
           "full_name": "google-chrome"
         }
@@ -1089,9 +1089,9 @@
   "system": {
     "macos": {
       "mojave": {
-        "HOMEBREW_VERSION": "2.5.6-2-gb8a9327",
+        "HOMEBREW_VERSION": "2.5.6-41-g8aa6502",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "063a40ab2fd3213b730e89fedbb8a487912b33c3",
+        "Homebrew/homebrew-core": "2a29c933bfeaaf0567df19b3e281e04659a90968",
         "CLT": "10.3.0.0.1.1562985497",
         "Xcode": "11.3.1",
         "macOS": "10.14.6"
