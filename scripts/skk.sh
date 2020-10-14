@@ -16,3 +16,6 @@ git clone https://github.com/wachikun/yaskkserv2.git $HOME/Dev/yaskkserv2 ; \
   cd - ; \
   exec $SHELL -l ; \
   yaskkserv2_make_dictionary --dictionary-filename=$XDG_CONFIG_HOME/skk-cli/dictionary.yaskkserv2 $XDG_CONFIG_HOME/skk-cli/SKK-JISYO.L
+
+# aquaskk
+ln -sfnv $XDG_CONFIG_HOME/aquaskk/keymap.conf $HOME/Library/Application\ Support/AquaSKK/keymap.conf
