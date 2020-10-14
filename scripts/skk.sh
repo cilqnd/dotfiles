@@ -1,5 +1,7 @@
 #!/usr/bin/env sh
 
+mkdir $XDG_CACHE_HOME/skk-cli
+
 cd $XDG_CONFIG_HOME/.config/skk-cli ; \
   curl -fLO http://openlab.jp/skk/dic/SKK-JISYO.L.gz ; \
   gzip -d SKK-JISYO.L.gz ; \
@@ -13,4 +15,4 @@ git clone https://github.com/wachikun/yaskkserv2.git $HOME/Dev/yaskkserv2 ; \
   cp -av target/release/yaskkserv2_make_dictionary $HOME/bin ; \
   cd - ; \
   exec $SHELL -l ; \
-  yaskkserv2_make_dictionary --dictionary-filename=/tmp/dictionary.yaskkserv2 .config/skk-cli/SKK-JISYO.L
+  yaskkserv2_make_dictionary --dictionary-filename=$XDG_CONFIG_HOME/skk-cli/dictionary.yaskkserv2 $XDG_CONFIG_HOME/skk-cli/SKK-JISYO.L
