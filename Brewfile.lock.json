@@ -11,13 +11,13 @@
         "revision": "78513292658ff002a6a816bdeb9d286150ee1a16"
       },
       "homebrew/cask": {
-        "revision": "004d321f8c40c470acb2bd96f407f4f3c0a34c41"
+        "revision": "3649563bcebf1af18d782aa23bec97b1b7fb1a2c"
       },
       "homebrew/cask-fonts": {
-        "revision": "f857d333365c48f1e854ad2edbafff0d49ef5056"
+        "revision": "d7d7cdc58d3459c56481d4acf661be45498b7b79"
       },
       "homebrew/core": {
-        "revision": "063a40ab2fd3213b730e89fedbb8a487912b33c3"
+        "revision": "9682f6fc4ee61ebf9141113770d5a54c0a1fec66"
       },
       "homebrew/services": {
         "revision": "0448884d8213af19280ee8fab30af89cca20f630"
@@ -29,7 +29,7 @@
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
       },
       "homebrew/cask-versions": {
-        "revision": "de954982c7c09be8c4ec5648789ce50ce50565dd"
+        "revision": "21ac48c0e8f6924869f90de264a28516dec4e3ba"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -546,7 +546,7 @@
         }
       },
       "tmux": {
-        "version": "HEAD-859a4c3",
+        "version": "HEAD-ca5afb3",
         "bottle": false,
         "options": {
           "args": [
@@ -656,7 +656,7 @@
         }
       },
       "neovim": {
-        "version": "HEAD-e3afb30",
+        "version": "HEAD-f7aeac7",
         "bottle": false,
         "options": {
           "args": [
@@ -852,22 +852,22 @@
         "bottle": false
       },
       "lazygit": {
-        "version": "0.23.2",
+        "version": "0.23.6",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/lazygit-0.23.2.catalina.bottle.tar.gz",
-              "sha256": "57d19d6147d23d94cee2ed38272da6663aa253ce02d72215cacb17a39d8e01f8"
+              "url": "https://homebrew.bintray.com/bottles/lazygit-0.23.6.catalina.bottle.tar.gz",
+              "sha256": "4c0f8a5b8d3c42ae57082ce605f55134464c4b0de7a0be1c0edf5d8de78241e6"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/lazygit-0.23.2.mojave.bottle.tar.gz",
-              "sha256": "b7969c3b049230b315a1114b1c49fb3cd339ec2aedfe2aebaab5b9922af93866"
+              "url": "https://homebrew.bintray.com/bottles/lazygit-0.23.6.mojave.bottle.tar.gz",
+              "sha256": "017eb2230fcd14fb654553b67cef18fac3debe50daa540c139d2331f93722ffd"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/lazygit-0.23.2.high_sierra.bottle.tar.gz",
-              "sha256": "fcd14cd2ffcbb86a14ff4216a297ed017657f1e5ac4375cda51077f45bd0fc51"
+              "url": "https://homebrew.bintray.com/bottles/lazygit-0.23.6.high_sierra.bottle.tar.gz",
+              "sha256": "76c6f8e89cd9335386cd5db6f6d13a697f5054a4e13ed4b5cd1a831964cb5db1"
             }
           }
         }
@@ -1013,7 +1013,7 @@
         }
       },
       "docker": {
-        "version": "2.3.0.4,46911",
+        "version": "17.06.1-ce-mac24,18950",
         "options": {
           "full_name": "docker"
         }
@@ -1055,7 +1055,7 @@
         }
       },
       "google-chrome": {
-        "version": "85.0.4183.121",
+        "version": "85.0.4183.83",
         "options": {
           "full_name": "google-chrome"
         }
@@ -1077,6 +1077,12 @@
         "options": {
           "full_name": "nosql-workbench-for-amazon-dynamodb"
         }
+      },
+      "aquaskk": {
+        "version": "4.7.1",
+        "options": {
+          "full_name": "aquaskk"
+        }
       }
     }
   },
@@ -1093,7 +1099,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.6",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "063a40ab2fd3213b730e89fedbb8a487912b33c3",
+        "Homebrew/homebrew-core": "9682f6fc4ee61ebf9141113770d5a54c0a1fec66",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
