@@ -2,9 +2,11 @@
 
 mkdir $XDG_CACHE_HOME/skk-cli
 
-cd $XDG_CONFIG_HOME/.config/skk-cli ; \
-  curl -fLO http://openlab.jp/skk/dic/SKK-JISYO.L.gz ; \
-  gzip -d SKK-JISYO.L.gz ; \
+# make SKK-JISYO.total
+git clone https://github.com/eidera/skktools.git $HOME/Dev/skktools ; \
+  cd $HOME/Dev/skktools ; \
+  make ; \
+  cp contents/SKK-JISYO.L $XDG_CONFIG_HOME/skk-cli/SKK-JISYO.total ; \
   cd -
 
 # install yaskkserv2
