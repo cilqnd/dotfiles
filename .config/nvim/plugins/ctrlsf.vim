@@ -16,7 +16,7 @@ let g:ctrlsf_winsize = '35%'
 let g:ctrlsf_auto_close = {
   \ "normal" : 0,
   \ "compact": 0
-  \}
+  \ }
 
 let g:ctrlsf_auto_focus = {
   \ "at": "start"
