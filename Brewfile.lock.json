@@ -11,13 +11,13 @@
         "revision": "78513292658ff002a6a816bdeb9d286150ee1a16"
       },
       "homebrew/cask": {
-        "revision": "77d2a11be3baf917632b92ea6e5e0da787989b49"
+        "revision": "1ec8ca420cc497953f9bde19bde52a8fb056df25"
       },
       "homebrew/cask-fonts": {
-        "revision": "feaeb0e4619eb4935438d0bb10fbcbac2552372b"
+        "revision": "1161b7343587c7cd5df7a4ca136d47dd8cc77369"
       },
       "homebrew/core": {
-        "revision": "627fd2a569ec8e947df8ba80c762a8a2552c684c"
+        "revision": "4ff44ec76ecc0335c80e38e3ae80575bcff89206"
       },
       "homebrew/services": {
         "revision": "0448884d8213af19280ee8fab30af89cca20f630"
@@ -29,7 +29,7 @@
         "revision": "c8c393c710f16e9f90d6d65132ee6bdc790b63c3"
       },
       "homebrew/cask-versions": {
-        "revision": "bc6927a04eccd3f91b206b6161138549279c0184"
+        "revision": "0bb877d0da36aa62ed36d8a25d9babb507dc749e"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -546,7 +546,7 @@
         }
       },
       "tmux": {
-        "version": "HEAD-859a4c3",
+        "version": "HEAD-ca5afb3",
         "bottle": false,
         "options": {
           "args": [
@@ -656,7 +656,7 @@
         }
       },
       "neovim": {
-        "version": "HEAD-e3afb30",
+        "version": "HEAD-f7aeac7",
         "bottle": false,
         "options": {
           "args": [
@@ -1013,7 +1013,7 @@
         }
       },
       "docker": {
-        "version": "2.3.0.4,46911",
+        "version": "17.06.1-ce-mac24,18950",
         "options": {
           "full_name": "docker"
         }
@@ -1055,7 +1055,7 @@
         }
       },
       "google-chrome": {
-        "version": "85.0.4183.121",
+        "version": "85.0.4183.83",
         "options": {
           "full_name": "google-chrome"
         }
@@ -1099,7 +1099,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.6",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "627fd2a569ec8e947df8ba80c762a8a2552c684c",
+        "Homebrew/homebrew-core": "4ff44ec76ecc0335c80e38e3ae80575bcff89206",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
