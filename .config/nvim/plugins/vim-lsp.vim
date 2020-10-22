@@ -32,19 +32,6 @@ highlight LspErrorText ctermbg=NONE guibg=NONE
 highlight LspInfoHighlight cterm=undercurl gui=undercurl
 highlight LspWarningHighlight cterm=undercurl gui=undercurl
 
-let g:lsp_settings_filetype_javascript = ['typescript-language-server', 'eslint-language-server']
-let g:lsp_settings_filetype_javascriptreact = ['typescript-language-server', 'eslint-language-server']
-let g:lsp_settings_filetype_typescript = ['typescript-language-server', 'eslint-language-server']
-let g:lsp_settings_filetype_typescriptreact = ['typescript-language-server', 'eslint-language-server']
-" let g:lsp_signs_error = {'text': '💩'}
-" let g:lsp_signs_warning = {'text': '🤔'}
-" let g:lsp_signs_information = {'text': '📘'}
-" let g:lsp_signs_hint = {'text': '❓'}
-let g:lsp_signs_error = {'text': 'x'}
-let g:lsp_signs_warning = {'text': '!'}
-let g:lsp_signs_information = {'text': 'I'}
-let g:lsp_signs_hint = {'text': '?'}
-
 let g:lsp_diagnostics_echo_cursor = 1
 let g:lsp_diagnostics_float_cursor = 0
 let g:lsp_highlight_references_enabled = 0
@@ -56,6 +43,11 @@ let g:lsp_signs_enabled = 1
 let g:lsp_text_edit_enabled = 0
 let g:lsp_textprop_enabled = 0
 let g:lsp_virtual_text_enabled = 0
+
+let g:lsp_signs_error = {'text': 'x'}
+let g:lsp_signs_warning = {'text': '!'}
+let g:lsp_signs_information = {'text': 'I'}
+let g:lsp_signs_hint = {'text': '?'}
 
 let g:lsp_signs_priority_map = {
   \ 'LspError': 11,
