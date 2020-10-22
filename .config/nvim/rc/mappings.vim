@@ -62,6 +62,9 @@ cnoremap <C-x> <C-r>=expand('%:p')<CR>
 
 nnoremap <silent> <Leader>vs :source $MYVIMRC<CR>
 
+nnoremap <Leader>vj a<C-R>=strftime("%F %T %Z")<CR><ESC>
+nnoremap <Leader>vu a<C-R>=system("date -u '+%F %T %Z' \| tr -d '\n'")<CR><ESC>
+
 if IsPlugged('vim-which-key')
   let g:which_key_map.v = { 'name': '+vim' }
 endif
