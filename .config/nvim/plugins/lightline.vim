@@ -2,19 +2,33 @@ if !IsPlugged('lightline.vim')
   finish
 endif
 
+function! SkkMode()
+  return IsPlugged('eskk.vim') ? eskk#is_enabled() ? eskk#statusline() : '' : ''
+endfunction
+
 let g:lightline = {
   \ 'colorscheme': 'nord',
   \ 'separator': { 'left': '', 'right': '' },
   \ 'subseparator': { 'left': '', 'right': '' },
-  \ }
-
-let g:lightline.tabline = {
-  \ 'right': [ [ '' ] ],
+  \ 'tabline': { 'right': [] },
+  \ 'active': {
+  \   'left': [
+  \     ['mode', 'paste'],
+  \     ['readonly', 'filename', 'modified'],
+  \     ['skkmode'],
+  \   ],
+  \   'right': [
+  \     ['lineinfo'],
+  \     ['percent'],
+  \     ['fileformat', 'fileencoding', 'filetype'],
+  \   ],
+  \ },
+  \ 'component_function': {
+  \   'skkmode': 'SkkMode',
+  \ },
   \ }
 
 let s:palette = g:lightline#colorscheme#{g:lightline.colorscheme}#palette
-
-" let s:palette.normal.left = [ [ '#3B4252', '#88C0D0' ], [ '#E5E9F0', 'NONE' ] ]
 let s:palette.normal.middle = [ [ 'NONE', 'NONE', 'NONE', 'NONE' ] ]
 let s:palette.inactive.middle = s:palette.normal.middle
 let s:palette.tabline.middle = s:palette.normal.middle
