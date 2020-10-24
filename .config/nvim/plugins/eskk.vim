@@ -14,3 +14,11 @@ let g:eskk#show_annotation = 0
 let g:eskk#show_candidates_count = 1
 let g:eskk#start_completion_length = 1
 let g:eskk#tab_select_completion = 1
+
+nmap <Leader>si i<Plug>(eskk:toggle)
+nmap <Leader>sa a<Plug>(eskk:toggle)
+nmap <Leader>sI I<Plug>(eskk:toggle)
+nmap <Leader>sA A<Plug>(eskk:toggle)
+nmap <Leader>so o<Plug>(eskk:toggle)
+
+let g:which_key_map.s = { 'name': '+skk' }
