@@ -3,7 +3,18 @@ if !IsPlugged('lightline.vim')
 endif
 
 function! SkkMode()
-  return IsPlugged('eskk.vim') ? eskk#is_enabled() ? eskk#statusline() : '' : ''
+  if !IsPlugged('eskk.vim') || !eskk#is_enabled()
+    return ''
+  endif
+
+  let statusline = eskk#statusline()
+
+  let mode = matchstr(statusline, '\[eskk:\(\zs.*\ze\)\]')
+
+  " let mode_for_statusline = '[' . mode . ']'
+  let mode_for_statusline = mode
+
+  return mode_for_statusline
 endfunction
 
 let g:lightline = {
@@ -13,9 +24,8 @@ let g:lightline = {
   \ 'tabline': { 'right': [] },
   \ 'active': {
   \   'left': [
-  \     ['mode', 'paste'],
+  \     ['mode', 'paste', 'skkmode'],
   \     ['readonly', 'filename', 'modified'],
-  \     ['skkmode'],
   \   ],
   \   'right': [
   \     ['lineinfo'],
@@ -29,7 +39,7 @@ let g:lightline = {
   \ }
 
 let s:palette = g:lightline#colorscheme#{g:lightline.colorscheme}#palette
-let s:palette.normal.middle = [ [ 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.normal.middle = [ ['NONE', 'NONE', 'NONE', 'NONE'] ]
 let s:palette.inactive.middle = s:palette.normal.middle
 let s:palette.tabline.middle = s:palette.normal.middle
 
