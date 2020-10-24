@@ -2,6 +2,7 @@ if !IsPlugged('eskk.vim')
   finish
 endif
 
+let g:eskk#delete_implies_kakutei = 1
 let g:eskk#dictionary = { 'path': '$XDG_CONFIG_HOME/skk-cli/SKK-JISYO.user', 'sorted': 0, 'encoding': 'utf-8' }
 let g:eskk#directory = g:data_path . '/.eskk'
 let g:eskk#egg_like_newline = 1
