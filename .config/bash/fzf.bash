@@ -15,7 +15,7 @@ source "/usr/local/opt/fzf/shell/key-bindings.bash"
 # user
 export FZF_TMUX=1
 
-export FZF_TMUX_OPTS='-p'
+export FZF_TMUX_OPTS='-p80%'
 
 FZF_COLOR_VIM="
   --color=bg+:0,border:0,spinner:4,hl:4,header:8,info:4,pointer:4,marker:4,prompt:4,hl+:4

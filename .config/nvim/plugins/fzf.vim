@@ -38,9 +38,9 @@ let g:fzf_colors =
 let g:fzf_commands_expect = 'alt-enter'
 
 if exists('$TMUX')
-  let g:fzf_layout = { 'tmux': '-p50%,50%' }
+  let g:fzf_layout = { 'tmux': '-p80%' }
 else
-  let g:fzf_layout = { 'window': { 'width': 0.5, 'height': 0.5 } }
+  let g:fzf_layout = { 'window': { 'width': 0.8, 'height': 0.8 } }
 endif
 
 command! -bang -nargs=* -complete=dir Buffers
