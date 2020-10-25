@@ -23,7 +23,7 @@ bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'pbcopy'
 
 bind-key C command-prompt -p 'save history to filename:' -I '$XDG_DATA_HOME/tmux/tmux.history' 'capture-pane -S -32768 ; save-buffer %1 ; delete-buffer'
 
-# bind-key t popup -d '#{pane_current_path}' -h50% -K -E -R '$SHELL -c "tmux"'
+bind-key C-t run-shell "$XDG_CONFIG_HOME/tmux/bin/tmux-popup"
 
 is_vim="ps -o state= -o comm= -t '#{pane_tty}' \
     | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|n?vim?x?)(diff)?$'"
