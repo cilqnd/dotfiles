@@ -8,16 +8,16 @@
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "c4bca80404d9c518601d38ceaa477f4883f99317"
+        "revision": "fcf7841a894568025f98ef350dffd629dc66d62a"
       },
       "homebrew/cask": {
-        "revision": "1ef9c662a67141bd0526d5643bfbf7f6ca44a5d5"
+        "revision": "db6339cca938fa2e8b2aec56b3a72228819b7fa4"
       },
       "homebrew/cask-fonts": {
-        "revision": "8285a78395703e15bc001714b9194ee92062132d"
+        "revision": "a2af48fde7d0f0f4d8c096e9fd5f4e8eeaa8b881"
       },
       "homebrew/core": {
-        "revision": "34b5b69be2996a0bc55dd0a42c95a4ec7129f10b"
+        "revision": "c3f9b20738958c3f88ef165b5020c4743302311a"
       },
       "homebrew/services": {
         "revision": "0448884d8213af19280ee8fab30af89cca20f630"
@@ -271,22 +271,22 @@
         }
       },
       "httpie": {
-        "version": "2.2.0_1",
+        "version": "2.3.0",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/httpie-2.2.0_1.catalina.bottle.tar.gz",
-              "sha256": "6956f918eabb4070d81f28f26d995056246179276d322d1929610f89733740f0"
+              "url": "https://homebrew.bintray.com/bottles/httpie-2.3.0.catalina.bottle.tar.gz",
+              "sha256": "8ad26c0e0abe38df42d1a8c6186ab24d47df7c2ed5ff1b724b1e7a8298373b56"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/httpie-2.2.0_1.mojave.bottle.tar.gz",
-              "sha256": "772cd022ca55198ac20e90b510bbcd3e6d9adbeff81b6bf17d5063c1c2454b6c"
+              "url": "https://homebrew.bintray.com/bottles/httpie-2.3.0.mojave.bottle.tar.gz",
+              "sha256": "5a9a6fa461460a772df7f8497aa19edbe03a2e94f3bd6b1146b26106b4536710"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/httpie-2.2.0_1.high_sierra.bottle.tar.gz",
-              "sha256": "f792c4ee6183335d70e3c57d28326df0479e9de55b2ab0696d50aac051183b02"
+              "url": "https://homebrew.bintray.com/bottles/httpie-2.3.0.high_sierra.bottle.tar.gz",
+              "sha256": "6be62d232fc0be554f54c7e3b5027dbf9af354a78a3c21e6be48ce824ab0b706"
             }
           }
         }
@@ -1137,7 +1137,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.6",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "34b5b69be2996a0bc55dd0a42c95a4ec7129f10b",
+        "Homebrew/homebrew-core": "c3f9b20738958c3f88ef165b5020c4743302311a",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
