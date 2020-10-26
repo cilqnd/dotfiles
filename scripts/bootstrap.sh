@@ -26,6 +26,9 @@ brew bundle --verbose
 # install skk
 ./skk.sh
 
+# install git-fuzzy
+./git-fuzzy.sh
+
 # setting MacOS
 ./macintosh.sh
 
