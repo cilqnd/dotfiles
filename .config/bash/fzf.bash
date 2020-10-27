@@ -93,9 +93,6 @@ export FZF_ALT_C_COMMAND="$FZF_FIND_DIR_COMMAND"
 export FZF_CTRL_T_OPTS="$FZF_PREVIEW_OPTION --multi"
 export FZF_ALT_C_OPTS="$FZF_PREVIEW_OPTION"
 export FZF_COMPLETION_OPTS="$FZF_PREVIEW_OPTION --multi"
-# export FZF_CTRL_R_OPTS=""
-
-# export FZF_COMPLETION_TRIGGER=""
 
 if is_interactive_shell; then
   _fzf_setup_completion path mpv stig t tig v
@@ -114,3 +111,38 @@ if is_interactive_shell; then
   bind -m vi-command '"\ec": capitalize-word'
   bind -m vi-insert '"\ec": capitalize-word'
 fi
+
+fkill() {
+  local pid
+  if [ "$UID" != "0" ]; then
+    pid=$(ps -f -u $UID | sed 1d | $(__fzfcmd) -m | awk '{print $2}')
+  else
+    pid=$(ps -ef | sed 1d | $(__fzfcmd) -m | awk '{print $2}')
+  fi
+
+  if [ "x$pid" != "x" ]
+  then
+    echo $pid | xargs kill -${1:-9}
+  fi
+}
+
+fcd() {
+  if [[ "$#" != 0 ]]; then
+    builtin cd "$@";
+    return
+  fi
+
+  while true; do
+    local lsd=$(echo ".." && ls -Ap | grep '/$' | sed 's;/$;;')
+    local dir="$(printf '%s\n' "${lsd[@]}" |
+      $(__fzfcmd) --reverse --preview-window='up:50%:wrap' --preview '
+        __cd_nxt="$(echo {})";
+        __cd_path="$(echo $(pwd)/${__cd_nxt} | sed "s;//;/;")";
+        echo $__cd_path;
+        echo;
+        ls -Ap --color=always "${__cd_path}";
+    ')"
+    [[ ${#dir} != 0 ]] || return 0
+    builtin cd "$dir" &> /dev/null
+  done
+}
