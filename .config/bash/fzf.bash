@@ -71,9 +71,11 @@ export FZF_PREVIEW_DIR_COMMAND="tree -aC"
 
 export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {} | head -60) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {} | head -60) || echo {} | head -60"
 
+export FZF_PREVIEW_WINDOW="up:50%:wrap"
+
 export FZF_PREVIEW_OPTION="
   --preview='$FZF_PREVIEW_COMMAND'
-  --preview-window='up:50%:wrap'
+  --preview-window='$FZF_PREVIEW_WINDOW'
 "
 
 export FZF_BIND_OPTION="--bind='ctrl-d:deselect-all,ctrl-g:top,ctrl-s:toggle-all,ctrl-/:toggle-preview,ctrl-r:toggle-sort'"
@@ -94,6 +96,8 @@ export FZF_ALT_C_COMMAND="$FZF_FIND_DIR_COMMAND"
 export FZF_CTRL_T_OPTS="$FZF_PREVIEW_OPTION --multi"
 export FZF_ALT_C_OPTS="$FZF_PREVIEW_OPTION"
 export FZF_COMPLETION_OPTS="$FZF_PREVIEW_OPTION --multi"
+
+export FZFCMD="$(__fzfcmd)"
 
 if is_interactive_shell; then
   _fzf_setup_completion path mpv stig t tig v
@@ -136,7 +140,7 @@ fcd() {
   while true; do
     local lsd=$(echo ".." && ls -Ap | grep '/$' | sed 's;/$;;')
     local dir="$(printf '%s\n' "${lsd[@]}" |
-      $(__fzfcmd) --reverse --preview-window='up:50%:wrap' --preview '
+      $(__fzfcmd) --reverse --preview-window="$FZF_PREVIEW_WINDOW" --preview '
         __cd_nxt="$(echo {})";
         __cd_path="$(echo $(pwd)/${__cd_nxt} | sed "s;//;/;")";
         echo $__cd_path;
