@@ -2,7 +2,7 @@ memodir = "${HOME}/memo"
 editor = "nvim"
 column = 20
 width = 0
-selectcmd = 'fzf-tmux -p --preview-window="up:50%:wrap" --preview "bat ${HOME}/memo/{} | head -60"'
+selectcmd = "${FZFCMD} --preview-window='${FZF_PREVIEW_WINDOW}' --preview='bat ${HOME}/memo/{} | head -60'"
 grepcmd = "grep -nH ${PATTERN} ${FILES}"
 memotemplate = ""
 assetsdir = "."
