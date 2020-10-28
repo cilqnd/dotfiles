@@ -13,7 +13,6 @@ if is_interactive_shell; then
   bind -m vi-command '"\C-be": emacs-editing-mode'
   bind -m vi-insert '"jj": vi-movement-mode'
   bind -m vi-insert '"\C-be": emacs-editing-mode'
-
   bind -m vi-insert '"\C-n": next-history'
   bind -m vi-insert '"\C-p": previous-history'
 
@@ -36,6 +35,18 @@ if is_interactive_shell; then
   bind -m emacs-standard '"\C-bd": " \C-b\C-k \C-u`__fzf_cd__`\e\C-e\er\C-m\C-y\C-h\e \C-y\ey\C-x\C-x\C-d"'
   bind -m vi-command '"\C-bd": "\C-z\C-bd\C-z"'
   bind -m vi-insert '"\C-bd": "\C-z\C-bd\C-z"'
+
+  bind -m emacs-standard -x '"\C-bc": fcd'
+  bind -m vi-command -x '"\C-bc": fcd'
+  bind -m vi-insert -x '"\C-bc": fcd'
+
+  bind -m emacs-standard -x '"\C-bk": fkill'
+  bind -m vi-command -x '"\C-bk": fkill'
+  bind -m vi-insert -x '"\C-bk": fkill'
+
+  bind -m emacs-standard -x '"\C-bg": fgrep'
+  bind -m vi-command -x '"\C-bg": fgrep'
+  bind -m vi-insert -x '"\C-bg": fgrep'
 
   # ranger
   bind -m emacs-standard -x '"\C-br": ranger'
