@@ -146,3 +146,11 @@ fcd() {
     builtin cd "$dir" &> /dev/null
   done
 }
+
+fgrep() {
+  read -r file line <<<$(rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore . | \
+    $(__fzfcmd) --delimiter : --nth 4.. | \
+    awk -F: '{print $1, $2}')
+
+  [[ -n $file ]] && ${EDITOR:-vim} $file +$line
+}
