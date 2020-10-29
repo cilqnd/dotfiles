@@ -11,13 +11,13 @@
         "revision": "fac685a042d875fdfff45a6dd2b3067bc1b96296"
       },
       "homebrew/cask": {
-        "revision": "15f36e00f1627e0eae7a608906ba6f3d428bbdba"
+        "revision": "1159d272220a416fd08336ba3b45bd5810ac027b"
       },
       "homebrew/cask-fonts": {
         "revision": "3b6e154e4b7d964cc3e2caede507ac2b1ed7bae6"
       },
       "homebrew/core": {
-        "revision": "cfd04733b86377e83f1b5a347d966a5ea440721d"
+        "revision": "9e30814e1b8fc3bc695defa2795a7e1beb6ff3f7"
       },
       "homebrew/services": {
         "revision": "074649de74de9a4bf27b59ef85c909e0939da18e"
@@ -29,7 +29,7 @@
         "revision": "0df3ba00480e756415f68c5e22dbf4e61f0c4a15"
       },
       "homebrew/cask-versions": {
-        "revision": "0c335a7d153f454d0a5fdd29245359105700b09b"
+        "revision": "1e928ae2eab490e2c95918ef5f7b3bfd8bf25665"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -145,22 +145,22 @@
         }
       },
       "fzf": {
-        "version": "0.24.0-1",
+        "version": "0.24.1",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.0-1.catalina.bottle.tar.gz",
-              "sha256": "bd16002b211849400a2b60341eacf91cb930887f99f047b69027be2478ac397e"
+              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.1.catalina.bottle.tar.gz",
+              "sha256": "c360ba853f221b1821997668797804bf92af2fabd15b2410487679c32f6c7463"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.0-1.mojave.bottle.tar.gz",
-              "sha256": "cba16901331188577063692932f94fdf4ce2249d1102fd0b2977195806de3499"
+              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.1.mojave.bottle.tar.gz",
+              "sha256": "26df1fe7e70b7debd910cb90cd72d247c67bca4678be30b0bc602b5942b54d4e"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.0-1.high_sierra.bottle.tar.gz",
-              "sha256": "8e082bccf8c495fa5616c4164dae436f9a1e5f6227e070f954354aec9589c0d7"
+              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.1.high_sierra.bottle.tar.gz",
+              "sha256": "8df5d106e8e1f330b83655f86299280409351a544d86037ba43f0a7a67960558"
             }
           }
         }
@@ -1137,7 +1137,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.7",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "cfd04733b86377e83f1b5a347d966a5ea440721d",
+        "Homebrew/homebrew-core": "9e30814e1b8fc3bc695defa2795a7e1beb6ff3f7",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
