@@ -11,17 +11,45 @@ function! SkkMode()
 
   let mode = matchstr(statusline, '\[eskk:\(\zs.*\ze\)\]')
 
-  " let mode_for_statusline = '[' . mode . ']'
   let mode_for_statusline = mode
 
   return mode_for_statusline
 endfunction
 
+function! LightlineFileformat()
+  return winwidth(0) > 70 ? (&fileformat . ' ' . WebDevIconsGetFileFormatSymbol()) : ''
+endfunction
+
+function! LightlineFiletype()
+  return winwidth(0) > 70 ? (strlen(&filetype) ? &filetype . ' ' . WebDevIconsGetFileTypeSymbol() : 'no ft') : ''
+endfunction
+
+function! LightlineFiletypeIcon()
+  return winwidth(0) > 70 ? (strlen(&filetype) ? WebDevIconsGetFileTypeSymbol() : 'no ft') : ''
+endfunction
+
+function! LightlineTabFileIcon(n)
+  let l:bufnr = tabpagebuflist(a:n)[tabpagewinnr(a:n) - 1]
+  return WebDevIconsGetFileTypeSymbol(bufname(l:bufnr))
+endfunction
+
 let g:lightline = {
   \ 'colorscheme': 'nord',
-  \ 'separator': { 'left': '', 'right': '' },
-  \ 'subseparator': { 'left': '', 'right': '' },
-  \ 'tabline': { 'right': [] },
+  \ 'separator': {
+  \   'left': '',
+  \   'right': '',
+  \ },
+  \ 'subseparator': {
+  \   'left': '',
+  \   'right': '',
+  \ },
+  \ 'tabline': {
+  \   'right': [],
+  \ },
+  \ 'tab': {
+  \   'active': ['tabnum', 'filename', 'icon', 'modified'],
+  \   'inactive': ['tabnum', 'filename', 'icon', 'modified'],
+  \ },
   \ 'active': {
   \   'left': [
   \     ['mode', 'paste', 'skkmode'],
@@ -35,6 +63,12 @@ let g:lightline = {
   \ },
   \ 'component_function': {
   \   'skkmode': 'SkkMode',
+  \   'filetype': 'LightlineFiletype',
+  \   'fileformat': 'LightlineFileformat',
+  \   'icon': 'LightlineFileformatIcon',
+  \ },
+  \ 'tab_component_function': {
+  \   'icon': 'LightlineTabFileIcon',
   \ },
   \ }
 
