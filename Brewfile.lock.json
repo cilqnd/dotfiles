@@ -8,19 +8,19 @@
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "fac685a042d875fdfff45a6dd2b3067bc1b96296"
+        "revision": "fd54fec418d5c27b0ebe4e72d2521a2eb6680122"
       },
       "homebrew/cask": {
-        "revision": "1159d272220a416fd08336ba3b45bd5810ac027b"
+        "revision": "43f37adc3c0e3e8f304856ce3a8c3416a440a809"
       },
       "homebrew/cask-fonts": {
-        "revision": "3b6e154e4b7d964cc3e2caede507ac2b1ed7bae6"
+        "revision": "c3cb3c16c0baa14a12b6201ff73765355eda33a1"
       },
       "homebrew/core": {
-        "revision": "9e30814e1b8fc3bc695defa2795a7e1beb6ff3f7"
+        "revision": "934fb32fc8505de19716b56ef766dde3a773e755"
       },
       "homebrew/services": {
-        "revision": "074649de74de9a4bf27b59ef85c909e0939da18e"
+        "revision": "0abad99771eed7989a5c16e3e3eb1f0d9748f80d"
       },
       "jesseduffield/lazydocker": {
         "revision": "c8bd20c88080e2f9e272a99d8dd44141b781db29"
@@ -29,7 +29,7 @@
         "revision": "0df3ba00480e756415f68c5e22dbf4e61f0c4a15"
       },
       "homebrew/cask-versions": {
-        "revision": "1e928ae2eab490e2c95918ef5f7b3bfd8bf25665"
+        "revision": "de3159225d75ac1c4e09f6aaa8b7f15fb3118f02"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -166,22 +166,22 @@
         }
       },
       "git": {
-        "version": "2.29.1",
+        "version": "2.29.2",
         "bottle": {
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/git-2.29.1.catalina.bottle.tar.gz",
-              "sha256": "385f0411bc491f64ee14e76a74ae4d4e09a7f7ec8c2fa2dcd8933090fc1a27e2"
+              "url": "https://homebrew.bintray.com/bottles/git-2.29.2.catalina.bottle.tar.gz",
+              "sha256": "47cffc0d84e2a273cc6088802633e1d4d1fc8afe67633ed8487b497cd78c54f8"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/git-2.29.1.mojave.bottle.tar.gz",
-              "sha256": "85be6b3c6c44b38b3076994a211b821daa0f74ed5fcd9f168ea5d640d0dbee3e"
+              "url": "https://homebrew.bintray.com/bottles/git-2.29.2.mojave.bottle.tar.gz",
+              "sha256": "97cd781a7060f6c1dc456d36e6d17d68ec78470affe3fc0b1d8ff46402be6fcf"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/git-2.29.1.high_sierra.bottle.tar.gz",
-              "sha256": "3aa9aa95a05f2ec114fbb5acac525f45c42088122976ef369648c45acb0f138f"
+              "url": "https://homebrew.bintray.com/bottles/git-2.29.2.high_sierra.bottle.tar.gz",
+              "sha256": "b0ad755307e1f83e0c844aeef94774e499ebb85f1e36934966ac9bb31618da61"
             }
           }
         }
@@ -964,16 +964,16 @@
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/ctop-0.7.4.catalina.bottle.tar.gz",
-              "sha256": "c6e714eb31bdaba6389494a4df3fb88f44a0c549f35ab91db4084a2be425c988"
+              "url": "https://homebrew.bintray.com/bottles/ctop-0.7.4.catalina.bottle.1.tar.gz",
+              "sha256": "b84f39cf98350fdf2da48be62726e88c1b2d2aa9e5723793eac9c933390a3f14"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/ctop-0.7.4.mojave.bottle.tar.gz",
-              "sha256": "6f770da2bb6f915aa4a39d6cd0788f601c86a693eafe37071da7e13fa9d3910b"
+              "url": "https://homebrew.bintray.com/bottles/ctop-0.7.4.mojave.bottle.1.tar.gz",
+              "sha256": "8daf376c6606f7c5ed72c12a5f9693f2783300b4357e83e340ea66dc49337e83"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/ctop-0.7.4.high_sierra.bottle.tar.gz",
-              "sha256": "6fb6e94dd381f3313d964b81a3490c3025fb9e654945a22c5cb5c7705b8a5bf8"
+              "url": "https://homebrew.bintray.com/bottles/ctop-0.7.4.high_sierra.bottle.1.tar.gz",
+              "sha256": "624485ec30dde2d321702f37ca0506f91c4480ed1fe3d89e23c69c8996e26149"
             }
           }
         }
@@ -1137,7 +1137,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.7",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "9e30814e1b8fc3bc695defa2795a7e1beb6ff3f7",
+        "Homebrew/homebrew-core": "934fb32fc8505de19716b56ef766dde3a773e755",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
