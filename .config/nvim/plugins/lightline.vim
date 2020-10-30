@@ -17,19 +17,36 @@ function! SkkMode()
 endfunction
 
 function! LightlineFileformat()
+  if !IsPlugged('vim-devicons')
+    return winwidth(0) > 70 ? &fileformat : ''
+  endif
+
   return winwidth(0) > 70 ? (&fileformat . ' ' . WebDevIconsGetFileFormatSymbol()) : ''
 endfunction
 
 function! LightlineFiletype()
+  if !IsPlugged('vim-devicons')
+    return winwidth(0) > 70 ? (strlen(&filetype) ? &filetype : 'no ft') : ''
+  endif
+
   return winwidth(0) > 70 ? (strlen(&filetype) ? &filetype . ' ' . WebDevIconsGetFileTypeSymbol() : 'no ft') : ''
 endfunction
 
 function! LightlineFiletypeIcon()
+  if !IsPlugged('vim-devicons')
+    return ''
+  endif
+
   return winwidth(0) > 70 ? (strlen(&filetype) ? WebDevIconsGetFileTypeSymbol() : 'no ft') : ''
 endfunction
 
 function! LightlineTabFileIcon(n)
+  if !IsPlugged('vim-devicons')
+    return ''
+  endif
+
   let l:bufnr = tabpagebuflist(a:n)[tabpagewinnr(a:n) - 1]
+
   return WebDevIconsGetFileTypeSymbol(bufname(l:bufnr))
 endfunction
 
