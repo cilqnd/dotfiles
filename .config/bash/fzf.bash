@@ -33,14 +33,16 @@ export FZF_HISTORY_OPTION="
 "
 
 export FZF_BASE_OPTS="
+  -i
   --ansi
+  --border
   --cycle
   --exit-0
   --filepath-word
   --inline-info
   --no-sort
   --reverse
-  -i
+  --tiebreak=index
 "
 
 export FZF_FIND_FILE_COMMAND="
@@ -71,14 +73,27 @@ export FZF_PREVIEW_DIR_COMMAND="tree -aC -I .git"
 
 export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {} | head -60) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {} | head -60) || echo {} | head -60"
 
-export FZF_PREVIEW_WINDOW="right:50%:wrap"
+export FZF_PREVIEW_WINDOW="right:50%"
 
 export FZF_PREVIEW_OPTION="
   --preview='$FZF_PREVIEW_COMMAND'
   --preview-window='$FZF_PREVIEW_WINDOW'
 "
 
-export FZF_BIND_OPTION="--bind='ctrl-d:deselect-all,ctrl-g:top,ctrl-s:toggle-all,ctrl-/:toggle-preview,ctrl-r:toggle-sort'"
+export FZF_BIND_OPTION="
+  --bind='ctrl-g:top'
+  --bind='ctrl-d:deselect-all'
+  --bind='ctrl-r:toggle-sort'
+  --bind='ctrl-s:toggle-all'
+  --bind='ctrl-x:jump'
+  --bind='ctrl-z:ignore'
+  --bind='ctrl-]:replace-query'
+  --bind='ctrl-/:toggle-preview'
+  --bind='down:page-down'
+  --bind='up:page-up'
+  --bind='shift-down:preview-page-down'
+  --bind='shift-up:preview-page-up'
+"
 
 export FZF_DEFAULT_COMMAND="$FZF_FIND_FILE_COMMAND"
 
@@ -149,9 +164,15 @@ fcd() {
 }
 
 fgrep() {
-  read -r file line <<<$(rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore . | \
-    $(__fzfcmd) --delimiter : --nth 4.. | \
-    awk -F: '{print $1, $2}')
+  __rgcmd="rg --line-number --no-heading --trim --ignore-file=$XDG_CONFIG_HOME/git/.gitignore ."
+
+  read -r file line <<<$($__rgcmd | \
+    $(__fzfcmd) \
+      --delimiter=":" --nth 3.. \
+      --preview="bat --highlight-line {2} {1}" \
+      --preview-window="right:50%:+{2}-10" | \
+    awk -F: '{print $1, $2}' \
+  )
 
   [[ -n $file ]] && ${EDITOR:-vim} $file +$line
 }
