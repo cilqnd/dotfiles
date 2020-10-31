@@ -67,7 +67,7 @@ export FZF_HEIGHT="--height='99%'"
 
 export FZF_PREVIEW_FILE_COMMAND="bat"
 
-export FZF_PREVIEW_DIR_COMMAND="tree -aC"
+export FZF_PREVIEW_DIR_COMMAND="tree -aC -I .git"
 
 export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {} | head -60) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {} | head -60) || echo {} | head -60"
 
@@ -138,14 +138,12 @@ fcd() {
   fi
 
   while true; do
-    local lsd=$(echo ".." && ls -Ap | grep '/$' | sed 's;/$;;')
+    local lsd=$(echo ".." && ls -Ap -I .git | grep '/$' | sed 's;/$;;')
     local dir="$(printf '%s\n' "${lsd[@]}" |
       $(__fzfcmd) --reverse --preview-window="$FZF_PREVIEW_WINDOW" --preview '
         __cd_nxt="$(echo {})";
         __cd_path="$(echo $(pwd)/${__cd_nxt} | sed "s;//;/;")";
-        echo $__cd_path;
-        echo;
-        ls -Ap --color=always "${__cd_path}";
+        tree -aC "${__cd_path}" | head -60;
     ')"
     [[ ${#dir} != 0 ]] || return 0
     builtin cd "$dir" &> /dev/null
