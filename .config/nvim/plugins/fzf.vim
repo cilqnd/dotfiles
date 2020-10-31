@@ -85,25 +85,21 @@ command! -bang -nargs=* MRU
 
 command! -bang -nargs=* Rg
   \ call fzf#vim#grep(
-  \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
-  \    1,
-  \   fzf#vim#with_preview(
-  \     {
-  \       'options': '--delimiter : --nth 4.. --preview-window=$FZF_PREVIEW_WINDOW',
-  \     },
-  \   ),
+  \   'rg --line-number --no-heading --trim --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
+  \   1,
+  \   {
+  \     'options': '--delimiter=":" --nth 3.. --preview="bat --highlight-line {2} {1}" --preview-window=$FZF_PREVIEW_WINDOW:+{2}-10',
+  \   },
   \   <bang>0)
 
 command! -bang -nargs=* ProjectRg
   \ call fzf#vim#grep(
-  \   'rg --column --line-number --no-heading --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
+  \   'rg --line-number --no-heading --trim --ignore-file=$XDG_CONFIG_HOME/git/.gitignore '.shellescape(<q-args>),
   \   1,
-  \   fzf#vim#with_preview(
-  \     {
-  \       'options': '--delimiter : --nth 4.. --prompt="ProjectRg> " --preview-window=$FZF_PREVIEW_WINDOW',
-  \       'dir': s:find_git_root(),
-  \     },
-  \   ),
+  \   {
+  \     'options': '--delimiter=":" --nth 3.. --preview="bat --highlight-line {2} {1}" --preview-window=$FZF_PREVIEW_WINDOW:+{2}-10',
+  \     'dir': s:find_git_root(),
+  \   },
   \   <bang>0)
 
 nnoremap <silent> <Leader>fb :Buffers<CR>
