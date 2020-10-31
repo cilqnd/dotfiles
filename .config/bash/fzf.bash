@@ -138,7 +138,7 @@ fcd() {
   fi
 
   while true; do
-    local lsd=$(echo ".." && ls -Ap -I .git | grep '/$' | sed 's;/$;;')
+    local lsd=$(echo ".." && ls -Ap -I .git --color=never | grep '/$' | sed 's;/$;;')
     local dir="$(printf '%s\n' "${lsd[@]}" |
       $(__fzfcmd) --reverse --preview-window="$FZF_PREVIEW_WINDOW" --preview="
         $FZF_PREVIEW_DIR_COMMAND {} | head -60
