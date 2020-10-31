@@ -38,7 +38,7 @@ let g:fzf_colors =
 let g:fzf_commands_expect = 'alt-enter'
 
 if exists('$TMUX')
-  let g:fzf_layout = { 'tmux': '-p80%' }
+  let g:fzf_layout = { 'tmux': '$FZF_TMUX_OPTS' }
 else
   let g:fzf_layout = { 'window': { 'width': 0.8, 'height': 0.8 } }
 endif
@@ -48,7 +48,7 @@ command! -bang -nargs=* -complete=dir Buffers
   \   <q-args>,
   \   fzf#vim#with_preview(
   \     {
-  \       'options': '--preview-window=up:50%:wrap',
+  \       'options': '--preview-window=$FZF_PREVIEW_WINDOW',
   \     },
   \   ),
   \   <bang>0)
@@ -58,7 +58,7 @@ command! -bang -nargs=? -complete=dir Files
   \   <q-args>,
   \   fzf#vim#with_preview(
   \     {
-  \       'options': '--preview-window=up:50%:wrap',
+  \       'options': '--preview-window=$FZF_PREVIEW_WINDOW',
   \     },
   \   ),
   \   <bang>0)
@@ -69,7 +69,7 @@ command! -bang -nargs=? -complete=dir ProjectFiles
   \   fzf#vim#with_preview(
   \     {
   \       'dir': s:find_git_root(),
-  \       'options': '--prompt="ProjectFiles> " --preview-window=up:50%:wrap',
+  \       'options': '--prompt="ProjectFiles> " --preview-window=$FZF_PREVIEW_WINDOW',
   \     },
   \   ),
   \   <bang>0)
@@ -78,7 +78,7 @@ command! -bang -nargs=* MRU
   \ call fzf#vim#history(
   \   fzf#vim#with_preview(
   \     {
-  \       'options': '--prompt="MRU> " --preview-window=up:50%:wrap',
+  \       'options': '--prompt="MRU> " --preview-window=$FZF_PREVIEW_WINDOW',
   \     },
   \   ),
   \   <bang>0)
@@ -89,7 +89,7 @@ command! -bang -nargs=* Rg
   \    1,
   \   fzf#vim#with_preview(
   \     {
-  \       'options': '--delimiter : --nth 4.. --preview-window=up:50%:wrap',
+  \       'options': '--delimiter : --nth 4.. --preview-window=$FZF_PREVIEW_WINDOW',
   \     },
   \   ),
   \   <bang>0)
@@ -100,7 +100,7 @@ command! -bang -nargs=* ProjectRg
   \   1,
   \   fzf#vim#with_preview(
   \     {
-  \       'options': '--delimiter : --nth 4.. --prompt="ProjectRg> " --preview-window=up:50%:wrap',
+  \       'options': '--delimiter : --nth 4.. --prompt="ProjectRg> " --preview-window=$FZF_PREVIEW_WINDOW',
   \       'dir': s:find_git_root(),
   \     },
   \   ),
