@@ -140,11 +140,9 @@ fcd() {
   while true; do
     local lsd=$(echo ".." && ls -Ap -I .git | grep '/$' | sed 's;/$;;')
     local dir="$(printf '%s\n' "${lsd[@]}" |
-      $(__fzfcmd) --reverse --preview-window="$FZF_PREVIEW_WINDOW" --preview '
-        __cd_nxt="$(echo {})";
-        __cd_path="$(echo $(pwd)/${__cd_nxt} | sed "s;//;/;")";
-        tree -aC "${__cd_path}" | head -60;
-    ')"
+      $(__fzfcmd) --reverse --preview-window="$FZF_PREVIEW_WINDOW" --preview="
+        $FZF_PREVIEW_DIR_COMMAND {} | head -60
+    ")"
     [[ ${#dir} != 0 ]] || return 0
     builtin cd "$dir" &> /dev/null
   done
