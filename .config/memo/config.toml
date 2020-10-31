@@ -1,5 +1,5 @@
 memodir = "${HOME}/memo"
-editor = "nvim"
+editor = "${EDITOR}"
 column = 20
 width = 0
 selectcmd = "${FZFCMD} --preview-window='${FZF_PREVIEW_WINDOW}' --preview='bat ${HOME}/memo/{} | head -60'"
