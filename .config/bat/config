@@ -1,4 +1,4 @@
 --color="always"
---style="numbers,changes"
+--style="changes,grid,header,numbers"
 --pager="less -FRX"
 --map-syntax=".ignore:.gitignore"
