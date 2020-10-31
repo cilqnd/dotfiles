@@ -71,7 +71,7 @@ export FZF_PREVIEW_DIR_COMMAND="tree -aC"
 
 export FZF_PREVIEW_COMMAND="([[ -d {} ]] && $FZF_PREVIEW_DIR_COMMAND {} | head -60) || ([[ -f {} ]] && $FZF_PREVIEW_FILE_COMMAND {} | head -60) || echo {} | head -60"
 
-export FZF_PREVIEW_WINDOW="up:50%:wrap"
+export FZF_PREVIEW_WINDOW="right:50%:wrap"
 
 export FZF_PREVIEW_OPTION="
   --preview='$FZF_PREVIEW_COMMAND'
