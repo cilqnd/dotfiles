@@ -14,6 +14,5 @@ done
 
 source $BASH_HOME/asdf.bash
 source $BASH_HOME/dircolors.bash
-source $BASH_HOME/forgit.bash
 source $BASH_HOME/fzf.bash
 source $BASH_HOME/tmux.bash
