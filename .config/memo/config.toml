@@ -3,7 +3,7 @@ editor = "nvim"
 column = 20
 width = 0
 selectcmd = "${FZFCMD} --preview-window='${FZF_PREVIEW_WINDOW}' --preview='bat ${HOME}/memo/{} | head -60'"
-grepcmd = "rg ${PATTERN} ${FILES} | ${FZFCMD}"
+grepcmd = "${RGCMD} ${PATTERN} ${FILES} | ${FZFCMD}"
 memotemplate = ""
 assetsdir = "."
 pluginsdir = "${XDG_CONFIG_HOME}/memo/plugins"
