@@ -166,9 +166,7 @@ fcd() {
 }
 
 fgrep() {
-  __rgcmd="rg --line-number --no-heading --trim --ignore-file=$XDG_CONFIG_HOME/git/.gitignore ."
-
-  read -r file line <<<$($__rgcmd | \
+  read -r file line <<<$($(__rgcmd) ''| \
     $(__fzfcmd) \
       --prompt="Grep> " \
       --delimiter=":" --nth 3.. \
