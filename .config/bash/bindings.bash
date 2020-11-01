@@ -45,9 +45,9 @@ bind -m emacs-standard -x '"\C-bk": fkill'
 bind -m vi-command -x '"\C-bk": fkill'
 bind -m vi-insert -x '"\C-bk": fkill'
 
-bind -m emacs-standard -x '"\C-bg": fgrep'
-bind -m vi-command -x '"\C-bg": fgrep'
-bind -m vi-insert -x '"\C-bg": fgrep'
+bind -m emacs-standard -x '"\C-bg": fg'
+bind -m vi-command -x '"\C-bg": fg'
+bind -m vi-insert -x '"\C-bg": fg'
 
 bind -m emacs-standard -x '"\C-bb": fb'
 bind -m vi-command -x '"\C-bb": fb'

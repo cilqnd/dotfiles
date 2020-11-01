@@ -209,7 +209,7 @@ fb() {
   $(__fzfcmd) --multi --no-hscroll --prompt='ChromeHistory> ' | sed 's#.*\(https*://\)#\1#' | xargs $open > /dev/null 2> /dev/null
 }
 
-fgrep() {
+fg() {
   read -r file line <<<$($(__rgcmd) '' | \
     $(__fzfcmd) \
       --prompt="Grep> " \
