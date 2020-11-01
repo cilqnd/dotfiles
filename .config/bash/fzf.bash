@@ -65,7 +65,7 @@ export FZF_FIND_DIR_COMMAND="
     --exclude .git
 "
 
-export FZF_HEIGHT="--height='99%'"
+export FZF_HEIGHT="--height='90%'"
 
 export FZF_PREVIEW_FILE_COMMAND="bat"
 
