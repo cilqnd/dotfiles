@@ -185,7 +185,11 @@ fcd() {
 }
 
 fvim() {
-  local file=$($(__fzfcmd) --preview="$FZF_PREVIEW_COMMAND" --preview-window="$FZF_PREVIEW_WINDOW")
+  local file=$($(__fzfcmd) \
+    --preview="$FZF_PREVIEW_COMMAND" \
+    --preview-window="$FZF_PREVIEW_WINDOW" \
+    --prompt="Vim> " \
+  )
   [[ -n $file ]] && ${EDITOR:-vim} $file
 }
 
