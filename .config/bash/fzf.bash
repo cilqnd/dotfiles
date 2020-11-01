@@ -81,6 +81,7 @@ export FZF_PREVIEW_OPTION="
 "
 
 export FZF_BIND_OPTION="
+  --bind='change:top'
   --bind='ctrl-g:top'
   --bind='ctrl-d:deselect-all'
   --bind='ctrl-r:toggle-sort'
@@ -108,9 +109,10 @@ export FZF_DEFAULT_OPTS="
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="$FZF_FIND_DIR_COMMAND"
 
-export FZF_CTRL_T_OPTS="$FZF_PREVIEW_OPTION --multi"
-export FZF_ALT_C_OPTS="$FZF_PREVIEW_OPTION"
-export FZF_COMPLETION_OPTS="$FZF_PREVIEW_OPTION --multi"
+export FZF_CTRL_T_OPTS="$FZF_PREVIEW_OPTION --multi --prompt='File> '"
+export FZF_ALT_C_OPTS="$FZF_PREVIEW_OPTION --prompt='Directory> '"
+export FZF_CTRL_R_OPTS="--prompt='History> '"
+export FZF_COMPLETION_OPTS="$FZF_PREVIEW_OPTION --multi --prompt='Completion> '"
 
 export FZFCMD="$(__fzfcmd)"
 
@@ -135,7 +137,7 @@ fi
 fkill() {
   local pid
   if [ "$UID" != "0" ]; then
-    pid=$(ps -f -u $UID | sed 1d | $(__fzfcmd) -m | awk '{print $2}')
+    pid=$(ps -f -u $UID | sed 1d | $(__fzfcmd) --multi --prompt="Kill> " | awk '{print $2}')
   else
     pid=$(ps -ef | sed 1d | $(__fzfcmd) -m | awk '{print $2}')
   fi
@@ -155,7 +157,7 @@ fcd() {
   while true; do
     local lsd=$(echo ".." && ls -Ap -I .git --color=never | grep '/$' | sed 's;/$;;')
     local dir="$(printf '%s\n' "${lsd[@]}" |
-      $(__fzfcmd) --reverse --preview-window="$FZF_PREVIEW_WINDOW" --preview="
+      $(__fzfcmd) --prompt="ChangeDirectory> " --reverse --preview-window="$FZF_PREVIEW_WINDOW" --preview="
         $FZF_PREVIEW_DIR_COMMAND {} | head -60
     ")"
     [[ ${#dir} != 0 ]] || return 0
@@ -168,6 +170,7 @@ fgrep() {
 
   read -r file line <<<$($__rgcmd | \
     $(__fzfcmd) \
+      --prompt="Grep> " \
       --delimiter=":" --nth 3.. \
       --preview="bat --highlight-line {2} {1}" \
       --preview-window="right:50%:+{2}-10" | \
