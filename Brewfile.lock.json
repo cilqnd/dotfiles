@@ -11,13 +11,13 @@
         "revision": "9aed384937bdf545b5c4e3e1fcc0a2bd686dd979"
       },
       "homebrew/cask": {
-        "revision": "02700787d53ede36e51a7528f0aa45973bd13849"
+        "revision": "52a026aba2db5b80c301abf02f7bb2eae97cd878"
       },
       "homebrew/cask-fonts": {
         "revision": "c3cb3c16c0baa14a12b6201ff73765355eda33a1"
       },
       "homebrew/core": {
-        "revision": "2aeac606946141cff0b5c0c5c5789e0780dccab4"
+        "revision": "2284eac59b3b6f52e5755384b29ea848c2bcdd73"
       },
       "homebrew/services": {
         "revision": "0abad99771eed7989a5c16e3e3eb1f0d9748f80d"
@@ -29,7 +29,7 @@
         "revision": "0df3ba00480e756415f68c5e22dbf4e61f0c4a15"
       },
       "homebrew/cask-versions": {
-        "revision": "de3159225d75ac1c4e09f6aaa8b7f15fb3118f02"
+        "revision": "f78b54f2ebeb331f16d9e4ca546ef025f4264ec8"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -1041,6 +1041,27 @@
             }
           }
         }
+      },
+      "hub": {
+        "version": "2.14.2",
+        "bottle": {
+          "cellar": ":any_skip_relocation",
+          "prefix": "/usr/local",
+          "files": {
+            "catalina": {
+              "url": "https://homebrew.bintray.com/bottles/hub-2.14.2.catalina.bottle.tar.gz",
+              "sha256": "fdf05855839a9d7ec6e7bee6796e3cb5fc473500cffc002366cf98c09a805b69"
+            },
+            "mojave": {
+              "url": "https://homebrew.bintray.com/bottles/hub-2.14.2.mojave.bottle.tar.gz",
+              "sha256": "bcbae9c683d76f3395665467ba0f0c00c60c12c84022f72faba4b8981724b563"
+            },
+            "high_sierra": {
+              "url": "https://homebrew.bintray.com/bottles/hub-2.14.2.high_sierra.bottle.tar.gz",
+              "sha256": "8800cda4532784bf764ea6116a06c81d8d90bb3d36d8ecf295e64f9dd647c4ad"
+            }
+          }
+        }
       }
     },
     "cask": {
@@ -1135,9 +1156,9 @@
         "macOS": "10.14.6"
       },
       "catalina": {
-        "HOMEBREW_VERSION": "2.5.7",
+        "HOMEBREW_VERSION": "2.5.8",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "2aeac606946141cff0b5c0c5c5789e0780dccab4",
+        "Homebrew/homebrew-core": "2284eac59b3b6f52e5755384b29ea848c2bcdd73",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
