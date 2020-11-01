@@ -63,7 +63,12 @@ bind -m emacs-standard -x '"\C-bt": tig'
 bind -m vi-command -x '"\C-bt": tig'
 bind -m vi-insert -x '"\C-bt": tig'
 
-# neovim
-bind -m emacs-standard -x '"\C-bv": nvim'
-bind -m vi-command -x '"\C-bv": nvim'
-bind -m vi-insert -x '"\C-bv": nvim'
+# editor
+bind -m emacs-standard -x '"\C-bv": $EDITOR'
+bind -m vi-command -x '"\C-bv": $EDITOR'
+bind -m vi-insert -x '"\C-bv": $EDITOR'
+
+# shell
+bind -m emacs-standard -x '"\C-bi": $SHELL'
+bind -m vi-command -x '"\C-bi": $SHELL'
+bind -m vi-insert -x '"\C-bi": $SHELL'
