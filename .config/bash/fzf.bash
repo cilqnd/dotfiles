@@ -107,12 +107,31 @@ export FZF_DEFAULT_OPTS="
 "
 
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+
 export FZF_ALT_C_COMMAND="$FZF_FIND_DIR_COMMAND"
 
-export FZF_CTRL_T_OPTS="$FZF_PREVIEW_OPTION --multi --prompt='File> '"
-export FZF_ALT_C_OPTS="$FZF_PREVIEW_OPTION --prompt='Directory> '"
-export FZF_CTRL_R_OPTS="--prompt='History> '"
-export FZF_COMPLETION_OPTS="$FZF_PREVIEW_OPTION --multi --prompt='Completion> '"
+export FZF_CTRL_T_OPTS="
+  $FZF_PREVIEW_OPTION
+  --multi
+  --prompt='File> '
+  --bind='ctrl-l:abort+execute($EDITOR {} < /dev/tty > /dev/tty 2>&1)'
+"
+
+export FZF_ALT_C_OPTS="
+  $FZF_PREVIEW_OPTION
+  --prompt='Directory> '
+"
+
+export FZF_CTRL_R_OPTS="
+  --prompt='History> '
+  --bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'
+"
+
+export FZF_COMPLETION_OPTS="
+  $FZF_PREVIEW_OPTION
+  --multi
+  --prompt='Completion> '
+"
 
 export FZFCMD="$(__fzfcmd)"
 
