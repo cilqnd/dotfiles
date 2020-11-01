@@ -25,8 +25,15 @@ bind-key C command-prompt -p 'save history to filename:' -I '$XDG_DATA_HOME/tmux
 
 bind-key C-t run-shell "$XDG_CONFIG_HOME/tmux/bin/tmux-popup"
 
-is_vim="ps -o state= -o comm= -t '#{pane_tty}' \
-    | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|n?vim?x?)(diff)?$'"
+is_bash="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE 'Ss\\+\\s*-bash$'"
+is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE 'S\\+\\s*?g?(view|n?vim?x?)(diff)?$'"
+
+bind-key -n C-b if-shell "$is_bash" "send-keys C-b" "switch-client -T BASH_BINDING"
+
+bind-key -T BASH_BINDING r popup -d '#{pane_current_path}' -h80% -w80% -K -E -R 'ranger'
+bind-key -T BASH_BINDING t popup -d '#{pane_current_path}' -h80% -w80% -K -E -R 'tig'
+bind-key -T BASH_BINDING v popup -d '#{pane_current_path}' -h80% -w80% -K -E -R '$EDITOR'
+bind-key -T BASH_BINDING i popup -d '#{pane_current_path}' -h80% -w80% -K -E -R '$SHELL'
 
 bind-key -n C-w if-shell "$is_vim" "send-keys C-w" "switch-client -T NAVIGATOR"
 
