@@ -78,6 +78,16 @@ let g:lightline = {
   \     ['fileformat', 'fileencoding', 'filetype'],
   \   ],
   \ },
+  \ 'inactive': {
+  \   'left': [
+  \     ['filename'],
+  \     ['modified'],
+  \   ],
+  \   'right': [
+  \     ['lineinfo'],
+  \     ['percent'],
+  \   ],
+  \ },
   \ 'component_function': {
   \   'skkmode': 'SkkMode',
   \   'filetype': 'LightlineFiletype',
