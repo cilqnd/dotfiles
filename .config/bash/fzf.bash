@@ -184,8 +184,13 @@ fcd() {
   done
 }
 
+fvim() {
+  local file=$($(__fzfcmd) --preview="$FZF_PREVIEW_COMMAND" --preview-window="$FZF_PREVIEW_WINDOW")
+  [[ -n $file ]] && ${EDITOR:-vim} $file
+}
+
 fgrep() {
-  read -r file line <<<$($(__rgcmd) ''| \
+  read -r file line <<<$($(__rgcmd) '' | \
     $(__fzfcmd) \
       --prompt="Grep> " \
       --delimiter=":" --nth 3.. \
