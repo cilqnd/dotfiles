@@ -11,13 +11,13 @@
         "revision": "9aed384937bdf545b5c4e3e1fcc0a2bd686dd979"
       },
       "homebrew/cask": {
-        "revision": "52a026aba2db5b80c301abf02f7bb2eae97cd878"
+        "revision": "03551dd0481ba5adf0fe37f33ee3b62ef442c22e"
       },
       "homebrew/cask-fonts": {
         "revision": "c3cb3c16c0baa14a12b6201ff73765355eda33a1"
       },
       "homebrew/core": {
-        "revision": "2284eac59b3b6f52e5755384b29ea848c2bcdd73"
+        "revision": "be1c2ff4221e6115d97b37fa5445b54d41651f54"
       },
       "homebrew/services": {
         "revision": "0abad99771eed7989a5c16e3e3eb1f0d9748f80d"
@@ -29,7 +29,7 @@
         "revision": "0df3ba00480e756415f68c5e22dbf4e61f0c4a15"
       },
       "homebrew/cask-versions": {
-        "revision": "f78b54f2ebeb331f16d9e4ca546ef025f4264ec8"
+        "revision": "4342468f0849efe2b2a7e3f1cd012cacdcd84f14"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -546,7 +546,7 @@
         }
       },
       "tmux": {
-        "version": "HEAD-ca5afb3",
+        "version": "HEAD-ffe39ed",
         "bottle": false,
         "options": {
           "args": [
@@ -665,22 +665,22 @@
         }
       },
       "youtube-dl": {
-        "version": "2020.09.20",
+        "version": "2020.11.1.1",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.9.20.catalina.bottle.tar.gz",
-              "sha256": "6553843d76f95feeb9a488b2a14cb8374b313f02bd72b18d75cbbd2270fe11ee"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.1.1.catalina.bottle.tar.gz",
+              "sha256": "9efe9b88dd4999412396bde9543b65152fcf5e75b25307b39826c8b3149369ce"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.9.20.mojave.bottle.tar.gz",
-              "sha256": "8a6f47c7bf197a9cb40e08d130ce6ac9530d2c77f4ecd92f838e19abe23f2c5a"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.1.1.mojave.bottle.tar.gz",
+              "sha256": "a31510083974a5feca324255b43d9f7b2261fb66776a1852e15bc646144dd3b6"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.9.20.high_sierra.bottle.tar.gz",
-              "sha256": "7b797964bed458c4271ad917373155a9be574afc174bfdda14b73a77fb16cbc5"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.1.1.high_sierra.bottle.tar.gz",
+              "sha256": "44afe4d34e4f6813139128c54b6afe740d03a9753acf8f5e164732e3933e2546"
             }
           }
         }
@@ -1158,7 +1158,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.8",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "2284eac59b3b6f52e5755384b29ea848c2bcdd73",
+        "Homebrew/homebrew-core": "be1c2ff4221e6115d97b37fa5445b54d41651f54",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
