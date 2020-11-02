@@ -184,7 +184,7 @@ fcd() {
   done
 }
 
-fvim() {
+ff() {
   local file=$($(__fzfcmd) \
     --preview="$FZF_PREVIEW_COMMAND" \
     --preview-window="$FZF_PREVIEW_WINDOW" \
@@ -210,13 +210,13 @@ fb() {
     "select substr(title, 1, $cols), url
      from urls order by last_visit_time desc" |
   awk -F $sep '{printf "%-'$cols's  \x1b[36m%s\x1b[m\n", $1, $2}' |
-  $(__fzfcmd) --multi --no-hscroll --prompt='ChromeHistory> ' | sed 's#.*\(https*://\)#\1#' | xargs $open > /dev/null 2> /dev/null
+  $(__fzfcmd) --multi --no-hscroll --prompt='Browse> ' | sed 's#.*\(https*://\)#\1#' | xargs $open > /dev/null 2> /dev/null
 }
 
 fg() {
   read -r file line <<<$($(__rgcmd) '' | \
     $(__fzfcmd) \
-      --prompt="Grep> " \
+      --prompt="RipGrep> " \
       --delimiter=":" --nth 3.. \
       --preview="bat --highlight-line {2} {1}" \
       --preview-window="right:50%:+{2}-10" | \

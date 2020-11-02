@@ -25,9 +25,9 @@ bind -m vi-command '"\C-bs": "\C-z\C-b\C-s\C-z"'
 bind -m vi-insert -x '"\C-bs": "source $HOME/.bashrc"'
 
 # fzf
-bind -m emacs-standard -x '"\C-bf": fvim'
-bind -m vi-command -x '"\C-bf": fvim'
-bind -m vi-insert -x '"\C-bf": fvim'
+bind -m emacs-standard -x '"\C-bf": ff'
+bind -m vi-command -x '"\C-bf": ff'
+bind -m vi-insert -x '"\C-bf": ff'
 
 bind -m emacs-standard -x '"\C-bh": __fzf_history__'
 bind -m vi-command -x '"\C-bh": __fzf_history__'
