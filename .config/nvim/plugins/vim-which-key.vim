@@ -6,8 +6,10 @@ let g:which_key_align_by_seperator = 1
 let g:which_key_disable_default_offset = 1
 let g:which_key_display_names = { ' ': '<Space>', '<C-H>': '<BS>', '<C-I>': '<TAB>' }
 let g:which_key_exit = ["\<C-c>", "\<C-[>", "\<Esc>"]
+let g:which_key_fallback_to_native_key = 1
 let g:which_key_sep = '='
 let g:which_key_sort_horizontal = 1
+let g:which_key_timeout = 0
 let g:which_key_use_floating_win = 1
 
 nnoremap <silent> <Leader> :WhichKey '<Leader>'<CR>
