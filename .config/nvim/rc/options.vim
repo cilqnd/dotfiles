@@ -32,6 +32,6 @@ set smartcase
 set splitbelow
 set splitright
 set termguicolors
-set timeoutlen=500
+set timeoutlen=1000
 set undofile
 set updatetime=300
