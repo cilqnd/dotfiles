@@ -546,7 +546,7 @@
         }
       },
       "tmux": {
-        "version": "HEAD-ffe39ed",
+        "version": "HEAD-ff53eed",
         "bottle": false,
         "options": {
           "args": [
@@ -656,7 +656,7 @@
         }
       },
       "neovim": {
-        "version": "HEAD-f7aeac7",
+        "version": "HEAD-e3afb30",
         "bottle": false,
         "options": {
           "args": [
@@ -1072,7 +1072,7 @@
         }
       },
       "docker": {
-        "version": "17.06.1-ce-mac24,18950",
+        "version": "2.3.0.4,46911",
         "options": {
           "full_name": "docker"
         }
@@ -1114,7 +1114,7 @@
         }
       },
       "google-chrome": {
-        "version": "85.0.4183.83",
+        "version": "85.0.4183.121",
         "options": {
           "full_name": "google-chrome"
         }
@@ -1156,11 +1156,11 @@
         "macOS": "10.14.6"
       },
       "catalina": {
-        "HOMEBREW_VERSION": "2.5.8",
+        "HOMEBREW_VERSION": "2.5.8-52-g5465a86",
         "HOMEBREW_PREFIX": "/usr/local",
         "Homebrew/homebrew-core": "76030779cadfcc80dc1897bd67faf3ab982aef0a",
-        "CLT": "12.0.32.2",
-        "Xcode": "12.0",
+        "CLT": "12.0.0.0.1.1599194153",
+        "Xcode": "11.3.1",
         "macOS": "10.15.7"
       }
     }
