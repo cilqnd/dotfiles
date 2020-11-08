@@ -9,8 +9,6 @@ set fileencodings=utf-8
 scriptencoding utf-8
 set fileformats=unix,mac,dos
 
-" colorscheme desert
-
 let g:rc_path = '$XDG_CONFIG_HOME/vim/rc/'
 
 execute 'source ' . g:rc_path . 'options.vim'
