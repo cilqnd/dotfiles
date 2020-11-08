@@ -5,10 +5,6 @@ let g:data_path = stdpath('data')
 
 let g:which_key_map =  {}
 
-function! IsPlugged(name)
-  return exists('g:plugs') && has_key(g:plugs, a:name) && isdirectory(g:plugs[a:name].dir) ? 1 : 0
-endfunction
-
 runtime! rc/autocmds.vim
 runtime! rc/mappings.vim
 runtime! rc/options.vim
