@@ -1,6 +1,5 @@
 let g:config_path = stdpath('config')
 let g:plugins_path = g:config_path . '/plugins/'
-let g:rc_path = g:config_path . '/rc/'
 let g:data_path = stdpath('data')
 
 let g:which_key_map =  {}
