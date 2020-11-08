@@ -16,6 +16,9 @@ let g:eskk#show_candidates_count = 1
 let g:eskk#start_completion_length = 1
 let g:eskk#tab_select_completion = 1
 
+inoremap <expr> jj eskk#is_enabled() ? eskk#disable()."\<ESC>" : "\<ESC>"
+onoremap <expr> jj eskk#is_enabled() ? eskk#disable()."\<ESC>" : "\<ESC>"
+
 nmap <Leader>si i<Plug>(eskk:toggle)
 nmap <Leader>sa a<Plug>(eskk:toggle)
 nmap <Leader>sI I<Plug>(eskk:toggle)
