@@ -1,6 +1,4 @@
-if !IsPlugged('ctrlsf.vim')
-  finish
-endif
+UsePlugin 'ctrlsf.vim'
 
 autocmd! FileType ctrlsf setlocal colorcolumn=
 

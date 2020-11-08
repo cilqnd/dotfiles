@@ -1,6 +1,4 @@
-if !IsPlugged('tig-explorer.vim')
-  finish
-endif
+UsePlugin 'tig-explorer.vim'
 
 nnoremap <silent> <Leader>tt :Tig<CR>
 nnoremap <silent> <Leader>tc :TigOpenCurrentFile<CR>

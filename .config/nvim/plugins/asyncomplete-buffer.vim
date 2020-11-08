@@ -1,6 +1,4 @@
-if !IsPlugged('asyncomplete-buffer.vim')
-  finish
-endif
+UsePlugin 'asyncomplete-buffer.vim'
 
 autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#buffer#get_source_options({
   \ 'name': 'buffer',

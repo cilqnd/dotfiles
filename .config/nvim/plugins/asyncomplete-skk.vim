@@ -1,5 +1,3 @@
-if !IsPlugged('asyncomplete-skk.vim')
-  finish
-endif
+UsePlugin 'asyncomplete-skk.vim'
 
 imap <C-j> <Plug>(asyncomplete-skk-toggle)

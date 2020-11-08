@@ -1,6 +1,4 @@
-if !IsPlugged('lightline.vim')
-  finish
-endif
+UsePlugin 'lightline.vim'
 
 function! SkkMode()
   if !IsPlugged('eskk.vim') || !eskk#is_enabled()

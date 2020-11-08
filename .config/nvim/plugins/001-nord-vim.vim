@@ -1,5 +1,3 @@
-if !IsPlugged('nord-vim')
-  finish
-endif
+UsePlugin 'nord-vim'
 
 colorscheme nord

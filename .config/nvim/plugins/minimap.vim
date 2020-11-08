@@ -1,6 +1,4 @@
-if !IsPlugged('minimap.vim')
-  finish
-endif
+UsePlugin 'minimap.vim'
 
 let g:minimap_auto_start = 0
 let g:minimap_highlight = 'Keyword'

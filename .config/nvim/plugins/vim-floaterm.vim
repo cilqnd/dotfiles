@@ -1,6 +1,4 @@
-if !IsPlugged('vim-floaterm')
-  finish
-endif
+UsePlugin 'vim-floaterm'
 
 let g:floaterm_title = '($1/$2)'
 

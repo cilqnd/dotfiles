@@ -1,6 +1,4 @@
-if !IsPlugged('git-messenger.vim')
-  finish
-endif
+UsePlugin 'git-messenger.vim'
 
 highlight link gitmessengerHash Special
 

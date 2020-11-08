@@ -1,6 +1,4 @@
-if !IsPlugged('vim-lsp-settings')
-  finish
-endif
+UsePlugin 'vim-lsp-settings'
 
 let g:lsp_settings_filetype_javascript = ['typescript-language-server', 'eslint-language-server']
 let g:lsp_settings_filetype_javascriptreact = ['typescript-language-server', 'eslint-language-server']

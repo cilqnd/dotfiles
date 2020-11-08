@@ -1,5 +1,3 @@
-if !IsPlugged('vim-hexokinase')
-  finish
-endif
+UsePlugin 'vim-hexokinase'
 
 let g:Hexokinase_highlighters = ['backgroundfull']

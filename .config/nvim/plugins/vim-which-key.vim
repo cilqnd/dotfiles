@@ -1,6 +1,4 @@
-if !IsPlugged('vim-which-key')
-  finish
-endif
+UsePlugin 'vim-which-key'
 
 let g:which_key_align_by_seperator = 1
 let g:which_key_disable_default_offset = 1

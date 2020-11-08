@@ -1,6 +1,4 @@
-if !IsPlugged('asyncomplete-tabnine.vim')
-  finish
-endif
+UsePlugin 'asyncomplete-tabnine.vim'
 
 autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#tabnine#get_source_options({
   \ 'name': 'tabnine',

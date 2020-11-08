@@ -1,6 +1,4 @@
-if !IsPlugged('scrollbar.nvim')
-  finish
-endif
+UsePlugin 'scrollbar.nvim'
 
 augroup ScrollbarInit
   autocmd!

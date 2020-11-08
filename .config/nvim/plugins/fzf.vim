@@ -1,6 +1,4 @@
-if !IsPlugged('fzf')
-  finish
-endif
+UsePlugin 'fzf'
 
 function! s:build_quickfix_list(lines)
   call setqflist(map(copy(a:lines), '{ "filename": v:val }'))

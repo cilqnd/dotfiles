@@ -1,6 +1,4 @@
-if !IsPlugged('vim-vsnip')
-  finish
-endif
+UsePlugin 'vim-vsnip'
 
 let g:vsnip_namespace = 'snip_'
 let g:vsnip_snippet_dir = g:plugins_path . 'vim-vsnip/snippets'

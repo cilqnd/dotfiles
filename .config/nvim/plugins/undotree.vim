@@ -1,6 +1,4 @@
-if !IsPlugged('undotree')
-  finish
-endif
+UsePlugin 'undotree'
 
 nnoremap <Leader>ut :UndotreeToggle<CR>
 nnoremap <Leader>uf :UndotreeFocus<CR>

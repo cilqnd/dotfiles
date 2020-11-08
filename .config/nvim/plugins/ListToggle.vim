@@ -1,6 +1,4 @@
-if !IsPlugged('ListToggle')
-  finish
-endif
+UsePlugin 'ListToggle'
 
 let g:lt_height = 10
 

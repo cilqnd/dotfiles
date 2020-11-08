@@ -1,6 +1,4 @@
-if !IsPlugged('eskk.vim')
-  finish
-endif
+UsePlugin 'eskk.vim'
 
 let g:eskk#delete_implies_kakutei = 1
 let g:eskk#dictionary = { 'path': '$XDG_CONFIG_HOME/skk-cli/SKK-JISYO.user', 'sorted': 0, 'encoding': 'utf-8' }

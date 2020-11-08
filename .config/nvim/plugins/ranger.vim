@@ -1,6 +1,4 @@
-if !IsPlugged('ranger.vim')
-  finish
-endif
+UsePlugin 'ranger.vim'
 
 let g:ranger_map_keys = 0
 

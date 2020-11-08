@@ -1,6 +1,4 @@
-if !IsPlugged('vim-easy-align')
-  finish
-endif
+UsePlugin 'vim-easy-align'
 
 nmap <Leader>ee <Plug>(EasyAlign)
 xmap <Leader>ee <Plug>(EasyAlign)

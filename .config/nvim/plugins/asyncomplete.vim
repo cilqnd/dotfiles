@@ -1,6 +1,4 @@
-if !IsPlugged('asyncomplete.vim')
-  finish
-endif
+UsePlugin 'asyncomplete.vim'
 
 let g:asyncomplete_auto_completeopt = 0
 let g:asyncomplete_auto_popup = 0

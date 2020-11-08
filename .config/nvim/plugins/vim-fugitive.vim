@@ -1,6 +1,4 @@
-if !IsPlugged('vim-fugitive')
-  finish
-endif
+UsePlugin 'vim-fugitive'
 
 nnoremap <silent> <Leader>gd :Gvdiffsplit<CR>
 nnoremap <silent> <Leader>gl :Glog -- %<CR>

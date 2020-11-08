@@ -1,5 +1,3 @@
-if !IsPlugged('vim-quickrun')
-  finish
-endif
+UsePlugin 'vim-quickrun'
 
 let g:quickrun_no_default_key_mappings = 1

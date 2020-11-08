@@ -1,6 +1,4 @@
-if !IsPlugged('ack.vim')
-  finish
-endif
+UsePlugin 'ack.vim'
 
 let g:ackprg = 'rg --vimgrep --no-heading --color=never --ignore-file=$XDG_CONFIG_HOME/git/.gitignore'
 

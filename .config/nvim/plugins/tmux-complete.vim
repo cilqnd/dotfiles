@@ -1,6 +1,4 @@
-if !IsPlugged('tmux-complete.vim')
-  finish
-endif
+UsePlugin 'tmux-complete.vim'
 
 let g:tmuxcomplete#asyncomplete_source_options = {
   \ 'name':      'tmux',

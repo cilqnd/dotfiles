@@ -1,6 +1,4 @@
-if !IsPlugged('vim-tmux-navigator')
-  finish
-endif
+UsePlugin 'vim-tmux-navigator'
 
 let g:tmux_navigator_no_mappings = 1
 

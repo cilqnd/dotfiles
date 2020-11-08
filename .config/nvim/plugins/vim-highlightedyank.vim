@@ -1,6 +1,4 @@
-if !IsPlugged('vim-highlightedyank')
-  finish
-endif
+UsePlugin 'vim-highlightedyank'
 
 highlight HighlightedyankRegion cterm=reverse gui=reverse
 

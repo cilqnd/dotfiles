@@ -1,6 +1,4 @@
-if !IsPlugged('asyncomplete-emoji.vim')
-  finish
-endif
+UsePlugin 'asyncomplete-emoji.vim'
 
 autocmd User asyncomplete_setup call asyncomplete#register_source(asyncomplete#sources#emoji#get_source_options({
   \ 'name': 'emoji',

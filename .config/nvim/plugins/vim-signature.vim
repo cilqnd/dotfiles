@@ -1,5 +1,3 @@
-if !IsPlugged('vim-signature')
-  finish
-endif
+UsePlugin 'vim-signature'
 
 " highlight SignatureMarkText ctermbg=NONE

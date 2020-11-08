@@ -1,6 +1,4 @@
-if !IsPlugged('winresizer')
-  finish
-endif
+UsePlugin 'winresizer'
 
 let g:winresizer_enable = 1
 let g:winresizer_horiz_resize = 1

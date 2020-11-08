@@ -1,6 +1,4 @@
-if !IsPlugged('vim-trailing-whitespace')
-  finish
-endif
+UsePlugin 'vim-trailing-whitespace'
 
 let g:extra_whitespace_ignored_filetypes = ['ctrlsf', 'minimap', 'vim-plug', 'qf']
 
