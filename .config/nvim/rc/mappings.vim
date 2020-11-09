@@ -1,6 +1,7 @@
 let g:mapleader = "\<Space>"
 
 nnoremap ZQ <Nop>
+nnoremap ZZ <Nop>
 
 inoremap jj <ESC>
 onoremap jj <ESC>
@@ -12,10 +13,10 @@ onoremap j<Space> j
 
 nnoremap : ;
 nnoremap ; :
-" nnoremap q; q:
-vnoremap : ;
-vnoremap ; :
-" vnoremap q; q:
+nnoremap q; q:
+xnoremap : ;
+xnoremap ; :
+xnoremap q; q:
 
 tnoremap <ESC> <C-\><C-n>
 
@@ -45,9 +46,17 @@ nnoremap ]t :tabnext<CR>
 nnoremap G Gzz
 
 nnoremap x "_x
-vnoremap x "_x
+nnoremap s "_s
+
+nnoremap Y y$
 
 cnoremap <C-x> <C-r>=expand('%:p')<CR>
+
+cnoremap <C-a> <Home>
+cnoremap <C-e> <End>
+cnoremap <C-f> <Right>
+cnoremap <C-b> <Left>
+cnoremap <C-d> <Del>
 
 " inoremap <expr> <C-j> ("\<C-n>")
 " inoremap <expr> <C-k> ("\<C-p>")
