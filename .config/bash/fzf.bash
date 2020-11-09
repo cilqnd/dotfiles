@@ -213,7 +213,7 @@ fb() {
   $(__fzfcmd) --multi --no-hscroll --prompt='Browse> ' | sed 's#.*\(https*://\)#\1#' | xargs $open > /dev/null 2> /dev/null
 }
 
-fg() {
+fgrep() {
   read -r file line <<<$($(__rgcmd) '' | \
     $(__fzfcmd) \
       --prompt="RipGrep> " \
