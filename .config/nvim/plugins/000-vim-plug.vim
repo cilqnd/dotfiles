@@ -50,6 +50,7 @@ Plug 'kana/vim-textobj-user'
   Plug 'thinca/vim-textobj-between'
 
 Plug 'lambdalisue/fern.vim' |
+  Plug 'lambdalisue/fern-git-status.vim'
   Plug 'lambdalisue/fern-renderer-nerdfont.vim'
   Plug 'lambdalisue/nerdfont.vim'
 
