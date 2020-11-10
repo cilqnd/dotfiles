@@ -32,10 +32,10 @@ Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
 Plug 'tyru/eskk.vim'
 
-Plug 'hrsh7th/vim-vsnip' |
+Plug 'hrsh7th/vim-vsnip'
   Plug 'hrsh7th/vim-vsnip-integ'
 
-Plug 'junegunn/fzf.vim' |
+Plug 'junegunn/fzf.vim'
   Plug 'junegunn/fzf'
 
 Plug 'kana/vim-textobj-user'
@@ -50,12 +50,12 @@ Plug 'kana/vim-textobj-user'
   Plug 'sgur/vim-textobj-parameter'
   Plug 'thinca/vim-textobj-between'
 
-Plug 'lambdalisue/fern.vim' |
+Plug 'lambdalisue/fern.vim'
   Plug 'lambdalisue/fern-git-status.vim'
   Plug 'lambdalisue/fern-renderer-nerdfont.vim'
   Plug 'lambdalisue/nerdfont.vim'
 
-Plug 'prabirshrestha/asyncomplete.vim' |
+Plug 'prabirshrestha/asyncomplete.vim'
   Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
   Plug 'prabirshrestha/async.vim'
   Plug 'prabirshrestha/asyncomplete-buffer.vim'
@@ -64,13 +64,13 @@ Plug 'prabirshrestha/asyncomplete.vim' |
   Plug 'prabirshrestha/asyncomplete-lsp.vim'
   Plug 'wellle/tmux-complete.vim'
 
-Plug 'prabirshrestha/vim-lsp' |
+Plug 'prabirshrestha/vim-lsp'
   Plug 'mattn/vim-lsp-settings'
 
-Plug 'rbgrouleff/bclose.vim' |
+Plug 'rbgrouleff/bclose.vim'
   Plug 'francoiscabrol/ranger.vim'
   Plug 'iberianpig/tig-explorer.vim'
 
-Plug 'voldikss/vim-floaterm' |
+Plug 'voldikss/vim-floaterm'
   Plug 'voldikss/fzf-floaterm'
 call plug#end()
