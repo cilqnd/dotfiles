@@ -79,11 +79,9 @@ Plug 'junegunn/fzf.vim',
   Plug 'junegunn/fzf'
 
 Plug 'kana/vim-textobj-user'
-  Plug 'anyakichi/vim-textobj-xbrackets'
   Plug 'glts/vim-textobj-comment'
   Plug 'kana/vim-textobj-entire'
   Plug 'kana/vim-textobj-indent'
-  Plug 'kana/vim-textobj-jabraces'
   Plug 'kana/vim-textobj-line'
   Plug 'mattn/vim-textobj-url'
   Plug 'saihoooooooo/vim-textobj-space'
