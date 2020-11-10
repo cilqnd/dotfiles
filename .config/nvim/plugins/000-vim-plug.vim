@@ -2,32 +2,72 @@ call plug#begin(g:data_path . '/plugged')
 Plug 'Valloric/ListToggle'
 Plug 'airblade/vim-gitgutter'
 Plug 'arcticicestudio/nord-vim'
-Plug 'bronson/vim-trailing-whitespace'
-Plug 'christoomey/vim-tmux-navigator'
-Plug 'dyng/ctrlsf.vim'
-Plug 'easymotion/vim-easymotion'
+Plug 'bronson/vim-trailing-whitespace', { 'on': 'FixWhitespace' }
+Plug 'christoomey/vim-tmux-navigator',
+  \ { 'on': [
+  \   'TmuxNavigateLeft',
+  \   'TmuxNavigateDown',
+  \   'TmuxNavigateUp',
+  \   'TmuxNavigateRight',
+  \   'TmuxNavigatePrevious',
+  \ ]}
+Plug 'dyng/ctrlsf.vim',
+  \ { 'on': [
+  \   '<Plug>CtrlSFPrompt',
+  \   '<Plug>CtrlSFCwordExec',
+  \   '<Plug>CtrlSFPwordExec',
+  \   '<Plug>CtrlSFVwordExec',
+  \   'CtrlSFToggle'
+  \ ] }
+Plug 'easymotion/vim-easymotion',
+  \ { 'on': [
+  \   '<Plug>(easymotion-fl)',
+  \   '<Plug>(easymotion-tl)',
+  \   '<Plug>(easymotion-Fl)',
+  \   '<Plug>(easymotion-Tl)',
+  \   '<Plug>(easymotion-lineforward)',
+  \   '<Plug>(easymotion-j)',
+  \   '<Plug>(easymotion-k)',
+  \   '<Plug>(easymotion-linebackward)',
+  \   '<Plug>(easymotion-s2)',
+  \   '<Plug>(easymotion-s2)',
+  \   '<Plug>(easymotion-s2)',
+  \   '<Plug>(easymotion-sn)',
+  \   '<Plug>(easymotion-sn)',
+  \   '<Plug>(easymotion-tn)',
+  \   '<Plug>(easymotion-next)',
+  \   '<Plug>(easymotion-prev)',
+  \ ]}
 Plug 'itchyny/lightline.vim'
-Plug 'junegunn/vim-easy-align'
+Plug 'junegunn/vim-easy-align', { 'on': '<Plug>(EasyAlign)' }
 Plug 'kshenoy/vim-signature'
 Plug 'liuchengxu/vim-which-key'
 Plug 'machakann/vim-highlightedyank'
 Plug 'markonm/traces.vim'
-Plug 'mbbill/undotree'
-Plug 'mileszs/ack.vim'
+Plug 'mbbill/undotree',
+  \ { 'on': [
+  \   'UndotreeToggle',
+  \   'UndotreeFocus'
+  \ ]}
+Plug 'mileszs/ack.vim', { 'on': 'Ack' }
 Plug 'rhysd/clever-f.vim'
-Plug 'rhysd/git-messenger.vim'
+Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 Plug 'ryanoasis/vim-devicons'
 Plug 'sheerun/vim-polyglot'
 Plug 'simeji/winresizer'
 Plug 'terryma/vim-expand-region'
 Plug 'thinca/vim-qfreplace'
-Plug 'thinca/vim-quickrun'
+Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
 Plug 'thinca/vim-visualstar'
 Plug 'tmux-plugins/vim-tmux'
 Plug 'tommcdo/vim-exchange'
 Plug 'tpope/vim-commentary'
-Plug 'tpope/vim-fugitive'
+Plug 'tpope/vim-fugitive',
+  \ { 'on': [
+  \   'Gvdiffsplit',
+  \   'Glog'
+  \ ]}
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
 Plug 'tyru/eskk.vim'
@@ -35,7 +75,7 @@ Plug 'tyru/eskk.vim'
 Plug 'hrsh7th/vim-vsnip'
   Plug 'hrsh7th/vim-vsnip-integ'
 
-Plug 'junegunn/fzf.vim'
+Plug 'junegunn/fzf.vim',
   Plug 'junegunn/fzf'
 
 Plug 'kana/vim-textobj-user'
@@ -64,13 +104,23 @@ Plug 'prabirshrestha/asyncomplete.vim'
   Plug 'prabirshrestha/asyncomplete-lsp.vim'
   Plug 'wellle/tmux-complete.vim'
 
-Plug 'prabirshrestha/vim-lsp'
+Plug 'prabirshrestha/vim-lsp',
   Plug 'mattn/vim-lsp-settings'
 
 Plug 'rbgrouleff/bclose.vim'
-  Plug 'francoiscabrol/ranger.vim'
-  Plug 'iberianpig/tig-explorer.vim'
+  Plug 'francoiscabrol/ranger.vim',
+    \ { 'on': [
+    \   'RangerCurrentDirectory',
+    \   'RangerCurrentFile',
+    \   'RangerWorkingDirectory'
+    \ ]}
+  Plug 'iberianpig/tig-explorer.vim',
+    \ { 'on': [
+    \   'Tig',
+    \   'TigOpenCurrentFile',
+    \   'TigStatus'
+    \ ]}
 
-Plug 'voldikss/vim-floaterm'
+Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
   Plug 'voldikss/fzf-floaterm'
 call plug#end()
