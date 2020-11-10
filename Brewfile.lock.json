@@ -11,16 +11,16 @@
         "revision": "a8aa5445de31d655508a52223ed20e6c09e121a2"
       },
       "homebrew/cask": {
-        "revision": "d610b48713290b80e861f8a397457f4d6dd9df55"
+        "revision": "03f1e7789c9ab138c5a38ef4e87de845f3836da2"
       },
       "homebrew/cask-fonts": {
-        "revision": "92977cec1e7641d497956b8df6ccf6a4f6060495"
+        "revision": "eaf82057d6b0ef3833f98c38cbed61f965e4527c"
       },
       "homebrew/core": {
-        "revision": "3394c6119b30dc31fec942fbdab33a185b7de9f3"
+        "revision": "ec6d559e1dca1ea6f1c4c42e19da90f0d4103ea7"
       },
       "homebrew/services": {
-        "revision": "15cab56d452785e69873edd5babb62340395a3ca"
+        "revision": "f6313045d710df06b1e40597f5820026486a55ee"
       },
       "jesseduffield/lazydocker": {
         "revision": "c8bd20c88080e2f9e272a99d8dd44141b781db29"
@@ -29,7 +29,7 @@
         "revision": "0df3ba00480e756415f68c5e22dbf4e61f0c4a15"
       },
       "homebrew/cask-versions": {
-        "revision": "a21fe57f416fc93126fc49d57c07835487945e97"
+        "revision": "0f76b28616b8d0eb10426c895630f4e55f982e7f"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -145,22 +145,22 @@
         }
       },
       "fzf": {
-        "version": "0.24.2",
+        "version": "0.24.3",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.2.catalina.bottle.tar.gz",
-              "sha256": "a0b5cf35327c871b771e1adab5d54b3f3fedc459d74de7b1a13b0ace5a4b6159"
+              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.3.catalina.bottle.tar.gz",
+              "sha256": "76bc4f0d19d68580704b4cf66a57650bcb9a18494b1c61f78770919be3a2b510"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.2.mojave.bottle.tar.gz",
-              "sha256": "6c23329facdf698e10740a43b4de121f069d83d665a0fa7700be18221639e4e1"
+              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.3.mojave.bottle.tar.gz",
+              "sha256": "23b75e0f9359bb9e69f52683fe7c847fc8a8b5e70f35fc5a68558d4d7b0e2cc3"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.2.high_sierra.bottle.tar.gz",
-              "sha256": "f8edbed01d3d7f54e101a14701ec27d1a60872d3a6aea2d525694513df5638ac"
+              "url": "https://homebrew.bintray.com/bottles/fzf-0.24.3.high_sierra.bottle.tar.gz",
+              "sha256": "b5fc8fb3b2e0f24e5619697b5fb39432e193929554db370d14623cba064262fb"
             }
           }
         }
@@ -546,7 +546,7 @@
         }
       },
       "tmux": {
-        "version": "HEAD-ffe39ed",
+        "version": "HEAD-ff53eed",
         "bottle": false,
         "options": {
           "args": [
@@ -656,7 +656,7 @@
         }
       },
       "neovim": {
-        "version": "HEAD-f7aeac7",
+        "version": "HEAD-e3afb30",
         "bottle": false,
         "options": {
           "args": [
@@ -1068,7 +1068,7 @@
         }
       },
       "docker": {
-        "version": "17.06.1-ce-mac24,18950",
+        "version": "2.3.0.4,46911",
         "options": {
           "full_name": "docker"
         }
@@ -1110,7 +1110,7 @@
         }
       },
       "google-chrome": {
-        "version": "85.0.4183.83",
+        "version": "85.0.4183.121",
         "options": {
           "full_name": "google-chrome"
         }
@@ -1152,11 +1152,11 @@
         "macOS": "10.14.6"
       },
       "catalina": {
-        "HOMEBREW_VERSION": "2.5.8",
+        "HOMEBREW_VERSION": "2.5.9-22-g59b1309",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "3394c6119b30dc31fec942fbdab33a185b7de9f3",
-        "CLT": "12.0.32.2",
-        "Xcode": "12.0",
+        "Homebrew/homebrew-core": "ec6d559e1dca1ea6f1c4c42e19da90f0d4103ea7",
+        "CLT": "12.0.0.0.1.1599194153",
+        "Xcode": "11.3.1",
         "macOS": "10.15.7"
       }
     }
