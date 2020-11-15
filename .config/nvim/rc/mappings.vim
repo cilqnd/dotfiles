@@ -44,6 +44,8 @@ nnoremap [t :tabprevious<CR>
 nnoremap ]t :tabnext<CR>
 
 nnoremap G Gzz
+nnoremap <C-o> <C-o>zz
+nnoremap <C-i> <C-i>zz
 
 nnoremap x "_x
 nnoremap s "_s
