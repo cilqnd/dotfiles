@@ -50,7 +50,8 @@ Plug 'mbbill/undotree',
   \   'UndotreeFocus'
   \ ]}
 Plug 'mileszs/ack.vim', { 'on': 'Ack' }
-Plug 'rhysd/clever-f.vim'
+" Plug 'rhysd/clever-f.vim'
+Plug 'unblevable/quick-scope'
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 Plug 'ryanoasis/vim-devicons'

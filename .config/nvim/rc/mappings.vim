@@ -11,12 +11,12 @@ cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? "\<BS>\<C-c>" : 'j'
 inoremap j<Space> j
 onoremap j<Space> j
 
-nnoremap : ;
-nnoremap ; :
-nnoremap q; q:
-xnoremap : ;
-xnoremap ; :
-xnoremap q; q:
+" nnoremap : ;
+" nnoremap ; :
+" nnoremap q; q:
+" xnoremap : ;
+" xnoremap ; :
+" xnoremap q; q:
 
 tnoremap <ESC> <C-\><C-n>
 
