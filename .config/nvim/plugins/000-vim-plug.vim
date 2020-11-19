@@ -50,7 +50,6 @@ Plug 'mbbill/undotree',
   \   'UndotreeFocus'
   \ ]}
 Plug 'mileszs/ack.vim', { 'on': 'Ack' }
-" Plug 'rhysd/clever-f.vim'
 Plug 'unblevable/quick-scope'
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
@@ -72,6 +71,7 @@ Plug 'tpope/vim-fugitive',
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
 Plug 'tyru/eskk.vim'
+Plug 'haya14busa/is.vim'
 
 Plug 'hrsh7th/vim-vsnip'
   Plug 'hrsh7th/vim-vsnip-integ'
