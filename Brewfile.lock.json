@@ -2,25 +2,25 @@
   "entries": {
     "tap": {
       "cmacrae/formulae": {
-        "revision": "9118b87b1068d057da5d41ff958e319532e77df9"
+        "revision": "2817af56bfb50bbc9c699b4fccb50c4e1c056f9b"
       },
       "dbcli/tap": {
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "a8aa5445de31d655508a52223ed20e6c09e121a2"
+        "revision": "6debfdc6b453b7c62bad3fba4836ec24561fac73"
       },
       "homebrew/cask": {
-        "revision": "da459a2b622fdb29045dafd172b3f221a61f6834"
+        "revision": "93c51990a8067136123d9426949d9a2be9ff80a3"
       },
       "homebrew/cask-fonts": {
-        "revision": "e027edc3b28246a20b38185c312bd796ce33b7b1"
+        "revision": "4f65d0605eb215621fb24d34342e54c1f5470488"
       },
       "homebrew/core": {
-        "revision": "d658363f6375a84f069afa262a41b5c33edefda6"
+        "revision": "82a5b74cc6cfe813180d7e6c65bdfb7edd4f454e"
       },
       "homebrew/services": {
-        "revision": "f6313045d710df06b1e40597f5820026486a55ee"
+        "revision": "0c81bc3e52cb890eb8ef50f9abff803dbe5f3606"
       },
       "jesseduffield/lazydocker": {
         "revision": "67d6559ebb6f1ca217ea3d2981160c5fcd707c1a"
@@ -29,7 +29,7 @@
         "revision": "425c0806649643447cbe1e1021ed7a84a9c23790"
       },
       "homebrew/cask-versions": {
-        "revision": "6ab3132f7ed9f59847d3a2960552d3488c2194b9"
+        "revision": "0ade5dcf5ab53fb452c859e5326ba4e49ed362c9"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -141,6 +141,10 @@
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/fx-20.0.2.big_sur.bottle.tar.gz",
+              "sha256": "6eb8a939cd58bb967b81d2b19a9754269016fb6c517ebfe5a45cecff33f9f72f"
+            },
             "catalina": {
               "url": "https://homebrew.bintray.com/bottles/fx-20.0.2.catalina.bottle.tar.gz",
               "sha256": "e3af18a1b48a38407825a2d3ffe3bf60ecd9ac37b7762d3cdcb0ebbad29d7c9c"
@@ -212,6 +216,10 @@
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/grpcurl-1.7.0.big_sur.bottle.tar.gz",
+              "sha256": "d536025d13aa328655941661eca540fbf8280f0ebd0a0efe9945990737db0bf4"
+            },
             "catalina": {
               "url": "https://homebrew.bintray.com/bottles/grpcurl-1.7.0.catalina.bottle.tar.gz",
               "sha256": "b141489fbe726a3f534d86a0f53af867a7b4bff1a92c1c8305e73d5e0fb6f87a"
@@ -383,6 +391,10 @@
           "cellar": ":any",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_1.big_sur.bottle.tar.gz",
+              "sha256": "9424f97ead5104724d17521a4e5bf77c813b998e4ff4b2b4c9ca56979e15c0f7"
+            },
             "catalina": {
               "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_1.catalina.bottle.tar.gz",
               "sha256": "148c8d3fe7e328e2899b75941b3e88c4fca4e3f0390cec739003a87237c13200"
@@ -404,6 +416,10 @@
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/nkf-2.1.5.big_sur.bottle.tar.gz",
+              "sha256": "40a30c72ca018734cf05b3e029d4e5d3eb6297f847da07e699f9891558480ad4"
+            },
             "catalina": {
               "url": "https://homebrew.bintray.com/bottles/nkf-2.1.5.catalina.bottle.tar.gz",
               "sha256": "4a0694aedea8fcf96ecdfb6c60c0e14825591e7e7247e3944a00966d883398e6"
@@ -648,26 +664,22 @@
         }
       },
       "vim": {
-        "version": "8.2.1950",
+        "version": "8.2.2000",
         "bottle": {
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
           "files": {
             "big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.1950.big_sur.bottle.tar.gz",
-              "sha256": "c4e613130d076a23ea712619f3ff86b51ee2641b09937fa7c8f7b9c24efa17ec"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2000.big_sur.bottle.tar.gz",
+              "sha256": "01f8c155d4e1a6007cdc4a7684e4d664f391484a2f9c6637b05811eea424a924"
             },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.1950.catalina.bottle.tar.gz",
-              "sha256": "393531e340196ec71e782cae099280a09a526af7dbd187a0ac22318e01061c2f"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2000.catalina.bottle.tar.gz",
+              "sha256": "34b283b4367a0c6c1215b2c42520a1f070fc4297f08a2893a6718858b33d347f"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.1950.mojave.bottle.tar.gz",
-              "sha256": "2e85684a8b9c240494cff1fc9d71f94c9582d06e3af8a91d8dd3628573ea5cab"
-            },
-            "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.1950.high_sierra.bottle.tar.gz",
-              "sha256": "cd58db6f12ee17cfc5cf372231733b8ea71be83ecf0c7307bcd413d2ba622f87"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2000.mojave.bottle.tar.gz",
+              "sha256": "74b6645674e1e590a13f43f5e0d8cd614f08de95f0ee5acf9fd2830a6995f221"
             }
           }
         }
@@ -716,6 +728,10 @@
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/litecli-1.4.1_1.big_sur.bottle.tar.gz",
+              "sha256": "0ec636be24f80d2ef86bd49673b777df9a93e9d7f04d41556c29be0c33d5e59b"
+            },
             "catalina": {
               "url": "https://homebrew.bintray.com/bottles/litecli-1.4.1_1.catalina.bottle.tar.gz",
               "sha256": "a29e3c8b7c9db861a4d99b43bd4e35f0c9b4ad023199e29b0f16080e34261f5f"
@@ -741,22 +757,22 @@
         }
       },
       "youtube-dl": {
-        "version": "2020.11.12",
+        "version": "2020.11.19",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.19.big_sur.bottle.tar.gz",
+              "sha256": "ab39ad3bf8b1d5c55f84bf2c1fde0ba8d41f50fe0ed1913ca0825ec92b9faee3"
+            },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.12.catalina.bottle.tar.gz",
-              "sha256": "4c71c4df2322e5a31e36123d529031b7af2e6626f94bfa79857835df40c7a589"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.19.catalina.bottle.tar.gz",
+              "sha256": "34333494e19cfa8e739c3a085126ba0554e057c26aa7f9d7c1a6b021bcd9b634"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.12.mojave.bottle.tar.gz",
-              "sha256": "ede378615a66acc53a13a07b6ee4384ac74decb832179b8893a70ae550c73712"
-            },
-            "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.12.high_sierra.bottle.tar.gz",
-              "sha256": "a5bb66156c7c2d8a8beff32358efb1bc342514397e13be4eaf7b05c6cae0b54e"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.19.mojave.bottle.tar.gz",
+              "sha256": "4004d4789fa6b72447e852c8064292b5b14ae11a2d01b10b2be99e0d8de1f075"
             }
           }
         }
@@ -792,6 +808,10 @@
           "cellar": ":any",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/unar-1.10.1.big_sur.bottle.2.tar.gz",
+              "sha256": "7b7680e174418478cb59d65815d7fb0799888247013eee04fc1bd88c43d3d49e"
+            },
             "catalina": {
               "url": "https://homebrew.bintray.com/bottles/unar-1.10.1.catalina.bottle.2.tar.gz",
               "sha256": "366fc5e1d3587148e089214a91cd23a96eae1b0aefebcd2e9813b1cc2f6593c2"
@@ -813,6 +833,10 @@
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/transmission-cli-3.00.big_sur.bottle.tar.gz",
+              "sha256": "b0a5765570ae2796c9c5fd7ab2272bb0b6b4add34d85894c99bad77aa38e81da"
+            },
             "catalina": {
               "url": "https://homebrew.bintray.com/bottles/transmission-cli-3.00.catalina.bottle.tar.gz",
               "sha256": "576f0f5017a86da149292b6da4fde251ad7a77bd9a88e82639ed4fc586cb08e7"
@@ -1042,6 +1066,10 @@
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/catimg-2.7.0.big_sur.bottle.tar.gz",
+              "sha256": "4ed745935b27937d85de5e28e9f3345be90bfc725349247cb3b9770a720fe134"
+            },
             "catalina": {
               "url": "https://homebrew.bintray.com/bottles/catimg-2.7.0.catalina.bottle.tar.gz",
               "sha256": "076781a169c35bba3b5bac8b4e5ea89497b9e21993da49739b4d3b690c4fad2b"
@@ -1109,22 +1137,26 @@
       },
       "wfxr/code-minimap/code-minimap": null,
       "trash-cli": {
-        "version": "0.17.1.14_4",
+        "version": "0.20.11.14",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
+            "big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.20.11.14.big_sur.bottle.tar.gz",
+              "sha256": "10e814e79699940cac7c66aef5daea1409efa4eab1a7f9bfa73cd479358f8f2a"
+            },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.17.1.14_4.catalina.bottle.tar.gz",
-              "sha256": "dc13679d7b02e8ff8deb976e1866fa715cdd71a11afb4c749ed7f72ca9dd4121"
+              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.20.11.14.catalina.bottle.tar.gz",
+              "sha256": "c1a141e61e18ec997069b798fa2f6bf74c7da727c37e2ccac93e8868160d164e"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.17.1.14_4.mojave.bottle.tar.gz",
-              "sha256": "7c50f6d779aef1d69d7620433ec0bb90a5031960c0e701ff11bcb8a9737af72c"
+              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.20.11.14.mojave.bottle.tar.gz",
+              "sha256": "6db8ec702ddf03b341cc7e3e17996edfe4709f2f07e7f419b46aff9d931ffa04"
             },
             "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.17.1.14_4.high_sierra.bottle.tar.gz",
-              "sha256": "4731567ca54e4fb86125dd7d37bce5d079fdcbd0830151c68f2c01854eff1512"
+              "url": "https://homebrew.bintray.com/bottles/trash-cli-0.20.11.14.high_sierra.bottle.tar.gz",
+              "sha256": "79a1a6365236113da1a70aaa9c484e3951224a6436fdfa13fd8ddbe6733a9853"
             }
           }
         }
@@ -1200,7 +1232,7 @@
         }
       },
       "font-source-code-pro": {
-        "version": "2.030R-ro-1.050R-it",
+        "version": "2.032R-ro-1.052R-it-1.012R-VAR",
         "options": {
           "full_name": "font-source-code-pro"
         }
@@ -1272,9 +1304,9 @@
         "macOS": "10.14.6"
       },
       "catalina": {
-        "HOMEBREW_VERSION": "2.5.10",
+        "HOMEBREW_VERSION": "2.5.11",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "d658363f6375a84f069afa262a41b5c33edefda6",
+        "Homebrew/homebrew-core": "82a5b74cc6cfe813180d7e6c65bdfb7edd4f454e",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
