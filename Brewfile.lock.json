@@ -8,16 +8,16 @@
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "d1a530ada501e983aef2748411b947b8c5696ac9"
+        "revision": "4f1d8dfe7c58b40f81f448ed21462353d23265ff"
       },
       "homebrew/cask": {
-        "revision": "9e287392bdc7b26ede9732a523b4d47eb3d84714"
+        "revision": "55b942e0e03df1d93653de471fa2f6e63c5377d3"
       },
       "homebrew/cask-fonts": {
         "revision": "46d588e36d8d5b0f2f9ca6a278c1fedf87bfe0b0"
       },
       "homebrew/core": {
-        "revision": "6e35f0346517ba93d2087dd1a79760ad4d2811e7"
+        "revision": "7df4dcc232de120dfa0ddc323233ec1b953cbe53"
       },
       "homebrew/services": {
         "revision": "6e2d98b9712c1b51e598842555980b0a5c171dcf"
@@ -29,7 +29,7 @@
         "revision": "425c0806649643447cbe1e1021ed7a84a9c23790"
       },
       "homebrew/cask-versions": {
-        "revision": "7c1a4af069363344216514a1492cfb665ab6f27f"
+        "revision": "b5f07b01faf3d50be8fabaa1a9e4b8c38464ad76"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -660,22 +660,22 @@
         }
       },
       "vim": {
-        "version": "8.2.2000",
+        "version": "8.2.2050",
         "bottle": {
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
           "files": {
             "big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2000.big_sur.bottle.tar.gz",
-              "sha256": "01f8c155d4e1a6007cdc4a7684e4d664f391484a2f9c6637b05811eea424a924"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2050.big_sur.bottle.tar.gz",
+              "sha256": "2a7bcbf31dfa147fce3709144becdcdf97911d489eb4fa7f68f8bbbb2a336e61"
             },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2000.catalina.bottle.tar.gz",
-              "sha256": "34b283b4367a0c6c1215b2c42520a1f070fc4297f08a2893a6718858b33d347f"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2050.catalina.bottle.tar.gz",
+              "sha256": "dc88da9a1f742b46ce76956180201689cac58fedd2ddfd9ff21d0295b318af44"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2000.mojave.bottle.tar.gz",
-              "sha256": "74b6645674e1e590a13f43f5e0d8cd614f08de95f0ee5acf9fd2830a6995f221"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2050.mojave.bottle.tar.gz",
+              "sha256": "7333e2d2f9e1f8bf9670a3f25719171d40ccf914e94fa05108b0b97ec74e6bd3"
             }
           }
         }
@@ -749,22 +749,22 @@
         }
       },
       "youtube-dl": {
-        "version": "2020.11.24",
+        "version": "2020.11.26",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
             "big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.24.big_sur.bottle.tar.gz",
-              "sha256": "8160bbf37e79e368936244d9629469e4ef2638c51002d2d921fd0f12bc17f85c"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.26.big_sur.bottle.tar.gz",
+              "sha256": "6fbc1ea5f42cc06e10e50cc3beaa3597c7ab9fa7c49a160d4241ba7fffe0029b"
             },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.24.catalina.bottle.tar.gz",
-              "sha256": "7305c4f4b9b2a1c0c2fe4473f40d26813f0b7ffe4b25c36200f081e09f910deb"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.26.catalina.bottle.tar.gz",
+              "sha256": "ebde2db428b244f2caccde9655c658443adc82d2e79f8671dcb51c7dfa673c05"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.24.mojave.bottle.tar.gz",
-              "sha256": "cadcbc698b805ad935ebe71f04ee9ef8efa9e06feb94aafa15d92507b5893738"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.11.26.mojave.bottle.tar.gz",
+              "sha256": "3e28af7663ce5209a258aa63366d4f77da7f79155d1c5eef70329e09b8543e62"
             }
           }
         }
@@ -1298,7 +1298,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.5.11",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "6e35f0346517ba93d2087dd1a79760ad4d2811e7",
+        "Homebrew/homebrew-core": "7df4dcc232de120dfa0ddc323233ec1b953cbe53",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
