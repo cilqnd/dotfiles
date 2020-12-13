@@ -11,13 +11,13 @@
         "revision": "5628f2152de4896e0994fe0c3c1d0d7350ddf1ff"
       },
       "homebrew/cask": {
-        "revision": "6732e4285d8b6f90b832321e56e2fbe24b1029c2"
+        "revision": "d942f0c236f113c7c5ab4a63b87862eca99c2329"
       },
       "homebrew/cask-fonts": {
-        "revision": "e9951638adce6c93042e56548bcbbd3784cb2cbc"
+        "revision": "b1f804a0a622c13cc09b2dbba650636ff90ed71a"
       },
       "homebrew/core": {
-        "revision": "b473b04923f28182c4011071ea3c27908905fcee"
+        "revision": "b16073c7639486693668f7093192d8020c42683f"
       },
       "homebrew/services": {
         "revision": "492fa4ecaffcd735fea8aad6655ccf10228e6c0f"
@@ -29,7 +29,7 @@
         "revision": "02297fba8debe8e6371489ceeda8e12f19399c93"
       },
       "homebrew/cask-versions": {
-        "revision": "1f2bd804c8302ce2d024848b0e4ab7327b333a36"
+        "revision": "a0ee48614eb80da1c65be3b92e05dc6a75209bf4"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -711,26 +711,22 @@
         }
       },
       "litecli": {
-        "version": "1.4.1_1",
+        "version": "1.5.0",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
             "big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/litecli-1.4.1_1.big_sur.bottle.tar.gz",
-              "sha256": "0ec636be24f80d2ef86bd49673b777df9a93e9d7f04d41556c29be0c33d5e59b"
+              "url": "https://homebrew.bintray.com/bottles/litecli-1.5.0.big_sur.bottle.tar.gz",
+              "sha256": "c3eca4cb7815933a095fd3fd873d4f389d38940cf7cdad95c4e12e980208db39"
             },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/litecli-1.4.1_1.catalina.bottle.tar.gz",
-              "sha256": "a29e3c8b7c9db861a4d99b43bd4e35f0c9b4ad023199e29b0f16080e34261f5f"
+              "url": "https://homebrew.bintray.com/bottles/litecli-1.5.0.catalina.bottle.tar.gz",
+              "sha256": "787c7ab063f0ea5219d7fb1ff22d0a96898dce05442df1fe7bc08f4318e41eb9"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/litecli-1.4.1_1.mojave.bottle.tar.gz",
-              "sha256": "dfa200db0fef4ddd816f8c1359d52f144b87839484a4788fc2e71acbba0015b4"
-            },
-            "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/litecli-1.4.1_1.high_sierra.bottle.tar.gz",
-              "sha256": "5c4e345deebf1c9fda298bb88bbdd6c639be99c6a456dd3d05d7ae8b0a0232dc"
+              "url": "https://homebrew.bintray.com/bottles/litecli-1.5.0.mojave.bottle.tar.gz",
+              "sha256": "1e979870e8020280d4c6fd401e172e81b63f574a46ec67f7179067c09d59fb37"
             }
           }
         }
@@ -745,22 +741,22 @@
         }
       },
       "youtube-dl": {
-        "version": "2020.12.9",
+        "version": "2020.12.12",
         "bottle": {
           "cellar": ":any_skip_relocation",
           "prefix": "/usr/local",
           "files": {
             "big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.12.9.big_sur.bottle.tar.gz",
-              "sha256": "173c01333ebce5a7e1b8f085e2669ab11f03e907c5e3c5d9bab7375597c6fc73"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.12.12.big_sur.bottle.tar.gz",
+              "sha256": "eee698178433fb54ba51d7da64eab72cfad8d615ce03a2317bb06f15862414ce"
             },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.12.9.catalina.bottle.tar.gz",
-              "sha256": "f14ac8f82a687cc3b975b78e71d98b2c550d78a104dfd893d9b537a8f0551c03"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.12.12.catalina.bottle.tar.gz",
+              "sha256": "000d6053a8cdbcf8544b3de4355ffca75c878c9a72c56de3b3199fed49d44b21"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.12.9.mojave.bottle.tar.gz",
-              "sha256": "102acd46312e05a0f9db002680470c47353815425550567f82c01814c56892f6"
+              "url": "https://homebrew.bintray.com/bottles/youtube-dl-2020.12.12.mojave.bottle.tar.gz",
+              "sha256": "66d2b06edd0dcff34719ebe0ec5138087adff0564756f49d54986b2386bb2b81"
             }
           }
         }
@@ -1286,7 +1282,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.6.1",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "b473b04923f28182c4011071ea3c27908905fcee",
+        "Homebrew/homebrew-core": "b16073c7639486693668f7093192d8020c42683f",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
