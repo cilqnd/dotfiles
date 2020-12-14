@@ -63,11 +63,7 @@ Plug 'thinca/vim-visualstar'
 Plug 'tmux-plugins/vim-tmux'
 Plug 'tommcdo/vim-exchange'
 Plug 'tpope/vim-commentary'
-Plug 'tpope/vim-fugitive',
-  \ { 'on': [
-  \   'Gvdiffsplit',
-  \   'Glog'
-  \ ]}
+Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
 Plug 'tyru/eskk.vim'
