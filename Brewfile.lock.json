@@ -8,16 +8,16 @@
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "5628f2152de4896e0994fe0c3c1d0d7350ddf1ff"
+        "revision": "7122d22775536d94155623f843542f8704fd6844"
       },
       "homebrew/cask": {
-        "revision": "a76c80090296b6bd30b00dbdbb289935e9aadba0"
+        "revision": "88b12994610bedfcf0a8aa2b2fadb3f18df7881a"
       },
       "homebrew/cask-fonts": {
-        "revision": "b1f804a0a622c13cc09b2dbba650636ff90ed71a"
+        "revision": "b7996a538346749c6de089aec5df795de82254a1"
       },
       "homebrew/core": {
-        "revision": "41c9da6a4517188f4d97db6ca5f923f22e1cfc89"
+        "revision": "9d75f75af7b411aa25afe5f135250c4a5fbb345f"
       },
       "homebrew/services": {
         "revision": "492fa4ecaffcd735fea8aad6655ccf10228e6c0f"
@@ -29,7 +29,7 @@
         "revision": "02297fba8debe8e6371489ceeda8e12f19399c93"
       },
       "homebrew/cask-versions": {
-        "revision": "a0ee48614eb80da1c65be3b92e05dc6a75209bf4"
+        "revision": "4273d20244848a5cd417e6ae78d61778eebbc063"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -1254,7 +1254,7 @@
         }
       },
       "aquaskk": {
-        "version": "4.7.1",
+        "version": "4.7.2",
         "options": {
           "full_name": "aquaskk"
         }
@@ -1272,9 +1272,9 @@
         "macOS": "10.14.6"
       },
       "catalina": {
-        "HOMEBREW_VERSION": "2.6.1",
+        "HOMEBREW_VERSION": "2.6.2",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "41c9da6a4517188f4d97db6ca5f923f22e1cfc89",
+        "Homebrew/homebrew-core": "9d75f75af7b411aa25afe5f135250c4a5fbb345f",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
