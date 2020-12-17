@@ -49,9 +49,10 @@ bind -m emacs-standard -x '"\C-bg": fgrep'
 bind -m vi-command -x '"\C-bg": fgrep'
 bind -m vi-insert -x '"\C-bg": fgrep'
 
-bind -m emacs-standard -x '"\C-bb": fb'
-bind -m vi-command -x '"\C-bb": fb'
-bind -m vi-insert -x '"\C-bb": fb'
+# `-bash: bash_execute_unix_command: cannot find keymap for command`エラーが出る。
+# bind -m emacs-standard -x '"\C-bb": fb'
+# bind -m vi-command -x '"\C-bb": fb'
+# bind -m vi-insert -x '"\C-bb": fb'
 
 # ranger
 bind -m emacs-standard -x '"\C-br": ranger'
