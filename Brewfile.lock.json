@@ -11,13 +11,13 @@
         "revision": "93aacde80622e3d658474d9916f7d536c0f3ea86"
       },
       "homebrew/cask": {
-        "revision": "98061cecdab6371cfbe90fddfa2ed13339135054"
+        "revision": "ca3f793e53501cd87804e7ea57312fae5e13b338"
       },
       "homebrew/cask-fonts": {
-        "revision": "041438d336a3ead89c1438d435c7937c6ab6b9b3"
+        "revision": "8a0caac9c666b72431892131ea3fdf855847d702"
       },
       "homebrew/core": {
-        "revision": "bfbaec0499e066ba0e3cb277a6036d111a363687"
+        "revision": "e1824a3281a11e38eb6cef2bdc924fd34a909952"
       },
       "homebrew/services": {
         "revision": "6e1ec6f5797e7b841a697929ed09fc8756b59cdd"
@@ -29,7 +29,7 @@
         "revision": "02297fba8debe8e6371489ceeda8e12f19399c93"
       },
       "homebrew/cask-versions": {
-        "revision": "267224ff2daee036dc76b03f0a81848c77abae19"
+        "revision": "447be0963e9263adcd127316ad43b934ef6290ed"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -648,26 +648,22 @@
         }
       },
       "vim": {
-        "version": "8.2.2100",
+        "version": "8.2.2150",
         "bottle": {
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
           "files": {
             "big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2100.big_sur.bottle.tar.gz",
-              "sha256": "f865402eb0178304f5dda0d617af31312945cac193b2bbcfed94dfc8100ee9d9"
-            },
-            "arm64_big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2100.arm64_big_sur.bottle.tar.gz",
-              "sha256": "d0098fbdf9ef09b42002f44a6be156e755459855d07def5957c11931059bf59f"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2150.big_sur.bottle.tar.gz",
+              "sha256": "6cff289fa94dafcf7b57f20316b75b7e34942a5e952c8293df473b51c531b461"
             },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2100.catalina.bottle.tar.gz",
-              "sha256": "2ee0e2ed050960be6e9fee245fe87acedbc8fe1d594c42f82d583c9791827171"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2150.catalina.bottle.tar.gz",
+              "sha256": "29d822d5bc5856b42ada863a95977a1bf5e628d8369892c91ac193a787c26c4f"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2100.mojave.bottle.tar.gz",
-              "sha256": "817537565fc86cf7fae20516a4ecf51543afa1efb4d41bd528e897ea57e2e24d"
+              "url": "https://homebrew.bintray.com/bottles/vim-8.2.2150.mojave.bottle.tar.gz",
+              "sha256": "4e1dedc561c3ced84278cc043edecf1c61a4212f154f25e2858a08223e3fc66a"
             }
           }
         }
@@ -1274,7 +1270,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.6.2",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "bfbaec0499e066ba0e3cb277a6036d111a363687",
+        "Homebrew/homebrew-core": "e1824a3281a11e38eb6cef2bdc924fd34a909952",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
