@@ -8,16 +8,16 @@
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "93aacde80622e3d658474d9916f7d536c0f3ea86"
+        "revision": "a374cc7c02e71cbb78b50510587f7163eeaefdc1"
       },
       "homebrew/cask": {
-        "revision": "ca3f793e53501cd87804e7ea57312fae5e13b338"
+        "revision": "0a11dd42702093ce1d06435103a353b9f9cd5c82"
       },
       "homebrew/cask-fonts": {
-        "revision": "8a0caac9c666b72431892131ea3fdf855847d702"
+        "revision": "52bda1d0bcf864979b967e2965dcfd5214fc8ebe"
       },
       "homebrew/core": {
-        "revision": "e1824a3281a11e38eb6cef2bdc924fd34a909952"
+        "revision": "854a78d50c7d76a854c0c2b89f8cbafabcb7e972"
       },
       "homebrew/services": {
         "revision": "6e1ec6f5797e7b841a697929ed09fc8756b59cdd"
@@ -26,10 +26,10 @@
         "revision": "67d6559ebb6f1ca217ea3d2981160c5fcd707c1a"
       },
       "koekeishiya/formulae": {
-        "revision": "02297fba8debe8e6371489ceeda8e12f19399c93"
+        "revision": "4688b1a683a682718eb69a80afdbaa3124d1384c"
       },
       "homebrew/cask-versions": {
-        "revision": "447be0963e9263adcd127316ad43b934ef6290ed"
+        "revision": "1f02aef121ab0aa8dc48c1b2eaa00eb827c0acf6"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -1270,7 +1270,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.6.2",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "e1824a3281a11e38eb6cef2bdc924fd34a909952",
+        "Homebrew/homebrew-core": "854a78d50c7d76a854c0c2b89f8cbafabcb7e972",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
