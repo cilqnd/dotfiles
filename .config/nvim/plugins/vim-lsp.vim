@@ -32,22 +32,10 @@ highlight LspWarningHighlight cterm=undercurl gui=undercurl
 
 let g:lsp_diagnostics_echo_cursor = 1
 let g:lsp_diagnostics_float_cursor = 0
-let g:lsp_highlight_references_enabled = 0
-let g:lsp_highlights_enabled = 1
-let g:lsp_hover_conceal = 0
-let g:lsp_insert_text_enabled = 0
-let g:lsp_semantic_enable = 0
-let g:lsp_signs_enabled = 1
-let g:lsp_text_edit_enabled = 0
-let g:lsp_textprop_enabled = 0
-let g:lsp_virtual_text_enabled = 0
+let g:lsp_document_highlight_enabled = 0
+let g:lsp_diagnostics_virtual_text_enabled = 0
 
-let g:lsp_signs_error = {'text': 'x'}
-let g:lsp_signs_warning = {'text': '!'}
-let g:lsp_signs_information = {'text': 'I'}
-let g:lsp_signs_hint = {'text': '?'}
-
-let g:lsp_signs_priority_map = {
+let g:lsp_diagnostics_signs_priority_map = {
   \ 'LspError': 11,
   \ 'LspHint': 5,
   \ 'LspInfo': 6,
