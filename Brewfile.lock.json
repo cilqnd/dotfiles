@@ -8,19 +8,19 @@
         "revision": "0ed5dbed772aec25e7d7238587168854f6ab42f8"
       },
       "homebrew/bundle": {
-        "revision": "1287d4432c1a2c03cdfad91bcec57cf1417cc2a1"
+        "revision": "72f41aae9b14d3603dd6d9a4e6bdecd871b5310a"
       },
       "homebrew/cask": {
-        "revision": "73685216be7206bf8f7c46333d92ed9e1958bd3f"
+        "revision": "76a3172dcacb006ed070d4f7c731d19d8739ab78"
       },
       "homebrew/cask-fonts": {
-        "revision": "8b000c538e73338ffc97cad1a72ccf0394964b0d"
+        "revision": "0d42ad8900f04ccc96bafb24f4f061f65ff54585"
       },
       "homebrew/core": {
-        "revision": "bd7335c2c2f95594a585e22d3c3e483128cf126f"
+        "revision": "5121c6ae835340307a5252946d9074c19d7f2b1e"
       },
       "homebrew/services": {
-        "revision": "7bff9ee8157317a6d54807c072094b5746bd6177"
+        "revision": "5cce2c51b137885388a3f17a03a821e8546929ff"
       },
       "jesseduffield/lazydocker": {
         "revision": "67d6559ebb6f1ca217ea3d2981160c5fcd707c1a"
@@ -29,7 +29,7 @@
         "revision": "4688b1a683a682718eb69a80afdbaa3124d1384c"
       },
       "homebrew/cask-versions": {
-        "revision": "b3ee0c4cd93c8d2efa85a156af662c3f969c1260"
+        "revision": "a64ab24887b0490d67add0fbdf95b58b72fc79a6"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -406,26 +406,26 @@
         }
       },
       "mycli": {
-        "version": "1.22.2_1",
+        "version": "1.22.2_2",
         "bottle": {
           "cellar": ":any",
           "prefix": "/usr/local",
           "files": {
             "big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_1.big_sur.bottle.tar.gz",
-              "sha256": "9424f97ead5104724d17521a4e5bf77c813b998e4ff4b2b4c9ca56979e15c0f7"
+              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_2.big_sur.bottle.tar.gz",
+              "sha256": "b1e377fbf64e0a5d2c840357f0fe0d10aa7d6b82b42e9272c2f9cfae344ee00f"
+            },
+            "arm64_big_sur": {
+              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_2.arm64_big_sur.bottle.tar.gz",
+              "sha256": "4b779b8f3abece1a4209149a36aec45a112edfd2a100ad2f86604340278c37e2"
             },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_1.catalina.bottle.tar.gz",
-              "sha256": "148c8d3fe7e328e2899b75941b3e88c4fca4e3f0390cec739003a87237c13200"
+              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_2.catalina.bottle.tar.gz",
+              "sha256": "812466dd8ef0ec11bce160b19c82e210b7ebeb886b8424d8897dca6986e721b5"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_1.mojave.bottle.tar.gz",
-              "sha256": "79cb57a2bb7bd883b22c0b10172c20b33b31ee3dc27733229131b82f60d54d0c"
-            },
-            "high_sierra": {
-              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_1.high_sierra.bottle.tar.gz",
-              "sha256": "32f9330970d4170af94bf12bc030999dea7c4188a1a3c92b0c7dcdb9d9671269"
+              "url": "https://homebrew.bintray.com/bottles/mycli-1.22.2_2.mojave.bottle.tar.gz",
+              "sha256": "ddcf952eb5504ef7377a9b2a5d96af0fee79e8e0dcfc454e0a0d6a3561db74b7"
             }
           }
         }
@@ -834,26 +834,26 @@
         }
       },
       "ffmpeg": {
-        "version": "4.3.1_7",
+        "version": "4.3.1_8",
         "bottle": {
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
           "files": {
             "big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_7.big_sur.bottle.tar.gz",
-              "sha256": "ec5caceb2f7c78990988a0590060b57d0a1baf9f5d1b0ae4788591126d8c1e0f"
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_8.big_sur.bottle.tar.gz",
+              "sha256": "b27394d053006562667ead4416d069224cdfc2c5ef3f8218b5dccecb2458f3f8"
             },
             "arm64_big_sur": {
-              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_7.arm64_big_sur.bottle.tar.gz",
-              "sha256": "ffe19b3417581f7f7821300a100f13d1b4c0ad2096dd1d75dc59fbb689d9ce32"
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_8.arm64_big_sur.bottle.tar.gz",
+              "sha256": "577ea3aad7c2ab97d189035e387b145862f066f9095559ec8694d64222ed9387"
             },
             "catalina": {
-              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_7.catalina.bottle.tar.gz",
-              "sha256": "eb485bd45bac1e1b4df56361adb3a9bb3294961e77bcad6dd9f382393231c91e"
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_8.catalina.bottle.tar.gz",
+              "sha256": "c11d8e31ab157bd7654ae06bd80981b98c9842cf0058af4db6c8d8e29b095ff1"
             },
             "mojave": {
-              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_7.mojave.bottle.tar.gz",
-              "sha256": "b2cb22e6e5dfdf5cc401b19e4a1ba8bba83735325b821a4ac854064658e545f2"
+              "url": "https://homebrew.bintray.com/bottles/ffmpeg-4.3.1_8.mojave.bottle.tar.gz",
+              "sha256": "2bf18e8f7feab77d575f34a31406d3d3d5c1517a6eb724a93366f55757cc6cfa"
             }
           }
         }
@@ -1527,9 +1527,9 @@
         "macOS": "10.14.6"
       },
       "catalina": {
-        "HOMEBREW_VERSION": "2.7.1",
+        "HOMEBREW_VERSION": "2.7.2",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "bd7335c2c2f95594a585e22d3c3e483128cf126f",
+        "Homebrew/homebrew-core": "5121c6ae835340307a5252946d9074c19d7f2b1e",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
