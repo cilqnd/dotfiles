@@ -11,13 +11,13 @@
         "revision": "72f41aae9b14d3603dd6d9a4e6bdecd871b5310a"
       },
       "homebrew/cask": {
-        "revision": "9e36c7687dff2faef2670f8925d67f6bff248b6e"
+        "revision": "39479120b5ab2b0d318433d52d337a2c8ea6a00a"
       },
       "homebrew/cask-fonts": {
-        "revision": "7675120beb24baaa2b27c09e60ce199e4f9a94b9"
+        "revision": "f9cabb8f2de5547959293ea019e6563e4dfc9afe"
       },
       "homebrew/core": {
-        "revision": "91e4f1ff73407d772cffcab4390a1e6dc1fc01a6"
+        "revision": "d8cb1e134127a63a244d30936848c5e22d95c6e6"
       },
       "homebrew/services": {
         "revision": "7a7d7416d8a4573b358649f39504057f6d5b1c8c"
@@ -29,7 +29,7 @@
         "revision": "4688b1a683a682718eb69a80afdbaa3124d1384c"
       },
       "homebrew/cask-versions": {
-        "revision": "c221a583cf7e86dacbfc7451f57f3daa6c3e00da"
+        "revision": "a6be4f641b1700a8581b751ea103b8359541c639"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -1427,7 +1427,7 @@
     },
     "cask": {
       "alacritty": {
-        "version": "0.7.0",
+        "version": "0.7.1",
         "options": {
           "full_name": "alacritty"
         }
@@ -1525,7 +1525,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.7.2",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "91e4f1ff73407d772cffcab4390a1e6dc1fc01a6",
+        "Homebrew/homebrew-core": "d8cb1e134127a63a244d30936848c5e22d95c6e6",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
