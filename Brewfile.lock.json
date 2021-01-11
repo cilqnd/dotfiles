@@ -11,7 +11,7 @@
         "revision": "72f41aae9b14d3603dd6d9a4e6bdecd871b5310a"
       },
       "homebrew/cask": {
-        "revision": "67b6437a9847280ca710c25f5d1b18442d66dc24"
+        "revision": "857d3274bbf7781d997690cc58a0f43b85c31b0e"
       },
       "homebrew/cask-fonts": {
         "revision": "49d3f9868dce335d8ac0606f7aff864bbc5eb2ca"
@@ -670,7 +670,7 @@
         }
       },
       "tmux": {
-        "version": "HEAD-ffe39ed",
+        "version": "HEAD-ff53eed",
         "bottle": false,
         "options": {
           "args": [
@@ -800,7 +800,7 @@
         }
       },
       "neovim": {
-        "version": "HEAD-f7aeac7",
+        "version": "HEAD-e3afb30",
         "bottle": false,
         "options": {
           "args": [
@@ -1354,7 +1354,7 @@
         }
       },
       "unbound": {
-        "version": "1.13.0",
+        "version": "1.12.0",
         "bottle": {
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
@@ -1379,7 +1379,7 @@
         }
       },
       "krb5": {
-        "version": "1.18.3",
+        "version": "1.18.2",
         "bottle": {
           "cellar": "/usr/local/Cellar",
           "prefix": "/usr/local",
@@ -1433,7 +1433,7 @@
         }
       },
       "docker": {
-        "version": "17.06.1-ce-mac24,18950",
+        "version": "2.3.0.4,46911",
         "options": {
           "full_name": "docker"
         }
@@ -1475,7 +1475,7 @@
         }
       },
       "google-chrome": {
-        "version": "85.0.4183.83",
+        "version": "85.0.4183.121",
         "options": {
           "full_name": "google-chrome"
         }
@@ -1523,11 +1523,11 @@
         "macOS": "10.14.6"
       },
       "catalina": {
-        "HOMEBREW_VERSION": "2.7.2",
+        "HOMEBREW_VERSION": "2.7.2-80-g6968c19",
         "HOMEBREW_PREFIX": "/usr/local",
         "Homebrew/homebrew-core": "745fcd5a474c253e5bc05813b4d777de43cb0ed3",
-        "CLT": "12.0.32.2",
-        "Xcode": "12.0",
+        "CLT": "12.0.0.0.1.1599194153",
+        "Xcode": "11.3.1",
         "macOS": "10.15.7"
       }
     }
