@@ -11,16 +11,16 @@
         "revision": "ccdee2544f1ad5ca4e6862cca0107422bf51be0d"
       },
       "homebrew/cask": {
-        "revision": "aac8d14a367724eb83265fa495626f65c84afc4c"
+        "revision": "c6cc5f7b8655c55e34fe077c83d90437ee5bae16"
       },
       "homebrew/cask-fonts": {
         "revision": "8fa24a1d882b79ec80090cf889b90742d66998ce"
       },
       "homebrew/core": {
-        "revision": "d2742eacfc222688c9abeb88b53feaf42dc20721"
+        "revision": "cbea86e6c191db439bbf268c45e261bb64a71089"
       },
       "homebrew/services": {
-        "revision": "3bc428996f64cac2d2ca93cbc09da6e2c0e4ace5"
+        "revision": "594331628a5931aef28fb7e3b3c0548634a3ce2b"
       },
       "jesseduffield/lazydocker": {
         "revision": "67d6559ebb6f1ca217ea3d2981160c5fcd707c1a"
@@ -29,7 +29,7 @@
         "revision": "4688b1a683a682718eb69a80afdbaa3124d1384c"
       },
       "homebrew/cask-versions": {
-        "revision": "23bf29663f4bcd1777ba46271127b3676582a3d3"
+        "revision": "83e516086714cfd6e5cfee424fe9488a8c8a75ae"
       },
       "nickolasburr/pfa": {
         "revision": "8d80cd9ca5b7194f6d82ea85635185964cb295b1"
@@ -1521,7 +1521,7 @@
       "catalina": {
         "HOMEBREW_VERSION": "2.7.5",
         "HOMEBREW_PREFIX": "/usr/local",
-        "Homebrew/homebrew-core": "d2742eacfc222688c9abeb88b53feaf42dc20721",
+        "Homebrew/homebrew-core": "cbea86e6c191db439bbf268c45e261bb64a71089",
         "CLT": "12.0.32.2",
         "Xcode": "12.0",
         "macOS": "10.15.7"
