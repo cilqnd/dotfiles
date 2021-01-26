@@ -22,8 +22,8 @@ asdf reshim java
 # node
 asdf plugin-add nodejs
 ${ASDF_DATA_DIR:=$HOME/.asdf}/plugins/nodejs/bin/import-release-team-keyring
-asdf install nodejs 12.0.0
-asdf global nodejs 12.0.0
+asdf install nodejs 12.20.0
+asdf global nodejs 12.20.0
 
 ## install packages
 npm i -g yarn
