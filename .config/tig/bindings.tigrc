@@ -29,6 +29,7 @@ bind stage   @     none
 bind stage   @d    >sh -c "git difftool --no-prompt `expr '%(status)' : 'Staged changes' >/dev/null && echo --cached` -- '%(file)'"
 
 bind status  C     >git ci
+bind status  @c    ?git ci --no-verify
 bind status  @u    ?>git add .
 bind status  @U    ?>git restore --staged .
 bind status  @!    ?>git restore .
