@@ -33,7 +33,6 @@ export FZF_HISTORY_OPTION="
 "
 
 export FZF_BASE_OPTS="
-  -i
   --ansi
   --border
   --cycle
