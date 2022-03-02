@@ -50,6 +50,7 @@ Plug 'markonm/traces.vim'
 "   \   'UndotreeFocus'
 "   \ ]}
 " Plug 'mileszs/ack.vim', { 'on': 'Ack' }
+" Plug 'neoclide/coc.nvim', { 'branch': 'release' }
 " Plug 'unblevable/quick-scope'
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
@@ -63,7 +64,7 @@ Plug 'thinca/vim-visualstar'
 Plug 'tmux-plugins/vim-tmux'
 Plug 'tommcdo/vim-exchange'
 Plug 'tpope/vim-commentary'
-Plug 'tpope/vim-fugitive'
+" Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
 Plug 'tyru/eskk.vim'
