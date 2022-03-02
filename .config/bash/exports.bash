@@ -66,3 +66,5 @@ export DEFAULT_PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export MYBIN="$HOME/bin"
 
 export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH:$GOBIN:$MYSQL_PATH:$MYBIN"
+
+export TERM=xterm-256color

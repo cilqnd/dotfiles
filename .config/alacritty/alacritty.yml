@@ -1,7 +1,8 @@
 env:
-  TERM: screen-256color
+  TERM: xterm-256color
 
 window:
+  opacity: 0.97
   dimensions:
     columns: 0
     lines: 0
@@ -98,8 +99,6 @@ bell:
   duration: 0
   color: '0xffffff'
 
-background_opacity: 0.97
-
 mouse_bindings:
   - { mouse: Middle, action: PasteSelection }
 
@@ -108,11 +107,12 @@ mouse:
   triple_click: { threshold: 300 }
   hide_when_typing: true
 
-  hints:
+  # hints:
+  # url:
     #launcher:
     #  program: xdg-open
     #  args: []
-    modifiers: None
+    # modifiers: None
 
 selection:
   semantic_escape_chars: ",│`|:\"' ()[]{}<>"
