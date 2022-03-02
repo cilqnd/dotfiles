@@ -59,8 +59,10 @@ export GOPATH="$HOME/go"
 
 export GOBIN="$GOPATH/bin"
 
+MYSQL_PATH="/usr/local/opt/mysql@5.7/bin"
+
 export DEFAULT_PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 export MYBIN="$HOME/bin"
 
-export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH:$GOBIN:$MYBIN"
+export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH:$GOBIN:$MYSQL_PATH:$MYBIN"

@@ -11,54 +11,54 @@ Plug 'christoomey/vim-tmux-navigator',
   \   'TmuxNavigateRight',
   \   'TmuxNavigatePrevious',
   \ ]}
-Plug 'dyng/ctrlsf.vim',
-  \ { 'on': [
-  \   '<Plug>CtrlSFPrompt',
-  \   '<Plug>CtrlSFCwordExec',
-  \   '<Plug>CtrlSFPwordExec',
-  \   '<Plug>CtrlSFVwordExec',
-  \   'CtrlSFToggle'
-  \ ] }
-Plug 'easymotion/vim-easymotion',
-  \ { 'on': [
-  \   '<Plug>(easymotion-fl)',
-  \   '<Plug>(easymotion-tl)',
-  \   '<Plug>(easymotion-Fl)',
-  \   '<Plug>(easymotion-Tl)',
-  \   '<Plug>(easymotion-lineforward)',
-  \   '<Plug>(easymotion-j)',
-  \   '<Plug>(easymotion-k)',
-  \   '<Plug>(easymotion-linebackward)',
-  \   '<Plug>(easymotion-s2)',
-  \   '<Plug>(easymotion-s2)',
-  \   '<Plug>(easymotion-s2)',
-  \   '<Plug>(easymotion-sn)',
-  \   '<Plug>(easymotion-sn)',
-  \   '<Plug>(easymotion-tn)',
-  \   '<Plug>(easymotion-next)',
-  \   '<Plug>(easymotion-prev)',
-  \ ]}
+" Plug 'dyng/ctrlsf.vim',
+"   \ { 'on': [
+"   \   '<Plug>CtrlSFPrompt',
+"   \   '<Plug>CtrlSFCwordExec',
+"   \   '<Plug>CtrlSFPwordExec',
+"   \   '<Plug>CtrlSFVwordExec',
+"   \   'CtrlSFToggle'
+"   \ ] }
+" Plug 'easymotion/vim-easymotion',
+"   \ { 'on': [
+"   \   '<Plug>(easymotion-fl)',
+"   \   '<Plug>(easymotion-tl)',
+"   \   '<Plug>(easymotion-Fl)',
+"   \   '<Plug>(easymotion-Tl)',
+"   \   '<Plug>(easymotion-lineforward)',
+"   \   '<Plug>(easymotion-j)',
+"   \   '<Plug>(easymotion-k)',
+"   \   '<Plug>(easymotion-linebackward)',
+"   \   '<Plug>(easymotion-s2)',
+"   \   '<Plug>(easymotion-s2)',
+"   \   '<Plug>(easymotion-s2)',
+"   \   '<Plug>(easymotion-sn)',
+"   \   '<Plug>(easymotion-sn)',
+"   \   '<Plug>(easymotion-tn)',
+"   \   '<Plug>(easymotion-next)',
+"   \   '<Plug>(easymotion-prev)',
+"   \ ]}
 Plug 'itchyny/lightline.vim'
-Plug 'junegunn/vim-easy-align', { 'on': '<Plug>(EasyAlign)' }
+" Plug 'junegunn/vim-easy-align', { 'on': '<Plug>(EasyAlign)' }
 Plug 'kshenoy/vim-signature'
 Plug 'liuchengxu/vim-which-key'
 Plug 'machakann/vim-highlightedyank'
 Plug 'markonm/traces.vim'
-Plug 'mbbill/undotree',
-  \ { 'on': [
-  \   'UndotreeToggle',
-  \   'UndotreeFocus'
-  \ ]}
-Plug 'mileszs/ack.vim', { 'on': 'Ack' }
-Plug 'unblevable/quick-scope'
+" Plug 'mbbill/undotree',
+"   \ { 'on': [
+"   \   'UndotreeToggle',
+"   \   'UndotreeFocus'
+"   \ ]}
+" Plug 'mileszs/ack.vim', { 'on': 'Ack' }
+" Plug 'unblevable/quick-scope'
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 Plug 'ryanoasis/vim-devicons'
 Plug 'sheerun/vim-polyglot'
-Plug 'simeji/winresizer'
+" Plug 'simeji/winresizer'
 Plug 'terryma/vim-expand-region'
-Plug 'thinca/vim-qfreplace'
-Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
+" Plug 'thinca/vim-qfreplace'
+" Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
 Plug 'thinca/vim-visualstar'
 Plug 'tmux-plugins/vim-tmux'
 Plug 'tommcdo/vim-exchange'
@@ -85,10 +85,10 @@ Plug 'kana/vim-textobj-user'
   Plug 'sgur/vim-textobj-parameter'
   Plug 'thinca/vim-textobj-between'
 
-Plug 'lambdalisue/fern.vim'
-  Plug 'lambdalisue/fern-git-status.vim'
-  Plug 'lambdalisue/fern-renderer-nerdfont.vim'
-  Plug 'lambdalisue/nerdfont.vim'
+" Plug 'lambdalisue/fern.vim'
+"   Plug 'lambdalisue/fern-git-status.vim'
+"   Plug 'lambdalisue/fern-renderer-nerdfont.vim'
+"   Plug 'lambdalisue/nerdfont.vim'
 
 Plug 'prabirshrestha/asyncomplete.vim'
   Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
@@ -116,6 +116,6 @@ Plug 'rbgrouleff/bclose.vim'
     \   'TigStatus'
     \ ]}
 
-Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
-  Plug 'voldikss/fzf-floaterm'
+" Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
+"   Plug 'voldikss/fzf-floaterm'
 call plug#end()
