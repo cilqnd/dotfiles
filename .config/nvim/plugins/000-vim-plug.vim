@@ -117,6 +117,7 @@ Plug 'rbgrouleff/bclose.vim'
     \   'TigStatus'
     \ ]}
 
+" Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 " Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
 "   Plug 'voldikss/fzf-floaterm'
 call plug#end()
