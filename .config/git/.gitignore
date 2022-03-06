@@ -21,7 +21,3 @@ wuzz*.json
 
 graph.svg
 graph.png
-
-node_modules
-
-.serverless
