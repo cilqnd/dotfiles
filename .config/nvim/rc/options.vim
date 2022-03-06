@@ -1,4 +1,3 @@
-" set autoindent
 set clipboard& clipboard+=unnamed
 set cmdheight=2
 set colorcolumn=80

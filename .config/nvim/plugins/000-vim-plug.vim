@@ -55,7 +55,7 @@ Plug 'markonm/traces.vim'
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 Plug 'ryanoasis/vim-devicons'
-" Plug 'sheerun/vim-polyglot'
+Plug 'sheerun/vim-polyglot'
 " Plug 'simeji/winresizer'
 Plug 'terryma/vim-expand-region'
 " Plug 'thinca/vim-qfreplace'
