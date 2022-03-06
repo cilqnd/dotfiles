@@ -55,7 +55,7 @@ Plug 'markonm/traces.vim'
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 Plug 'ryanoasis/vim-devicons'
-Plug 'sheerun/vim-polyglot'
+" Plug 'sheerun/vim-polyglot'
 " Plug 'simeji/winresizer'
 Plug 'terryma/vim-expand-region'
 " Plug 'thinca/vim-qfreplace'
@@ -94,11 +94,13 @@ Plug 'kana/vim-textobj-user'
 Plug 'prabirshrestha/asyncomplete.vim'
   Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
   Plug 'prabirshrestha/async.vim'
-  Plug 'prabirshrestha/asyncomplete-buffer.vim'
-  Plug 'prabirshrestha/asyncomplete-emoji.vim'
-  Plug 'prabirshrestha/asyncomplete-file.vim'
+  " Plug 'prabirshrestha/asyncomplete-buffer.vim'
+  " Plug 'prabirshrestha/asyncomplete-emoji.vim'
+  " Plug 'prabirshrestha/asyncomplete-file.vim'
   Plug 'prabirshrestha/asyncomplete-lsp.vim'
-  Plug 'wellle/tmux-complete.vim'
+  " Plug 'prabirshrestha/asyncomplete-tscompletejob.vim'
+  "   Plug 'runoshun/tscompletejob'
+  " Plug 'wellle/tmux-complete.vim'
 
 Plug 'prabirshrestha/vim-lsp',
   Plug 'mattn/vim-lsp-settings'
@@ -117,7 +119,8 @@ Plug 'rbgrouleff/bclose.vim'
     \   'TigStatus'
     \ ]}
 
-" Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+" Plug 'ulwlu/elly.vim'
 " Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
 "   Plug 'voldikss/fzf-floaterm'
 call plug#end()
