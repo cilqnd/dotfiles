@@ -39,6 +39,8 @@ Plug 'christoomey/vim-tmux-navigator',
 "   \   '<Plug>(easymotion-prev)',
 "   \ ]}
 Plug 'itchyny/lightline.vim'
+  " Plug 'tsuyoshicho/lightline-lsp'
+
 " Plug 'junegunn/vim-easy-align', { 'on': '<Plug>(EasyAlign)' }
 Plug 'kshenoy/vim-signature'
 Plug 'liuchengxu/vim-which-key'
@@ -56,7 +58,8 @@ Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 Plug 'ryanoasis/vim-devicons'
 Plug 'sheerun/vim-polyglot'
-" Plug 'simeji/winresizer'
+Plug 'simeji/winresizer'
+
 Plug 'terryma/vim-expand-region'
 " Plug 'thinca/vim-qfreplace'
 " Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
@@ -67,6 +70,7 @@ Plug 'tpope/vim-commentary'
 " Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
+
 Plug 'tyru/eskk.vim'
 Plug 'haya14busa/is.vim'
 
@@ -102,8 +106,9 @@ Plug 'prabirshrestha/asyncomplete.vim'
   "   Plug 'runoshun/tscompletejob'
   " Plug 'wellle/tmux-complete.vim'
 
-Plug 'prabirshrestha/vim-lsp',
+Plug 'prabirshrestha/vim-lsp'
   Plug 'mattn/vim-lsp-settings'
+  "Plug 'tsuyoshicho/vim-efm-langserver-settings'
 
 Plug 'rbgrouleff/bclose.vim'
   Plug 'francoiscabrol/ranger.vim',
