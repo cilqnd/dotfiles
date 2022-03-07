@@ -30,14 +30,18 @@ highlight LspErrorText ctermbg=NONE guibg=NONE
 highlight LspInfoHighlight cterm=undercurl gui=undercurl
 highlight LspWarningHighlight cterm=undercurl gui=undercurl
 
+let g:lsp_settings = {
+\ 'efm-langserver': { 'disabled': v:false }
+\}
+
 let g:lsp_diagnostics_echo_cursor = 1
 let g:lsp_diagnostics_float_cursor = 0
 let g:lsp_document_highlight_enabled = 0
 let g:lsp_diagnostics_virtual_text_enabled = 0
 
 let g:lsp_diagnostics_signs_priority_map = {
-  \ 'LspError': 11,
-  \ 'LspHint': 5,
-  \ 'LspInfo': 6,
-  \ 'LspWarning': 7,
-  \ }
+\ 'LspError': 11,
+\ 'LspHint': 5,
+\ 'LspInfo': 6,
+\ 'LspWarning': 7,
+\ }
