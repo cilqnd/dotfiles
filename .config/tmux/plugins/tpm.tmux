@@ -2,7 +2,6 @@ set-environment -g TMUX_PLUGIN_MANAGER_PATH $XDG_DATA_HOME/tmux/plugins
 
 set-option -g @tpm_plugins ' \
   fcsonline/tmux-thumbs \
-  jbnicolai/tmux-fpp \
   junegunn/tmux-fzf-maccy \
   samoshkin/tmux-plugin-sysstat \
   schasse/tmux-jump \
