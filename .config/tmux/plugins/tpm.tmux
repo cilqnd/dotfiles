@@ -16,4 +16,8 @@ set-option -g @tpm_plugins ' \
 
 run-shell $XDG_DATA_HOME/tmux/plugins/tpm/tpm
 
+# arcticicestudio/nord-tmux
+# set -g @nord_tmux_show_status_content "0"
+# set -g @nord_tmux_no_patched_font "1"
+
 # vim: set filetype=tmux :
