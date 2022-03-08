@@ -12,6 +12,7 @@ set-option -g  pane-active-border-style 'fg=brightblack'
 set-option -g  pane-border-format ''
 set-option -g  pane-border-status bottom
 set-option -g  pane-border-style 'fg=black'
+set-option -g  popup-border-lines rounded
 set-option -g  prefix C-Space
 set-option -g  renumber-windows on
 set-option -g  status-bg default
