@@ -1,0 +1,66 @@
+version: 2
+lint-debounce: 1s
+root-markers:
+  - .git/
+
+# tools:
+#   eslint-lint: &eslint-lint
+#     prefix: eslint
+#     lint-command: 'npx --no-install eslint -f unix --stdin --stdin-filename ${INPUT}'
+#     lint-ignore-exit-code: true
+#     lint-stdin: true
+#     root-markers:
+#       - package.json
+#       - .eslintrc.js
+#       - .eslintrc.yaml
+#       - .eslintrc.yml
+#       - .eslintrc.json
+#     commands:
+#       - title: 'eslint fix'
+#         command: npx
+#         arguments:
+#           - '--no-install'
+#           - 'eslint'
+#           - '--fix'
+#           - '${INPUT}'
+
+#   prettier-action-fix: &prettier-action-fix
+#     commands:
+#       - title: 'prettier fix'
+#         command: npx
+#         arguments:
+#           - '--no-install'
+#           - 'prettier'
+#           - '--fix'
+#           - '--write'
+#           - '${INPUT}'
+#     format-stdin: true
+
+# languages:
+#   typescript:
+#     - <<: *eslint-lint
+#     - <<: *prettier-action-fix
+#   typescriptreact:
+#     - <<: *eslint-lint
+#     - <<: *prettier-action-fix
+
+tools:
+  eslint: &eslint
+    lint-command: 'eslint -f visualstudio --stdin --stdin-filename ${INPUT}'
+    lint-ignore-exit-code: true
+    lint-stdin: true
+    lint-formats:
+      - "%f(%l,%c): %tarning %m"
+      - "%f(%l,%c): %rror %m"
+
+  prettier: &prettier
+    format-command: 'npx --no-install prettier --stdin-filepath ${INPUT}'
+    format-stdin: true
+
+languages:
+  typescript:
+    - <<: *eslint
+    - <<: *prettier
+  typescriptreact:
+    - <<: *eslint
+    - <<: *prettier
