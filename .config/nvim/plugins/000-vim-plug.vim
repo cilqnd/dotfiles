@@ -135,4 +135,8 @@ Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 Plug 'lewis6991/spellsitter.nvim'
 Plug 'xiyaowong/nvim-transparent'
 " Plug 'norcalli/nvim-colorizer.lua'
+" Plug 'mfussenegger/nvim-ts-hint-textobject'
+"
+Plug 'petertriho/nvim-scrollbar'
+Plug 'karb94/neoscroll.nvim'
 call plug#end()
