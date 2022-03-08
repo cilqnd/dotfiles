@@ -1,7 +1,10 @@
 call plug#begin(g:data_path . '/plugged')
 Plug 'Valloric/ListToggle'
 Plug 'airblade/vim-gitgutter'
-Plug 'arcticicestudio/nord-vim'
+
+" Plug 'arcticicestudio/nord-vim'
+Plug 'shaunsingh/nord.nvim'
+
 Plug 'bronson/vim-trailing-whitespace', { 'on': 'FixWhitespace' }
 Plug 'christoomey/vim-tmux-navigator',
   \ { 'on': [
@@ -128,4 +131,5 @@ Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 " Plug 'ulwlu/elly.vim'
 " Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
 "   Plug 'voldikss/fzf-floaterm'
+"
 call plug#end()
