@@ -1,4 +1,3 @@
 UsePlugin 'neoscroll.nvim'
 
-lua require('neoscroll').setup()
-
+" lua require('neoscroll').setup()
