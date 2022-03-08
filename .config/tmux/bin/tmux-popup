@@ -6,5 +6,5 @@ height=${2:-80%}
 if [ "$(tmux display-message -p -F "#{session_name}")" = "popup" ];then
   tmux detach-client
 else
-  tmux display-popup -b rounded -d '#{pane_current_path}' -xC -yC -w$width -h$height -E "tmux new-session -A -s popup"
+  tmux display-popup -d '#{pane_current_path}' -xC -yC -w$width -h$height -E "tmux new-session -A -s popup"
 fi
