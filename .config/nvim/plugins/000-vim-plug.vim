@@ -132,4 +132,7 @@ Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 " Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
 "   Plug 'voldikss/fzf-floaterm'
 "
+Plug 'lewis6991/spellsitter.nvim'
+Plug 'xiyaowong/nvim-transparent'
+" Plug 'norcalli/nvim-colorizer.lua'
 call plug#end()
