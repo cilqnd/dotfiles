@@ -73,10 +73,7 @@ let g:lightline = {
   \     ['filename'],
   \     ['modified'],
   \   ],
-  \   'right': [
-  \     ['lineinfo'],
-  \     ['percent'],
-  \   ],
+  \   'right': [],
   \ },
   \ 'component_function': {
   \   'skkmode': 'SkkMode',
