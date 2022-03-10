@@ -3,6 +3,8 @@ set cmdheight=2
 set colorcolumn=80
 set completeopt=menuone,noinsert,noselect
 set confirm
+set cursorcolumn
+set cursorline
 set diffopt&
 set diffopt+=algorithm:histogram
 set diffopt+=indent-heuristic
