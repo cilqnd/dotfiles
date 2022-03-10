@@ -27,15 +27,7 @@ function! LightlineFiletype()
     return winwidth(0) > 70 ? (strlen(&filetype) ? &filetype : 'no ft') : ''
   endif
 
-  return winwidth(0) > 70 ? (strlen(&filetype) ? &filetype . ' ' . WebDevIconsGetFileTypeSymbol() : 'no ft') : ''
-endfunction
-
-function! LightlineFiletypeIcon()
-  if !IsPlugged('vim-devicons')
-    return ''
-  endif
-
-  return winwidth(0) > 70 ? (strlen(&filetype) ? WebDevIconsGetFileTypeSymbol() : 'no ft') : ''
+  return winwidth(0) > 70 ? (strlen(&filetype) ? WebDevIconsGetFileTypeSymbol() . ' ' . &filetype : 'no ft') : ''
 endfunction
 
 function! LightlineTabFileIcon(n)
@@ -62,8 +54,8 @@ let g:lightline = {
   \   'right': [],
   \ },
   \ 'tab': {
-  \   'active': ['tabnum', 'filename', 'icon', 'modified'],
-  \   'inactive': ['tabnum', 'filename', 'icon', 'modified'],
+  \   'active': ['tabnum', 'icon', 'filename', 'modified'],
+  \   'inactive': ['tabnum', 'icon', 'filename', 'modified'],
   \ },
   \ 'active': {
   \   'left': [
@@ -73,7 +65,7 @@ let g:lightline = {
   \   'right': [
   \     ['lineinfo'],
   \     ['percent'],
-  \     ['fileformat', 'fileencoding', 'filetype'],
+  \     ['fileencoding', 'filetype'],
   \   ],
   \ },
   \ 'inactive': {
@@ -87,7 +79,6 @@ let g:lightline = {
   \   ],
   \ },
   \ 'component_function': {
-  \   'gitStatus': 'GitStatus',
   \   'skkmode': 'SkkMode',
   \   'filetype': 'LightlineFiletype',
   \   'fileformat': 'LightlineFileformat',
@@ -99,8 +90,27 @@ let g:lightline = {
   \ }
 
 let s:palette = g:lightline#colorscheme#{g:lightline.colorscheme}#palette
-let s:palette.normal.middle = [ ['NONE', 'NONE', 'NONE', 'NONE'] ]
-let s:palette.inactive.middle = s:palette.normal.middle
-let s:palette.tabline.middle = s:palette.normal.middle
+
+let s:palette.inactive.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+
+let s:palette.normal.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+let s:palette.insert.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+let s:palette.visual.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+let s:palette.replace.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+
+let s:palette.normal.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.insert.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.visual.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.replace.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+
+let s:palette.normal.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.insert.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.visual.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.replace.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+
+let s:palette.tabline.tabsel = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
 
 let g:lightline#colorscheme#{g:lightline.colorscheme}#palette = lightline#colorscheme#fill(s:palette)
