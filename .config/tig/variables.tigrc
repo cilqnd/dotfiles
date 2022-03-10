@@ -34,10 +34,11 @@ set commit-order = topo
 set git-colors = yes
 set diff-highlight = true
 set diff-options = -m --first-parent
-set diff-context = 300
+set diff-context = 5
 
-set vertical-split = yes
-# set split-view-height = 80%
+# set vertical-split = yes
+set vertical-split = no
+set split-view-height = 80%
 set split-view-width = 80%
 
 set history-size = 1024
