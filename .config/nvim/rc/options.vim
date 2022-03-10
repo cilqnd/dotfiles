@@ -1,10 +1,10 @@
 set clipboard& clipboard+=unnamed
 set cmdheight=2
-set colorcolumn=80
+" set colorcolumn=80
 set completeopt=menuone,noinsert,noselect
 set confirm
-set cursorcolumn
-set cursorline
+" set cursorcolumn
+" set cursorline
 set diffopt&
 set diffopt+=algorithm:histogram
 set diffopt+=indent-heuristic
@@ -23,7 +23,7 @@ set nofixendofline
 set nojoinspaces
 set noshowmode
 set nostartofline
-set nowrap
+" set nowrap
 set numberwidth=1
 set pumheight=10
 set scrolloff=3
