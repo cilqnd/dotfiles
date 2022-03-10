@@ -46,13 +46,13 @@ let g:lsp_settings = {
 
 let g:lsp_diagnostics_echo_cursor = 1
 let g:lsp_diagnostics_float_cursor = 0
-let g:lsp_diagnostics_virtual_text_insert_mode_enabled = 1
-" let g:lsp_diagnostics_virtual_text_enabled = 0
 let g:lsp_diagnostics_highlights_delay = 10
-
+let g:lsp_diagnostics_signs_delay = 10
+let g:lsp_diagnostics_virtual_text_delay = 10
+let g:lsp_diagnostics_virtual_text_insert_mode_enabled = 1
+let g:lsp_diagnostics_virtual_text_prefix = "> "
 let g:lsp_document_code_action_signs_enabled = 0
 let g:lsp_document_highlight_delay = 10
-" let g:lsp_document_highlight_enabled = 0
 
 let g:lsp_diagnostics_signs_priority_map = {
 \ 'LspError': 11,
