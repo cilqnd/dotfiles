@@ -25,6 +25,7 @@ set noshowmode
 set nostartofline
 " set nowrap
 set numberwidth=1
+set pumblend=10
 set pumheight=10
 set scrolloff=3
 set shiftwidth=2
@@ -41,3 +42,4 @@ set termguicolors
 set timeoutlen=1000
 set undofile
 set updatetime=300
+set winblend=10
