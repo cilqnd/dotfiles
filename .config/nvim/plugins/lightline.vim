@@ -1,14 +1,5 @@
 UsePlugin 'lightline.vim'
 
-function! GitStatus()
-  if !IsPlugged('vim-gitgutter')
-    return ''
-  endif
-
-  let [a,m,r] = GitGutterGetHunkSummary()
-  return printf('+%d ~%d -%d', a, m, r)
-endfunction
-
 function! SkkMode()
   if !IsPlugged('eskk.vim') || !eskk#is_enabled()
     return ''
@@ -78,7 +69,6 @@ let g:lightline = {
   \   'left': [
   \     ['mode', 'paste', 'skkmode'],
   \     ['readonly', 'filename', 'modified'],
-  \     ['gitStatus'],
   \   ],
   \   'right': [
   \     ['lineinfo'],
