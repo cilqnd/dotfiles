@@ -21,3 +21,5 @@ wuzz*.json
 
 graph.svg
 graph.png
+
+.tool-versions
