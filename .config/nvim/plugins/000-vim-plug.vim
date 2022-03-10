@@ -64,7 +64,7 @@ Plug 'sheerun/vim-polyglot'
 Plug 'simeji/winresizer'
 
 Plug 'terryma/vim-expand-region'
-" Plug 'thinca/vim-qfreplace'
+Plug 'thinca/vim-qfreplace'
 " Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
 Plug 'thinca/vim-visualstar'
 Plug 'tmux-plugins/vim-tmux'
