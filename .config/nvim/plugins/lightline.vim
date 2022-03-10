@@ -112,5 +112,7 @@ let s:palette.replace.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
 
 let s:palette.tabline.tabsel = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
 let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.tabline.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.tabline.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
 
 let g:lightline#colorscheme#{g:lightline.colorscheme}#palette = lightline#colorscheme#fill(s:palette)
