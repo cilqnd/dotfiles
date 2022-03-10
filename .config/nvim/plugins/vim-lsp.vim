@@ -26,11 +26,6 @@ augroup Lsp
   autocmd BufWritePre *.ts,*.tsx call execute('LspDocumentFormatSync --server=efm-langserver')
 augroup END
 
-highlight LspErrorHighlight cterm=undercurl gui=undercurl
-highlight LspErrorText ctermbg=NONE guibg=NONE
-highlight LspInfoHighlight cterm=undercurl gui=undercurl
-highlight LspWarningHighlight cterm=undercurl gui=undercurl
-
 let g:lsp_settings = {
 \ 'efm-langserver': { 'disabled': v:false }
 \}
@@ -44,6 +39,7 @@ let g:lsp_settings = {
 "       \ })
 " augroup END
 
+" let g:lsp_diagnostics_signs_enabled = 0
 let g:lsp_diagnostics_echo_cursor = 1
 let g:lsp_diagnostics_float_cursor = 0
 let g:lsp_diagnostics_highlights_delay = 10
@@ -55,9 +51,38 @@ let g:lsp_diagnostics_virtual_text_enabled = 0
 let g:lsp_document_code_action_signs_enabled = 0
 let g:lsp_document_highlight_delay = 10
 
+let g:lsp_diagnostics_signs_error = {'text': 'E'}
+let g:lsp_diagnostics_signs_warning = {'text': 'W'}
+let g:lsp_diagnostics_signs_hint = {'text': 'H'}
+let g:lsp_diagnostics_signs_information = {'text': 'I'}
+
 let g:lsp_diagnostics_signs_priority_map = {
 \ 'LspError': 11,
-\ 'LspHint': 5,
-\ 'LspInfo': 6,
 \ 'LspWarning': 7,
+\ 'LspInfo': 6,
+\ 'LspHint': 5,
 \ }
+
+highlight LspErrorSign guibg=#c181a1
+highlight link LspErrorText LspErrorSign
+
+highlight LspErrorHighlightText guibg=NONE
+highlight link LspErrorHighlight LspWarningHighlightText
+
+highlight LspWarningSign guibg=#ffecb3
+highlight link LspWariningText LspWarningSign
+
+highlight LspWarningHighlightText guibg=NONE
+highlight link LspWarningHighlight LspWarningHighlightText
+
+highlight LspInformationSign guibg=#a1c181
+highlight link LspInformationText LspInformationSign
+
+highlight LspInformationHighlightText guibg=NONE
+highlight link LspInformationHighlight LspInformationHighlightText
+
+highlight LspHintSign guibg=#81a1c1
+highlight link LspHintText LspHintSign
+
+highlight LspHintHighlightText guibg=NONE
+highlight link LspHintHighlight LspHintHighlightText
