@@ -20,6 +20,6 @@ tmux:
     untracked: '#[fg=#3B4252]'
     stashed: '#[fg=#3B4252]'
     clean: '#[fg=#3B4252]'
-  layout: [' ', branch, divergence, ' ', flags, ' ']
+  layout: ['#[fg=#81A1C1,bg=#2e3440,bold]', '#[fg=#2e3440,bg=#81A1C1,bold] ', branch, divergence, ' ', flags, ' #[fg=#81A1C1,bg=#2e3440] ']
   options:
     branch_max_len: 100
