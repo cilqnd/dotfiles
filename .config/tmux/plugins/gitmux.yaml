@@ -2,8 +2,8 @@ tmux:
   symbols:
     branch: ''
     hashprefix: ':'
-    ahead: '#[fg=#3B4252]↑·'
-    behind: '#[fg=#3B4252]↓·'
+    ahead: '#[fg=#2e3440]↑·'
+    behind: '#[fg=#2e3440]↓·'
     staged: '● '
     conflict: '✖ '
     modified: '✚ '
@@ -11,15 +11,15 @@ tmux:
     stashed: '⚑ '
     clean: '✔'
   styles:
-    state: '#[fg=#3B4252]'
-    branch: '#[fg=#3B4252]'
-    remote: '#[fg=#3B4252]'
-    staged: '#[fg=#3B4252]'
-    conflict: '#[fg=#3B4252]'
-    modified: '#[fg=#3B4252]'
-    untracked: '#[fg=#3B4252]'
-    stashed: '#[fg=#3B4252]'
-    clean: '#[fg=#3B4252]'
+    state: '#[fg=#2e3440]'
+    branch: '#[fg=#2e3440]'
+    remote: '#[fg=#2e3440]'
+    staged: '#[fg=#2e3440]'
+    conflict: '#[fg=#2e3440]'
+    modified: '#[fg=#2e3440]'
+    untracked: '#[fg=#2e3440]'
+    stashed: '#[fg=#2e3440]'
+    clean: '#[fg=#2e3440]'
   layout: ['#[fg=#81A1C1,bg=#2e3440,bold]', '#[fg=#2e3440,bg=#81A1C1,bold] ', branch, divergence, ' ', flags, ' #[fg=#81A1C1,bg=#2e3440] ']
   options:
     branch_max_len: 100
