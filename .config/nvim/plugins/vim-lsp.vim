@@ -75,7 +75,7 @@ highlight LspErrorHighlightText guibg=NONE
 highlight link LspErrorHighlight LspWarningHighlightText
 
 highlight LspWarningSign gui=bold guibg=#ebcb8b guifg=#2e3440
-highlight link LspWariningText LspWarningSign
+highlight link LspWarningText LspWarningSign
 highlight LspWarningHighlightText guibg=NONE
 highlight link LspWarningHighlight LspWarningHighlightText
 

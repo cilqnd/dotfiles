@@ -121,8 +121,8 @@ let s:palette.normal.left = [
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#2e3440', '#bf616a', 'bold'],
 \  ['#2e3440', '#ebcb8b', 'bold'],
-\  ['#2e3440', '#a3be8c', 'bold'],
 \  ['#2e3440', '#81a1c1', 'bold'],
+\  ['#2e3440', '#a3be8c', 'bold'],
 \]
 let s:palette.normal.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.normal.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
@@ -134,8 +134,8 @@ let s:palette.insert.left = [
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#2e3440', '#bf616a', 'bold'],
 \  ['#2e3440', '#ebcb8b', 'bold'],
-\  ['#2e3440', '#a3be8c', 'bold'],
 \  ['#2e3440', '#81a1c1', 'bold'],
+\  ['#2e3440', '#a3be8c', 'bold'],
 \]
 let s:palette.insert.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.insert.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
@@ -166,8 +166,8 @@ let s:palette.inactive.left = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
-let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.tabline.tabsel = [ ['#81A1C1', 'NONE', 'bold' ] ]
+let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'bold' ] ]
+let s:palette.tabline.tabsel = [ ['#2e3440', '#81A1C1', 'bold' ] ]
 let s:palette.tabline.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.tabline.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
