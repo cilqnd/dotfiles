@@ -56,7 +56,7 @@ Plug 'markonm/traces.vim'
 "   \ ]}
 " Plug 'mileszs/ack.vim', { 'on': 'Ack' }
 " Plug 'neoclide/coc.nvim', { 'branch': 'release' }
-" Plug 'unblevable/quick-scope'
+Plug 'unblevable/quick-scope'
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 Plug 'ryanoasis/vim-devicons'
@@ -65,7 +65,7 @@ Plug 'simeji/winresizer'
 
 Plug 'terryma/vim-expand-region'
 Plug 'thinca/vim-qfreplace'
-" Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
+Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
 Plug 'thinca/vim-visualstar'
 Plug 'tmux-plugins/vim-tmux'
 Plug 'tommcdo/vim-exchange'
