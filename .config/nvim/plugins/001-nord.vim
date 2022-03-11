@@ -1,6 +1,6 @@
 UsePlugin 'nord.nvim'
 
-let g:nord_borders = v:true
+let g:nord_borders = v:false
 let g:nord_contrast = v:false
 let g:nord_cursorline_transparent = v:false
 let g:nord_disable_background = v:false
