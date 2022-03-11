@@ -60,6 +60,14 @@ function! LightLineLSPInformations() abort
   return l:counts.information == 0 ? '' : printf('I:%d', l:counts.information)
 endfunction
 
+function! LeftHalfCircle() abort
+  return ''
+endfunction
+
+function! PixelatedSquares() abort
+  return ' '
+endfunction
+
 let g:lightline = {
   \ 'colorscheme': 'nord',
   \ 'separator': {
@@ -81,7 +89,9 @@ let g:lightline = {
   \ },
   \ 'active': {
   \   'left': [
+  \     ['leftHalfCircle'],
   \     ['mode', 'paste', 'skkmode'],
+  \     ['pixelatedSquares'],
   \     ['readonly', 'filename', 'modified'],
   \     ['lspErrors'],
   \     ['lspWarnings'],
@@ -99,6 +109,10 @@ let g:lightline = {
   \   'middle': [],
   \   'right': [],
   \ },
+  \ 'component_type': {
+  \   'leftHalfCircle': 'raw',
+  \   'pixelatedSquares': 'raw',
+  \ },
   \ 'component_function': {
   \   'lspErrors': 'LightLineLSPErrors',
   \   'lspWarnings': 'LightLineLSPWarnings',
@@ -108,6 +122,8 @@ let g:lightline = {
   \   'filetype': 'LightlineFiletype',
   \   'fileformat': 'LightlineFileformat',
   \   'icon': 'LightlineFileformatIcon',
+  \   'leftHalfCircle': 'LeftHalfCircle',
+  \   'pixelatedSquares': 'PixelatedSquares',
   \ },
   \ 'tab_component_function': {
   \   'icon': 'LightlineTabFileIcon',
@@ -117,7 +133,9 @@ let g:lightline = {
 let s:palette = g:lightline#colorscheme#{g:lightline.colorscheme}#palette
 
 let s:palette.normal.left = [
+\  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#2e3440', '#81A1C1', 'bold'],
+\  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#2e3440', '#bf616a', 'bold'],
 \  ['#2e3440', '#ebcb8b', 'bold'],
@@ -130,7 +148,9 @@ let s:palette.normal.error = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.normal.warning = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
 let s:palette.insert.left = [
+\  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#2e3440', '#81A1C1', 'bold'],
+\  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#2e3440', '#bf616a', 'bold'],
 \  ['#2e3440', '#ebcb8b', 'bold'],
@@ -141,7 +161,9 @@ let s:palette.insert.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.insert.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
 let s:palette.visual.left = [
+\  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#2e3440', '#81A1C1', 'bold'],
+\  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#2e3440', '#bf616a', 'bold'],
 \  ['#2e3440', '#ebcb8b', 'bold'],
@@ -152,7 +174,9 @@ let s:palette.visual.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.visual.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
 let s:palette.replace.left = [
+\  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#2e3440', '#81A1C1', 'bold'],
+\  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#2e3440', '#bf616a', 'bold'],
 \  ['#2e3440', '#ebcb8b', 'bold'],
@@ -166,8 +190,8 @@ let s:palette.inactive.left = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
-let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'bold' ] ]
 let s:palette.tabline.tabsel = [ ['#2e3440', '#81A1C1', 'bold' ] ]
+let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'bold' ] ]
 let s:palette.tabline.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.tabline.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
