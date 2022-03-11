@@ -23,7 +23,7 @@ set-option -g  status-keys vi
 set-option -g  status-left ''
 set-option -g  status-left-length 0
 set-option -g  status-position bottom
-set-option -g  status-right '#{prefix_highlight}#[fg=#3B4252,bg=#81A1C1]#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.yaml "#{pane_current_path}")#[fg=#81A1C1,bg=#3B4252]'
+set-option -g  status-right '#{prefix_highlight}#[fg=#3B4252,bg=#81A1C1,bold]#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.yaml "#{pane_current_path}")#[fg=#81A1C1,bg=#3B4252,bold]'
 set-option -g  status-right-length 200
 set-option -g  status-style none
 set-option -ga terminal-overrides ",xterm-256color:RGB"
