@@ -34,7 +34,6 @@ export FZF_HISTORY_OPTION="
 
 export FZF_BASE_OPTS="
   --ansi
-  --border
   --cycle
   --exit-0
   --filepath-word
