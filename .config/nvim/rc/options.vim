@@ -1,3 +1,4 @@
+set breakindent
 set clipboard& clipboard+=unnamed
 set cmdheight=2
 " set colorcolumn=80
@@ -23,7 +24,7 @@ set nofixendofline
 set nojoinspaces
 set noshowmode
 set nostartofline
-" set nowrap
+set nowrap
 set numberwidth=1
 set pumblend=10
 set pumheight=10
