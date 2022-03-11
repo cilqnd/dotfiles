@@ -40,14 +40,36 @@ function! LightlineTabFileIcon(n)
   return WebDevIconsGetFileTypeSymbol(bufname(l:bufnr))
 endfunction
 
+function! LightLineLSPErrors() abort
+  let l:counts = lsp#get_buffer_diagnostics_counts()
+  return l:counts.error == 0 ? '' : printf('E:%d', l:counts.error)
+endfunction
+
+function! LightLineLSPWarnings() abort
+  let l:counts = lsp#get_buffer_diagnostics_counts()
+  return l:counts.warning == 0 ? '' : printf('W:%d', l:counts.warning)
+endfunction
+
+function! LightLineLSPHints() abort
+  let l:counts = lsp#get_buffer_diagnostics_counts()
+  return l:counts.hint == 0 ? '' : printf('H:%d', l:counts.hint)
+endfunction
+
+function! LightLineLSPInformations() abort
+  let l:counts = lsp#get_buffer_diagnostics_counts()
+  return l:counts.information == 0 ? '' : printf('I:%d', l:counts.information)
+endfunction
+
 let g:lightline = {
   \ 'colorscheme': 'nord',
   \ 'separator': {
   \   'left': '',
+  \   'middle': '',
   \   'right': '',
   \ },
   \ 'subseparator': {
   \   'left': '',
+  \   'middle': '',
   \   'right': '',
   \ },
   \ 'tabline': {
@@ -61,21 +83,27 @@ let g:lightline = {
   \   'left': [
   \     ['mode', 'paste', 'skkmode'],
   \     ['readonly', 'filename', 'modified'],
+  \     ['lspErrors'],
+  \     ['lspWarnings'],
+  \     ['lspHints'],
+  \     ['lspInformations'],
   \   ],
-  \   'right': [
-  \     ['lineinfo'],
-  \     ['percent'],
-  \     ['fileencoding', 'filetype'],
-  \   ],
+  \   'middle': [],
+  \   'right': [['lineinfo', 'percent', 'fileencoding', 'filetype']],
   \ },
   \ 'inactive': {
   \   'left': [
   \     ['filename'],
   \     ['modified'],
   \   ],
+  \   'middle': [],
   \   'right': [],
   \ },
   \ 'component_function': {
+  \   'lspErrors': 'LightLineLSPErrors',
+  \   'lspWarnings': 'LightLineLSPWarnings',
+  \   'lspHints': 'LightLineLSPHints',
+  \   'lspInformations': 'LightLineLSPInformations',
   \   'skkmode': 'SkkMode',
   \   'filetype': 'LightlineFiletype',
   \   'fileformat': 'LightlineFileformat',
@@ -88,28 +116,64 @@ let g:lightline = {
 
 let s:palette = g:lightline#colorscheme#{g:lightline.colorscheme}#palette
 
-let s:palette.inactive.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
-let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
-let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+let s:palette.normal.left = [
+\  ['#2e3440', '#81A1C1', 'bold'],
+\  ['#81A1C1', 'NONE', 'bold'],
+\  ['#2e3440', '#bf616a', 'bold'],
+\  ['#2e3440', '#ebcb8b', 'bold'],
+\  ['#2e3440', '#a3be8c', 'bold'],
+\  ['#2e3440', '#81a1c1', 'bold'],
+\]
+let s:palette.normal.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.normal.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.normal.error = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.normal.warning = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
-let s:palette.normal.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
-let s:palette.insert.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
-let s:palette.visual.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
-let s:palette.replace.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
+let s:palette.insert.left = [
+\  ['#2e3440', '#81A1C1', 'bold'],
+\  ['#81A1C1', 'NONE', 'bold'],
+\  ['#2e3440', '#bf616a', 'bold'],
+\  ['#2e3440', '#ebcb8b', 'bold'],
+\  ['#2e3440', '#a3be8c', 'bold'],
+\  ['#2e3440', '#81a1c1', 'bold'],
+\]
+let s:palette.insert.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.insert.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
-let s:palette.normal.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
-let s:palette.insert.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
-let s:palette.visual.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
-let s:palette.replace.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.visual.left = [
+\  ['#2e3440', '#81A1C1', 'bold'],
+\  ['#81A1C1', 'NONE', 'bold'],
+\  ['#2e3440', '#bf616a', 'bold'],
+\  ['#2e3440', '#ebcb8b', 'bold'],
+\  ['#2e3440', '#a3be8c', 'bold'],
+\  ['#2e3440', '#81a1c1', 'bold'],
+\]
+let s:palette.visual.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.visual.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
-let s:palette.normal.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
-let s:palette.insert.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
-let s:palette.visual.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
-let s:palette.replace.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.replace.left = [
+\  ['#2e3440', '#81A1C1', 'bold'],
+\  ['#81A1C1', 'NONE', 'bold'],
+\  ['#2e3440', '#bf616a', 'bold'],
+\  ['#2e3440', '#ebcb8b', 'bold'],
+\  ['#2e3440', '#a3be8c', 'bold'],
+\  ['#2e3440', '#81a1c1', 'bold'],
+\]
+let s:palette.replace.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.replace.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
-let s:palette.tabline.tabsel = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'bold' ] ]
-let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
-let s:palette.tabline.middle = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
-let s:palette.tabline.right = [ ['#81A1C1', 'NONE', 'NONE', 'NONE', 'NONE' ] ]
+let s:palette.inactive.left = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+
+let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.tabline.tabsel = [ ['#81A1C1', 'NONE', 'bold' ] ]
+let s:palette.tabline.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.tabline.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
 let g:lightline#colorscheme#{g:lightline.colorscheme}#palette = lightline#colorscheme#fill(s:palette)
+
+augroup LightlineOnLsp
+  autocmd!
+  autocmd User lsp_diagnostics_updated call lightline#update()
+augroup END
