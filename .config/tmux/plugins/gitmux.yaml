@@ -22,4 +22,4 @@ tmux:
     clean: '#[fg=#2e3440]'
   layout: ['#[fg=#81A1C1,bg=#2e3440,bold]', '#[fg=#2e3440,bg=#81A1C1,bold] ', branch, divergence, ' ', flags, ' #[fg=#81A1C1,bg=#2e3440] ']
   options:
-    branch_max_len: 100
+    branch_max_len: 30
