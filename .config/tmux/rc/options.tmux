@@ -21,7 +21,7 @@ set-option -g  status-fg white
 set-option -g  status-interval 1
 set-option -g  status-justify left
 set-option -g  status-keys vi
-set-option -g  status-left ''
+set-option -g  status-left '#[fg=#81A1C1,bg=#2e3440]#[fg=#2e3440,bg=#81A1C1,bold] S:#S #[fg=#81A1C1,bg=#2e3440] '
 set-option -g  status-left-length 0
 set-option -g  status-position bottom
 set-option -g  status-right '#{prefix_highlight}#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.yaml "#{pane_current_path}")'
