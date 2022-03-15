@@ -42,22 +42,22 @@ endfunction
 
 function! LightLineLSPErrors() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.error == 0 ? '' : printf('E:%d', l:counts.error)
+  return l:counts.error == 0 ? '' : printf('  %d ', l:counts.error)
 endfunction
 
 function! LightLineLSPWarnings() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.warning == 0 ? '' : printf('W:%d', l:counts.warning)
+  return l:counts.warning == 0 ? '' : printf('  %d ', l:counts.warning)
 endfunction
 
 function! LightLineLSPHints() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.hint == 0 ? '' : printf('H:%d', l:counts.hint)
+  return l:counts.hint == 0 ? '' : printf('  %d ', l:counts.hint)
 endfunction
 
 function! LightLineLSPInformations() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.information == 0 ? '' : printf('I:%d', l:counts.information)
+  return l:counts.information == 0 ? '' : printf('  %d ', l:counts.information)
 endfunction
 
 function! LeftHalfCircle() abort
@@ -112,6 +112,10 @@ let g:lightline = {
   \ 'component_type': {
   \   'leftHalfCircle': 'raw',
   \   'pixelatedSquares': 'raw',
+  \   'lspErrors': 'raw',
+  \   'lspWarnings': 'raw',
+  \   'lspHints': 'raw',
+  \   'lspInformations': 'raw',
   \ },
   \ 'component_function': {
   \   'lspErrors': 'LightLineLSPErrors',
@@ -137,10 +141,10 @@ let s:palette.normal.left = [
 \  ['#2e3440', '#81A1C1', 'bold'],
 \  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#81A1C1', 'NONE', 'bold'],
-\  ['#2e3440', '#bf616a', 'bold'],
-\  ['#2e3440', '#ebcb8b', 'bold'],
-\  ['#2e3440', '#81a1c1', 'bold'],
-\  ['#2e3440', '#a3be8c', 'bold'],
+\  ['#bf616a', '#2e3440', 'bold'],
+\  ['#ebcb8b', '#2e3440', 'bold'],
+\  ['#81a1c1', '#2e3440', 'bold'],
+\  ['#a3be8c', '#2e3440', 'bold'],
 \]
 let s:palette.normal.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.normal.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
@@ -152,10 +156,10 @@ let s:palette.insert.left = [
 \  ['#2e3440', '#81A1C1', 'bold'],
 \  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#81A1C1', 'NONE', 'bold'],
-\  ['#2e3440', '#bf616a', 'bold'],
-\  ['#2e3440', '#ebcb8b', 'bold'],
-\  ['#2e3440', '#81a1c1', 'bold'],
-\  ['#2e3440', '#a3be8c', 'bold'],
+\  ['#bf616a', '#2e3440', 'bold'],
+\  ['#ebcb8b', '#2e3440', 'bold'],
+\  ['#81a1c1', '#2e3440', 'bold'],
+\  ['#a3be8c', '#2e3440', 'bold'],
 \]
 let s:palette.insert.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.insert.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
@@ -165,10 +169,10 @@ let s:palette.visual.left = [
 \  ['#2e3440', '#81A1C1', 'bold'],
 \  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#81A1C1', 'NONE', 'bold'],
-\  ['#2e3440', '#bf616a', 'bold'],
-\  ['#2e3440', '#ebcb8b', 'bold'],
-\  ['#2e3440', '#a3be8c', 'bold'],
-\  ['#2e3440', '#81a1c1', 'bold'],
+\  ['#bf616a', '#2e3440', 'bold'],
+\  ['#ebcb8b', '#2e3440', 'bold'],
+\  ['#81a1c1', '#2e3440', 'bold'],
+\  ['#a3be8c', '#2e3440', 'bold'],
 \]
 let s:palette.visual.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.visual.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
@@ -178,10 +182,10 @@ let s:palette.replace.left = [
 \  ['#2e3440', '#81A1C1', 'bold'],
 \  ['#81A1C1', '#2e3440', 'bold'],
 \  ['#81A1C1', 'NONE', 'bold'],
-\  ['#2e3440', '#bf616a', 'bold'],
-\  ['#2e3440', '#ebcb8b', 'bold'],
-\  ['#2e3440', '#a3be8c', 'bold'],
-\  ['#2e3440', '#81a1c1', 'bold'],
+\  ['#bf616a', '#2e3440', 'bold'],
+\  ['#ebcb8b', '#2e3440', 'bold'],
+\  ['#81a1c1', '#2e3440', 'bold'],
+\  ['#a3be8c', '#2e3440', 'bold'],
 \]
 let s:palette.replace.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.replace.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
