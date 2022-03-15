@@ -68,7 +68,12 @@ tools:
   markdown-pandoc: &markdown-pandoc
     format-command: 'pandoc -f markdown -t gfm -sp --tab-stop=2'
 
+  json-prettier: &json-prettier
+    format-command: 'prettier --parser=json ${INPUT}'
+
 languages:
+  json:
+    - <<: *json-prettier
   markdown:
     - <<: *markdown-markdownlint
     - <<: *markdown-pandoc
