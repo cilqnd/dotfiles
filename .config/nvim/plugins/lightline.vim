@@ -68,6 +68,10 @@ function! PixelatedSquares() abort
   return ' '
 endfunction
 
+function! InactiveMode() abort
+  return 'INACTIVE'
+endfunction
+
 let g:lightline = {
   \ 'colorscheme': 'nord',
   \ 'separator': {
@@ -103,6 +107,9 @@ let g:lightline = {
   \ },
   \ 'inactive': {
   \   'left': [
+  \     ['leftHalfCircle'],
+  \     ['inactiveMode'],
+  \     ['pixelatedSquares'],
   \     ['filename'],
   \     ['modified'],
   \   ],
@@ -128,6 +135,7 @@ let g:lightline = {
   \   'icon': 'LightlineFileformatIcon',
   \   'leftHalfCircle': 'LeftHalfCircle',
   \   'pixelatedSquares': 'PixelatedSquares',
+  \   'inactiveMode': 'InactiveMode',
   \ },
   \ 'tab_component_function': {
   \   'icon': 'LightlineTabFileIcon',
@@ -190,7 +198,11 @@ let s:palette.replace.left = [
 let s:palette.replace.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.replace.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
-let s:palette.inactive.left = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.inactive.left = [
+\  ['#4d6073', '#2e3440'],
+\  ['#2e3440', '#4d6073', 'bold'],
+\  ['#4d6073', '#2e3440'],
+\]
 let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 
