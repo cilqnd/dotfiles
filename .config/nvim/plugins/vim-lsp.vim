@@ -57,10 +57,10 @@ let g:lsp_diagnostics_virtual_text_enabled = 0
 let g:lsp_document_code_action_signs_enabled = 0
 let g:lsp_document_highlight_delay = 10
 
-let g:lsp_diagnostics_signs_error = {'text': ''}
+let g:lsp_diagnostics_signs_error = {'text': ''}
 let g:lsp_diagnostics_signs_warning = {'text': ''}
-let g:lsp_diagnostics_signs_hint = {'text': ''}
-let g:lsp_diagnostics_signs_information = {'text': ''}
+let g:lsp_diagnostics_signs_information = {'text': ''}
+let g:lsp_diagnostics_signs_hint = {'text': ''}
 
 let g:lsp_diagnostics_signs_priority_map = {
 \ 'LspError': 11,
@@ -79,12 +79,12 @@ highlight link LspWarningText LspWarningSign
 highlight LspWarningHighlightText guibg=NONE
 highlight link LspWarningHighlight LspWarningHighlightText
 
-highlight LspInformationSign guibg=#2e3440 guifg=#a3be8c
+highlight LspInformationSign guibg=#2e3440 guifg=#81a1c1
 highlight link LspInformationText LspInformationSign
 highlight LspInformationHighlightText guibg=NONE
 highlight link LspInformationHighlight LspInformationHighlightText
 
-highlight LspHintSign guibg=#2e3440 guifg=#81a1c1
+highlight LspHintSign guibg=#2e3440 guifg=#a3be8c
 highlight link LspHintText LspHintSign
 highlight LspHintHighlightText guibg=NONE
 highlight link LspHintHighlight LspHintHighlightText

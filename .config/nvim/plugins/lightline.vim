@@ -42,7 +42,7 @@ endfunction
 
 function! LightLineLSPErrors() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.error == 0 ? '' : printf('  %d ', l:counts.error)
+  return l:counts.error == 0 ? '' : printf('  %d ', l:counts.error)
 endfunction
 
 function! LightLineLSPWarnings() abort
@@ -52,12 +52,12 @@ endfunction
 
 function! LightLineLSPHints() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.hint == 0 ? '' : printf('  %d ', l:counts.hint)
+  return l:counts.hint == 0 ? '' : printf('  %d ', l:counts.hint)
 endfunction
 
 function! LightLineLSPInformations() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.information == 0 ? '' : printf('  %d ', l:counts.information)
+  return l:counts.information == 0 ? '' : printf('  %d ', l:counts.information)
 endfunction
 
 function! LeftHalfCircle() abort
@@ -143,8 +143,8 @@ let s:palette.normal.left = [
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#bf616a', '#2e3440', 'bold'],
 \  ['#ebcb8b', '#2e3440', 'bold'],
-\  ['#81a1c1', '#2e3440', 'bold'],
 \  ['#a3be8c', '#2e3440', 'bold'],
+\  ['#81a1c1', '#2e3440', 'bold'],
 \]
 let s:palette.normal.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.normal.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
@@ -158,8 +158,8 @@ let s:palette.insert.left = [
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#bf616a', '#2e3440', 'bold'],
 \  ['#ebcb8b', '#2e3440', 'bold'],
-\  ['#81a1c1', '#2e3440', 'bold'],
 \  ['#a3be8c', '#2e3440', 'bold'],
+\  ['#81a1c1', '#2e3440', 'bold'],
 \]
 let s:palette.insert.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.insert.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
@@ -171,8 +171,8 @@ let s:palette.visual.left = [
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#bf616a', '#2e3440', 'bold'],
 \  ['#ebcb8b', '#2e3440', 'bold'],
-\  ['#81a1c1', '#2e3440', 'bold'],
 \  ['#a3be8c', '#2e3440', 'bold'],
+\  ['#81a1c1', '#2e3440', 'bold'],
 \]
 let s:palette.visual.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.visual.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
@@ -184,8 +184,8 @@ let s:palette.replace.left = [
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#bf616a', '#2e3440', 'bold'],
 \  ['#ebcb8b', '#2e3440', 'bold'],
-\  ['#81a1c1', '#2e3440', 'bold'],
 \  ['#a3be8c', '#2e3440', 'bold'],
+\  ['#81a1c1', '#2e3440', 'bold'],
 \]
 let s:palette.replace.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
 let s:palette.replace.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
