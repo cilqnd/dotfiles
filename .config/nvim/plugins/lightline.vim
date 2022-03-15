@@ -203,13 +203,13 @@ let s:palette.inactive.left = [
 \  ['#2e3440', '#4d6073', 'bold'],
 \  ['#4d6073', '#2e3440'],
 \]
-let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE'] ]
+let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE'] ]
 
-let s:palette.tabline.tabsel = [ ['#2e3440', '#81A1C1', 'bold' ] ]
-let s:palette.tabline.left = [ ['#81A1C1', 'NONE', 'bold' ] ]
-let s:palette.tabline.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.tabline.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.tabline.tabsel = [ ['#2e3440', '#81A1C1', 'bold'] ]
+let s:palette.tabline.left = [ ['#81A1C1', 'NONE'] ]
+let s:palette.tabline.middle = [ ['#81A1C1', 'NONE', 'NONE'] ]
+let s:palette.tabline.right = [ ['#81A1C1', 'NONE', 'NONE'] ]
 
 let g:lightline#colorscheme#{g:lightline.colorscheme}#palette = lightline#colorscheme#fill(s:palette)
 
