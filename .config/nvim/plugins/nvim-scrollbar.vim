@@ -1,3 +1,3 @@
 UsePlugin 'nvim-scrollbar'
 
-lua require('scrollbar').setup()
+" lua require('scrollbar').setup()

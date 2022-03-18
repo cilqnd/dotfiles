@@ -137,6 +137,6 @@ Plug 'xiyaowong/nvim-transparent'
 " Plug 'norcalli/nvim-colorizer.lua'
 " Plug 'mfussenegger/nvim-ts-hint-textobject'
 "
-Plug 'petertriho/nvim-scrollbar'
+" Plug 'petertriho/nvim-scrollbar'
 " Plug 'karb94/neoscroll.nvim'
 call plug#end()
