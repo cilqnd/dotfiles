@@ -40,6 +40,16 @@ function! LightlineTabFileIcon(n)
   return WebDevIconsGetFileTypeSymbol(bufname(l:bufnr))
 endfunction
 
+function! LightLineLSPNoDiagnostic() abort
+  let l:counts = lsp#get_buffer_diagnostics_counts()
+
+  if l:counts.error == 0 && l:counts.warning == 0 && l:counts.information == 0 && l:counts.hint == 0
+    return '  '
+  endif
+
+  return ''
+endfunction
+
 function! LightLineLSPErrors() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
   return l:counts.error == 0 ? '' : printf('  %d ', l:counts.error)
@@ -101,6 +111,7 @@ let g:lightline = {
   \     ['lspWarnings'],
   \     ['lspHints'],
   \     ['lspInformations'],
+  \     ['lspNoDiagnostic'],
   \   ],
   \   'middle': [],
   \   'right': [['lineinfo', 'percent', 'fileencoding', 'filetype']],
@@ -119,12 +130,14 @@ let g:lightline = {
   \ 'component_type': {
   \   'leftHalfCircle': 'raw',
   \   'pixelatedSquares': 'raw',
+  \   'lspNoDiagnostic': 'raw',
   \   'lspErrors': 'raw',
   \   'lspWarnings': 'raw',
   \   'lspHints': 'raw',
   \   'lspInformations': 'raw',
   \ },
   \ 'component_function': {
+  \   'lspNoDiagnostic': 'LightLineLSPNoDiagnostic',
   \   'lspErrors': 'LightLineLSPErrors',
   \   'lspWarnings': 'LightLineLSPWarnings',
   \   'lspHints': 'LightLineLSPHints',
