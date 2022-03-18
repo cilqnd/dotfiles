@@ -42,22 +42,22 @@ endfunction
 
 function! LightLineLSPErrors() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.error == 0 ? '' : printf('  %d ', l:counts.error)
+  return l:counts.error == 0 ? '' : printf('  %d ', l:counts.error)
 endfunction
 
 function! LightLineLSPWarnings() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.warning == 0 ? '' : printf('  %d ', l:counts.warning)
+  return l:counts.warning == 0 ? '' : printf('  %d ', l:counts.warning)
 endfunction
 
 function! LightLineLSPHints() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.hint == 0 ? '' : printf('  %d ', l:counts.hint)
+  return l:counts.hint == 0 ? '' : printf('  %d ', l:counts.hint)
 endfunction
 
 function! LightLineLSPInformations() abort
   let l:counts = lsp#get_buffer_diagnostics_counts()
-  return l:counts.information == 0 ? '' : printf('  %d ', l:counts.information)
+  return l:counts.information == 0 ? '' : printf('  %d ', l:counts.information)
 endfunction
 
 function! LeftHalfCircle() abort
