@@ -2,6 +2,7 @@
 
 # bar settings
 yabai -m config external_bar all:20:0
+# yabai -m config external_bar all:0:25
 
 # global settings
 yabai -m config mouse_follows_focus          on
