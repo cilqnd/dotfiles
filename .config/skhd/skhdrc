@@ -7,6 +7,9 @@ cmd + ctrl - b : open -na "Google Chrome"
 # open mpv with url from clipboard
 cmd + ctrl - m : open -na "mpv" "$(pbpaste)"
 
+# open finder
+# cmd + ctrl - f : open -na "Finder"
+
 # start yabai
 cmd + ctrl - y : yabai
 

@@ -43,4 +43,4 @@ yabai -m signal --add event=application_terminated action="yabai -m query --wind
 # window rules
 yabai -m rule --add app="^Alacritty$" space=^1
 yabai -m rule --add app="^Google Chrome$" space=^2
-yabai -m rule --add app="^Finder$" space=^9
+yabai -m rule --add app="^Finder$" space=^10
