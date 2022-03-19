@@ -119,7 +119,10 @@ selection:
   save_to_clipboard: false
 
 cursor:
-  style: Block
+  style:
+    shape: Beam
+    blinking: Off
+  # blink_interval: 500
   unfocused_hollow: true
   vi_mode_style: Block
 
