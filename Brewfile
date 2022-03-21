@@ -100,6 +100,7 @@ cask "maccy"
 cask "mpv"
 cask "nosql-workbench-for-amazon-dynamodb"
 cask "transmission"
+cask "ubersicht"
 cask "wezterm"
 mas "LINE", id: 539883307
 mas "Xcode", id: 497799835
