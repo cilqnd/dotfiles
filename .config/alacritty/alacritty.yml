@@ -10,10 +10,10 @@ window:
   #   x: 0
   #   y: 0
   padding:
-    x: 4
-    y: 0
+    x: 2
+    y: 2
   dynamic_padding: true
-  decorations: none
+  decorations: buttonless
   startup_mode: Windowed
   title: Terminal
   #class: Alacritty

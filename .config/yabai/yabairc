@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 # bar settings
-yabai -m config external_bar all:20:0
+yabai -m config external_bar all:34:0
 # yabai -m config external_bar all:0:25
 
 # global settings
@@ -34,7 +34,7 @@ yabai -m config right_padding                04
 yabai -m config window_gap                   04
 
 # specific space settings
-yabai -m space 1 --label "Primary"
+# yabai -m space 1 --label "Primary"
 
 # signals
 yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
