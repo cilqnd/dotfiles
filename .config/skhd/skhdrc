@@ -11,10 +11,13 @@ cmd + ctrl - m : open -na "mpv" "$(pbpaste)"
 # cmd + ctrl - f : open -na "Finder"
 
 # start yabai
-cmd + ctrl - y : yabai
+# cmd + ctrl - y : yabai
 
 # restart yabai
-cmd + ctrl + shift - y : ps aux | grep yabai | grep -v grep | awk '{ print $2 }' | xargs kill -9 && yabai
+ctrl + cmd + shift - y : \
+    /usr/bin/env osascript <<< \
+        "display notification \"Restarting Yabai\" with title \"Yabai\""; \
+    launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
 
 # focus window
 alt - x : yabai -m window --focus recent
@@ -22,13 +25,19 @@ alt - h : yabai -m window --focus west
 alt - j : yabai -m window --focus south
 alt - k : yabai -m window --focus north
 alt - l : yabai -m window --focus east
-# alt - z : yabai -m window --focus stack.prev
-# alt - c : yabai -m window --focus stack.next
+alt - n : yabai -m window --focus next
+alt - p : yabai -m window --focus prev
 alt - m : yabai -m window --focus mouse
 
-alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.subrole != \"AXUnknown\")) | nth(index(map(select(.focused == 1))) - 1).id")"
+# increase and decrease window size
+ctrl + shift - h: yabai -m window --resize left:-50:0 || yabai -m window --resize right:-50:0
+ctrl + shift - l: yabai -m window --resize right:50:0 || yabai -m window --resize left:50:0
+ctrl + shift - j: yabai -m window --resize bottom:0:20 || yabai -m window --resize top:0:20
+ctrl + shift - k: yabai -m window --resize top:0:-20 || yabai -m window --resize bottom:0:-20
 
-alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .frame.x, .frame.y, .id) | map(select(.visible == 1 and .subrole != \"AXUnknown\")) | reverse | nth(index(map(select(.focused == 1))) - 1).id")"
+# alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.subrole != \"AXUnknown\")) | nth(index(map(select(.focused == 1))) - 1).id")"
+
+# alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .frame.x, .frame.y, .id) | map(select(.visible == 1 and .subrole != \"AXUnknown\")) | reverse | nth(index(map(select(.focused == 1))) - 1).id")"
 
 # swap window
 shift + alt - x : yabai -m window --swap recent
@@ -47,13 +56,13 @@ shift + alt - l : yabai -m window --swap east
 shift + alt - 0 : yabai -m space --balance
 
 # make floating window fill screen
-shift + alt - up     : yabai -m window --grid 1:1:0:0:1:1
+# shift + alt - up     : yabai -m window --grid 1:1:0:0:1:1
 
 # make floating window fill left-half of screen
-shift + alt - left   : yabai -m window --grid 1:2:0:0:1:1
+# shift + alt - left   : yabai -m window --grid 1:2:0:0:1:1
 
 # make floating window fill right-half of screen
-shift + alt - right  : yabai -m window --grid 1:2:1:0:1:1
+# shift + alt - right  : yabai -m window --grid 1:2:1:0:1:1
 
 # create desktop, move window and follow focus - uses jq for parsing json (brew install jq)
 # shift + cmd - n : yabai -m space --create && \
@@ -104,20 +113,20 @@ shift + cmd - 9 : yabai -m window --space  9 && yabai -m space --focus 9
 shift + cmd - 0 : yabai -m window --space 10 && yabai -m space --focus 10
 
 # focus monitor
-ctrl + alt - x  : yabai -m display --focus recent
-ctrl + alt - z  : yabai -m display --focus prev
-ctrl + alt - c  : yabai -m display --focus next
-ctrl + alt - 1  : yabai -m display --focus 1
-ctrl + alt - 2  : yabai -m display --focus 2
-ctrl + alt - 3  : yabai -m display --focus 3
+# ctrl + alt - x  : yabai -m display --focus recent
+# ctrl + alt - z  : yabai -m display --focus prev
+# ctrl + alt - c  : yabai -m display --focus next
+# ctrl + alt - 1  : yabai -m display --focus 1
+# ctrl + alt - 2  : yabai -m display --focus 2
+# ctrl + alt - 3  : yabai -m display --focus 3
 
 # send window to monitor and follow focus
-ctrl + cmd - x  : yabai -m window --display recent && yabai -m display --focus recent
-ctrl + cmd - z  : yabai -m window --display prev && yabai -m display --focus prev
-ctrl + cmd - c  : yabai -m window --display next && yabai -m display --focus next
-ctrl + cmd - 1  : yabai -m window --display 1 && yabai -m display --focus 1
-ctrl + cmd - 2  : yabai -m window --display 2 && yabai -m display --focus 2
-ctrl + cmd - 3  : yabai -m window --display 3 && yabai -m display --focus 3
+# ctrl + cmd - x  : yabai -m window --display recent && yabai -m display --focus recent
+# ctrl + cmd - z  : yabai -m window --display prev && yabai -m display --focus prev
+# ctrl + cmd - c  : yabai -m window --display next && yabai -m display --focus next
+# ctrl + cmd - 1  : yabai -m window --display 1 && yabai -m display --focus 1
+# ctrl + cmd - 2  : yabai -m window --display 2 && yabai -m display --focus 2
+# ctrl + cmd - 3  : yabai -m window --display 3 && yabai -m display --focus 3
 
 # move window
 # shift + ctrl - a : yabai -m window --move rel:-10:0
@@ -125,24 +134,12 @@ ctrl + cmd - 3  : yabai -m window --display 3 && yabai -m display --focus 3
 # shift + ctrl - w : yabai -m window --move rel:0:-10
 # shift + ctrl - d : yabai -m window --move rel:10:0
 
-# increase window size
-shift + alt - a : yabai -m window --resize left:-10:0
-shift + alt - s : yabai -m window --resize bottom:0:10
-shift + alt - w : yabai -m window --resize top:0:-10
-shift + alt - d : yabai -m window --resize right:10:0
-
-# decrease window size
-shift + cmd - a : yabai -m window --resize left:10:0
-shift + cmd - s : yabai -m window --resize bottom:0:-10
-shift + cmd - w : yabai -m window --resize top:0:10
-shift + cmd - d : yabai -m window --resize right:-10:0
-
 # set insertion point in focused container
-ctrl + alt - h : yabai -m window --insert west
-ctrl + alt - j : yabai -m window --insert south
-ctrl + alt - k : yabai -m window --insert north
-ctrl + alt - l : yabai -m window --insert east
-ctrl + alt - i : yabai -m window --insert stack
+# ctrl + alt - h : yabai -m window --insert west
+# ctrl + alt - j : yabai -m window --insert south
+# ctrl + alt - k : yabai -m window --insert north
+# ctrl + alt - l : yabai -m window --insert east
+# ctrl + alt - i : yabai -m window --insert stack
 
 # rotate tree
 alt - r : yabai -m space --rotate 90
@@ -185,6 +182,6 @@ alt - b : yabai -m window --toggle border
 alt - p : yabai -m window --toggle pip
 
 # change layout of desktop
-ctrl + alt - a : yabai -m space --layout bsp
-ctrl + alt - d : yabai -m space --layout float
-ctrl + alt - s : yabai -m space --layout $(yabai -m query --spaces --space | jq -r 'if .type == "bsp" then "float" else "bsp" end')
+# ctrl + alt - a : yabai -m space --layout bsp
+# ctrl + alt - d : yabai -m space --layout float
+# ctrl + alt - s : yabai -m space --layout $(yabai -m query --spaces --space | jq -r 'if .type == "bsp" then "float" else "bsp" end')
