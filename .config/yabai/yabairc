@@ -2,7 +2,6 @@
 
 # bar settings
 yabai -m config external_bar all:34:0
-# yabai -m config external_bar all:0:25
 
 # global settings
 yabai -m config mouse_follows_focus          on
@@ -34,7 +33,9 @@ yabai -m config right_padding                04
 yabai -m config window_gap                   04
 
 # specific space settings
-# yabai -m space 1 --label "Primary"
+yabai -m space 1 --label "DEV"
+yabai -m space 2 --label "WEB"
+yabai -m space 3 --label "MISC"
 
 # signals
 yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
