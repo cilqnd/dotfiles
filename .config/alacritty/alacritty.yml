@@ -36,7 +36,7 @@ font:
     style: Italic
   size: 13.0
   offset:
-    x: 0
+    x: 1
     y: 0
   glyph_offset:
     x: 0

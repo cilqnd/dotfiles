@@ -75,7 +75,7 @@ function! LeftHalfCircle() abort
 endfunction
 
 function! PixelatedSquares() abort
-  return ' '
+  return ''
 endfunction
 
 function! InactiveMode() abort
