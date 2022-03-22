@@ -20,7 +20,7 @@ $if Bash
   set skip-completed-text on
   set visible-stats on
   set vi-cmd-mode-string "\e[91m\e[m\e[1;38;2;46;52;64;48;2;191;97;106m  CMD \e[m\e[91m\e[m"
-  set vi-ins-mode-string "\e[94m\e[m\e[1;38;2;46;52;64;48;2;129;161;193m  INS \e[m\e[94m\e[m"
+  set vi-ins-mode-string "\e[90m\e[m\e[1;38;2;236;239;244;48;2;76;86;106m  INS \e[m\e[90m\e[m"
 $endif
 
 $if mode=emacs
