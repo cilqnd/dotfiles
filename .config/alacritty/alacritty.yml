@@ -26,13 +26,13 @@ scrolling:
 
 font:
   normal:
-    family: Hack Nerd Font
+    family: Hasklug Nerd Font
     style: Regular
   bold:
-    family: Hack Nerd Font
+    family: Hasklug Nerd Font
     style: Bold
   italic:
-    family: Hack Nerd Font
+    family: Hasklug Nerd Font
     style: Italic
   size: 12.0
   offset:
