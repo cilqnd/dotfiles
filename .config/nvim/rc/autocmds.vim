@@ -15,3 +15,8 @@ if &diff
 endif
 
 autocmd! CompleteDone * if !pumvisible() | pclose | endif
+
+augroup Shape
+  autocmd!
+  autocmd ExitPre * setlocal guicursor=a:ver90
+augroup END

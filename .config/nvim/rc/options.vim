@@ -14,6 +14,7 @@ set expandtab
 set foldlevelstart=99
 set grepformat=%f:%l:%c:%m
 set grepprg=rg\ --vimgrep\ --no-heading\ --color=never\ --ignore-file=$XDG_CONFIG_HOME/git/.gitignore
+" set guicursor=a:ver90
 set hidden
 set ignorecase
 set list

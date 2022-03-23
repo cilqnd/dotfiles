@@ -27,7 +27,7 @@ set-option -g  status-position bottom
 set-option -g  status-right '#{prefix_highlight}#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.yaml "#{pane_current_path}")'
 set-option -g  status-right-length 200
 set-option -g  status-style none
-set-option -ga terminal-overrides ",xterm-256color:RGB"
-set-option -ga terminal-overrides ',*:Ss=\E[%p1%d q:Se=\E[2 q'
+set-option -ga terminal-overrides ',xterm-256color:RGB'
+set-option -ga terminal-overrides ',*:Ss=\E[%p1%d q:Se=\E[ q'
 
 # vim: set filetype=tmux :
