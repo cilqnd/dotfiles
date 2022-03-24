@@ -70,8 +70,8 @@ ctrl + shift - 0 : yabai -m window --space 10 && yabai -m space --focus 10
 
 # focus window
 alt - r : yabai -m window --focus recent
-# alt - [ : yabai -m window --focus prev
-# alt - ] : yabai -m window --focus next
+alt - left : yabai -m window --focus prev
+alt - right : yabai -m window --focus next
 alt - m : yabai -m window --focus mouse
 alt - h : yabai -m window --focus west
 alt - j : yabai -m window --focus south
@@ -102,3 +102,9 @@ alt - p : yabai -m window --toggle pip
 
 # balance size of windows
 alt - b : yabai -m space --balance
+
+# can focus float window
+# cycle through all windows sorted by: coordinates -> space index -> display index
+alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")"
+# cycle through all visible windows sorted by: coordinates -> display index
+alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")"
