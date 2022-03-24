@@ -1,20 +1,23 @@
-# open terminal
-ctrl + cmd - return : open -na "Alacritty"
+# open app
+ctrl + shift + cmd - return : \
+    open -a Alacritty; \
+    open -a "Google Chrome"; \
+    open -a Asana; \
+    open -a Figma; \
+    open -a Slack; \
+    open /Users/$USER/Downloads
 
-# open browser
-ctrl + cmd - b : open -na "Google Chrome"
-
-# open mpv with url from clipboard
-ctrl + cmd - m : open -na "mpv" "$(pbpaste)"
-
-# open finder
-ctrl + cmd - f : open "/Users/$USER/Downloads"
-
-# open ubersicht
-ctrl + cmd - u : open -na "Übersicht"
+# ctrl + shift + cmd - a : open -na "Alacritty"
+# ctrl + shift + cmd - g : open -na "Google Chrome"
+# ctrl + shift + cmd - s : open -na "Slack"
+# ctrl + shift + cmd - a : open -na "Asana"
+# ctrl + shift + cmd - f : open -na "Figma"
+# # ctrl + shift + cmd - m : open -na "mpv" "$(pbpaste)"
+# ctrl + shift + cmd - f : open -n "/Users/$USER/Downloads"
+# # ctrl + shift + cmd - u : open -na "Übersicht"
 
 # restart yabai
-ctrl + cmd - y : \
+ctrl + shift + cmd - y : \
     /usr/bin/env osascript <<< \
         "display notification \"Restarting Yabai\" with title \"Yabai\""; \
     launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
@@ -26,7 +29,7 @@ ctrl + cmd - j: yabai -m window --resize bottom:0:20 || yabai -m window --resize
 ctrl + cmd - k: yabai -m window --resize top:0:-20 || yabai -m window --resize bottom:0:-20
 
 # create desktop and follow focus - uses jq for parsing json (brew install jq)
-ctrl + cmd - s : yabai -m space --create && \
+ctrl + cmd - n : yabai -m space --create && \
                  index="$(yabai -m query --spaces --display | jq 'map(select(."native-fullscreen" == 0))[-1].index')" && \
                  yabai -m window --space "${index}" && \
                  yabai -m space --focus "${index}"
