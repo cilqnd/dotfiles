@@ -1,11 +1,10 @@
 # open app
-ctrl + shift + cmd - return : \
-    open -a Alacritty; \
-    open -a "Google Chrome"; \
-    open -a Asana; \
-    open -a Figma; \
-    open -a Slack; \
-    open /Users/$USER/Downloads
+ctrl + shift + cmd - return : open -a Alacritty; \
+                              open -a "Google Chrome"; \
+                              open -a Asana; \
+                              open -a Figma; \
+                              open -a Slack; \
+                              open /Users/$USER/Downloads
 
 # ctrl + shift + cmd - a : open -na "Alacritty"
 # ctrl + shift + cmd - g : open -na "Google Chrome"
@@ -17,10 +16,8 @@ ctrl + shift + cmd - return : \
 # # ctrl + shift + cmd - u : open -na "Übersicht"
 
 # restart yabai
-ctrl + shift + cmd - y : \
-    /usr/bin/env osascript <<< \
-        "display notification \"Restarting Yabai\" with title \"Yabai\""; \
-    launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
+ctrl + shift + cmd - y : /usr/bin/env osascript <<< "display notification \"Restarting Yabai\" with title \"Yabai\""; \
+                         launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
 
 # increase and decrease window size
 ctrl + cmd - h: yabai -m window --resize left:-50:0 || yabai -m window --resize right:-50:0
@@ -29,7 +26,7 @@ ctrl + cmd - j: yabai -m window --resize bottom:0:20 || yabai -m window --resize
 ctrl + cmd - k: yabai -m window --resize top:0:-20 || yabai -m window --resize bottom:0:-20
 
 # create desktop and follow focus - uses jq for parsing json (brew install jq)
-ctrl + cmd - n : yabai -m space --create && \
+ctrl + cmd - s : yabai -m space --create && \
                  index="$(yabai -m query --spaces --display | jq 'map(select(."native-fullscreen" == 0))[-1].index')" && \
                  yabai -m window --space "${index}" && \
                  yabai -m space --focus "${index}"
@@ -73,8 +70,8 @@ ctrl + shift - 0 : yabai -m window --space 10 && yabai -m space --focus 10
 
 # focus window
 alt - r : yabai -m window --focus recent
-# alt - p : yabai -m window --focus prev
-# alt - n : yabai -m window --focus next
+# alt - [ : yabai -m window --focus prev
+# alt - ] : yabai -m window --focus next
 alt - m : yabai -m window --focus mouse
 alt - h : yabai -m window --focus west
 alt - j : yabai -m window --focus south
@@ -82,7 +79,7 @@ alt - k : yabai -m window --focus north
 alt - l : yabai -m window --focus east
 
 # rotate tree
-alt - c : yabai -m space --rotate 90
+alt - 9 : yabai -m space --rotate 90
 
 # toggle window split type
 alt - e : yabai -m window --toggle split
@@ -91,7 +88,8 @@ alt - e : yabai -m window --toggle split
 alt - f : yabai -m window --toggle zoom-fullscreen
 
 # float / unfloat window and restore position
-alt - t : yabai -m window --toggle float && yabai -m window --grid 4:4:1:1:2:2
+alt - t : yabai -m window --toggle float; \
+          yabai -m window --grid 8:8:1:1:6:6
 
 # toggle sticky (show on all spaces)
 alt - s : yabai -m window --toggle sticky
