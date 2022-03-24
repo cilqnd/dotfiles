@@ -158,71 +158,71 @@ let g:lightline = {
 let s:palette = g:lightline#colorscheme#{g:lightline.colorscheme}#palette
 
 let s:palette.normal.left = [
-\  ['#81A1C1', '#2e3440', 'bold'],
-\  ['#2e3440', '#81A1C1', 'bold'],
-\  ['#81A1C1', '#2e3440', 'bold'],
+\  ['#81A1C1', '#2e3440'],
+\  ['#2e3440', '#81A1C1'],
+\  ['#81A1C1', '#2e3440'],
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#bf616a', '#2e3440', 'bold'],
 \  ['#ebcb8b', '#2e3440', 'bold'],
 \  ['#a3be8c', '#2e3440', 'bold'],
 \  ['#81a1c1', '#2e3440', 'bold'],
 \]
-let s:palette.normal.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.normal.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.normal.error = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.normal.warning = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.normal.middle = [['#81A1C1', 'NONE', 'NONE' ]]
+let s:palette.normal.right = [['#81A1C1', 'NONE', 'NONE' ]]
+let s:palette.normal.error = [['#81A1C1', 'NONE', 'NONE' ]]
+let s:palette.normal.warning = [['#81A1C1', 'NONE', 'NONE' ]]
 
 let s:palette.insert.left = [
-\  ['#81A1C1', '#2e3440', 'bold'],
-\  ['#2e3440', '#81A1C1', 'bold'],
-\  ['#81A1C1', '#2e3440', 'bold'],
+\  ['#81A1C1', '#2e3440'],
+\  ['#2e3440', '#81A1C1'],
+\  ['#81A1C1', '#2e3440'],
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#bf616a', '#2e3440', 'bold'],
 \  ['#ebcb8b', '#2e3440', 'bold'],
 \  ['#a3be8c', '#2e3440', 'bold'],
 \  ['#81a1c1', '#2e3440', 'bold'],
 \]
-let s:palette.insert.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.insert.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.insert.middle = [['#81A1C1', 'NONE', 'NONE' ]]
+let s:palette.insert.right = [['#81A1C1', 'NONE', 'NONE' ]]
 
 let s:palette.visual.left = [
-\  ['#81A1C1', '#2e3440', 'bold'],
-\  ['#2e3440', '#81A1C1', 'bold'],
-\  ['#81A1C1', '#2e3440', 'bold'],
+\  ['#81A1C1', '#2e3440'],
+\  ['#2e3440', '#81A1C1'],
+\  ['#81A1C1', '#2e3440'],
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#bf616a', '#2e3440', 'bold'],
 \  ['#ebcb8b', '#2e3440', 'bold'],
 \  ['#a3be8c', '#2e3440', 'bold'],
 \  ['#81a1c1', '#2e3440', 'bold'],
 \]
-let s:palette.visual.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.visual.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.visual.middle = [['#81A1C1', 'NONE', 'NONE' ]]
+let s:palette.visual.right = [['#81A1C1', 'NONE', 'NONE' ]]
 
 let s:palette.replace.left = [
-\  ['#81A1C1', '#2e3440', 'bold'],
-\  ['#2e3440', '#81A1C1', 'bold'],
-\  ['#81A1C1', '#2e3440', 'bold'],
+\  ['#81A1C1', '#2e3440'],
+\  ['#2e3440', '#81A1C1'],
+\  ['#81A1C1', '#2e3440'],
 \  ['#81A1C1', 'NONE', 'bold'],
 \  ['#bf616a', '#2e3440', 'bold'],
 \  ['#ebcb8b', '#2e3440', 'bold'],
 \  ['#a3be8c', '#2e3440', 'bold'],
 \  ['#81a1c1', '#2e3440', 'bold'],
 \]
-let s:palette.replace.middle = [ ['#81A1C1', 'NONE', 'NONE' ] ]
-let s:palette.replace.right = [ ['#81A1C1', 'NONE', 'NONE' ] ]
+let s:palette.replace.middle = [['#81A1C1', 'NONE', 'NONE' ]]
+let s:palette.replace.right = [['#81A1C1', 'NONE', 'NONE' ]]
 
 let s:palette.inactive.left = [
 \  ['#4d6073', '#2e3440'],
-\  ['#2e3440', '#4d6073', 'bold'],
+\  ['#2e3440', '#4d6073'],
 \  ['#4d6073', '#2e3440'],
 \]
-let s:palette.inactive.middle = [ ['#81A1C1', 'NONE', 'NONE'] ]
-let s:palette.inactive.right = [ ['#81A1C1', 'NONE', 'NONE'] ]
+let s:palette.inactive.middle = [['#81A1C1', 'NONE', 'NONE']]
+let s:palette.inactive.right = [['#81A1C1', 'NONE', 'NONE']]
 
-let s:palette.tabline.tabsel = [ ['#2e3440', '#81A1C1', 'bold'] ]
-let s:palette.tabline.left = [ ['#81A1C1', 'NONE'] ]
-let s:palette.tabline.middle = [ ['#81A1C1', 'NONE', 'NONE'] ]
-let s:palette.tabline.right = [ ['#81A1C1', 'NONE', 'NONE'] ]
+let s:palette.tabline.tabsel = [['#2e3440', '#81A1C1']]
+let s:palette.tabline.left = [['#81A1C1', 'NONE'] ]
+let s:palette.tabline.middle = [['#81A1C1', 'NONE', 'NONE']]
+let s:palette.tabline.right = [['#81A1C1', 'NONE', 'NONE']]
 
 let g:lightline#colorscheme#{g:lightline.colorscheme}#palette = lightline#colorscheme#fill(s:palette)
 
