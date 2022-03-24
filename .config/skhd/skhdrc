@@ -21,8 +21,7 @@ ctrl + shift + cmd - s : open "x-apple.systempreferences:"; \
 ctrl + shift + cmd - u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh'
 
 # restart yabai
-ctrl + shift + cmd - y : /usr/bin/env osascript <<< "display notification \"Restarting Yabai\" with title \"Yabai\""; \
-                         launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
+ctrl + shift + cmd - y : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
 
 # increase and decrease window size
 ctrl + cmd - h: yabai -m window --resize left:-50:0 || yabai -m window --resize right:-50:0
