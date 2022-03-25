@@ -22,35 +22,32 @@ default < ctrl + shift - l ; launch
 default < alt - r ; resize
 default < ctrl + shift - w ; window
 
-# ctrl + shift - d ; desktop
-# ctrl + shift - l ; launch
-# alt - r ; resize
-# ctrl + shift - w ; window
-
 # de-activate (0x21 is [)
 desktop, launch, resize, window < escape ; default
 desktop, launch, resize, window < ctrl - 0x21 ; default
 
+# 同じ key で default に戻れるように
 desktop < ctrl + shift - d ; default
 launch < ctrl + shift - l ; default
 resize < alt - r ; default
 window < ctrl + shift - w ; default
 
-### desktop mode
-# focus spaces
-# desktop < r : yabai -m space --focus recent ; skhd --key 'escape'
-# desktop < n : yabai -m space --focus next ; skhd --key 'escape'
-# desktop < p : yabai -m space --focus prev ; skhd --key 'escape'
-# desktop < 1 : yabai -m space --focus 1 ; skhd --key 'escape'
-# desktop < 2 : yabai -m space --focus 2 ; skhd --key 'escape'
-# desktop < 3 : yabai -m space --focus 3 ; skhd --key 'escape'
-# desktop < 4 : yabai -m space --focus 4 ; skhd --key 'escape'
-# desktop < 5 : yabai -m space --focus 5 ; skhd --key 'escape'
-# desktop < 6 : yabai -m space --focus 6 ; skhd --key 'escape'
-# desktop < 7 : yabai -m space --focus 7 ; skhd --key 'escape'
-# desktop < 8 : yabai -m space --focus 8 ; skhd --key 'escape'
-# desktop < 9 : yabai -m space --focus 9 ; skhd --key 'escape'
-# desktop < 0 : yabai -m space --focus 10 ; skhd --key 'escape'
+### fast control
+# focus window
+alt - x : yabai -m window --focus recent
+alt - p : yabai -m window --focus prev
+alt - n : yabai -m window --focus next
+alt - m : yabai -m window --focus mouse
+alt - h : yabai -m window --focus west
+alt - j : yabai -m window --focus south
+alt - k : yabai -m window --focus north
+alt - l : yabai -m window --focus east
+
+# can focus float window
+alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")" ; skhd --key 'escape'
+alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")" ; skhd --key 'escape'
+
+# focus desktop
 ctrl + shift - r : yabai -m space --focus recent
 ctrl + shift - n : yabai -m space --focus next
 ctrl + shift - p : yabai -m space --focus prev
@@ -65,6 +62,19 @@ ctrl + shift - 8 : yabai -m space --focus 8
 ctrl + shift - 9 : yabai -m space --focus 9
 ctrl + shift - 0 : yabai -m space --focus 10
 
+# send window to desktop and follow focus
+ctrl + cmd - 1 : yabai -m window --space  1 ; yabai -m space --focus 1
+ctrl + cmd - 2 : yabai -m window --space  2 ; yabai -m space --focus 2
+ctrl + cmd - 3 : yabai -m window --space  3 ; yabai -m space --focus 3
+ctrl + cmd - 4 : yabai -m window --space  4 ; yabai -m space --focus 4
+ctrl + cmd - 5 : yabai -m window --space  5 ; yabai -m space --focus 5
+ctrl + cmd - 6 : yabai -m window --space  6 ; yabai -m space --focus 6
+ctrl + cmd - 7 : yabai -m window --space  7 ; yabai -m space --focus 7
+ctrl + cmd - 8 : yabai -m window --space  8 ; yabai -m space --focus 8
+ctrl + cmd - 9 : yabai -m window --space  9 ; yabai -m space --focus 9
+ctrl + cmd - 0 : yabai -m window --space 10 ; yabai -m space --focus 10
+
+### desktop mode
 # create desktop and follow focus - uses jq for parsing json (brew install jq)
 desktop < n : yabai -m space --create ; \
              index="$(yabai -m query --spaces --display | jq 'map(select(."native-fullscreen" == 0))[-1].index')" ; \
@@ -88,76 +98,17 @@ launch < c : open -a "Google Chrome" ; skhd --key 'escape'
 launch < f : open ~ ; skhd --key 'escape'
 launch < m : open -a "About This Mac" ; skhd --key 'escape'
 launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; skhd --key 'escape'
-launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; skhd --key 'escape'
-launch < shift - s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; skhd --key 'escape'
+launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; skhd --key 'escape'
+launch < shift - s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; skhd --key 'escape'
 launch < y : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; skhd --key 'escape'
 
 ### window mode
-# float / unfloat window and restore position
-# window < t : yabai -m window --toggle float ; \
-#              yabai -m window --grid 8:8:1:1:6:6 ; \
-#              skhd --key 'escape'
-# alt - t : yabai -m window --toggle float ; \
-#           yabai -m window --grid 8:8:1:1:6:6
-
-# toggle window fullscreen zoom
-# window < f : yabai -m window --toggle zoom-fullscreen ; skhd --key 'escape'
-# alt - f : yabai -m window --toggle zoom-fullscreen
-# resize < alt - f : yabai -m window --toggle zoom-fullscreen ; skhd --key 'escape'
-
-# focus window
-# window < r : yabai -m window --focus recent
-# window < p : yabai -m window --focus prev
-# window < n : yabai -m window --focus next
-# window < m : yabai -m window --focus mouse
-# window < h : yabai -m window --focus west
-# window < j : yabai -m window --focus south
-# window < k : yabai -m window --focus north
-# window < l : yabai -m window --focus east
-
-alt - x : yabai -m window --focus recent
-alt - p : yabai -m window --focus prev
-alt - n : yabai -m window --focus next
-alt - m : yabai -m window --focus mouse
-alt - h : yabai -m window --focus west
-alt - j : yabai -m window --focus south
-alt - k : yabai -m window --focus north
-alt - l : yabai -m window --focus east
-
-# can focus float window
-# window < tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")" ; skhd --key 'escape'
-# window < shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")" ; skhd --key 'escape'
-alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")" ; skhd --key 'escape'
-alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")" ; skhd --key 'escape'
-
 # swap window
 window < r : yabai -m window --swap recent ; skhd --key 'escape'
 window < h : yabai -m window --swap west || yabai -m window --swap east ; skhd --key 'escape'
 window < j : yabai -m window --swap south || yabai -m window --swap north ; skhd --key 'escape'
 window < k : yabai -m window --swap north || yabai -m window --swap south ; skhd --key 'escape'
 window < l : yabai -m window --swap east || yabai -m window --swap west ; skhd --key 'escape'
-
-# send window to desktop and follow focus
-# window < 1 : yabai -m window --space  1 ; yabai -m space --focus 1
-# window < 2 : yabai -m window --space  2 ; yabai -m space --focus 2
-# window < 3 : yabai -m window --space  3 ; yabai -m space --focus 3
-# window < 4 : yabai -m window --space  4 ; yabai -m space --focus 4
-# window < 5 : yabai -m window --space  5 ; yabai -m space --focus 5
-# window < 6 : yabai -m window --space  6 ; yabai -m space --focus 6
-# window < 7 : yabai -m window --space  7 ; yabai -m space --focus 7
-# window < 8 : yabai -m window --space  8 ; yabai -m space --focus 8
-# window < 9 : yabai -m window --space  9 ; yabai -m space --focus 9
-# window < 0 : yabai -m window --space 10 ; yabai -m space --focus 10
-ctrl + cmd - 1 : yabai -m window --space  1 ; yabai -m space --focus 1
-ctrl + cmd - 2 : yabai -m window --space  2 ; yabai -m space --focus 2
-ctrl + cmd - 3 : yabai -m window --space  3 ; yabai -m space --focus 3
-ctrl + cmd - 4 : yabai -m window --space  4 ; yabai -m space --focus 4
-ctrl + cmd - 5 : yabai -m window --space  5 ; yabai -m space --focus 5
-ctrl + cmd - 6 : yabai -m window --space  6 ; yabai -m space --focus 6
-ctrl + cmd - 7 : yabai -m window --space  7 ; yabai -m space --focus 7
-ctrl + cmd - 8 : yabai -m window --space  8 ; yabai -m space --focus 8
-ctrl + cmd - 9 : yabai -m window --space  9 ; yabai -m space --focus 9
-ctrl + cmd - 0 : yabai -m window --space 10 ; yabai -m space --focus 10
 
 # toggle sticky (show on all spaces)
 window < s : yabai -m window --toggle sticky ; skhd --key 'escape'
