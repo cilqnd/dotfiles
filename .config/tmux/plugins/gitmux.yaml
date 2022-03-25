@@ -13,7 +13,7 @@ tmux:
   styles:
     clear: '#[fg=#2e3440,bg=#81A1C1]'
     state: '#[fg=#2e3440,bg=#81A1C1]'
-    branch: '#[fg=#2e3440,bg=#81A1C1,bold]'
+    branch: '#[fg=#2e3440,bg=#81A1C1]'
     remote: '#[fg=#2e3440,bg=#81A1C1]'
     staged: '#[fg=#2e3440,bg=#81A1C1]'
     conflict: '#[fg=#2e3440,bg=#81A1C1]'
