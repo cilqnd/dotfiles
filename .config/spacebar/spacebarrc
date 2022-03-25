@@ -2,26 +2,31 @@
 
 # spacebar -m config debug_output [<BOOL_SEL>]
 spacebar -m config display main
-spacebar -m config position top
-spacebar -m config height 20
+# spacebar -m config position top
+spacebar -m config position bottom
+spacebar -m config height 14
 spacebar -m config title on
-spacebar -m config spaces on
+# spacebar -m config spaces on
+spacebar -m config spaces off
 spacebar -m config space_icon_strip   3 4 5 6 7 8 9 
 spacebar -m config spaces_for_all_displays on
 # spacebar -m config space_icon [<sym>]
 spacebar -m config space_icon_color 0xff81a1c1
 # spacebar -m config space_icon_color_secondary [<COLOR>]
 # spacebar -m config space_icon_color_tertiary [<COLOR>]
-spacebar -m config display_separator on
+# spacebar -m config display_separator on
+spacebar -m config display_separator off
 spacebar -m config display_separator_icon '>'
 spacebar -m config display_separator_icon_color 0xff81a1c1
-spacebar -m config clock on
-spacebar -m config power on
+# spacebar -m config clock on
+spacebar -m config clock off
+# spacebar -m config power on
+spacebar -m config power off
 spacebar -m config padding_left 20
 spacebar -m config padding_right 20
 spacebar -m config spacing_left 25
 spacebar -m config spacing_right 25
-spacebar -m config text_font "Hack Nerd Font:Regular:12.0"
+spacebar -m config text_font "Hack Nerd Font:Regular:10.0"
 spacebar -m config icon_font "Hack Nerd Font:Regular:12.0"
 spacebar -m config background_color 0xff2e3440
 spacebar -m config foreground_color 0xffd8dee9
@@ -31,7 +36,8 @@ spacebar -m config power_icon_strip ﮤ ﮣ
 spacebar -m config clock_icon 
 # spacebar -m config clock_icon_color [<COLOR>]
 spacebar -m config clock_format "%y/%m/%d %a %R:%S"
-spacebar -m config dnd on
+# spacebar -m config dnd on
+spacebar -m config dnd off
 spacebar -m config dnd_icon 
 # spacebar -m config dnd_icon_color [<COLOR>]
 # spacebar -m config left_shell on

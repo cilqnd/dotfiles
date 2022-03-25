@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 
 # open applications
 ctrl + shift + cmd - return : open -a Alacritty; \
@@ -19,7 +19,10 @@ ctrl + shift + cmd - m : open -a "About This Mac"
 ctrl + shift + cmd - u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh'
 
 # restart yabai
-ctrl + shift + cmd - y : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
+ctrl + shift + cmd - r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"; \
+                         launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd"; \
+                         launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar"; \
+                         osascript -e 'tell application id "tracesOf.Uebersicht" to refresh'
 
 # increase and decrease window size
 ctrl + cmd - h: yabai -m window --resize left:-50:0 || yabai -m window --resize right:-50:0
@@ -104,6 +107,9 @@ alt - p : yabai -m window --toggle pip
 
 # balance size of windows
 alt - b : yabai -m space --balance
+
+# toggle border
+alt + shift - b : yabai -m window --toggle border
 
 # can focus float window
 # cycle through all windows sorted by: coordinates -> space index -> display index

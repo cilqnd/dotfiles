@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 # bar settings
-yabai -m config external_bar all:34:0
+yabai -m config external_bar all:34:14
 
 # global settings
 yabai -m config mouse_follows_focus          on
