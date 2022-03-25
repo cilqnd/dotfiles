@@ -12,10 +12,8 @@ ctrl + shift + cmd - return : open -a Alacritty; \
 ctrl + shift + cmd - a : open -a Alacritty
 ctrl + shift + cmd - g : open -a "Google Chrome"
 ctrl + shift + cmd - f : open "/Users/${USER}/Downloads"
-
-# open System Prefrences and About This Mac
-ctrl + shift + cmd - s : open "x-apple.systempreferences:"; \
-                         open -a "About This Mac"
+ctrl + shift + cmd - s : open "x-apple.systempreferences:"
+ctrl + shift + cmd - m : open -a "About This Mac"
 
 # refresh Übersicht
 ctrl + shift + cmd - u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh'

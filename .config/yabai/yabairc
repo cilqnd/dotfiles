@@ -36,6 +36,13 @@ yabai -m config window_gap                   04
 yabai -m space 1 --label "DEV"
 yabai -m space 2 --label "WEB"
 yabai -m space 3 --label "MISC"
+yabai -m space 4 --label ""
+yabai -m space 5 --label ""
+yabai -m space 6 --label ""
+yabai -m space 7 --label ""
+yabai -m space 8 --label ""
+yabai -m space 9 --label ""
+yabai -m space 10 --label ""
 
 # signals
 yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
