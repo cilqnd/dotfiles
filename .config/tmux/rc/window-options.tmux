@@ -5,6 +5,6 @@ set-window-option -g window-status-current-format '#[fg=#4c566a,bg=#2e3440]#[
 set-window-option -g window-status-separator ''
 set-window-option -g aggressive-resize on
 set-window-option -g pane-base-index 1
-set-window-option -g clock-mode-colour cyan
+set-window-option -g clock-mode-colour blue
 
 # vim: set filetype=tmux :

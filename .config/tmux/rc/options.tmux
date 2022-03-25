@@ -5,8 +5,8 @@ set-option -g  base-index 1
 set-option -gs escape-time 0
 set-option -g  focus-events on
 set-option -g  history-limit 10000
-set-option -g  message-command-style 'fg=cyan'
-set-option -g  message-style 'fg=cyan'
+set-option -g  message-command-style 'fg=#81A1C1'
+set-option -g  message-style 'fg=#81A1C1'
 set-option -g  mouse on
 set-option -g  pane-active-border-style 'fg=brightblack'
 set-option -g  pane-border-format ''
@@ -25,7 +25,7 @@ set-option -g  status-left '#{prefix_highlight}#[fg=#81A1C1,bg=#2e3440]#[fg=#
 set-option -g  status-left-length 0
 set-option -g  status-position bottom
 set-option -g  status-right '#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.yaml "#{pane_current_path}")'
-set-option -g  status-right-length 200
+set-option -g  status-right-length 0
 set-option -g  status-style none
 set-option -ga terminal-overrides ',xterm-256color:RGB'
 set-option -ga terminal-overrides ',*:Ss=\E[%p1%d q:Se=\E[ q'
