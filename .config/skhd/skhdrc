@@ -93,16 +93,17 @@ ctrl + cmd - 0 : yabai -m window --space 10 ; yabai -m space --focus 10
 desktop < n : yabai -m space --create ; \
              index="$(yabai -m query --spaces --display | jq 'map(select(."native-fullscreen" == 0))[-1].index')" ; \
              yabai -m window --space "${index}" ; \
-             yabai -m space --focus "${index}"
+             yabai -m space --focus "${index}" ; \
+             skhd --key 'escape'
 
 # destroy desktop
-desktop < w : yabai -m space --destroy
+desktop < w : yabai -m space --destroy ; skhd --key 'escape'
 
 # mirror tree x-axis
-desktop < x : yabai -m space --mirror x-axis
+desktop < x : yabai -m space --mirror x-axis ; skhd --key 'escape'
 
 # mirror tree y-axis
-desktop < y : yabai -m space --mirror y-axis
+desktop < y : yabai -m space --mirror y-axis ; skhd --key 'escape'
 
 ### launch mode
 launch < return : open -a Alacritty; \
@@ -110,36 +111,38 @@ launch < return : open -a Alacritty; \
                   open -a Asana; \
                   open -a Figma; \
                   open -a Slack; \
-                  open "/Users/${USER}/Downloads"
-launch < a : open -na Alacritty
-launch < c : open -na "Google Chrome"
-launch < d : open -na "Deepl"
-launch < f : open ~
+                  open "/Users/${USER}/Downloads"; \
+                  skhd --key 'escape'
+launch < a : open -na Alacritty ; skhd --key 'escape'
+launch < c : open -na "Google Chrome" ; skhd --key 'escape'
+launch < d : open -na "Deepl" ; skhd --key 'escape'
+launch < f : open ~ ; skhd --key 'escape'
 launch < r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; \
              launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; \
-             launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar"
-launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar"
-launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh'
-launch < y : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
-launch < ctrl + shift - a : open -a "About This Mac"
-launch < ctrl + shift - s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd"
+             launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; \
+             skhd --key 'escape'
+launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; skhd --key 'escape'
+launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; skhd --key 'escape'
+launch < y : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; skhd --key 'escape'
+launch < ctrl + shift - a : open -a "About This Mac" ; skhd --key 'escape'
+launch < ctrl + shift - s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; skhd --key 'escape'
 
 ### window mode
 # swap window
-window < r : yabai -m window --swap recent
-window < h : yabai -m window --swap west || yabai -m window --swap east
-window < j : yabai -m window --swap south || yabai -m window --swap north
-window < k : yabai -m window --swap north || yabai -m window --swap south
-window < l : yabai -m window --swap east || yabai -m window --swap west
+window < r : yabai -m window --swap recent ; skhd --key 'escape'
+window < h : yabai -m window --swap west || yabai -m window --swap east ; skhd --key 'escape'
+window < j : yabai -m window --swap south || yabai -m window --swap north ; skhd --key 'escape'
+window < k : yabai -m window --swap north || yabai -m window --swap south ; skhd --key 'escape'
+window < l : yabai -m window --swap east || yabai -m window --swap west ; skhd --key 'escape'
 
 # toggle sticky (show on all spaces)
-window < s : yabai -m window --toggle sticky
+window < s : yabai -m window --toggle sticky ; skhd --key 'escape'
 
 # toggle topmost (keep above other windows)
-window < t : yabai -m window --toggle topmost
+window < t : yabai -m window --toggle topmost ; skhd --key 'escape'
 
 # toggle border
-window < b : yabai -m window --toggle border
+window < b : yabai -m window --toggle border ; skhd --key 'escape'
 
 ### resize mode
 # increase and decrease window size
@@ -152,20 +155,21 @@ resize < k : yabai -m window --resize top:0:-20 || yabai -m window --resize bott
 resize < r : yabai -m space --rotate 90
 
 # balance all windows (0x18 is =)
-resize < 0x18 : yabai -m space --balance
+resize < 0x18 : yabai -m space --balance ; skhd --key 'escape'
 
 # toggle window split type
-resize < s : yabai -m window --toggle split
+resize < s : yabai -m window --toggle split ; skhd --key 'escape'
 
 # toggle picture-in-picture
-resize < p : yabai -m window --toggle pip
+resize < p : yabai -m window --toggle pip ; skhd --key 'escape'
 
 # toggle window fullscreen zoom
-resize < f : yabai -m window --toggle zoom-fullscreen
+resize < f : yabai -m window --toggle zoom-fullscreen ; skhd --key 'escape'
 
 # float / unfloat window and restore position
 resize < t : yabai -m window --toggle float ; \
-                   yabai -m window --grid 8:8:1:1:6:6
+                   yabai -m window --grid 8:8:1:1:6:6; \
+                   skhd --key 'escape'
 
 # syntax highlight がずれるため最後に配置
-launch < alt - s : open "x-apple.systempreferences:"
+launch < alt - s : open "x-apple.systempreferences:" ; skhd --key 'escape'
