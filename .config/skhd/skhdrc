@@ -2,21 +2,21 @@
 
 # black
 :: default : spacebar -m config left_shell_icon_color 0xff4c566a ; \
-             spacebar -m config left_shell_icon '  MODE DEFAULT'
+             spacebar -m config left_shell_icon '  DEFAULT'
 
 # green
 :: desktop @ : spacebar -m config left_shell_icon_color 0xffa3be8c ; \
-               spacebar -m config left_shell_icon '  MODE DESKTOP'
+               spacebar -m config left_shell_icon '  DESKTOP'
 
 # yellow
 :: launch @ : spacebar -m config left_shell_icon_color 0xffebcb8b ; \
-              spacebar -m config left_shell_icon '  MODE LAUNCH'
+              spacebar -m config left_shell_icon '  LAUNCH'
 # red
 :: resize @ : spacebar -m config left_shell_icon_color 0xffbf616a ; \
-              spacebar -m config left_shell_icon '  MODE RESIZE'
+              spacebar -m config left_shell_icon '  RESIZE'
 # blue
 :: window @ : spacebar -m config left_shell_icon_color 0xff81a1c1 ; \
-              spacebar -m config left_shell_icon '  MODE WINDOW'
+              spacebar -m config left_shell_icon '  WINDOW'
 
 # activate
 default < ctrl + shift - d ; desktop
