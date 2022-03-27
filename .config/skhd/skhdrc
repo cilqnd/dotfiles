@@ -46,8 +46,8 @@ alt - k : yabai -m window --focus north
 alt - l : yabai -m window --focus east
 
 # can focus float window
-alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")" ; skhd --key 'escape'
-alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")" ; skhd --key 'escape'
+alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")"
+alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")"
 
 # focus desktop
 ctrl + shift - r : yabai -m space --focus recent
@@ -63,6 +63,16 @@ ctrl + shift - 7 : yabai -m space --focus 7
 ctrl + shift - 8 : yabai -m space --focus 8
 ctrl + shift - 9 : yabai -m space --focus 9
 ctrl + shift - 0 : yabai -m space --focus 10
+ctrl + shift + cmd - 1 : yabai -m space --focus 11
+ctrl + shift + cmd - 2 : yabai -m space --focus 12
+ctrl + shift + cmd - 3 : yabai -m space --focus 13
+ctrl + shift + cmd - 4 : yabai -m space --focus 14
+ctrl + shift + cmd - 5 : yabai -m space --focus 15
+ctrl + shift + cmd - 6 : yabai -m space --focus 16
+ctrl + shift + cmd - 7 : yabai -m space --focus 17
+ctrl + shift + cmd - 8 : yabai -m space --focus 18
+ctrl + shift + cmd - 9 : yabai -m space --focus 19
+ctrl + shift + cmd - 0 : yabai -m space --focus 20
 
 # send window to desktop and follow focus
 ctrl + cmd - 1 : yabai -m window --space  1 ; yabai -m space --focus 1
@@ -98,16 +108,16 @@ launch < return : open -a Alacritty; \
 launch < a : open -na Alacritty ; skhd --key 'escape'
 launch < c : open -na "Google Chrome" ; skhd --key 'escape'
 launch < d : open -na "Deepl" ; skhd --key 'escape'
-launch < f : open -n ~ ; skhd --key 'escape'
-launch < m : open -a "About This Mac" ; skhd --key 'escape'
+launch < f : open ~ ; skhd --key 'escape'
 launch < r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; \
              launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; \
              launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; \
              skhd --key 'escape'
 launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; skhd --key 'escape'
 launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; skhd --key 'escape'
-launch < shift - s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; skhd --key 'escape'
 launch < y : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; skhd --key 'escape'
+launch < ctrl + shift - a : open -a "About This Mac" ; skhd --key 'escape'
+launch < ctrl + shift - s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; skhd --key 'escape'
 
 ### window mode
 # swap window
