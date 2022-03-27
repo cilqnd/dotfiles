@@ -21,7 +21,9 @@
 # activate
 default < ctrl + shift - d ; desktop
 default < ctrl + shift - l ; launch
+# default < ctrl + shift - r ; resize
 default < alt - r ; resize
+# default < ctrl + shift - m ; move
 default < ctrl + shift - w ; window
 
 # de-activate (0x21 is [)
@@ -96,6 +98,12 @@ desktop < n : yabai -m space --create ; \
 
 # destroy desktop
 desktop < w : yabai -m space --destroy ; skhd --key 'escape'
+
+# mirror tree x-axis
+desktop < x : yabai -m space --mirror x-axis ; skhd --key 'escape'
+
+# mirror tree y-axis
+desktop < y : yabai -m space --mirror y-axis ; skhd --key 'escape'
 
 ### launch mode
 launch < return : open -a Alacritty; \
