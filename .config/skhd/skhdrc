@@ -96,8 +96,9 @@ launch < return : open -a Alacritty; \
                   open "/Users/${USER}/Downloads"; \
                   skhd --key 'escape'
 launch < a : open -na Alacritty ; skhd --key 'escape'
-launch < c : open -a "Google Chrome" ; skhd --key 'escape'
-launch < f : open ~ ; skhd --key 'escape'
+launch < c : open -na "Google Chrome" ; skhd --key 'escape'
+launch < d : open -na "Deepl" ; skhd --key 'escape'
+launch < f : open -n ~ ; skhd --key 'escape'
 launch < m : open -a "About This Mac" ; skhd --key 'escape'
 launch < r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; \
              launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; \
