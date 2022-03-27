@@ -1,32 +1,22 @@
 #!/usr/bin/env sh
 
 # black
-:: default : spacebar -m config foreground_color 0xffd8dee9 ; \
-             spacebar -m config left_shell_icon_color 0xffd8dee9 ; \
-             spacebar -m config left_shell_icon '' ; \
-             spacebar -m config left_shell_command "echo \"MODE: DEFAULT\""
+:: default : spacebar -m config left_shell_icon_color 0xff4c566a ; \
+             spacebar -m config left_shell_icon '  MODE DEFAULT'
 
 # green
-:: desktop @ : spacebar -m config foreground_color 0xffa3be8c ; \
-               spacebar -m config left_shell_icon_color 0xffa3be8c ; \
-               spacebar -m config left_shell_icon '' ; \
-               spacebar -m config left_shell_command "echo \"MODE: DESKTOP\""
+:: desktop @ : spacebar -m config left_shell_icon_color 0xffa3be8c ; \
+               spacebar -m config left_shell_icon '  MODE DESKTOP'
 
 # yellow
-:: launch @ : spacebar -m config foreground_color 0xffebcb8b ; \
-              spacebar -m config left_shell_icon_color 0xffebcb8b ; \
-              spacebar -m config left_shell_icon '' ; \
-              spacebar -m config left_shell_command "echo \"MODE: LAUNCH\""
+:: launch @ : spacebar -m config left_shell_icon_color 0xffebcb8b ; \
+              spacebar -m config left_shell_icon '  MODE LAUNCH'
 # red
-:: resize @ : spacebar -m config foreground_color 0xffbf616a ; \
-              spacebar -m config left_shell_icon_color 0xffbf616a ; \
-              spacebar -m config left_shell_icon '' ; \
-              spacebar -m config left_shell_command "echo \"MODE: RESIZE\""
+:: resize @ : spacebar -m config left_shell_icon_color 0xffbf616a ; \
+              spacebar -m config left_shell_icon '  MODE RESIZE'
 # blue
-:: window @ : spacebar -m config foreground_color 0xff81a1c1 ; \
-              spacebar -m config left_shell_icon_color 0xff81a1c1 ; \
-              spacebar -m config left_shell_icon '' ; \
-              spacebar -m config left_shell_command "echo \"MODE: WINDOW\""
+:: window @ : spacebar -m config left_shell_icon_color 0xff81a1c1 ; \
+              spacebar -m config left_shell_icon '  MODE WINDOW'
 
 # activate
 default < ctrl + shift - d ; desktop
@@ -109,8 +99,12 @@ launch < a : open -na Alacritty ; skhd --key 'escape'
 launch < c : open -a "Google Chrome" ; skhd --key 'escape'
 launch < f : open ~ ; skhd --key 'escape'
 launch < m : open -a "About This Mac" ; skhd --key 'escape'
-launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; skhd --key 'escape'
+launch < r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; \
+             launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; \
+             launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; \
+             skhd --key 'escape'
 launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; skhd --key 'escape'
+launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; skhd --key 'escape'
 launch < shift - s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; skhd --key 'escape'
 launch < y : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; skhd --key 'escape'
 

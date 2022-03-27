@@ -29,7 +29,7 @@ spacebar -m config padding_left 13
 # spacebar -m config spacing_left 25
 # spacebar -m config spacing_right 25
 spacebar -m config text_font "Hasklug Nerd Font:Regular:10.0"
-spacebar -m config icon_font "Hasklug Nerd Font:Regular:12.0"
+spacebar -m config icon_font "Hasklug Nerd Font:Bold:12.0"
 spacebar -m config background_color 0xff2e3440
 spacebar -m config foreground_color 0xffd8dee9
 spacebar -m config power_icon_strip ﮤ ﮣ
@@ -46,11 +46,13 @@ spacebar -m config left_shell on
 # spacebar -m config right_shell on
 # spacebar -m config center_shell on
 # spacebar -m config left_shell_icon [<sym>]
-spacebar -m config left_shell_icon ''
+# spacebar -m config left_shell_icon ''
+spacebar -m config left_shell_icon '  MODE DEFAULT'
 # spacebar -m config left_shell_icon_color [<COLOR>]
-spacebar -m config left_shell_icon_color 0xffd8dee9
+spacebar -m config left_shell_icon_color 0xff4c566a
 # spacebar -m config left_shell_command "whoami"
-spacebar -m config left_shell_command "echo \"MODE: DEFAULT\""
+# spacebar -m config left_shell_command "echo \"MODE DEFAULT\""
+spacebar -m config left_shell_command "echo ''"
 # spacebar -m config right_shell_icon 
 # spacebar -m config right_shell_icon_color [<COLOR>]
 # spacebar -m config right_shell_command "whoami"
