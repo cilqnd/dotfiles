@@ -12,8 +12,8 @@
 :: launch @ : spacebar -m config left_shell_icon_color 0xffebcb8b ; \
               spacebar -m config left_shell_icon '  LAUNCH'
 # red
-:: resize @ : spacebar -m config left_shell_icon_color 0xffbf616a ; \
-              spacebar -m config left_shell_icon '  RESIZE'
+:: size @ : spacebar -m config left_shell_icon_color 0xffbf616a ; \
+            spacebar -m config left_shell_icon '  SIZE'
 # blue
 :: window @ : spacebar -m config left_shell_icon_color 0xff81a1c1 ; \
               spacebar -m config left_shell_icon '  WINDOW'
@@ -21,31 +21,42 @@
 # activate
 default < ctrl + shift - d ; desktop
 default < ctrl + shift - l ; launch
-# default < ctrl + shift - r ; resize
-default < alt - r ; resize
-# default < ctrl + shift - m ; move
+default < ctrl + shift - s ; size
 default < ctrl + shift - w ; window
 
 # de-activate (0x21 is [)
-desktop, launch, resize, window < escape ; default
-desktop, launch, resize, window < ctrl - 0x21 ; default
+desktop, launch, size, window < escape ; default
+desktop, launch, size, window < ctrl - 0x21 ; default
 
 # 同じ key で default に戻れるように
 desktop < ctrl + shift - d ; default
 launch < ctrl + shift - l ; default
-resize < alt - r ; default
+size < ctrl + shift - s ; default
 window < ctrl + shift - w ; default
 
 ### fast control
-# focus window
-alt - x : yabai -m window --focus recent
-alt - p : yabai -m window --focus prev
-alt - n : yabai -m window --focus next
+# focus window (0x21 is '[', 0x1E is ']')
+alt - r : yabai -m window --focus recent
+alt - 0x21 : yabai -m window --focus prev
+alt - 0x1E : yabai -m window --focus next
 alt - m : yabai -m window --focus mouse
 alt - h : yabai -m window --focus west
 alt - j : yabai -m window --focus south
 alt - k : yabai -m window --focus north
 alt - l : yabai -m window --focus east
+
+# toggle window split type
+alt - s : yabai -m window --toggle split ; skhd --key 'escape'
+
+# toggle picture-in-picture
+alt - p : yabai -m window --toggle pip
+
+# toggle window fullscreen zoom
+alt - f : yabai -m window --toggle zoom-fullscreen
+
+# float / unfloat window and restore position
+alt - t : yabai -m window --toggle float ; \
+                   yabai -m window --grid 8:8:1:1:6:6
 
 # can focus float window
 alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")"
@@ -53,8 +64,8 @@ alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re
 
 # focus desktop
 ctrl + shift - r : yabai -m space --focus recent
-ctrl + shift - n : yabai -m space --focus next
-ctrl + shift - p : yabai -m space --focus prev
+ctrl + shift - 0x21 : yabai -m space --focus prev
+ctrl + shift - 0x1E : yabai -m space --focus next
 ctrl + shift - 1 : yabai -m space --focus 1
 ctrl + shift - 2 : yabai -m space --focus 2
 ctrl + shift - 3 : yabai -m space --focus 3
@@ -105,6 +116,18 @@ desktop < x : yabai -m space --mirror x-axis ; skhd --key 'escape'
 # mirror tree y-axis
 desktop < y : yabai -m space --mirror y-axis ; skhd --key 'escape'
 
+# toggle gap
+desktop < alt - g : yabai -m space --toggle gap ; skhd --key 'escape'
+desktop < g : yabai -m space --gap rel:4
+desktop < ctrl + shift - g : yabai -m space --gap rel:-4
+
+# toggle padding
+desktop < alt - p : yabai -m space --toggle padding ; skhd --key 'escape'
+desktop < p : yabai -m space --padding rel:4:4:4:4 ; \
+              yabai -m space --gap rel:4
+desktop < ctrl + shift - p : yabai -m space --padding rel:-4:-4:-4:-4 ; \
+                             yabai -m space --gap rel:-4
+
 ### launch mode
 launch < return : open -a Alacritty; \
                   open -a "Google Chrome"; \
@@ -120,6 +143,7 @@ launch < f : open ~ ; skhd --key 'escape'
 launch < r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; \
              launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; \
              launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; \
+             osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; \
              skhd --key 'escape'
 launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; skhd --key 'escape'
 launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; skhd --key 'escape'
@@ -144,32 +168,18 @@ window < t : yabai -m window --toggle topmost ; skhd --key 'escape'
 # toggle border
 window < b : yabai -m window --toggle border ; skhd --key 'escape'
 
-### resize mode
+### size mode
 # increase and decrease window size
-resize < h : yabai -m window --resize left:-50:0 || yabai -m window --resize right:-50:0
-resize < l : yabai -m window --resize right:50:0 || yabai -m window --resize left:50:0
-resize < j : yabai -m window --resize bottom:0:20 || yabai -m window --resize top:0:20
-resize < k : yabai -m window --resize top:0:-20 || yabai -m window --resize bottom:0:-20
+size < h : yabai -m window --resize left:-50:0 || yabai -m window --resize right:-50:0
+size < l : yabai -m window --resize right:50:0 || yabai -m window --resize left:50:0
+size < j : yabai -m window --resize bottom:0:20 || yabai -m window --resize top:0:20
+size < k : yabai -m window --resize top:0:-20 || yabai -m window --resize bottom:0:-20
 
 # rotate tree
-resize < r : yabai -m space --rotate 90
+size < r : yabai -m space --rotate 90
 
 # balance all windows (0x18 is =)
-resize < 0x18 : yabai -m space --balance ; skhd --key 'escape'
-
-# toggle window split type
-resize < s : yabai -m window --toggle split ; skhd --key 'escape'
-
-# toggle picture-in-picture
-resize < p : yabai -m window --toggle pip ; skhd --key 'escape'
-
-# toggle window fullscreen zoom
-resize < f : yabai -m window --toggle zoom-fullscreen ; skhd --key 'escape'
-
-# float / unfloat window and restore position
-resize < t : yabai -m window --toggle float ; \
-                   yabai -m window --grid 8:8:1:1:6:6; \
-                   skhd --key 'escape'
+size < 0x18 : yabai -m space --balance ; skhd --key 'escape'
 
 # syntax highlight がずれるため最後に配置
 launch < alt - s : open "x-apple.systempreferences:" ; skhd --key 'escape'
