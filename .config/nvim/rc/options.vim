@@ -26,6 +26,8 @@ set nojoinspaces
 set noshowmode
 set nostartofline
 set nowrap
+set number
+set relativenumber
 set numberwidth=1
 set pumblend=10
 set pumheight=10
@@ -34,7 +36,10 @@ set shiftwidth=2
 set shortmess&
 set shortmess+=I
 set showmatch
-set signcolumn=yes:1
+" set signcolumn=yes:1
+" set signcolumn=auto:9
+" set signcolumn=auto
+set signcolumn=yes:2
 set smartcase
 set softtabstop=2
 set splitbelow
