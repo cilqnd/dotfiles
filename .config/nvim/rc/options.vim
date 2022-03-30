@@ -37,9 +37,7 @@ set shortmess&
 set shortmess+=I
 set showmatch
 " set signcolumn=yes:1
-" set signcolumn=auto:9
-" set signcolumn=auto
-set signcolumn=yes:2
+set signcolumn=auto:2
 set smartcase
 set softtabstop=2
 set splitbelow
