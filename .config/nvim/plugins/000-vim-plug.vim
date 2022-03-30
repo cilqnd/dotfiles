@@ -45,7 +45,7 @@ Plug 'itchyny/lightline.vim'
   " Plug 'tsuyoshicho/lightline-lsp'
 
 " Plug 'junegunn/vim-easy-align', { 'on': '<Plug>(EasyAlign)' }
-Plug 'kshenoy/vim-signature'
+" Plug 'kshenoy/vim-signature'
 Plug 'liuchengxu/vim-which-key'
 Plug 'machakann/vim-highlightedyank'
 Plug 'markonm/traces.vim'
@@ -134,6 +134,8 @@ Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 "
 Plug 'lewis6991/spellsitter.nvim'
 Plug 'xiyaowong/nvim-transparent'
+Plug 'chentau/marks.nvim'
+
 " Plug 'norcalli/nvim-colorizer.lua'
 " Plug 'mfussenegger/nvim-ts-hint-textobject'
 "
