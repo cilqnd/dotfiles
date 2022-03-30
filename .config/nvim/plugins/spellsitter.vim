@@ -1,3 +1,3 @@
-UsePlugin 'spellsitter'
+UsePlugin 'spellsitter.nvim'
 
 lua require('spellsitter').setup()
