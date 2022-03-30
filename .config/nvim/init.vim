@@ -11,7 +11,9 @@ runtime! rc/functions.vim
 
 runtime! plugins/*.vim
 
-lua require('init')
+lua <<EOF
+require('init')
+EOF
 
 runtime! rc/highlights.vim
 

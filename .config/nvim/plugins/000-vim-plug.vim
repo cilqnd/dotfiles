@@ -128,6 +128,8 @@ Plug 'rbgrouleff/bclose.vim'
     \ ]}
 
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+Plug 'romgrk/nvim-treesitter-context'
+Plug 'nvim-treesitter/nvim-treesitter-textobjects'
 " Plug 'ulwlu/elly.vim'
 " Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
 "   Plug 'voldikss/fzf-floaterm'
@@ -135,7 +137,6 @@ Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 Plug 'lewis6991/spellsitter.nvim'
 Plug 'xiyaowong/nvim-transparent'
 Plug 'chentau/marks.nvim'
-
 " Plug 'norcalli/nvim-colorizer.lua'
 " Plug 'mfussenegger/nvim-ts-hint-textobject'
 "
