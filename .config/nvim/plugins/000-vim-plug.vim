@@ -137,9 +137,14 @@ Plug 'nvim-treesitter/nvim-treesitter-textobjects'
 Plug 'lewis6991/spellsitter.nvim'
 Plug 'xiyaowong/nvim-transparent'
 Plug 'chentau/marks.nvim'
+
+" Plug 'nvim-lua/plenary.nvim'
+" Plug 'sindrets/diffview.nvim'
+" Plug 'kyazdani42/nvim-web-devicons'
 " Plug 'norcalli/nvim-colorizer.lua'
 " Plug 'mfussenegger/nvim-ts-hint-textobject'
 "
 " Plug 'petertriho/nvim-scrollbar'
 " Plug 'karb94/neoscroll.nvim'
 call plug#end()
+
