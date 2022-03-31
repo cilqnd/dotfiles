@@ -128,7 +128,7 @@ Plug 'rbgrouleff/bclose.vim'
     \ ]}
 
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
-Plug 'romgrk/nvim-treesitter-context'
+" Plug 'romgrk/nvim-treesitter-context'
 Plug 'nvim-treesitter/nvim-treesitter-textobjects'
 " Plug 'ulwlu/elly.vim'
 " Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }

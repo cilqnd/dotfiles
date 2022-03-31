@@ -1,6 +1,6 @@
 set breakindent
 set clipboard& clipboard+=unnamed
-set cmdheight=2
+set cmdheight=1
 " set colorcolumn=80
 set completeopt=menuone,noinsert,noselect
 set confirm
