@@ -43,7 +43,7 @@ local function init()
   use { 'lewis6991/spellsitter.nvim', config = [[require('config.spellsitter')]], requires = 'nvim-treesitter/nvim-treesitter' }
   -- related treesitter
   use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
-
+  use { 'stevearc/aerial.nvim', config = [[require('config.aerial')]], requires = 'nvim-treesitter/nvim-treesitter' }
   -- marks
   use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
 

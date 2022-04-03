@@ -38,14 +38,14 @@ treesitter.setup {
         ["[]"] = "@class.outer",
       },
     },
-    swap = {
-      enable = true,
-      swap_next = {
-        ["<Leader>a"] = "@parameter.inner",
-      },
-      swap_previous = {
-        ["<Leader>A"] = "@parameter.inner",
-      },
+    -- swap = {
+    --   enable = true,
+      -- swap_next = {
+      --   ["<Leader>a"] = "@parameter.inner",
+      -- },
+      -- swap_previous = {
+      --   ["<Leader>A"] = "@parameter.inner",
+      -- },
       -- keymaps = {
       --   ["<Leader>af"] = "@function.outer",
       --   ["<Leader>if"] = "@function.inner",
@@ -75,6 +75,6 @@ treesitter.setup {
 
       --   -- ["a"] = "@statement.outer",
       -- },
-    },
+    -- },
   },
 }
