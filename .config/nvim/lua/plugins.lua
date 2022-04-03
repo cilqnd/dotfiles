@@ -22,9 +22,11 @@ local function init()
   -- lsp
   use { 'neovim/nvim-lspconfig', config = [[require('config.nvim-lspconfig')]] }
   use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
+  -- related lsp
   use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
   use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
   use { 'j-hui/fidget.nvim' }
+  use 'jubnzv/virtual-types.nvim'
 
   -- completion
   use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
