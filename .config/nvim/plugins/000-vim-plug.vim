@@ -47,7 +47,7 @@ Plug 'christoomey/vim-tmux-navigator',
 "   \   '<Plug>(easymotion-prev)',
 "   \ ]}
 " must?
-Plug 'itchyny/lightline.vim'
+" Plug 'itchyny/lightline.vim'
   " Plug 'tsuyoshicho/lightline-lsp'
 
 " Plug 'junegunn/vim-easy-align', { 'on': '<Plug>(EasyAlign)' }

@@ -50,6 +50,9 @@ local function init()
   -- colorscheme
   use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
   use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
+
+  -- statusline
+  use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
 end
 
 local plugins = setmetatable({}, {
