@@ -1,11 +1,16 @@
 call plug#begin(g:data_path . '/plugged')
+" must?
 Plug 'Valloric/ListToggle'
+" must?
 Plug 'airblade/vim-gitgutter'
 
 " Plug 'arcticicestudio/nord-vim'
+" must?
 Plug 'shaunsingh/nord.nvim'
 
+" must?
 Plug 'bronson/vim-trailing-whitespace', { 'on': 'FixWhitespace' }
+" must?
 Plug 'christoomey/vim-tmux-navigator',
   \ { 'on': [
   \   'TmuxNavigateLeft',
@@ -41,11 +46,13 @@ Plug 'christoomey/vim-tmux-navigator',
 "   \   '<Plug>(easymotion-next)',
 "   \   '<Plug>(easymotion-prev)',
 "   \ ]}
+" must?
 Plug 'itchyny/lightline.vim'
   " Plug 'tsuyoshicho/lightline-lsp'
 
 " Plug 'junegunn/vim-easy-align', { 'on': '<Plug>(EasyAlign)' }
 " Plug 'kshenoy/vim-signature'
+" must?
 Plug 'liuchengxu/vim-which-key'
 Plug 'machakann/vim-highlightedyank'
 Plug 'markonm/traces.vim'
@@ -57,23 +64,31 @@ Plug 'markonm/traces.vim'
 " Plug 'mileszs/ack.vim', { 'on': 'Ack' }
 " Plug 'neoclide/coc.nvim', { 'branch': 'release' }
 Plug 'unblevable/quick-scope'
+" must?
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
+" must?
 Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
+" must?
 Plug 'ryanoasis/vim-devicons'
 Plug 'sheerun/vim-polyglot'
+" must?
 Plug 'simeji/winresizer'
 
 Plug 'terryma/vim-expand-region'
 Plug 'thinca/vim-qfreplace'
 Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
 Plug 'thinca/vim-visualstar'
+" must?
 Plug 'tmux-plugins/vim-tmux'
 Plug 'tommcdo/vim-exchange'
+" must?
 Plug 'tpope/vim-commentary'
 " Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-repeat'
+" must?
 Plug 'tpope/vim-surround'
 
+" must?
 Plug 'tyru/eskk.vim'
 Plug 'haya14busa/is.vim'
 
@@ -98,28 +113,30 @@ Plug 'kana/vim-textobj-user'
 "   Plug 'lambdalisue/fern-renderer-nerdfont.vim'
 "   Plug 'lambdalisue/nerdfont.vim'
 
-Plug 'prabirshrestha/asyncomplete.vim'
-  Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
-  Plug 'prabirshrestha/async.vim'
-  " Plug 'prabirshrestha/asyncomplete-buffer.vim'
-  " Plug 'prabirshrestha/asyncomplete-emoji.vim'
-  " Plug 'prabirshrestha/asyncomplete-file.vim'
-  Plug 'prabirshrestha/asyncomplete-lsp.vim'
+" Plug 'prabirshrestha/asyncomplete.vim'
+"   Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
+"   Plug 'prabirshrestha/async.vim'
+"   " Plug 'prabirshrestha/asyncomplete-buffer.vim'
+"   " Plug 'prabirshrestha/asyncomplete-emoji.vim'
+"   " Plug 'prabirshrestha/asyncomplete-file.vim'
+"   Plug 'prabirshrestha/asyncomplete-lsp.vim'
   " Plug 'prabirshrestha/asyncomplete-tscompletejob.vim'
   "   Plug 'runoshun/tscompletejob'
   " Plug 'wellle/tmux-complete.vim'
 
-Plug 'prabirshrestha/vim-lsp'
-  Plug 'mattn/vim-lsp-settings'
+" Plug 'prabirshrestha/vim-lsp'
+"   Plug 'mattn/vim-lsp-settings'
   "Plug 'tsuyoshicho/vim-efm-langserver-settings'
 
 Plug 'rbgrouleff/bclose.vim'
+  " must or https://github.com/kevinhwang91/rnvimr
   Plug 'francoiscabrol/ranger.vim',
     \ { 'on': [
     \   'RangerCurrentDirectory',
     \   'RangerCurrentFile',
     \   'RangerWorkingDirectory'
     \ ]}
+  " must
   Plug 'iberianpig/tig-explorer.vim',
     \ { 'on': [
     \   'Tig',
@@ -127,6 +144,7 @@ Plug 'rbgrouleff/bclose.vim'
     \   'TigStatus'
     \ ]}
 
+" moved
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 " Plug 'romgrk/nvim-treesitter-context'
 Plug 'nvim-treesitter/nvim-treesitter-textobjects'
@@ -136,7 +154,7 @@ Plug 'nvim-treesitter/nvim-treesitter-textobjects'
 "
 Plug 'lewis6991/spellsitter.nvim'
 Plug 'xiyaowong/nvim-transparent'
-Plug 'chentau/marks.nvim'
+" moved Plug 'chentau/marks.nvim'
 
 " Plug 'nvim-lua/plenary.nvim'
 " Plug 'sindrets/diffview.nvim'

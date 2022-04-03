@@ -16,28 +16,26 @@ local function init()
   local use = packer.use
   packer.reset()
 
-  packer.use({
-    {
-      'wbthomason/packer.nvim',
-      opt = true,
-    },
-    {
-      'neovim/nvim-lspconfig',
-    },
-    {
-      'williamboman/nvim-lsp-installer',
-    },
-    {
-      'nvim-treesitter/nvim-treesitter',
-      config = [[require('config.treesitter')]],
-      -- run = ':TSUpdate'
-    },
-    {
-      'chentau/marks.nvim',
-      config = [[require('config.marks')]],
-    },
-    -- use { 'lewis6991/gitsigns.nvim' }
-  })
+  -- plugin manager
+  use { 'wbthomason/packer.nvim', opt = true }
+
+  -- lsp
+  use { 'neovim/nvim-lspconfig', config = [[require('config.nvim-lspconfig')]] }
+  use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
+
+  -- completion
+  use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
+  use { 'hrsh7th/cmp-nvim-lsp', requires = { 'hrsh7th/nvim-cmp' } }
+  -- use { 'tzachar/cmp-tabnine', run = './install.sh', requires = 'hrsh7th/nvim-cmp' }
+  -- use { 'hrsh7th/cmp-vsnip', requires = 'hrsh7th/nvim-cmp' }
+  -- use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
+  -- use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
+
+  -- syntax hightlight
+  use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
+
+  -- marks
+  use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
 end
 
 local plugins = setmetatable({}, {
