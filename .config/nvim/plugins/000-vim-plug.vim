@@ -1,8 +1,8 @@
 call plug#begin(g:data_path . '/plugged')
 " must?
 Plug 'Valloric/ListToggle'
-" must?
-Plug 'airblade/vim-gitgutter'
+" must? moved
+" Plug 'airblade/vim-gitgutter'
 
 " Plug 'arcticicestudio/nord-vim'
 " must? moved
