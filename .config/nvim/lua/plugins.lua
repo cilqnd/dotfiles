@@ -63,6 +63,12 @@ local function init()
 
   -- other
   use 'lewis6991/impatient.nvim'
+  use {
+    'lewis6991/spaceless.nvim',
+    config = function()
+      require'spaceless'.setup()
+    end
+  }
 end
 
 local plugins = setmetatable({}, {
