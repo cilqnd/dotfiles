@@ -24,6 +24,7 @@ local function init()
   use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
   use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
   use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
+  use { 'j-hui/fidget.nvim' }
 
   -- completion
   use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
@@ -40,6 +41,8 @@ local function init()
   use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
   use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
   use { 'lewis6991/spellsitter.nvim', config = [[require('config.spellsitter')]], requires = 'nvim-treesitter/nvim-treesitter' }
+  -- related treesitter
+  use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
 
   -- marks
   use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
@@ -53,6 +56,9 @@ local function init()
 
   -- statusline
   use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
+
+  -- other
+  use 'lewis6991/impatient.nvim'
 end
 
 local plugins = setmetatable({}, {
