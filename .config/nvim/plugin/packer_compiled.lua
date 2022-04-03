@@ -74,6 +74,11 @@ _G.packer_plugins = {
     path = "/Users/example/.local/share/nvim/site/pack/packer/start/cmp-nvim-lsp",
     url = "https://github.com/hrsh7th/cmp-nvim-lsp"
   },
+  ["lspkind-nvim"] = {
+    loaded = true,
+    path = "/Users/example/.local/share/nvim/site/pack/packer/start/lspkind-nvim",
+    url = "https://github.com/onsails/lspkind-nvim"
+  },
   ["marks.nvim"] = {
     config = { "require('config.marks')" },
     loaded = true,
@@ -125,14 +130,14 @@ time([[Config for nvim-treesitter]], false)
 time([[Config for marks.nvim]], true)
 require('config.marks')
 time([[Config for marks.nvim]], false)
--- Config for: nvim-lsp-installer
-time([[Config for nvim-lsp-installer]], true)
-require('config.nvim-lsp-installer')
-time([[Config for nvim-lsp-installer]], false)
 -- Config for: nvim-cmp
 time([[Config for nvim-cmp]], true)
 require('config.nvim-cmp')
 time([[Config for nvim-cmp]], false)
+-- Config for: nvim-lsp-installer
+time([[Config for nvim-lsp-installer]], true)
+require('config.nvim-lsp-installer')
+time([[Config for nvim-lsp-installer]], false)
 if should_profile then save_profiles() end
 
 end)

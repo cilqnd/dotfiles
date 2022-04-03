@@ -26,6 +26,7 @@ local function init()
   -- completion
   use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
   use { 'hrsh7th/cmp-nvim-lsp', requires = { 'hrsh7th/nvim-cmp' } }
+  use { 'onsails/lspkind-nvim', requires = { 'hrsh7th/nvim-cmp' } }
   -- use { 'tzachar/cmp-tabnine', run = './install.sh', requires = 'hrsh7th/nvim-cmp' }
   -- use { 'hrsh7th/cmp-vsnip', requires = 'hrsh7th/nvim-cmp' }
   -- use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
