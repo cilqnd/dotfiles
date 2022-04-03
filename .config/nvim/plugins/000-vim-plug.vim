@@ -113,20 +113,20 @@ Plug 'kana/vim-textobj-user'
 "   Plug 'lambdalisue/fern-renderer-nerdfont.vim'
 "   Plug 'lambdalisue/nerdfont.vim'
 
- Plug 'prabirshrestha/asyncomplete.vim'
-   Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
-   Plug 'prabirshrestha/async.vim'
-   " Plug 'prabirshrestha/asyncomplete-buffer.vim'
-   " Plug 'prabirshrestha/asyncomplete-emoji.vim'
-   " Plug 'prabirshrestha/asyncomplete-file.vim'
-   Plug 'prabirshrestha/asyncomplete-lsp.vim'
-   Plug 'prabirshrestha/asyncomplete-tscompletejob.vim'
-     Plug 'runoshun/tscompletejob'
-   Plug 'wellle/tmux-complete.vim'
+ " Plug 'prabirshrestha/asyncomplete.vim'
+ "   Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
+ "   Plug 'prabirshrestha/async.vim'
+ "   " Plug 'prabirshrestha/asyncomplete-buffer.vim'
+ "   " Plug 'prabirshrestha/asyncomplete-emoji.vim'
+ "   " Plug 'prabirshrestha/asyncomplete-file.vim'
+ "   Plug 'prabirshrestha/asyncomplete-lsp.vim'
+ "   Plug 'prabirshrestha/asyncomplete-tscompletejob.vim'
+ "     Plug 'runoshun/tscompletejob'
+ "   Plug 'wellle/tmux-complete.vim'
 
- Plug 'prabirshrestha/vim-lsp'
-   Plug 'mattn/vim-lsp-settings'
-  Plug 'tsuyoshicho/vim-efm-langserver-settings'
+ " Plug 'prabirshrestha/vim-lsp'
+ "   Plug 'mattn/vim-lsp-settings'
+ "  Plug 'tsuyoshicho/vim-efm-langserver-settings'
 
 Plug 'rbgrouleff/bclose.vim'
   " must or https://github.com/kevinhwang91/rnvimr
