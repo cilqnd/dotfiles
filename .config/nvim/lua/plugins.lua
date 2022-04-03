@@ -22,6 +22,7 @@ local function init()
   -- lsp
   use { 'neovim/nvim-lspconfig', config = [[require('config.nvim-lspconfig')]] }
   use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
+  use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
 
   -- completion
   use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
