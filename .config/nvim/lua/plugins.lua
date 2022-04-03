@@ -53,9 +53,13 @@ local function init()
   -- colorscheme
   use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
   use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
+  use { 'norcalli/nvim-colorizer.lua', config = [[require('config.nvim-colorizer')]] }
 
   -- statusline
   use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
+
+  -- search
+  use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }
 
   -- other
   use 'lewis6991/impatient.nvim'

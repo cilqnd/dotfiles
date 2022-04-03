@@ -67,7 +67,7 @@ Plug 'unblevable/quick-scope'
 " must?
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 " must?
-Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
+" Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 " must?
 Plug 'ryanoasis/vim-devicons'
 Plug 'sheerun/vim-polyglot'

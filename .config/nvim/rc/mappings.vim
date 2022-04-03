@@ -24,12 +24,12 @@ nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
 
 nnoremap Q @q
 
-nnoremap n nzz
-nnoremap N Nzz
-nnoremap * *Nzz
-nnoremap # #Nzz
-nnoremap g* g*Nzz
-nnoremap g# g#Nzz
+" nnoremap n nzz
+" nnoremap N Nzz
+" nnoremap * *Nzz
+" nnoremap # #Nzz
+" nnoremap g* g*Nzz
+" nnoremap g# g#Nzz
 
 nnoremap [q :cprevious<CR>zz
 nnoremap ]q :cnext<CR>zz
