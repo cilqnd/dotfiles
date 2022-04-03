@@ -74,6 +74,12 @@ _G.packer_plugins = {
     path = "/Users/example/.local/share/nvim/site/pack/packer/start/cmp-nvim-lsp",
     url = "https://github.com/hrsh7th/cmp-nvim-lsp"
   },
+  ["gitsigns.nvim"] = {
+    config = { "require('config.gitsigns')" },
+    loaded = true,
+    path = "/Users/example/.local/share/nvim/site/pack/packer/start/gitsigns.nvim",
+    url = "https://github.com/lewis6991/gitsigns.nvim"
+  },
   ["lsp_signature.nvim"] = {
     config = { "require('config.lsp_signature')" },
     loaded = true,
@@ -90,6 +96,12 @@ _G.packer_plugins = {
     loaded = true,
     path = "/Users/example/.local/share/nvim/site/pack/packer/start/marks.nvim",
     url = "https://github.com/chentau/marks.nvim"
+  },
+  ["nord.nvim"] = {
+    config = { "require('config.nord')" },
+    loaded = true,
+    path = "/Users/example/.local/share/nvim/site/pack/packer/start/nord.nvim",
+    url = "https://github.com/shaunsingh/nord.nvim"
   },
   ["nvim-cmp"] = {
     config = { "require('config.nvim-cmp')" },
@@ -109,11 +121,22 @@ _G.packer_plugins = {
     path = "/Users/example/.local/share/nvim/site/pack/packer/start/nvim-lspconfig",
     url = "https://github.com/neovim/nvim-lspconfig"
   },
+  ["nvim-transparent"] = {
+    config = { "require('config.nvim-transparent')" },
+    loaded = true,
+    path = "/Users/example/.local/share/nvim/site/pack/packer/start/nvim-transparent",
+    url = "https://github.com/xiyaowong/nvim-transparent"
+  },
   ["nvim-treesitter"] = {
     config = { "require('config.treesitter')" },
     loaded = true,
     path = "/Users/example/.local/share/nvim/site/pack/packer/start/nvim-treesitter",
     url = "https://github.com/nvim-treesitter/nvim-treesitter"
+  },
+  ["nvim-treesitter-textobjects"] = {
+    loaded = true,
+    path = "/Users/example/.local/share/nvim/site/pack/packer/start/nvim-treesitter-textobjects",
+    url = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects"
   },
   ["nvim-web-devicons"] = {
     loaded = true,
@@ -126,7 +149,14 @@ _G.packer_plugins = {
     path = "/Users/example/.local/share/nvim/site/pack/packer/opt/packer.nvim",
     url = "https://github.com/wbthomason/packer.nvim"
   },
+  ["spellsitter.nvim"] = {
+    config = { "require('config.spellsitter')" },
+    loaded = true,
+    path = "/Users/example/.local/share/nvim/site/pack/packer/start/spellsitter.nvim",
+    url = "https://github.com/lewis6991/spellsitter.nvim"
+  },
   ["trouble.nvim"] = {
+    config = { "require('config.trouble')" },
     loaded = true,
     path = "/Users/example/.local/share/nvim/site/pack/packer/start/trouble.nvim",
     url = "https://github.com/folke/trouble.nvim"
@@ -134,14 +164,6 @@ _G.packer_plugins = {
 }
 
 time([[Defining packer_plugins]], false)
--- Config for: nvim-treesitter
-time([[Config for nvim-treesitter]], true)
-require('config.treesitter')
-time([[Config for nvim-treesitter]], false)
--- Config for: marks.nvim
-time([[Config for marks.nvim]], true)
-require('config.marks')
-time([[Config for marks.nvim]], false)
 -- Config for: nvim-cmp
 time([[Config for nvim-cmp]], true)
 require('config.nvim-cmp')
@@ -154,10 +176,38 @@ time([[Config for lsp_signature.nvim]], false)
 time([[Config for nvim-lsp-installer]], true)
 require('config.nvim-lsp-installer')
 time([[Config for nvim-lsp-installer]], false)
+-- Config for: trouble.nvim
+time([[Config for trouble.nvim]], true)
+require('config.trouble')
+time([[Config for trouble.nvim]], false)
 -- Config for: nvim-lspconfig
 time([[Config for nvim-lspconfig]], true)
 require('config.nvim-lspconfig')
 time([[Config for nvim-lspconfig]], false)
+-- Config for: nord.nvim
+time([[Config for nord.nvim]], true)
+require('config.nord')
+time([[Config for nord.nvim]], false)
+-- Config for: nvim-treesitter
+time([[Config for nvim-treesitter]], true)
+require('config.treesitter')
+time([[Config for nvim-treesitter]], false)
+-- Config for: nvim-transparent
+time([[Config for nvim-transparent]], true)
+require('config.nvim-transparent')
+time([[Config for nvim-transparent]], false)
+-- Config for: gitsigns.nvim
+time([[Config for gitsigns.nvim]], true)
+require('config.gitsigns')
+time([[Config for gitsigns.nvim]], false)
+-- Config for: marks.nvim
+time([[Config for marks.nvim]], true)
+require('config.marks')
+time([[Config for marks.nvim]], false)
+-- Config for: spellsitter.nvim
+time([[Config for spellsitter.nvim]], true)
+require('config.spellsitter')
+time([[Config for spellsitter.nvim]], false)
 if should_profile then save_profiles() end
 
 end)

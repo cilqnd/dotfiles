@@ -23,7 +23,7 @@ local function init()
   use { 'neovim/nvim-lspconfig', config = [[require('config.nvim-lspconfig')]] }
   use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
   use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
-  use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons' }
+  use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
 
   -- completion
   use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
@@ -36,9 +36,18 @@ local function init()
 
   -- syntax hightlight
   use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
+  use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
+  use { 'lewis6991/spellsitter.nvim', config = [[require('config.spellsitter')]], requires = 'nvim-treesitter/nvim-treesitter' }
 
   -- marks
   use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
+
+  -- git
+  use { 'lewis6991/gitsigns.nvim', config = [[require('config.gitsigns')]] }
+
+  -- colorscheme
+  use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
+  use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
 end
 
 local plugins = setmetatable({}, {

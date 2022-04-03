@@ -1,5 +1,5 @@
 UsePlugin 'lightline.vim'
-UsePlugin 'vim-lsp.vim'
+UsePlugin 'vim-lsp'
 
 function! SkkMode()
   if !IsPlugged('eskk.vim') || !eskk#is_enabled()

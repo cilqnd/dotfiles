@@ -5,8 +5,8 @@ Plug 'Valloric/ListToggle'
 Plug 'airblade/vim-gitgutter'
 
 " Plug 'arcticicestudio/nord-vim'
-" must?
-Plug 'shaunsingh/nord.nvim'
+" must? moved
+" Plug 'shaunsingh/nord.nvim'
 
 " must?
 Plug 'bronson/vim-trailing-whitespace', { 'on': 'FixWhitespace' }
@@ -113,20 +113,20 @@ Plug 'kana/vim-textobj-user'
 "   Plug 'lambdalisue/fern-renderer-nerdfont.vim'
 "   Plug 'lambdalisue/nerdfont.vim'
 
-" Plug 'prabirshrestha/asyncomplete.vim'
-"   Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
-"   Plug 'prabirshrestha/async.vim'
-"   " Plug 'prabirshrestha/asyncomplete-buffer.vim'
-"   " Plug 'prabirshrestha/asyncomplete-emoji.vim'
-"   " Plug 'prabirshrestha/asyncomplete-file.vim'
-"   Plug 'prabirshrestha/asyncomplete-lsp.vim'
-  " Plug 'prabirshrestha/asyncomplete-tscompletejob.vim'
-  "   Plug 'runoshun/tscompletejob'
-  " Plug 'wellle/tmux-complete.vim'
+ Plug 'prabirshrestha/asyncomplete.vim'
+   Plug 'kitagry/asyncomplete-tabnine.vim', { 'do': './install.sh' }
+   Plug 'prabirshrestha/async.vim'
+   " Plug 'prabirshrestha/asyncomplete-buffer.vim'
+   " Plug 'prabirshrestha/asyncomplete-emoji.vim'
+   " Plug 'prabirshrestha/asyncomplete-file.vim'
+   Plug 'prabirshrestha/asyncomplete-lsp.vim'
+   Plug 'prabirshrestha/asyncomplete-tscompletejob.vim'
+     Plug 'runoshun/tscompletejob'
+   Plug 'wellle/tmux-complete.vim'
 
-" Plug 'prabirshrestha/vim-lsp'
-"   Plug 'mattn/vim-lsp-settings'
-  "Plug 'tsuyoshicho/vim-efm-langserver-settings'
+ Plug 'prabirshrestha/vim-lsp'
+   Plug 'mattn/vim-lsp-settings'
+  Plug 'tsuyoshicho/vim-efm-langserver-settings'
 
 Plug 'rbgrouleff/bclose.vim'
   " must or https://github.com/kevinhwang91/rnvimr
@@ -145,15 +145,17 @@ Plug 'rbgrouleff/bclose.vim'
     \ ]}
 
 " moved
-Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+" Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 " Plug 'romgrk/nvim-treesitter-context'
-Plug 'nvim-treesitter/nvim-treesitter-textobjects'
+" Plug 'nvim-treesitter/nvim-treesitter-textobjects'
 " Plug 'ulwlu/elly.vim'
 " Plug 'voldikss/vim-floaterm', { 'on': 'FloatermNew' }
 "   Plug 'voldikss/fzf-floaterm'
 "
-Plug 'lewis6991/spellsitter.nvim'
-Plug 'xiyaowong/nvim-transparent'
+" moved
+" Plug 'lewis6991/spellsitter.nvim'
+" moved
+" Plug 'xiyaowong/nvim-transparent'
 " moved Plug 'chentau/marks.nvim'
 
 " Plug 'nvim-lua/plenary.nvim'
