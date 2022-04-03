@@ -33,6 +33,8 @@ local function init()
   -- use { 'hrsh7th/cmp-vsnip', requires = 'hrsh7th/nvim-cmp' }
   -- use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
   -- use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
+  -- use { 'vim-skk/skkeleton', requires = { 'vim-denops/denops.vim' } }
+  -- use { 'rinx/cmp-skkeleton', after = { 'nvim-cmp', 'skkeleton' }, requires = 'vim-skk/skkeleton' }
 
   -- syntax hightlight
   use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }

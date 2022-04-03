@@ -19,3 +19,12 @@ cmp.setup({
     { name = 'buffer' },
   }),
 })
+
+-- cmp.setup({
+--   sources = {
+--     { name = 'skkeleton' }
+--   },
+--   view = {
+--     entries = 'native'
+--   }
+-- })

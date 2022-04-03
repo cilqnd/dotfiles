@@ -164,6 +164,22 @@ _G.packer_plugins = {
 }
 
 time([[Defining packer_plugins]], false)
+-- Config for: trouble.nvim
+time([[Config for trouble.nvim]], true)
+require('config.trouble')
+time([[Config for trouble.nvim]], false)
+-- Config for: nvim-transparent
+time([[Config for nvim-transparent]], true)
+require('config.nvim-transparent')
+time([[Config for nvim-transparent]], false)
+-- Config for: nord.nvim
+time([[Config for nord.nvim]], true)
+require('config.nord')
+time([[Config for nord.nvim]], false)
+-- Config for: gitsigns.nvim
+time([[Config for gitsigns.nvim]], true)
+require('config.gitsigns')
+time([[Config for gitsigns.nvim]], false)
 -- Config for: nvim-cmp
 time([[Config for nvim-cmp]], true)
 require('config.nvim-cmp')
@@ -176,38 +192,22 @@ time([[Config for lsp_signature.nvim]], false)
 time([[Config for nvim-lsp-installer]], true)
 require('config.nvim-lsp-installer')
 time([[Config for nvim-lsp-installer]], false)
--- Config for: trouble.nvim
-time([[Config for trouble.nvim]], true)
-require('config.trouble')
-time([[Config for trouble.nvim]], false)
--- Config for: nvim-lspconfig
-time([[Config for nvim-lspconfig]], true)
-require('config.nvim-lspconfig')
-time([[Config for nvim-lspconfig]], false)
--- Config for: nord.nvim
-time([[Config for nord.nvim]], true)
-require('config.nord')
-time([[Config for nord.nvim]], false)
--- Config for: nvim-treesitter
-time([[Config for nvim-treesitter]], true)
-require('config.treesitter')
-time([[Config for nvim-treesitter]], false)
--- Config for: nvim-transparent
-time([[Config for nvim-transparent]], true)
-require('config.nvim-transparent')
-time([[Config for nvim-transparent]], false)
--- Config for: gitsigns.nvim
-time([[Config for gitsigns.nvim]], true)
-require('config.gitsigns')
-time([[Config for gitsigns.nvim]], false)
--- Config for: marks.nvim
-time([[Config for marks.nvim]], true)
-require('config.marks')
-time([[Config for marks.nvim]], false)
 -- Config for: spellsitter.nvim
 time([[Config for spellsitter.nvim]], true)
 require('config.spellsitter')
 time([[Config for spellsitter.nvim]], false)
+-- Config for: nvim-lspconfig
+time([[Config for nvim-lspconfig]], true)
+require('config.nvim-lspconfig')
+time([[Config for nvim-lspconfig]], false)
+-- Config for: marks.nvim
+time([[Config for marks.nvim]], true)
+require('config.marks')
+time([[Config for marks.nvim]], false)
+-- Config for: nvim-treesitter
+time([[Config for nvim-treesitter]], true)
+require('config.treesitter')
+time([[Config for nvim-treesitter]], false)
 if should_profile then save_profiles() end
 
 end)
