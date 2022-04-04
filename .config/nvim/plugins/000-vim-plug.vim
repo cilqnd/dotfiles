@@ -70,7 +70,7 @@ Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 " Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 " must?
 Plug 'ryanoasis/vim-devicons'
-Plug 'sheerun/vim-polyglot'
+" Plug 'sheerun/vim-polyglot'
 " must?
 Plug 'simeji/winresizer'
 
