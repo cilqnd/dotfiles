@@ -66,6 +66,7 @@ local function init()
 
   -- other
   use 'lewis6991/impatient.nvim'
+  use { 'nathom/filetype.nvim', config = [[vim.g.did_load_filetypes = 1]] }
   use {
     'lewis6991/spaceless.nvim',
     config = function()
