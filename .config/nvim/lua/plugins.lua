@@ -27,6 +27,7 @@ local function init()
   use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
   use { 'j-hui/fidget.nvim' }
   use 'jubnzv/virtual-types.nvim'
+  use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
 
   -- completion
   use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
