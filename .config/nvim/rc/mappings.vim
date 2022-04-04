@@ -37,8 +37,8 @@ nnoremap ]q :cnext<CR>zz
 nnoremap [l :lprevious<CR>zz
 nnoremap ]l :lnext<CR>zz
 
-nnoremap [bf :bprevious<CR>
-nnoremap ]bf :bnext<CR>
+nnoremap [b :bprevious<CR>
+nnoremap ]b :bnext<CR>
 
 nnoremap [t :tabprevious<CR>
 nnoremap ]t :tabnext<CR>

@@ -92,8 +92,8 @@ Plug 'tpope/vim-surround'
 Plug 'tyru/eskk.vim'
 Plug 'haya14busa/is.vim'
 
-Plug 'hrsh7th/vim-vsnip'
-  Plug 'hrsh7th/vim-vsnip-integ'
+" Plug 'hrsh7th/vim-vsnip'
+"   Plug 'hrsh7th/vim-vsnip-integ'
 
 Plug 'junegunn/fzf.vim',
   Plug 'junegunn/fzf'

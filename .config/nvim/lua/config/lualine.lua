@@ -1,47 +1,82 @@
 local lualine = require('lualine')
 local gps = require('nvim-gps')
 
+-- local colors = {
+--   bg = "#202328",
+--   fg = "#bbc2cf",
+--   yellow = "#ECBE7B",
+--   cyan = "#008080",
+--   darkblue = "#081633",
+--   green = "#98be65",
+--   orange = "#FF8800",
+--   violet = "#a9a1e1",
+--   magenta = "#c678dd",
+--   blue = "#51afef",
+--   red = "#ec5f67",
+-- }
+
+-- local function separator()
+--   return '%='
+-- end
+
+-- local function lsp_client()
+--   local buf_clients = vim.lsp.buf_get_clients()
+--   if next(buf_clients) == nil then
+--     return ""
+--   end
+--   local buf_client_names = {}
+--   for _, client in pairs(buf_clients) do
+--     if client.name ~= "null-ls" then
+--       table.insert(buf_client_names, client.name)
+--     end
+--   end
+--   return "[" .. table.concat(buf_client_names, ", ") .. "]"
+-- end
+
+-- local function lsp_progress(_, is_active)
+--   if not is_active then
+--     return
+--   end
+--   local messages = vim.lsp.util.get_progress_messages()
+--   if #messages == 0 then
+--     return ""
+--   end
+--   local status = {}
+--   for _, msg in pairs(messages) do
+--     local title = ""
+--     if msg.title then
+--       title = msg.title
+--     end
+--     table.insert(status, (msg.percentage or 0) .. "%% " .. title)
+--   end
+--   local spinners = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
+--   local ms = vim.loop.hrtime() / 1000000
+--   local frame = math.floor(ms / 120) % #spinners
+--   return table.concat(status, "  ") .. " " .. spinners[frame + 1]
+-- end
+
 lualine.setup({
   options = {
+    icons_enabled = true,
     theme = 'nord',
-    component_separators = '',
+    component_separators = { left = '', right = '' },
     section_separators = { left = '', right = '' },
+    disabled_filetypes = {},
+    always_divide_middle = true,
   },
   sections = {
     lualine_a = {
       { 'mode', separator = { left = '' }, right_padding = 2 },
     },
-    lualine_b = { 'filename' },
+    lualine_b = { 'filename', 'diff', 'diagnostics' },
     lualine_c = {
-      {
-        'diff',
-        colored = false,
-        diff_color = {
-          added    = 'DiffAdd',
-          modified = 'DiffChange',
-          removed  = 'DiffDelete',
-        },
-        symbols = { added = '+', modified = '~', removed = '-' },
-        source = nil,
-      },
-      {
-        'diagnostics',
-        sources = { 'nvim_diagnostic', 'nvim_lsp' },
-        sections = { 'error', 'warn', 'info', 'hint' },
-        diagnostics_color = {
-          error = 'DiagnosticError',
-          warn  = 'DiagnosticWarn',
-          info  = 'DiagnosticInfo',
-          hint  = 'DiagnosticHint',
-        },
-        symbols = { error = ' ', warn = ' ', info = ' ', hint = ' ' },
-        colored = true,
-        update_in_insert = false,
-        always_visible = false,
-      },
+      -- { separator },
       { gps.get_location, cond = gps.is_available },
     },
-    lualine_x = {},
+    lualine_x = {
+      -- { lsp_client, icon = " ", color = { fg = colors.violet, gui = "bold" } },
+      -- { lsp_progress },
+    },
     lualine_y = { 'filetype', 'progress' },
     lualine_z = {
       { 'location', separator = { right = '' }, left_padding = 2 },

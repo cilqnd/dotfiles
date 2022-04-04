@@ -23,15 +23,18 @@ local function init()
   use { 'neovim/nvim-lspconfig', config = [[require('config.nvim-lspconfig')]] }
   use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
   -- related lsp
-  use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
+  -- use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
   use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
   use { 'j-hui/fidget.nvim' }
   use 'jubnzv/virtual-types.nvim'
   use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
+  use 'RRethy/vim-illuminate'
 
   -- completion
   use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
   use { 'hrsh7th/cmp-nvim-lsp', requires = 'hrsh7th/nvim-cmp' }
+  use { 'hrsh7th/cmp-nvim-lsp-signature-help', requires = 'hrsh7th/nvim-cmp' }
+  use { 'hrsh7th/cmp-vsnip', requires = { 'hrsh7th/nvim-cmp', 'hrsh7th/vim-vsnip' } }
   use { 'onsails/lspkind-nvim', requires = 'hrsh7th/nvim-cmp' }
   -- use { 'tzachar/cmp-tabnine', run = './install.sh', requires = 'hrsh7th/nvim-cmp' }
   -- use { 'hrsh7th/cmp-vsnip', requires = 'hrsh7th/nvim-cmp' }
@@ -39,6 +42,10 @@ local function init()
   -- use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
   -- use { 'vim-skk/skkeleton', requires = { 'vim-denops/denops.vim' } }
   -- use { 'rinx/cmp-skkeleton', after = { 'nvim-cmp', 'skkeleton' }, requires = 'vim-skk/skkeleton' }
+
+  -- snippet
+  use 'hrsh7th/vim-vsnip'
+  use { 'hrsh7th/vim-vsnip-integ', requires = 'hrsh7th/vim-vsnip' }
 
   -- syntax hightlight
   use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
@@ -51,7 +58,7 @@ local function init()
   use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
 
   -- git
-  use { 'lewis6991/gitsigns.nvim', config = [[require('config.gitsigns')]] }
+  use { 'lewis6991/gitsigns.nvim', config = [[require('config.gitsigns')]], requires = 'nvim-lua/plenary.nvim' }
 
   -- colorscheme
   use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
@@ -60,6 +67,7 @@ local function init()
 
   -- statusline
   use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
+  use { 'akinsho/bufferline.nvim', config = [[require('config.bufferline')]], requires = 'kyazdani42/nvim-web-devicons' }
 
   -- search
   use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }

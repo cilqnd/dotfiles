@@ -62,8 +62,8 @@ marks.setup {
     -- delete_bookmark = "<Leader>bD",
     -- next_bookmark = "<Leader>bn",
     -- prev_bookmark = "<Leader>bN",
-    next_bookmark0 = ']bb',
-    prev_bookmark0 = '[bb',
+    next_bookmark0 = ']B',
+    prev_bookmark0 = '[B',
     -- annotate = "<Leader>m?"
   },
 }
