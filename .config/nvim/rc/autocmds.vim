@@ -16,8 +16,3 @@
 "
 " autocmd! CompleteDone * if !pumvisible() | pclose | endif
 "
-" augroup Shape
-"   autocmd!
-"   autocmd ExitPre * set guicursor=a:ver25
-"   " autocmd VimLeave * set guicursor=a:ver25
-" augroup END

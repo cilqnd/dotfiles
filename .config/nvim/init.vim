@@ -12,4 +12,7 @@ runtime! plugins/*.vim
 
 set secure
 
-lua require('plugins').setup()
+lua << EOF
+require('config')
+require('plugins').setup()
+EOF
