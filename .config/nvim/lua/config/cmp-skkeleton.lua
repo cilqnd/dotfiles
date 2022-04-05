@@ -1,0 +1,10 @@
+-- local cmp = require('cmp')
+--
+-- cmp.setup({
+--   sources = cmp.config.sources({
+--     { name = 'skkeleton' },
+--   }),
+--   view = {
+--     entries = 'native'
+--   }
+-- })

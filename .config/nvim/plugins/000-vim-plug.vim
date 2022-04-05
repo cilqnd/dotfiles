@@ -7,7 +7,7 @@ Plug 'thinca/vim-visualstar'
 Plug 'liuchengxu/vim-which-key'
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 Plug 'simeji/winresizer'
-Plug 'tyru/eskk.vim'
+" Plug 'tyru/eskk.vim'
 
 Plug 'christoomey/vim-tmux-navigator',
   \ { 'on': [

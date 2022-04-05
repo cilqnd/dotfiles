@@ -141,6 +141,11 @@ function M.setup()
     -- quickfix
     use { 'stevearc/qf_helper.nvim', config = [[require('config.qf_helper')]]}
 
+    -- skk
+    use { 'vim-skk/skkeleton', config = [[require('config.skkeleton')]], requires = 'vim-denops/denops.vim' }
+    use { 'rinx/cmp-skkeleton', config = [[require('config.cmp-skkeleton')]], after = { 'nvim-cmp', 'skkeleton' } }
+    use { 'delphinus/skkeleton_indicator.nvim', config = [[require('config.skkeleton_indicator')]], requires = 'vim-skk/skkeleton' }
+
     -- Bootstrap Neovim
     if packer_bootstrap then
       print 'Restart Neovim required after installation!'

@@ -14,23 +14,18 @@ cmp.setup({
     })
   },
   sources = cmp.config.sources({
-    -- { name = 'cmdline' },
-    -- { name = 'cmp_tabnine' },
     { name = 'nvim_lsp' },
     { name = 'nvim_lsp_signature_help' },
     { name = 'vsnip' },
+    { name = 'skkeleton' },
+    -- { name = 'cmdline' },
+    -- { name = 'cmp_tabnine' },
     -- { name = 'path' },
     -- { name = 'treesitter' },
   },{
     { name = 'buffer' },
   }),
+  view = {
+    entries = 'native'
+  }
 })
-
--- cmp.setup({
---   sources = {
---     { name = 'skkeleton' }
---   },
---   view = {
---     entries = 'native'
---   }
--- })
