@@ -48,7 +48,7 @@ function M.setup()
     -- related lsp
     -- use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
     use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
-    use { 'j-hui/fidget.nvim' }
+    use { 'j-hui/fidget.nvim', config = [[require('config.fidget')]] }
     use 'jubnzv/virtual-types.nvim'
     use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
     use { 'RRethy/vim-illuminate' }
@@ -137,6 +137,9 @@ function M.setup()
 
     -- cursor
     use { 'farmergreg/vim-lastplace', config = [[require('config.vim-lastplace')]] }
+
+    -- quickfix
+    use { 'stevearc/qf_helper.nvim', config = [[require('config.qf_helper')]]}
 
     -- Bootstrap Neovim
     if packer_bootstrap then

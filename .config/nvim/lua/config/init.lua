@@ -1,4 +1,4 @@
-require('config.fidget')
+-- require('config.fidget')
 
 vim.cmd[[
 augroup Shape
@@ -6,3 +6,6 @@ augroup Shape
   autocmd ExitPre * set guicursor=a:ver25
 augroup END
 ]]
+
+vim.g.mapleader = [[ ]]
+vim.g.maplocalleader = [[,]]

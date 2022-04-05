@@ -1,7 +1,6 @@
 call plug#begin(g:data_path . '/plugged')
 Plug 'machakann/vim-highlightedyank'
 Plug 'markonm/traces.vim'
-Plug 'Valloric/ListToggle'
 Plug 'haya14busa/is.vim'
 Plug 'thinca/vim-visualstar'
 
