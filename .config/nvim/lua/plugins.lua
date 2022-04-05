@@ -67,8 +67,9 @@ function M.setup()
     -- use { 'rinx/cmp-skkeleton', after = { 'nvim-cmp', 'skkeleton' }, requires = 'vim-skk/skkeleton' }
 
     -- snippet
-    use 'hrsh7th/vim-vsnip'
+    use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }
     use { 'hrsh7th/vim-vsnip-integ', requires = 'hrsh7th/vim-vsnip' }
+    use { 'rafamadriz/friendly-snippets' }
 
     -- syntax hightlight
     use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
