@@ -2,79 +2,45 @@ local treesitter = require('nvim-treesitter.configs')
 
 treesitter.setup {
   ensure_installed = 'maintained',
-  highlight = {
-    enable = true,
-    disable = {},
-  },
   sync_install = false,
-  textobjects = {
-    select = {
-      enable = true,
-      lookahead = true,
-      keymaps = {
-        ["af"] = "@function.outer",
-        ["if"] = "@function.inner",
-        ["ac"] = "@class.outer",
-        ["ic"] = "@class.inner",
-      },
+  highlight = { enable = true, use_languagetree = true },
+  indent = { enable = false },
+  incremental_selection = {
+    enable = true,
+    keymaps = {
+      init_selection = '<Leader>ni',
+      node_incremental = '<Leader>nni',
+      scope_incremental = '<Leader>nsi',
+      node_decremental = '<Leader>nnd',
     },
-    -- move = {
-    --   enable = true,
-    --   set_jumps = true,
-    --   goto_next_start = {
-    --     ["]m"] = "@function.outer",
-    --     ["]]"] = "@class.outer",
-    --   },
-    --   goto_next_end = {
-    --     ["]M"] = "@function.outer",
-    --     ["]["] = "@class.outer",
-    --   },
-    --   goto_previous_start = {
-    --     ["[m"] = "@function.outer",
-    --     ["[["] = "@class.outer",
-    --   },
-    --   goto_previous_end = {
-    --     ["[M"] = "@function.outer",
-    --     ["[]"] = "@class.outer",
-    --   },
-    -- },
-    -- swap = {
-    --   enable = true,
-      -- swap_next = {
-      --   ["<Leader>a"] = "@parameter.inner",
-      -- },
-      -- swap_previous = {
-      --   ["<Leader>A"] = "@parameter.inner",
-      -- },
-      -- keymaps = {
-      --   ["<Leader>af"] = "@function.outer",
-      --   ["<Leader>if"] = "@function.inner",
-      --   ["<Leader>ac"] = "@class.outer",
-      --   ["<Leader>ic"] = "@class.inner",
-      --   ["<Leader>ap"] = "@parameter.outer",
-      --   ["<Leader>ip"] = "@parameter.inner",
-
-      --   ["<Leader>ab"] = "@block.outer",
-      --   ["<Leader>ib"] = "@block.inner",
-
-      --   -- ["a"] = "@call.outer",
-      --   -- ["i"] = "@call.inner",
-
-      --   -- ["a"] = "@comment.outer",
-
-      --   -- ["a"] = "@conditional.outer",
-      --   -- ["i"] = "@conditional.inner",
-
-      --   -- ["a"] = "@frame.outer",
-      --   -- ["i"] = "@frame.inner",
-
-      --   -- ["al"] = "@loop.outer",
-      --   -- ["il"] = "@loop.inner",
-
-      --   -- ["i"] = "@scopename.inner",
-
-      --   -- ["a"] = "@statement.outer",
-      -- },
-    -- },
   },
+  refactor = {
+    smart_rename = { enable = true, keymaps = { smart_rename = '<Leader>nsr' } },
+    -- 有効にならない？
+    highlight_definitions = { enable = true, clear_on_cursor_move = true },
+    -- highlight_current_scope = { enable = true }
+  },
+  -- textobjects = {
+  --   select = {
+  --     enable = true,
+  --     lookahead = true,
+  --     keymaps = {
+  --       ["af"] = "@function.outer",
+  --       ["if"] = "@function.inner",
+  --       ["ac"] = "@class.outer",
+  --       ["ic"] = "@class.inner",
+  --     },
+  --   },
+  -- },
+  textsubjects = {
+    enable = true,
+    prev_selection = ',',
+    keymaps = {
+      ['.'] = 'textsubjects-smart',
+      -- 有効にならない？
+      [';'] = 'textsubjects-container-outer',
+      -- ['i;'] = 'textsubjects-container-inner',
+    },
+  },
+  endwise = { enable = true },
 }

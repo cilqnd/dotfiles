@@ -1,3 +1,7 @@
+-- error diagnostics にとぶ
+-- bufferline で [t, ]tできるように
+-- [b, ]bでbookmark移動
+-- move 系追加したい
 local packer = nil
 
 local function init()
@@ -7,7 +11,7 @@ local function init()
       disable_commands = true,
       display = {
         open_fn = function()
-          return require('packer.util').float({ border = 'single' })
+          return require('packer.util').float({ border = 'rounded' })
         end
       },
     })
@@ -28,7 +32,7 @@ local function init()
   use { 'j-hui/fidget.nvim' }
   use 'jubnzv/virtual-types.nvim'
   use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
-  use 'RRethy/vim-illuminate'
+  use { 'RRethy/vim-illuminate' }
 
   -- completion
   use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
@@ -49,11 +53,15 @@ local function init()
 
   -- syntax hightlight
   use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
-  use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
   use { 'lewis6991/spellsitter.nvim', config = [[require('config.spellsitter')]], requires = 'nvim-treesitter/nvim-treesitter' }
   -- related treesitter
+  -- use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
+  use { 'RRethy/nvim-treesitter-textsubjects', requires = 'nvim-treesitter/nvim-treesitter' }
+  use { 'nvim-treesitter/nvim-treesitter-refactor', requires = 'nvim-treesitter/nvim-treesitter' }
+  use { 'RRethy/nvim-treesitter-endwise', requires = 'nvim-treesitter/nvim-treesitter' }
   use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
   use { 'stevearc/aerial.nvim', config = [[require('config.aerial')]], requires = 'nvim-treesitter/nvim-treesitter' }
+
   -- marks
   use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
 
