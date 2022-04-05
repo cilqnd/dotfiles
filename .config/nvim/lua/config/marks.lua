@@ -62,8 +62,15 @@ marks.setup {
     -- delete_bookmark = "<Leader>bD",
     -- next_bookmark = "<Leader>bn",
     -- prev_bookmark = "<Leader>bN",
-    next_bookmark0 = ']B',
-    prev_bookmark0 = '[B',
+    next_bookmark0 = ']b',
+    prev_bookmark0 = '[b',
     -- annotate = "<Leader>m?"
   },
 }
+
+local opts = { noremap = true, silent = true }
+
+vim.api.nvim_set_keymap('n', '<Leader>ml', '<cmd>MarksQFListBuf<CR>', opts)
+vim.api.nvim_set_keymap('n', '<Leader>mL', '<cmd>MarksQFListAll<CR>', opts)
+vim.api.nvim_set_keymap('n', '<Leader>bl', '<cmd>BookmarksQFList<CR>', opts)
+vim.api.nvim_set_keymap('n', '<Leader>bL', '<cmd>BookmarksQFListAll<CR>', opts)

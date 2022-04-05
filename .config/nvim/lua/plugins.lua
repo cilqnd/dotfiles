@@ -1,6 +1,3 @@
--- error diagnostics にとぶ
--- bufferline で [t, ]tできるように
--- [b, ]bでbookmark移動
 -- move 系追加したい
 local packer = nil
 

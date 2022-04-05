@@ -37,11 +37,11 @@ nnoremap ]q :cnext<CR>zz
 nnoremap [l :lprevious<CR>zz
 nnoremap ]l :lnext<CR>zz
 
-nnoremap [b :bprevious<CR>
-nnoremap ]b :bnext<CR>
+" nnoremap [b :bprevious<CR>
+" nnoremap ]b :bnext<CR>
 
-nnoremap [t :tabprevious<CR>
-nnoremap ]t :tabnext<CR>
+" nnoremap [t :tabprevious<CR>
+" nnoremap ]t :tabnext<CR>
 
 nnoremap G Gzz
 nnoremap <C-o> <C-o>zz

@@ -10,3 +10,13 @@ bufferline.setup {
     show_close_icon = false,
   },
 }
+
+local opts = { noremap = true, silent = true }
+
+vim.api.nvim_set_keymap('n', ']t', '<cmd>BufferLineCycleNext<CR>', opts)
+vim.api.nvim_set_keymap('n', '[t', '<cmd>BufferLineCyclePrev<CR>', opts)
+
+vim.api.nvim_set_keymap('n', '<Leader>]t', '<cmd>BufferLineMoveNext<CR>', opts)
+vim.api.nvim_set_keymap('n', '<Leader>[t', '<cmd>BufferLineMovePrev<CR>', opts)
+-- nnoremap <silent>be :BufferLineSortByExtension<CR>
+-- nnoremap <silent>bd :BufferLineSortByDirectory<CR>
