@@ -1,12 +1,12 @@
-let g:mapleader = "\<Space>"
+" let g:mapleader = "\<Space>"
 
-nnoremap ZQ <Nop>
-nnoremap ZZ <Nop>
+" nnoremap ZQ <Nop>
+" nnoremap ZZ <Nop>
 
 " inoremap jj <ESC>
 " onoremap jj <ESC>
 
-cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? '\<BS>\<C-c>' : 'j'
+" cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? '\<BS>\<C-c>' : 'j'
 
 " inoremap j<Space> j
 " onoremap j<Space> j
@@ -18,11 +18,11 @@ cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? '\<BS>\<C-c>' : 'j'
 " xnoremap ; :
 " xnoremap q; q:
 
-tnoremap <ESC> <C-\><C-n>
-
-nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
-
-nnoremap Q @q
+" tnoremap <ESC> <C-\><C-n>
+"
+" nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
+"
+" nnoremap Q @q
 
 " nnoremap n nzz
 " nnoremap N Nzz
@@ -31,11 +31,11 @@ nnoremap Q @q
 " nnoremap g* g*Nzz
 " nnoremap g# g#Nzz
 
-nnoremap [q :cprevious<CR>zz
-nnoremap ]q :cnext<CR>zz
-
-nnoremap [l :lprevious<CR>zz
-nnoremap ]l :lnext<CR>zz
+" nnoremap [q :cprevious<CR>zz
+" nnoremap ]q :cnext<CR>zz
+"
+" nnoremap [l :lprevious<CR>zz
+" nnoremap ]l :lnext<CR>zz
 
 " nnoremap [b :bprevious<CR>
 " nnoremap ]b :bnext<CR>
@@ -52,13 +52,13 @@ nnoremap ]l :lnext<CR>zz
 
 " nnoremap Y y$
 
-cnoremap <C-x> <C-r>=expand('%:p')<CR>
+" cnoremap <C-x> <C-r>=expand('%:p')<CR>
 
-cnoremap <C-a> <Home>
-cnoremap <C-e> <End>
-cnoremap <C-f> <Right>
-cnoremap <C-b> <Left>
-cnoremap <C-d> <Del>
+" cnoremap <C-a> <Home>
+" cnoremap <C-e> <End>
+" cnoremap <C-f> <Right>
+" cnoremap <C-b> <Left>
+" cnoremap <C-d> <Del>
 
 " inoremap <expr> <C-j> ("\<C-n>")
 " inoremap <expr> <C-k> ("\<C-p>")
@@ -68,7 +68,7 @@ cnoremap <C-d> <Del>
 
 " nnoremap <silent> <Leader>vs :source $MYVIMRC<CR>
 
-nnoremap <Leader>vj a<C-R>=strftime("%F %T %Z")<CR><ESC>
-nnoremap <Leader>vu a<C-R>=system("date -u '+%F %T %Z' \| tr -d '\n'")<CR><ESC>
-
-let g:which_key_map.v = { 'name': '+vim' }
+" nnoremap <Leader>vj a<C-R>=strftime("%F %T %Z")<CR><ESC>
+" nnoremap <Leader>vu a<C-R>=system("date -u '+%F %T %Z' \| tr -d '\n'")<CR><ESC>
+"
+" let g:which_key_map.v = { 'name': '+vim' }

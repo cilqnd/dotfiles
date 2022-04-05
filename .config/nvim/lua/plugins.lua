@@ -146,6 +146,22 @@ function M.setup()
     use { 'rinx/cmp-skkeleton', config = [[require('config.cmp-skkeleton')]], after = { 'nvim-cmp', 'skkeleton' } }
     use { 'delphinus/skkeleton_indicator.nvim', config = [[require('config.skkeleton_indicator')]], requires = 'vim-skk/skkeleton' }
 
+    -- ranger
+    use {
+      'francoiscabrol/ranger.vim',
+      config = [[require('config.ranger')]],
+      -- cmd = { 'RangerCurrentDirectory', 'RangerCurrentFile', 'RangerWorkingDirectory' },
+      requires = 'rbgrouleff/bclose.vim',
+    }
+
+    -- tig
+    use {
+      'iberianpig/tig-explorer.vim',
+      config = [[require('config.tig-explorer')]],
+      -- cmd = { 'Tig', 'TigOpenCurrentFile', 'TigStatus' },
+      requires = 'rbgrouleff/bclose.vim'
+    }
+
     -- Bootstrap Neovim
     if packer_bootstrap then
       print 'Restart Neovim required after installation!'

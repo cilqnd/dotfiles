@@ -4,8 +4,6 @@ function! s:skkeleton_init() abort
     \ 'completionRankFile': '~/.skkeleton-rank.json',
     \ 'eggLikeNewline': v:true,
     \ 'globalJisyo': '~/Dev/dict/SKK-JISYO.L',
-    \ 'markerHenkan': '-',
-    \ 'markerHenkanSelect': '+',
     \ })
 
   call skkeleton#register_kanatable('rom', {
