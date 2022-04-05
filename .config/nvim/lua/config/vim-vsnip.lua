@@ -1,4 +1,3 @@
-vim.g.vsnip_namespace = 'snip_'
 vim.g.vsnip_snippet_dir = '~/.config/nvim/lua/config/vim-vsnip/snippets'
 
 vim.cmd[[
