@@ -86,11 +86,13 @@ function M.setup()
 
     -- git
     use { 'lewis6991/gitsigns.nvim', config = [[require('config.gitsigns')]], requires = 'nvim-lua/plenary.nvim' }
+    use { 'rhysd/git-messenger.vim', config = [[require('config.git-messenger')]] }
 
     -- colorscheme
     use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
     use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
     use { 'norcalli/nvim-colorizer.lua', config = [[require('config.nvim-colorizer')]] }
+    use { 'machakann/vim-highlightedyank', config = [[require('config.highlightedyank')]]}
 
     -- statusline
     use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
@@ -98,6 +100,9 @@ function M.setup()
 
     -- search
     use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }
+    use { 'haya14busa/is.vim' }
+    -- 動かない
+    -- use { 'thinca/vim-visualstar' }
 
     -- icon
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
@@ -164,6 +169,15 @@ function M.setup()
 
     -- fzf
     use { 'junegunn/fzf.vim', config = [[require('config.fzf')]], requires = 'junegunn/fzf' }
+
+    -- window manager
+    use { 'simeji/winresizer', config = [[require('config.winresizer')]] }
+
+    -- replace
+    use { 'markonm/traces.vim' }
+
+    -- tmux
+    use { 'christoomey/vim-tmux-navigator', config = [[require('config.vim-tmux-navigator')]] }
 
     -- Bootstrap Neovim
     if packer_bootstrap then

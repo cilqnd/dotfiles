@@ -1,3 +1,5 @@
+require('config.options')
+
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ','
 
@@ -38,4 +40,10 @@ augroup Shape
   autocmd!
   autocmd ExitPre * set guicursor=a:ver25
 augroup END
+
+function! IsPlugged(name) abort
+  return exists('g:plugs') && has_key(g:plugs, a:name) && isdirectory(g:plugs[a:name].dir) ? 1 : 0
+endfunction
+
+command! -nargs=1 UsePlugin if !IsPlugged(<args>) | finish | endif
 ]]
