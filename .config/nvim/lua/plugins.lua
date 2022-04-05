@@ -1,98 +1,159 @@
--- move 系追加したい
-local packer = nil
+local M = {}
 
-local function init()
-  if packer == nil then
-    packer = require('packer')
-    packer.init({
-      disable_commands = true,
-      display = {
-        open_fn = function()
-          return require('packer.util').float({ border = 'rounded' })
-        end
-      },
-    })
+function M.setup()
+  -- Indicate first time installation
+  local packer_bootstrap = false
+
+  -- packer.nvim configuration
+  local conf = {
+    profile = {
+      enable = true,
+      threshold = 0, -- the amount in ms that a plugins load time must be over for it to be included in the profile
+    },
+
+    display = {
+      open_fn = function()
+        return require('packer.util').float({ border = 'rounded' })
+      end,
+    },
+  }
+
+  -- Check if packer.nvim is installed
+  -- Run PackerCompile if there are changes in this file
+  local function packer_init()
+    local fn = vim.fn
+    local install_path = fn.stdpath 'data' .. '/site/pack/packer/start/packer.nvim'
+    if fn.empty(fn.glob(install_path)) > 0 then
+      packer_bootstrap = fn.system {
+        'git',
+        'clone',
+        '--depth',
+        '1',
+        'https://github.com/wbthomason/packer.nvim',
+        install_path,
+      }
+      vim.cmd [[packadd packer.nvim]]
+    end
+    vim.cmd "autocmd BufWritePost plugins.lua source <afile> | PackerCompile"
   end
 
-  local use = packer.use
-  packer.reset()
+  -- Plugins
+  local function plugins(use)
+    -- plugin manager
+    use { 'wbthomason/packer.nvim' }
 
-  -- plugin manager
-  use { 'wbthomason/packer.nvim', opt = true }
+    -- lsp
+    use { 'neovim/nvim-lspconfig', config = [[require('config.nvim-lspconfig')]] }
+    use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
+    -- related lsp
+    -- use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
+    use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
+    use { 'j-hui/fidget.nvim' }
+    use 'jubnzv/virtual-types.nvim'
+    use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
+    use { 'RRethy/vim-illuminate' }
 
-  -- lsp
-  use { 'neovim/nvim-lspconfig', config = [[require('config.nvim-lspconfig')]] }
-  use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
-  -- related lsp
-  -- use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
-  use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
-  use { 'j-hui/fidget.nvim' }
-  use 'jubnzv/virtual-types.nvim'
-  use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
-  use { 'RRethy/vim-illuminate' }
+    -- completion
+    use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
+    use { 'hrsh7th/cmp-nvim-lsp', requires = 'hrsh7th/nvim-cmp' }
+    use { 'hrsh7th/cmp-nvim-lsp-signature-help', requires = 'hrsh7th/nvim-cmp' }
+    use { 'hrsh7th/cmp-vsnip', requires = { 'hrsh7th/nvim-cmp', 'hrsh7th/vim-vsnip' } }
+    use { 'onsails/lspkind-nvim', requires = 'hrsh7th/nvim-cmp' }
+    -- use { 'tzachar/cmp-tabnine', run = './install.sh', requires = 'hrsh7th/nvim-cmp' }
+    -- use { 'hrsh7th/cmp-vsnip', requires = 'hrsh7th/nvim-cmp' }
+    -- use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
+    -- use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
+    -- use { 'vim-skk/skkeleton', requires = { 'vim-denops/denops.vim' } }
+    -- use { 'rinx/cmp-skkeleton', after = { 'nvim-cmp', 'skkeleton' }, requires = 'vim-skk/skkeleton' }
 
-  -- completion
-  use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
-  use { 'hrsh7th/cmp-nvim-lsp', requires = 'hrsh7th/nvim-cmp' }
-  use { 'hrsh7th/cmp-nvim-lsp-signature-help', requires = 'hrsh7th/nvim-cmp' }
-  use { 'hrsh7th/cmp-vsnip', requires = { 'hrsh7th/nvim-cmp', 'hrsh7th/vim-vsnip' } }
-  use { 'onsails/lspkind-nvim', requires = 'hrsh7th/nvim-cmp' }
-  -- use { 'tzachar/cmp-tabnine', run = './install.sh', requires = 'hrsh7th/nvim-cmp' }
-  -- use { 'hrsh7th/cmp-vsnip', requires = 'hrsh7th/nvim-cmp' }
-  -- use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
-  -- use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
-  -- use { 'vim-skk/skkeleton', requires = { 'vim-denops/denops.vim' } }
-  -- use { 'rinx/cmp-skkeleton', after = { 'nvim-cmp', 'skkeleton' }, requires = 'vim-skk/skkeleton' }
+    -- snippet
+    use 'hrsh7th/vim-vsnip'
+    use { 'hrsh7th/vim-vsnip-integ', requires = 'hrsh7th/vim-vsnip' }
 
-  -- snippet
-  use 'hrsh7th/vim-vsnip'
-  use { 'hrsh7th/vim-vsnip-integ', requires = 'hrsh7th/vim-vsnip' }
+    -- syntax hightlight
+    use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
+    use { 'lewis6991/spellsitter.nvim', config = [[require('config.spellsitter')]], requires = 'nvim-treesitter/nvim-treesitter' }
+    -- related treesitter
+    -- use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'RRethy/nvim-treesitter-textsubjects', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'nvim-treesitter/nvim-treesitter-refactor', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'RRethy/nvim-treesitter-endwise', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'stevearc/aerial.nvim', config = [[require('config.aerial')]], requires = 'nvim-treesitter/nvim-treesitter' }
 
-  -- syntax hightlight
-  use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
-  use { 'lewis6991/spellsitter.nvim', config = [[require('config.spellsitter')]], requires = 'nvim-treesitter/nvim-treesitter' }
-  -- related treesitter
-  -- use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
-  use { 'RRethy/nvim-treesitter-textsubjects', requires = 'nvim-treesitter/nvim-treesitter' }
-  use { 'nvim-treesitter/nvim-treesitter-refactor', requires = 'nvim-treesitter/nvim-treesitter' }
-  use { 'RRethy/nvim-treesitter-endwise', requires = 'nvim-treesitter/nvim-treesitter' }
-  use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
-  use { 'stevearc/aerial.nvim', config = [[require('config.aerial')]], requires = 'nvim-treesitter/nvim-treesitter' }
+    -- marks
+    use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
 
-  -- marks
-  use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
+    -- git
+    use { 'lewis6991/gitsigns.nvim', config = [[require('config.gitsigns')]], requires = 'nvim-lua/plenary.nvim' }
 
-  -- git
-  use { 'lewis6991/gitsigns.nvim', config = [[require('config.gitsigns')]], requires = 'nvim-lua/plenary.nvim' }
+    -- colorscheme
+    use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
+    use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
+    use { 'norcalli/nvim-colorizer.lua', config = [[require('config.nvim-colorizer')]] }
 
-  -- colorscheme
-  use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
-  use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
-  use { 'norcalli/nvim-colorizer.lua', config = [[require('config.nvim-colorizer')]] }
+    -- statusline
+    use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
+    use { 'akinsho/bufferline.nvim', config = [[require('config.bufferline')]], requires = 'kyazdani42/nvim-web-devicons' }
 
-  -- statusline
-  use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
-  use { 'akinsho/bufferline.nvim', config = [[require('config.bufferline')]], requires = 'kyazdani42/nvim-web-devicons' }
+    -- search
+    use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }
 
-  -- search
-  use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }
+    -- icon
+    use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
 
-  -- other
-  use 'lewis6991/impatient.nvim'
-  use { 'nathom/filetype.nvim', config = [[vim.g.did_load_filetypes = 1]] }
-  use {
-    'lewis6991/spaceless.nvim',
-    config = function()
-      require'spaceless'.setup()
+    -- surround
+    use { 'tpope/vim-surround' }
+
+    -- comment
+    use { 'numToStr/Comment.nvim', keys = { 'gc', 'gcc', 'gbc' }, config = [[require('config.comment')]] }
+
+    -- auto pairs
+    use { 'windwp/nvim-autopairs', config = [[require('config.nvim-autopairs')]], requires = 'nvim-treesitter' }
+
+    -- auto tag
+    use { 'windwp/nvim-ts-autotag', config = [[require('config.nvim-ts-autotag')]], requires = 'nvim-treesitter' }
+
+    -- performance
+    use 'lewis6991/impatient.nvim'
+    use { 'nathom/filetype.nvim', config = [[vim.g.did_load_filetypes = 1]] }
+    use { 'dstein64/vim-startuptime', cmd = 'StartupTime' }
+
+    -- motion
+    use { 'unblevable/quick-scope', event = 'CursorMoved', config = [[require('config.quick-scope')]] }
+    use 'andymass/vim-matchup'
+    -- 'wellle/targets.vim'
+    -- 'chaoren/vim-wordmotion'
+
+    -- trim trailing space
+    use { 'lewis6991/spaceless.nvim', config = [[require('config.spaceless')]] }
+
+    -- buffer
+    use { 'kazhala/close-buffers.nvim', config = [[require('config.close-buffers')]] }
+
+    -- IDE
+    use { 'antoinemadec/FixCursorHold.nvim', event = 'BufReadPre', config = [[require('config.fix-cursor-hold')]] }
+    use { 'max397574/better-escape.nvim', event = { 'InsertEnter' }, config = [[require('config.better-escape')]] }
+
+    -- cursor
+    use { 'farmergreg/vim-lastplace', config = [[require('config.vim-lastplace')]] }
+
+    -- Bootstrap Neovim
+    if packer_bootstrap then
+      print 'Restart Neovim required after installation!'
+      require('packer').sync()
     end
-  }
+  end
+
+  -- Init and start packer
+  packer_init()
+  local packer = require('packer')
+
+  -- Performance
+  pcall(require, 'impatient')
+
+  packer.init(conf)
+  packer.startup(plugins)
 end
 
-local plugins = setmetatable({}, {
-  __index = function(_, key)
-    init()
-    return packer[key]
-  end
-})
-
-return plugins
+return M

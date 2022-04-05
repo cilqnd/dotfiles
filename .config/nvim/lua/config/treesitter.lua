@@ -20,6 +20,20 @@ treesitter.setup {
     highlight_definitions = { enable = true, clear_on_cursor_move = true },
     -- highlight_current_scope = { enable = true }
   },
+  textsubjects = {
+    enable = true,
+    prev_selection = ',',
+    keymaps = {
+      ['.'] = 'textsubjects-smart',
+      -- 有効にならない？
+      [';'] = 'textsubjects-container-outer',
+      -- ['i;'] = 'textsubjects-container-inner',
+    },
+  },
+  endwise = { enable = true },
+  matchup = {
+    enable = true,
+  },
   -- textobjects = {
   --   select = {
   --     enable = true,
@@ -32,15 +46,4 @@ treesitter.setup {
   --     },
   --   },
   -- },
-  textsubjects = {
-    enable = true,
-    prev_selection = ',',
-    keymaps = {
-      ['.'] = 'textsubjects-smart',
-      -- 有効にならない？
-      [';'] = 'textsubjects-container-outer',
-      -- ['i;'] = 'textsubjects-container-inner',
-    },
-  },
-  endwise = { enable = true },
 }

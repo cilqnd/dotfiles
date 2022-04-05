@@ -63,30 +63,30 @@ Plug 'markonm/traces.vim'
 "   \ ]}
 " Plug 'mileszs/ack.vim', { 'on': 'Ack' }
 " Plug 'neoclide/coc.nvim', { 'branch': 'release' }
-Plug 'unblevable/quick-scope'
+" Plug 'unblevable/quick-scope'
 " must?
 Plug 'rhysd/git-messenger.vim', { 'on': '<Plug>(git-messenger)' }
 " must?
 " Plug 'rrethy/vim-hexokinase', { 'do': 'make hexokinase' }
 " must?
-Plug 'ryanoasis/vim-devicons'
+" Plug 'ryanoasis/vim-devicons'
 " Plug 'sheerun/vim-polyglot'
 " must?
 Plug 'simeji/winresizer'
 
-Plug 'terryma/vim-expand-region'
-Plug 'thinca/vim-qfreplace'
-Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
+" Plug 'terryma/vim-expand-region'
+" Plug 'thinca/vim-qfreplace'
+" Plug 'thinca/vim-quickrun', { 'on': 'QuickRun' }
 Plug 'thinca/vim-visualstar'
 " must?
 Plug 'tmux-plugins/vim-tmux'
 Plug 'tommcdo/vim-exchange'
 " must?
-Plug 'tpope/vim-commentary'
+" Plug 'tpope/vim-commentary'
 " Plug 'tpope/vim-fugitive'
-Plug 'tpope/vim-repeat'
+" Plug 'tpope/vim-repeat'
 " must?
-Plug 'tpope/vim-surround'
+" Plug 'tpope/vim-surround'
 
 " must?
 Plug 'tyru/eskk.vim'
@@ -98,15 +98,15 @@ Plug 'haya14busa/is.vim'
 Plug 'junegunn/fzf.vim',
   Plug 'junegunn/fzf'
 
-Plug 'kana/vim-textobj-user'
-  Plug 'glts/vim-textobj-comment'
-  Plug 'kana/vim-textobj-entire'
-  Plug 'kana/vim-textobj-indent'
-  Plug 'kana/vim-textobj-line'
-  Plug 'mattn/vim-textobj-url'
-  Plug 'saihoooooooo/vim-textobj-space'
-  Plug 'sgur/vim-textobj-parameter'
-  Plug 'thinca/vim-textobj-between'
+" Plug 'kana/vim-textobj-user'
+"   Plug 'glts/vim-textobj-comment'
+"   Plug 'kana/vim-textobj-entire'
+"   Plug 'kana/vim-textobj-indent'
+"   Plug 'kana/vim-textobj-line'
+"   Plug 'mattn/vim-textobj-url'
+"   Plug 'saihoooooooo/vim-textobj-space'
+"   Plug 'sgur/vim-textobj-parameter'
+"   Plug 'thinca/vim-textobj-between'
 
 " Plug 'lambdalisue/fern.vim'
 "   Plug 'lambdalisue/fern-git-status.vim'

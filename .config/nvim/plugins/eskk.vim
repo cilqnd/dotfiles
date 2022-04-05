@@ -17,10 +17,10 @@ let g:eskk#tab_select_completion = 1
 inoremap <expr> jj eskk#is_enabled() ? eskk#disable()."\<ESC>" : "\<ESC>"
 onoremap <expr> jj eskk#is_enabled() ? eskk#disable()."\<ESC>" : "\<ESC>"
 
-nmap <Leader>si i<Plug>(eskk:toggle)
-nmap <Leader>sa a<Plug>(eskk:toggle)
-nmap <Leader>sI I<Plug>(eskk:toggle)
-nmap <Leader>sA A<Plug>(eskk:toggle)
-nmap <Leader>so o<Plug>(eskk:toggle)
+" nmap <Leader>si i<Plug>(eskk:toggle)
+" nmap <Leader>sa a<Plug>(eskk:toggle)
+" nmap <Leader>sI I<Plug>(eskk:toggle)
+" nmap <Leader>sA A<Plug>(eskk:toggle)
+" nmap <Leader>so o<Plug>(eskk:toggle)
 
 let g:which_key_map.s = { 'name': '+skk' }
