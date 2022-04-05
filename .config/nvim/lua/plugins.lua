@@ -162,6 +162,9 @@ function M.setup()
       requires = 'rbgrouleff/bclose.vim'
     }
 
+    -- fzf
+    use { 'junegunn/fzf.vim', config = [[require('config.fzf')]], requires = 'junegunn/fzf' }
+
     -- Bootstrap Neovim
     if packer_bootstrap then
       print 'Restart Neovim required after installation!'

@@ -18,7 +18,4 @@ Plug 'christoomey/vim-tmux-navigator',
   \ ]}
 
 Plug 'tmux-plugins/vim-tmux'
-
-Plug 'junegunn/fzf.vim',
-  Plug 'junegunn/fzf'
 call plug#end()
