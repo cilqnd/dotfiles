@@ -34,7 +34,7 @@ function M.setup()
       }
       vim.cmd [[packadd packer.nvim]]
     end
-    vim.cmd "autocmd BufWritePost plugins.lua source <afile> | PackerCompile"
+    vim.cmd 'autocmd BufWritePost plugins.lua source <afile> | PackerCompile'
   end
 
   -- Plugins
@@ -110,7 +110,8 @@ function M.setup()
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
 
     -- surround
-    use { 'ur4ltz/surround.nvim', config = [[require('config.surround')]] }
+    use { 'ur4ltz/surround.nvim', config = [[require('config.surround')]], wants = 'tpope/vim-repeat' }
+    use 'tpope/vim-repeat'
 
     -- comment
     use { 'numToStr/Comment.nvim', keys = { 'gc', 'gcc', 'gbc' }, config = [[require('config.comment')]] }
