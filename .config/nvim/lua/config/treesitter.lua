@@ -1,6 +1,6 @@
 local treesitter = require('nvim-treesitter.configs')
 
-treesitter.setup {
+treesitter.setup({
   ensure_installed = 'maintained',
   sync_install = false,
   highlight = { enable = true, use_languagetree = true },
@@ -8,10 +8,10 @@ treesitter.setup {
   incremental_selection = {
     enable = true,
     keymaps = {
-      init_selection = '<leader>v',
-      node_incremental = 'i',
-      scope_incremental ='s',
-      node_decremental = 'd',
+      init_selection = '<localleader>v',
+      node_incremental = '<localleader>i',
+      scope_incremental ='<localleader>s',
+      node_decremental = '<localleader>d',
     },
   },
   refactor = {
@@ -47,4 +47,4 @@ treesitter.setup {
   --     },
   --   },
   -- },
-}
+})

@@ -65,8 +65,9 @@ function M.setup()
     use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
     use { 'ray-x/cmp-treesitter', requires = 'hrsh7th/nvim-cmp' }
     use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
-    use({ 'petertriho/cmp-git', requires = 'nvim-lua/plenary.nvim'} )
-    use { 'hrsh7th/cmp-emoji' }
+    use { 'petertriho/cmp-git', requires = 'hrsh7th/nvim-cmp' }
+    use { 'hrsh7th/cmp-emoji', requires = 'hrsh7th/nvim-cmp' }
+    use { 'romgrk/nvim-treesitter-context', config = [[require('config.nvim-treesitter-context')]], requires = 'nvim-treesitter/nvim-treesitter' }
 
     -- snippet
     -- use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }
