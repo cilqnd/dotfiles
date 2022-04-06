@@ -66,7 +66,8 @@ function M.setup()
     use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
 
     -- snippet
-    use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }
+    -- use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }
+    use { 'hrsh7th/vim-vsnip' }
     use { 'hrsh7th/vim-vsnip-integ', requires = 'hrsh7th/vim-vsnip' }
     use { 'rafamadriz/friendly-snippets' }
 
