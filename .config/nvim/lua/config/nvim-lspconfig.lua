@@ -1,9 +1,9 @@
-local illuminate = require('illuminate')
+-- local illuminate = require('illuminate')
 local virtualtypes = require('virtualtypes')
 
 local on_attach = function(client, bufnr)
   virtualtypes.on_attach()
-  illuminate.on_attach(client)
+  -- illuminate.on_attach(client)
 
   -- Enable completion triggered by <c-x><c-o>
   -- vim.api.nvim_buf_set_option(bufnr, 'omnifunc', 'v:lua.vim.lsp.omnifunc')

@@ -51,7 +51,7 @@ function M.setup()
     use { 'j-hui/fidget.nvim', config = [[require('config.fidget')]] }
     use 'jubnzv/virtual-types.nvim'
     use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
-    use { 'RRethy/vim-illuminate' }
+    use { 'RRethy/vim-illuminate', disable = true }
 
     -- completion
     use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
@@ -93,7 +93,6 @@ function M.setup()
     use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
     use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
     use { 'norcalli/nvim-colorizer.lua', config = [[require('config.nvim-colorizer')]] }
-    use { 'machakann/vim-highlightedyank', config = [[require('config.highlightedyank')]]}
 
     -- statusline
     use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
@@ -101,9 +100,6 @@ function M.setup()
 
     -- search
     use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }
-    use { 'haya14busa/is.vim' }
-    -- 動かない
-    -- use { 'thinca/vim-visualstar' }
 
     -- icon
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
@@ -173,9 +169,6 @@ function M.setup()
 
     -- window manager
     use { 'simeji/winresizer', config = [[require('config.winresizer')]] }
-
-    -- replace
-    use { 'markonm/traces.vim' }
 
     -- tmux
     use { 'christoomey/vim-tmux-navigator', config = [[require('config.vim-tmux-navigator')]] }

@@ -40,4 +40,11 @@ augroup Shape
   autocmd!
   autocmd ExitPre * set guicursor=a:ver25
 augroup END
+
+"highlight IncSearch gui=reverse
+
+augroup highlight_yank
+    autocmd!
+    au TextYankPost * silent! lua vim.highlight.on_yank { higroup = 'IncSearch', timeout = 500 }
+augroup END
 ]]
