@@ -8,14 +8,23 @@ cmp.setup({
     end,
   },
   mapping = {
+    -- ['<C-o>'] = cmp.mapping(function(fallback)
+    --   local fallback_key = vim.api.nvim_replace_termcodes('<Tab>', true, true, true)
+    --   local resolved_key = vim.fn['copilot#Accept'](fallback)
+    --   if fallback_key == resolved_key then
+    --     cmp.confirm({ select = true })
+    --   else
+    --     vim.api.nvim_feedkeys(resolved_key, 'n', true)
+    --   end
+    -- end),
     ['<C-e>'] = cmp.mapping({
       i = cmp.mapping.abort(),
       c = cmp.mapping.close(),
     }),
-    ['<CR>'] = cmp.mapping.confirm({ select = true }),
-    -- できない
-    -- ['<C-u>'] = cmp.mapping(cmp.mapping.scroll_docs(-4), { 'i', 'c' }),
-    -- ['<C-f>'] = cmp.mapping(cmp.mapping.scroll_docs(4), { 'i', 'c' }),
+    ['<C-y>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Replace }),
+    ['<CR>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Insert }),
+    ['<C-d>'] = cmp.mapping(cmp.mapping.scroll_docs(-4), { 'i', 'c' }),
+    ['<C-f>'] = cmp.mapping(cmp.mapping.scroll_docs(4), { 'i', 'c' }),
     ['<C-x><C-b>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
@@ -61,6 +70,7 @@ cmp.setup({
     ['<C-x><C-x>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
   },
   formatting = {
+    fields = { 'kind', 'abbr', 'menu' },
     format = lspkind.cmp_format({
       mode = 'symbol_text',
       maxwidth = 50,
@@ -70,6 +80,7 @@ cmp.setup({
           cmdline = '[CMD]',
           cmp_tabnine = '[T9]',
           nvim_lsp = '[LSP]',
+          nvim_lsp_document_symbol = '[SYM]',
           nvim_lsp_signature_help = '[SIGN]',
           path = '[PATH]',
           treesitter = '[T]',
@@ -80,25 +91,26 @@ cmp.setup({
       end,
     })
   },
-  sources = {
-    { name = 'nvim_lsp' },
+  sources = cmp.config.sources({
     { name = 'nvim_lsp_signature_help' },
+    { name = 'nvim_lsp' },
     { name = 'treesitter' },
     { name = 'vsnip' },
     { name = 'cmp_tabnine' },
-  },
+  }),
 })
 
 -- skkeleton のために native を使用していると使えない
 cmp.setup.cmdline('/', {
-  sources = {
+  sources = cmp.config.sources({
+    { name = 'nvim_lsp_document_symbol' },
     { name = 'buffer' },
-  },
+  }),
 })
 
 cmp.setup.cmdline(':', {
-  sources = {
-    { name = 'cmdline' },
+  sources = cmp.config.sources({
     { name = 'path' },
-  },
+    { name = 'cmdline' },
+  }),
 })
