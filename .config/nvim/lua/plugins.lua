@@ -65,6 +65,7 @@ function M.setup()
     use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
     use { 'ray-x/cmp-treesitter', requires = 'hrsh7th/nvim-cmp' }
     use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
+    use({ 'petertriho/cmp-git', requires = 'nvim-lua/plenary.nvim'} )
 
     -- snippet
     -- use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }

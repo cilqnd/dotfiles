@@ -2,6 +2,7 @@ local cmp = require('cmp')
 local lspkind = require('lspkind')
 
 cmp.setup({
+  experimental = { ghost_text = { hl_group = 'IncSearch' } },
   snippet = {
     expand = function(args)
       vim.fn['vsnip#anonymous'](args.body)
@@ -67,7 +68,7 @@ cmp.setup({
         },
       },
     }), { 'i' }),
-    ['<C-x><C-x>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
+    ['<C-l>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
   },
   formatting = {
     fields = { 'kind', 'abbr', 'menu' },
@@ -93,10 +94,15 @@ cmp.setup({
   },
   sources = cmp.config.sources({
     { name = 'nvim_lsp_signature_help' },
+  }, {
     { name = 'nvim_lsp' },
+  }, {
     { name = 'treesitter' },
     { name = 'vsnip' },
     { name = 'cmp_tabnine' },
+    { name = 'emoji' },
+  }, {
+    { name = 'buffer' },
   }),
 })
 
@@ -104,6 +110,7 @@ cmp.setup({
 cmp.setup.cmdline('/', {
   sources = cmp.config.sources({
     { name = 'nvim_lsp_document_symbol' },
+  }, {
     { name = 'buffer' },
   }),
 })
@@ -111,6 +118,17 @@ cmp.setup.cmdline('/', {
 cmp.setup.cmdline(':', {
   sources = cmp.config.sources({
     { name = 'path' },
+  }, {
     { name = 'cmdline' },
   }),
+})
+
+require('cmp_git').setup({})
+
+cmp.setup.filetype('gitcommit', {
+  sources = cmp.config.sources({
+    { name = 'cmp_git' },
+  }, {
+    { name = 'buffer' },
+  })
 })
