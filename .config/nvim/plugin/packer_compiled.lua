@@ -150,6 +150,11 @@ _G.packer_plugins = {
     path = "/Users/example/.local/share/nvim/site/pack/packer/start/cmp-tabnine",
     url = "https://github.com/tzachar/cmp-tabnine"
   },
+  ["cmp-treesitter"] = {
+    loaded = true,
+    path = "/Users/example/.local/share/nvim/site/pack/packer/start/cmp-treesitter",
+    url = "https://github.com/ray-x/cmp-treesitter"
+  },
   ["cmp-vsnip"] = {
     loaded = true,
     path = "/Users/example/.local/share/nvim/site/pack/packer/start/cmp-vsnip",
@@ -434,6 +439,22 @@ _G.packer_plugins = {
 }
 
 time([[Defining packer_plugins]], false)
+-- Config for: nvim-cmp
+time([[Config for nvim-cmp]], true)
+require('config.nvim-cmp')
+time([[Config for nvim-cmp]], false)
+-- Config for: skkeleton
+time([[Config for skkeleton]], true)
+require('config.skkeleton')
+time([[Config for skkeleton]], false)
+-- Config for: nvim-web-devicons
+time([[Config for nvim-web-devicons]], true)
+require('config.nvim-web-devicons')
+time([[Config for nvim-web-devicons]], false)
+-- Config for: nvim-colorizer.lua
+time([[Config for nvim-colorizer.lua]], true)
+require('config.nvim-colorizer')
+time([[Config for nvim-colorizer.lua]], false)
 -- Config for: nvim-hlslens
 time([[Config for nvim-hlslens]], true)
 require('config.nvim-hlslens')
@@ -442,10 +463,6 @@ time([[Config for nvim-hlslens]], false)
 time([[Config for vim-vsnip]], true)
 require('config.vim-vsnip')
 time([[Config for vim-vsnip]], false)
--- Config for: skkeleton
-time([[Config for skkeleton]], true)
-require('config.skkeleton')
-time([[Config for skkeleton]], false)
 -- Config for: nvim-lspconfig
 time([[Config for nvim-lspconfig]], true)
 require('config.nvim-lspconfig')
@@ -454,10 +471,18 @@ time([[Config for nvim-lspconfig]], false)
 time([[Config for nvim-transparent]], true)
 require('config.nvim-transparent')
 time([[Config for nvim-transparent]], false)
--- Config for: nvim-gps
-time([[Config for nvim-gps]], true)
-require('config.nvim-gps')
-time([[Config for nvim-gps]], false)
+-- Config for: winresizer
+time([[Config for winresizer]], true)
+require('config.winresizer')
+time([[Config for winresizer]], false)
+-- Config for: fidget.nvim
+time([[Config for fidget.nvim]], true)
+require('config.fidget')
+time([[Config for fidget.nvim]], false)
+-- Config for: nvim-ts-autotag
+time([[Config for nvim-ts-autotag]], true)
+require('config.nvim-ts-autotag')
+time([[Config for nvim-ts-autotag]], false)
 -- Config for: filetype.nvim
 time([[Config for filetype.nvim]], true)
 vim.g.did_load_filetypes = 1
@@ -466,6 +491,18 @@ time([[Config for filetype.nvim]], false)
 time([[Config for nvim-lsp-installer]], true)
 require('config.nvim-lsp-installer')
 time([[Config for nvim-lsp-installer]], false)
+-- Config for: nvim-treesitter
+time([[Config for nvim-treesitter]], true)
+require('config.treesitter')
+time([[Config for nvim-treesitter]], false)
+-- Config for: nvim-autopairs
+time([[Config for nvim-autopairs]], true)
+require('config.nvim-autopairs')
+time([[Config for nvim-autopairs]], false)
+-- Config for: qf_helper.nvim
+time([[Config for qf_helper.nvim]], true)
+require('config.qf_helper')
+time([[Config for qf_helper.nvim]], false)
 -- Config for: fzf.vim
 time([[Config for fzf.vim]], true)
 require('config.fzf')
@@ -474,38 +511,34 @@ time([[Config for fzf.vim]], false)
 time([[Config for git-messenger.vim]], true)
 require('config.git-messenger')
 time([[Config for git-messenger.vim]], false)
--- Config for: nvim-web-devicons
-time([[Config for nvim-web-devicons]], true)
-require('config.nvim-web-devicons')
-time([[Config for nvim-web-devicons]], false)
+-- Config for: ranger.vim
+time([[Config for ranger.vim]], true)
+require('config.ranger')
+time([[Config for ranger.vim]], false)
 -- Config for: gitsigns.nvim
 time([[Config for gitsigns.nvim]], true)
 require('config.gitsigns')
 time([[Config for gitsigns.nvim]], false)
--- Config for: qf_helper.nvim
-time([[Config for qf_helper.nvim]], true)
-require('config.qf_helper')
-time([[Config for qf_helper.nvim]], false)
--- Config for: aerial.nvim
-time([[Config for aerial.nvim]], true)
-require('config.aerial')
-time([[Config for aerial.nvim]], false)
--- Config for: nvim-autopairs
-time([[Config for nvim-autopairs]], true)
-require('config.nvim-autopairs')
-time([[Config for nvim-autopairs]], false)
 -- Config for: skkeleton_indicator.nvim
 time([[Config for skkeleton_indicator.nvim]], true)
 require('config.skkeleton_indicator')
 time([[Config for skkeleton_indicator.nvim]], false)
--- Config for: spaceless.nvim
-time([[Config for spaceless.nvim]], true)
-require('config.spaceless')
-time([[Config for spaceless.nvim]], false)
+-- Config for: aerial.nvim
+time([[Config for aerial.nvim]], true)
+require('config.aerial')
+time([[Config for aerial.nvim]], false)
+-- Config for: vim-tmux-navigator
+time([[Config for vim-tmux-navigator]], true)
+require('config.vim-tmux-navigator')
+time([[Config for vim-tmux-navigator]], false)
 -- Config for: spellsitter.nvim
 time([[Config for spellsitter.nvim]], true)
 require('config.spellsitter')
 time([[Config for spellsitter.nvim]], false)
+-- Config for: vim-lastplace
+time([[Config for vim-lastplace]], true)
+require('config.vim-lastplace')
+time([[Config for vim-lastplace]], false)
 -- Config for: lualine.nvim
 time([[Config for lualine.nvim]], true)
 require('config.lualine')
@@ -514,50 +547,22 @@ time([[Config for lualine.nvim]], false)
 time([[Config for tig-explorer.vim]], true)
 require('config.tig-explorer')
 time([[Config for tig-explorer.vim]], false)
--- Config for: fidget.nvim
-time([[Config for fidget.nvim]], true)
-require('config.fidget')
-time([[Config for fidget.nvim]], false)
--- Config for: marks.nvim
-time([[Config for marks.nvim]], true)
-require('config.marks')
-time([[Config for marks.nvim]], false)
 -- Config for: trouble.nvim
 time([[Config for trouble.nvim]], true)
 require('config.trouble')
 time([[Config for trouble.nvim]], false)
--- Config for: nvim-treesitter
-time([[Config for nvim-treesitter]], true)
-require('config.treesitter')
-time([[Config for nvim-treesitter]], false)
--- Config for: nvim-ts-autotag
-time([[Config for nvim-ts-autotag]], true)
-require('config.nvim-ts-autotag')
-time([[Config for nvim-ts-autotag]], false)
--- Config for: vim-lastplace
-time([[Config for vim-lastplace]], true)
-require('config.vim-lastplace')
-time([[Config for vim-lastplace]], false)
--- Config for: vim-tmux-navigator
-time([[Config for vim-tmux-navigator]], true)
-require('config.vim-tmux-navigator')
-time([[Config for vim-tmux-navigator]], false)
--- Config for: null-ls.nvim
-time([[Config for null-ls.nvim]], true)
-require('config.null-ls')
-time([[Config for null-ls.nvim]], false)
--- Config for: winresizer
-time([[Config for winresizer]], true)
-require('config.winresizer')
-time([[Config for winresizer]], false)
--- Config for: nvim-cmp
-time([[Config for nvim-cmp]], true)
-require('config.nvim-cmp')
-time([[Config for nvim-cmp]], false)
--- Config for: ranger.vim
-time([[Config for ranger.vim]], true)
-require('config.ranger')
-time([[Config for ranger.vim]], false)
+-- Config for: marks.nvim
+time([[Config for marks.nvim]], true)
+require('config.marks')
+time([[Config for marks.nvim]], false)
+-- Config for: bufferline.nvim
+time([[Config for bufferline.nvim]], true)
+require('config.bufferline')
+time([[Config for bufferline.nvim]], false)
+-- Config for: nvim-gps
+time([[Config for nvim-gps]], true)
+require('config.nvim-gps')
+time([[Config for nvim-gps]], false)
 -- Config for: nord.nvim
 time([[Config for nord.nvim]], true)
 require('config.nord')
@@ -566,14 +571,14 @@ time([[Config for nord.nvim]], false)
 time([[Config for close-buffers.nvim]], true)
 require('config.close-buffers')
 time([[Config for close-buffers.nvim]], false)
--- Config for: nvim-colorizer.lua
-time([[Config for nvim-colorizer.lua]], true)
-require('config.nvim-colorizer')
-time([[Config for nvim-colorizer.lua]], false)
--- Config for: bufferline.nvim
-time([[Config for bufferline.nvim]], true)
-require('config.bufferline')
-time([[Config for bufferline.nvim]], false)
+-- Config for: spaceless.nvim
+time([[Config for spaceless.nvim]], true)
+require('config.spaceless')
+time([[Config for spaceless.nvim]], false)
+-- Config for: null-ls.nvim
+time([[Config for null-ls.nvim]], true)
+require('config.null-ls')
+time([[Config for null-ls.nvim]], false)
 -- Load plugins in order defined by `after`
 time([[Sequenced loading]], true)
 vim.cmd [[ packadd cmp-skkeleton ]]
@@ -586,18 +591,18 @@ time([[Defining lazy-load commands]], false)
 
 -- Keymap lazy-loads
 time([[Defining lazy-load keymaps]], true)
+vim.cmd [[noremap <silent> gbc <cmd>lua require("packer.load")({'Comment.nvim'}, { keys = "gbc", prefix = "" }, _G.packer_plugins)<cr>]]
 vim.cmd [[noremap <silent> gc <cmd>lua require("packer.load")({'Comment.nvim'}, { keys = "gc", prefix = "" }, _G.packer_plugins)<cr>]]
 vim.cmd [[noremap <silent> gcc <cmd>lua require("packer.load")({'Comment.nvim'}, { keys = "gcc", prefix = "" }, _G.packer_plugins)<cr>]]
-vim.cmd [[noremap <silent> gbc <cmd>lua require("packer.load")({'Comment.nvim'}, { keys = "gbc", prefix = "" }, _G.packer_plugins)<cr>]]
 time([[Defining lazy-load keymaps]], false)
 
 vim.cmd [[augroup packer_load_aucmds]]
 vim.cmd [[au!]]
   -- Event lazy-loads
 time([[Defining lazy-load event autocommands]], true)
+vim.cmd [[au CursorMoved * ++once lua require("packer.load")({'quick-scope'}, { event = "CursorMoved *" }, _G.packer_plugins)]]
 vim.cmd [[au InsertEnter * ++once lua require("packer.load")({'better-escape.nvim'}, { event = "InsertEnter *" }, _G.packer_plugins)]]
 vim.cmd [[au BufReadPre * ++once lua require("packer.load")({'FixCursorHold.nvim'}, { event = "BufReadPre *" }, _G.packer_plugins)]]
-vim.cmd [[au CursorMoved * ++once lua require("packer.load")({'quick-scope'}, { event = "CursorMoved *" }, _G.packer_plugins)]]
 time([[Defining lazy-load event autocommands]], false)
 vim.cmd("augroup END")
 if should_profile then save_profiles(0) end
