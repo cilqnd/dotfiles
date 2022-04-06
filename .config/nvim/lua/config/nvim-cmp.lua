@@ -2,7 +2,7 @@ local cmp = require('cmp')
 local lspkind = require('lspkind')
 
 cmp.setup({
-  experimental = { ghost_text = { hl_group = 'IncSearch' } },
+  experimental = { ghost_text = true },
   snippet = {
     expand = function(args)
       vim.fn['vsnip#anonymous'](args.body)
