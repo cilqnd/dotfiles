@@ -4,14 +4,14 @@ treesitter.setup {
   ensure_installed = 'maintained',
   sync_install = false,
   highlight = { enable = true, use_languagetree = true },
-  indent = { enable = false },
+  indent = { enable = true },
   incremental_selection = {
     enable = true,
     keymaps = {
-      init_selection = '<Leader>ni',
-      node_incremental = '<Leader>nni',
-      scope_incremental = '<Leader>nsi',
-      node_decremental = '<Leader>nnd',
+      init_selection = '<leader>v',
+      node_incremental = 'i',
+      scope_incremental ='s',
+      node_decremental = 'd',
     },
   },
   refactor = {
