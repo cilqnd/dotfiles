@@ -110,7 +110,7 @@ function M.setup()
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
 
     -- surround
-    use { 'tpope/vim-surround' }
+    use { 'ur4ltz/surround.nvim', config = [[require('config.surround')]] }
 
     -- comment
     use { 'numToStr/Comment.nvim', keys = { 'gc', 'gcc', 'gbc' }, config = [[require('config.comment')]] }
