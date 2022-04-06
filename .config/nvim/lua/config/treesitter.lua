@@ -25,8 +25,8 @@ treesitter.setup {
     prev_selection = ',',
     keymaps = {
       ['.'] = 'textsubjects-smart',
-      -- 有効にならない？
-      [';'] = 'textsubjects-container-outer',
+      -- select mode のときに ; がバッティングする
+      -- [';'] = 'textsubjects-container-outer',
       -- ['i;'] = 'textsubjects-container-inner',
     },
   },

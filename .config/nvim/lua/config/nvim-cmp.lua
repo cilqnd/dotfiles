@@ -26,7 +26,14 @@ cmp.setup({
     ['<CR>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Insert }),
     ['<C-d>'] = cmp.mapping(cmp.mapping.scroll_docs(-4), { 'i', 'c' }),
     ['<C-f>'] = cmp.mapping(cmp.mapping.scroll_docs(4), { 'i', 'c' }),
-    ['<C-x><C-b>'] = cmp.mapping(cmp.mapping.complete({
+    ['<C-x><C-e>'] = cmp.mapping(cmp.mapping.complete({
+      config = {
+        sources = {
+          { name = 'emoji' },
+        },
+      },
+    }), { 'i' }),
+    ['<C-x><C-f>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'buffer' },
@@ -100,6 +107,7 @@ cmp.setup({
     { name = 'treesitter' },
     { name = 'vsnip' },
     { name = 'cmp_tabnine' },
+    -- : を入力すると出る
     { name = 'emoji' },
   }, {
     { name = 'buffer' },
