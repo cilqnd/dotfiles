@@ -13,50 +13,51 @@ cmp.setup({
       c = cmp.mapping.close(),
     }),
     ['<CR>'] = cmp.mapping.confirm({ select = true }),
-    -- ['<C-x><C-u>'] = cmp.mapping(cmp.mapping.scroll_docs(-4), { 'i', 'c' }),
-    -- ['<C-x><C-f>'] = cmp.mapping(cmp.mapping.scroll_docs(4), { 'i', 'c' }),
+    -- できない
+    -- ['<C-u>'] = cmp.mapping(cmp.mapping.scroll_docs(-4), { 'i', 'c' }),
+    -- ['<C-f>'] = cmp.mapping(cmp.mapping.scroll_docs(4), { 'i', 'c' }),
     ['<C-x><C-b>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'buffer' },
         },
       },
-    }), { 'i', 'c' }),
+    }), { 'i' }),
     ['<C-x><C-p>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'path' },
         },
       },
-    }), { 'i', 'c' }),
+    }), { 'i' }),
     ['<C-x><C-t>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'treesitter' },
         },
       },
-    }), { 'i', 'c' }),
+    }), { 'i' }),
     ['<C-x><C-c>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'cmp_tabnine' },
         },
       },
-    }), { 'i', 'c' }),
+    }), { 'i' }),
     ['<C-x><C-l>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'nvim_lsp' },
         },
       },
-    }), { 'i', 'c' }),
+    }), { 'i' }),
     ['<C-x><C-s>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'vsnip' },
         },
       },
-    }), { 'i', 'c' }),
+    }), { 'i' }),
     ['<C-x><C-x>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
   },
   formatting = {

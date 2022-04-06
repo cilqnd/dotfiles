@@ -17,7 +17,7 @@ treesitter.setup {
   refactor = {
     smart_rename = { enable = true, keymaps = { smart_rename = '<Leader>nsr' } },
     -- 有効にならない？
-    -- highlight_definitions = { enable = true, clear_on_cursor_move = true },
+    highlight_definitions = { enable = true, clear_on_cursor_move = true },
     -- highlight_current_scope = { enable = true }
   },
   textsubjects = {
