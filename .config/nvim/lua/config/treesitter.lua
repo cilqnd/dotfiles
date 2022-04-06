@@ -16,13 +16,14 @@ treesitter.setup {
   },
   refactor = {
     smart_rename = { enable = true, keymaps = { smart_rename = '<Leader>nsr' } },
-    -- 有効にならない？
     highlight_definitions = { enable = true, clear_on_cursor_move = true },
+    -- めっちゃハイライトされる
     -- highlight_current_scope = { enable = true }
   },
   textsubjects = {
     enable = true,
-    prev_selection = ',',
+      -- select mode のときに , がバッティングする
+    -- prev_selection = ',',
     keymaps = {
       ['.'] = 'textsubjects-smart',
       -- select mode のときに ; がバッティングする
