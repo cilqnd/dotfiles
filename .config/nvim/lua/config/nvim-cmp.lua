@@ -18,7 +18,7 @@ cmp.setup({
           cmp_tabnine = '[T9]',
           nvim_lsp = '[LSP]',
           nvim_lsp_signature_help = '[SIGN]',
-          -- path = '[PATH]',
+          path = '[PATH]',
           treesitter = '[T]',
           vsnip = '[SNIP]',
         })[entry.source.name]
@@ -31,6 +31,7 @@ cmp.setup({
     { name = 'cmp_tabnine' },
     { name = 'nvim_lsp' },
     { name = 'nvim_lsp_signature_help' },
+    { name = 'path' },
     { name = 'treesitter' },
     { name = 'vsnip' },
   },
@@ -46,5 +47,6 @@ cmp.setup.cmdline('/', {
 cmp.setup.cmdline(':', {
   sources = {
     { name = 'cmdline' },
+    { name = 'path' },
   },
 })
