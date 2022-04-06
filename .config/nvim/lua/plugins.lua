@@ -59,11 +59,10 @@ function M.setup()
     use { 'hrsh7th/cmp-nvim-lsp-signature-help', requires = 'hrsh7th/nvim-cmp' }
     use { 'hrsh7th/cmp-vsnip', requires = { 'hrsh7th/nvim-cmp', 'hrsh7th/vim-vsnip' } }
     use { 'onsails/lspkind-nvim', requires = 'hrsh7th/nvim-cmp' }
-    -- use { 'tzachar/cmp-tabnine', run = './install.sh', requires = 'hrsh7th/nvim-cmp' }
-    -- use { 'hrsh7th/cmp-vsnip', requires = 'hrsh7th/nvim-cmp' }
-    -- use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
+    use { 'tzachar/cmp-tabnine', run='./install.sh', requires = 'hrsh7th/nvim-cmp' }
     use { 'hrsh7th/cmp-buffer', requires = 'hrsh7th/nvim-cmp' }
     use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
+    -- use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
 
     -- snippet
     use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }
