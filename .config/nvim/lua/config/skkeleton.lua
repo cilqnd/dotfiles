@@ -1,3 +1,13 @@
+function SetAutoCmp(mode)
+  local cmp = require('cmp')
+
+  if mode then
+    cmp.setup.buffer({ enabled = true })
+  else
+    cmp.setup.buffer({ enabled = false })
+  end
+end
+
 vim.cmd[[
 function! s:skkeleton_init() abort
   call skkeleton#config({
@@ -44,9 +54,9 @@ augroup END
 imap <C-j> <Plug>(skkeleton-toggle)
 cmap <C-j> <Plug>(skkeleton-toggle)
 
-" augroup skkeleton-coc
-"   autocmd!
-"   autocmd User skkeleton-enable-pre let b:coc_suggest_disable = v:true
-"   autocmd User skkeleton-disable-pre let b:coc_suggest_disable = v:false
-" augroup END
+augroup skkeleton-cmp
+  autocmd!
+  autocmd User skkeleton-enable-pre lua SetAutoCmp(false)
+  autocmd User skkeleton-disable-pre lua SetAutoCmp(true)
+augroup END
 ]]

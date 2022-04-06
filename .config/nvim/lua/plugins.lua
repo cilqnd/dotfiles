@@ -62,9 +62,8 @@ function M.setup()
     -- use { 'tzachar/cmp-tabnine', run = './install.sh', requires = 'hrsh7th/nvim-cmp' }
     -- use { 'hrsh7th/cmp-vsnip', requires = 'hrsh7th/nvim-cmp' }
     -- use { 'hrsh7th/cmp-path', requires = 'hrsh7th/nvim-cmp' }
-    -- use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
-    -- use { 'vim-skk/skkeleton', requires = { 'vim-denops/denops.vim' } }
-    -- use { 'rinx/cmp-skkeleton', after = { 'nvim-cmp', 'skkeleton' }, requires = 'vim-skk/skkeleton' }
+    use { 'hrsh7th/cmp-buffer', requires = 'hrsh7th/nvim-cmp' }
+    use { 'hrsh7th/cmp-cmdline', requires = 'hrsh7th/nvim-cmp' }
 
     -- snippet
     use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }
@@ -145,7 +144,7 @@ function M.setup()
 
     -- skk
     use { 'vim-skk/skkeleton', config = [[require('config.skkeleton')]], requires = 'vim-denops/denops.vim' }
-    use { 'rinx/cmp-skkeleton', config = [[require('config.cmp-skkeleton')]], after = { 'nvim-cmp', 'skkeleton' } }
+    use { 'rinx/cmp-skkeleton', after = { 'nvim-cmp', 'skkeleton' } }
     use { 'delphinus/skkeleton_indicator.nvim', config = [[require('config.skkeleton_indicator')]], requires = 'vim-skk/skkeleton' }
 
     -- ranger
