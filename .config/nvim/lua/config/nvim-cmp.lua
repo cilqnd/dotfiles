@@ -2,6 +2,7 @@ local cmp = require('cmp')
 local lspkind = require('lspkind')
 
 cmp.setup({
+  -- preselect = cmp.PreselectMode.None,
   experimental = { ghost_text = true },
   snippet = {
     expand = function(args)
@@ -23,7 +24,9 @@ cmp.setup({
       c = cmp.mapping.close(),
     }),
     ['<C-y>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Replace }),
-    ['<CR>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Insert }),
+    -- ['<CR>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Insert }),
+    -- 選択しないでCRしたら最初の候補を選択してしまうため、select = false に
+    ['<CR>'] = cmp.mapping.confirm({ select = false, behavior = cmp.ConfirmBehavior.Insert }),
     ['<C-d>'] = cmp.mapping(cmp.mapping.scroll_docs(-4), { 'i', 'c' }),
     ['<C-f>'] = cmp.mapping(cmp.mapping.scroll_docs(4), { 'i', 'c' }),
     ['<C-x><C-e>'] = cmp.mapping(cmp.mapping.complete({

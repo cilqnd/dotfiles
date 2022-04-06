@@ -32,19 +32,14 @@ cnoremap <C-e> <End>
 cnoremap <C-f> <Right>
 cnoremap <C-b> <Left>
 cnoremap <C-d> <Del>
-" diso で スニペット可能
-" nnoremap <Leader>vj a<C-R>=strftime("%F %T %Z")<CR><ESC>
-" nnoremap <Leader>vu a<C-R>=system("date -u '+%F %T %Z' \| tr -d '\n'")<CR><ESC>
 
 augroup Shape
   autocmd!
   autocmd ExitPre * set guicursor=a:ver25
 augroup END
 
-"highlight IncSearch gui=reverse
-
 augroup highlight_yank
-    autocmd!
-    au TextYankPost * silent! lua vim.highlight.on_yank { higroup = 'IncSearch', timeout = 500 }
+  autocmd!
+  au TextYankPost * silent! lua vim.highlight.on_yank { higroup = 'IncSearch', timeout = 500 }
 augroup END
 ]]

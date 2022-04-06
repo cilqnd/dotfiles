@@ -104,6 +104,7 @@ function M.setup()
 
     -- search
     use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }
+    use 'haya14busa/vim-asterisk'
 
     -- icon
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
