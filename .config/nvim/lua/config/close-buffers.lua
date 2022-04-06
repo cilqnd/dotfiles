@@ -16,21 +16,21 @@ require('close_buffers').setup({
 
 vim.api.nvim_set_keymap(
   'n',
-  '<leader>ch',
+  '<leader>th',
   [[<CMD>lua require('close_buffers').delete({type = 'hidden'})<CR>]],
   { noremap = true, silent = true }
 )
 
 vim.api.nvim_set_keymap(
   'n',
-  '<leader>cn',
+  '<leader>tn',
   [[<CMD>lua require('close_buffers').delete({type = 'nameless'})<CR>]],
   { noremap = true, silent = true }
 )
 
 vim.api.nvim_set_keymap(
   'n',
-  '<leader>cc',
+  '<leader>tc',
   [[<CMD>lua require('close_buffers').delete({type = 'this'})<CR>]],
   { noremap = true, silent = true }
 )
