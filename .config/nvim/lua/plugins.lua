@@ -183,6 +183,9 @@ function M.setup()
     -- todo
     use { 'folke/todo-comments.nvim', config = [[require('config.todo-comments')]], requires = 'nvim-lua/plenary.nvim' }
 
+    -- key bindings
+    use { 'folke/which-key.nvim' }
+
     -- Bootstrap Neovim
     if packer_bootstrap then
       print 'Restart Neovim required after installation!'

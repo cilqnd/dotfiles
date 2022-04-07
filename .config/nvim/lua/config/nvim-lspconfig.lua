@@ -1,7 +1,9 @@
 local virtualtypes = require('virtualtypes')
+local aerial = require('aerial')
 
-local on_attach = function(_, bufnr)
+local on_attach = function(client, bufnr)
   virtualtypes.on_attach()
+  aerial.on_attach(client, bufnr)
 
   local opts = { noremap = true, silent = true }
 
