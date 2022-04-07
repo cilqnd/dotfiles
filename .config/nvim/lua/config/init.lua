@@ -3,6 +3,10 @@ require('config.options')
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ','
 
+vim.cmd('command! ReloadConfig lua require("utils").reloadconfig()')
+
+vim.api.nvim_set_keymap('n', '<leader>vs', '<cmd>ReloadConfig<CR>', {})
+
 vim.cmd[[
 nnoremap ZQ <Nop>
 nnoremap ZZ <Nop>
