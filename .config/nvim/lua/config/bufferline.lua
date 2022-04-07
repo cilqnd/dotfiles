@@ -1,15 +1,15 @@
 local bufferline = require('bufferline')
 
-bufferline.setup {
+bufferline.setup({
   options = {
     numbers = 'none',
     diagnostics = 'nvim_lsp',
-    separator_style = 'padded_slant',
+    separator_style = 'thin',
     show_tab_indicators = false,
     show_buffer_close_icons = false,
     show_close_icon = false,
   },
-}
+})
 
 local opts = { noremap = true, silent = true }
 

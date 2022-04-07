@@ -33,6 +33,12 @@ local function normal_keymap()
   local keymap = {
     w = { '<cmd>update!<CR>', 'Save' },
     q = { '<cmd>q!<CR>', 'Quit' },
+    b = {
+      name = 'Buffer',
+      a = { "require('close_buffers').wipe({ type = 'all' })", 'Close All Buffer' },
+      c = { "<CMD>lua require('close_buffers').delete({type = 'this'})<CR>", 'Close Buffer' },
+      o = { "require('close_buffers').wipe({ type = 'other' })", 'Close Other Buffer' },
+    },
   }
 
   whichkey.register(keymap, opts)

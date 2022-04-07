@@ -46,7 +46,7 @@ set splitbelow
 set splitright
 set tabstop=2
 set termguicolors
-set timeoutlen=1000
+set timeoutlen=500
 set undofile
 set updatetime=300
 set winblend=10
