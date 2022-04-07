@@ -39,10 +39,17 @@ treesitter.setup({
     select = {
       enable = true,
       lookahead = true,
-      keymaps = {
-        -- ['il'] = '@block.inner',
-        -- ['il'] = '@scopename.inner',
-        ['il'] = '@statement.outer',
+      -- keymaps = {
+      --   ['il'] = '@block.inner',
+      --   ['al'] = '@block.outer',
+      -- },
+    },
+    lsp_interop = {
+      enable = true,
+      border = 'none',
+      peek_definition_code = {
+        ['<leader>df'] = '@function.outer',
+        ['<leader>dF'] = '@class.outer',
       },
     },
   },
