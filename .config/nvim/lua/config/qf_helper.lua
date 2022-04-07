@@ -24,5 +24,5 @@ qf_helper.setup({
 local opts = { noremap = true, silent = true }
 vim.api.nvim_set_keymap('n', '<C-N>', '<cmd>QNext<CR>', opts)
 vim.api.nvim_set_keymap('n', '<C-P>', '<cmd>QPrev<CR>', opts)
-vim.api.nvim_set_keymap('n', '<leader>q', '<cmd>QFToggle!<CR>', opts)
-vim.api.nvim_set_keymap('n', '<leader>l', '<cmd>LLToggle!<CR>', opts)
+vim.api.nvim_set_keymap('n', '<localleader>q', '<cmd>QFToggle!<CR>', opts)
+vim.api.nvim_set_keymap('n', '<localleader>l', '<cmd>LLToggle!<CR>', opts)

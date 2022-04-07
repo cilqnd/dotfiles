@@ -11,8 +11,6 @@ cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? '\<BS>\<C-c>' : 'j'
 
 tnoremap <ESC> <C-\><C-n>
 
-nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
-
 nnoremap Q @q
 
 nnoremap [q :cprevious<CR>zz

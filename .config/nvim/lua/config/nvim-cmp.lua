@@ -78,7 +78,7 @@ cmp.setup({
         },
       },
     }), { 'i' }),
-    ['<C-l>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
+    ['<C-x><C-x>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
   },
   formatting = {
     fields = { 'kind', 'abbr', 'menu' },

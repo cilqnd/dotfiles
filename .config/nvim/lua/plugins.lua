@@ -85,6 +85,7 @@ function M.setup()
     use { 'RRethy/nvim-treesitter-endwise', requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'stevearc/aerial.nvim', config = [[require('config.aerial')]], requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
 
     -- marks
     use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
@@ -178,6 +179,9 @@ function M.setup()
 
     -- tmux
     use { 'christoomey/vim-tmux-navigator', config = [[require('config.vim-tmux-navigator')]] }
+
+    -- todo
+    use { 'folke/todo-comments.nvim', config = [[require('config.todo-comments')]], requires = 'nvim-lua/plenary.nvim' }
 
     -- Bootstrap Neovim
     if packer_bootstrap then

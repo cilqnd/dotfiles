@@ -23,28 +23,27 @@ treesitter.setup({
   textsubjects = {
     enable = true,
       -- select mode のときに , がバッティングする
-    -- prev_selection = ',',
+    prev_selection = '<localleader>,',
     keymaps = {
-      ['.'] = 'textsubjects-smart',
+      ['<localleader>.'] = 'textsubjects-smart',
       -- select mode のときに ; がバッティングする
-      -- [';'] = 'textsubjects-container-outer',
-      -- ['i;'] = 'textsubjects-container-inner',
+      ['<localleader>;'] = 'textsubjects-container-outer',
+      ['<localleader>:'] = 'textsubjects-container-inner',
     },
   },
   endwise = { enable = true },
   matchup = {
     enable = true,
   },
-  -- textobjects = {
-  --   select = {
-  --     enable = true,
-  --     lookahead = true,
-  --     keymaps = {
-  --       ["af"] = "@function.outer",
-  --       ["if"] = "@function.inner",
-  --       ["ac"] = "@class.outer",
-  --       ["ic"] = "@class.inner",
-  --     },
-  --   },
-  -- },
+  textobjects = {
+    select = {
+      enable = true,
+      lookahead = true,
+      keymaps = {
+        -- ['il'] = '@block.inner',
+        -- ['il'] = '@scopename.inner',
+        ['il'] = '@statement.outer',
+      },
+    },
+  },
 })
