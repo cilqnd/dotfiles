@@ -203,6 +203,14 @@ function M.setup()
       end,
     }
 
+    -- Terminal
+    use {
+      'akinsho/toggleterm.nvim',
+      keys = { [[<C-\>]] },
+      cmd = { 'ToggleTerm', 'TermExec' },
+      config = [[require('config.toggleterm')]],
+    }
+
     -- Bootstrap Neovim
     if packer_bootstrap then
       print 'Restart Neovim required after installation!'
