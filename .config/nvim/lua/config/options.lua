@@ -41,6 +41,7 @@ set showmatch
 set signcolumn=auto:2
 set smartcase
 set softtabstop=2
+" set spell
 set splitbelow
 set splitright
 set tabstop=2

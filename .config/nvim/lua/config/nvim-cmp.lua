@@ -36,7 +36,7 @@ cmp.setup({
         },
       },
     }), { 'i' }),
-    ['<C-x><C-f>'] = cmp.mapping(cmp.mapping.complete({
+    ['<C-x><C-b>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'buffer' },

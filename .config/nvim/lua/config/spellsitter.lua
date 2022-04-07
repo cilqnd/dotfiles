@@ -1,3 +1,3 @@
 local spellsitter = require('spellsitter')
 
-spellsitter.setup()
+spellsitter.setup({ enable = true })

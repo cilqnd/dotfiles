@@ -31,7 +31,16 @@ treesitter.setup({
       ['<localleader>:'] = 'textsubjects-container-inner',
     },
   },
-  endwise = { enable = true },
+  autotag = {
+    enable = true,
+  },
+  context_commentstring = {
+    enable = true,
+    enable_autocmd = false,
+  },
+  endwise = {
+    enable = true,
+  },
   matchup = {
     enable = true,
   },

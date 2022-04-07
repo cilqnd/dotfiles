@@ -116,6 +116,7 @@ function M.setup()
 
     -- comment
     use { 'numToStr/Comment.nvim', keys = { 'gc', 'gcc', 'gbc' }, config = [[require('config.comment')]] }
+    use { 'JoosepAlviste/nvim-ts-context-commentstring', require = 'nvim-treesitter/nvim-treesitter' }
 
     -- auto pairs
     use { 'windwp/nvim-autopairs', config = [[require('config.nvim-autopairs')]], requires = 'nvim-treesitter' }
@@ -184,7 +185,13 @@ function M.setup()
     use { 'folke/todo-comments.nvim', config = [[require('config.todo-comments')]], requires = 'nvim-lua/plenary.nvim' }
 
     -- key bindings
-    use { 'folke/which-key.nvim' }
+    use {
+      'folke/which-key.nvim',
+      event = 'VimEnter',
+      config = function ()
+        require('config.which-key').setup()
+      end,
+    }
 
     -- Bootstrap Neovim
     if packer_bootstrap then
