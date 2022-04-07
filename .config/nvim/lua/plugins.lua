@@ -184,6 +184,16 @@ function M.setup()
     -- todo
     use { 'folke/todo-comments.nvim', config = [[require('config.todo-comments')]], requires = 'nvim-lua/plenary.nvim' }
 
+    -- refactoring
+    use {
+      'ThePrimeagen/refactoring.nvim',
+      config = [[require('config.refactoring')]],
+      requires = {
+        { 'nvim-lua/plenary.nvim' },
+        { 'nvim-treesitter/nvim-treesitter' },
+      },
+    }
+
     -- key bindings
     use {
       'folke/which-key.nvim',
