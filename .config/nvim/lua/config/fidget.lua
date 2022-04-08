@@ -6,8 +6,8 @@ fidget.setup({
     right = true,
   },
   window = {
-    relative = "win",
-    blend = 15,
+    relative = 'win',
+    blend = 0,
     zindex = nil,
   },
 })

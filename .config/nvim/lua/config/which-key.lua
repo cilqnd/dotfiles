@@ -6,6 +6,9 @@ local conf = {
   window = {
     border = 'none',
     position = 'bottom',
+    margin = { 1, 0, 1, 0 },
+    padding = { 2, 2, 2, 2 },
+    winblend = 0
   },
 }
 
@@ -41,7 +44,26 @@ local function normal_keymap()
     },
     g = { name = 'Git' },
     r = { name = 'Ranger' },
-    f = { name = 'Fzf' },
+    f = {
+      name = 'Find',
+      F = { "<cmd>Telescope find_files<cr>", 'Files' },
+      f = { "<cmd>Telescope git_files<cr>", 'Files' },
+      b = { "<cmd>Telescope buffers<cr>", 'Buffers' },
+      h = { "<cmd>Telescope help_tags<cr>", 'Help' },
+      -- O = { "<cmd>Telescope oldfiles<cr>", 'Old Files' },
+      o = { "<cmd>Telescope frecency<cr>", 'Old Files' },
+      g = { "<cmd>Telescope live_grep<cr>", 'Live Grep' },
+      c = { "<cmd>Telescope commands<cr>", 'Commands' },
+      r = { "<cmd>Telescope file_browser<cr>", 'Browser' },
+      w = { "<cmd>Telescope current_buffer_fuzzy_find<cr>", 'Current Buffer' },
+      p = { "<cmd>Telescope packer<cr>", 'Packer' },
+      -- e = { "<cmd>Ranger<cr>", 'Explorer' },
+    },
+    p = {
+      name = 'Project',
+      p = { "<cmd>Telescope project<cr>", 'List' },
+      s = { "<cmd>Telescope repo list<cr>", 'Search' },
+    },
     R = {
       name = 'Refactor',
       i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<CR>]], 'Inline Variable' },
@@ -49,7 +71,6 @@ local function normal_keymap()
       c = { [[ <Esc><cmd>lua require('refactoring').debug.cleanup({below = false})<CR>]], 'Debug Cleanup' },
     },
     l = { name = 'LSP' },
-    p = { name = 'Plugin' },
   }
 
   whichkey.register(keymap, opts)

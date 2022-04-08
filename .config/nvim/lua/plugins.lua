@@ -106,6 +106,12 @@ function M.setup()
     -- search
     use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }
     use 'haya14busa/vim-asterisk'
+    use { 'nvim-telescope/telescope.nvim', config = [[require('config.telescope')]], requires = 'nvim-lua/plenary.nvim' }
+    use { 'nvim-telescope/telescope-frecency.nvim', requires = 'tami5/sqlite.lua' }
+    use { 'nvim-telescope/telescope-project.nvim', requires = 'nvim-telescope/telescope.nvim' }
+    use { 'cljoly/telescope-repo.nvim', requires = 'nvim-telescope/telescope.nvim' }
+    use { 'nvim-telescope/telescope-file-browser.nvim', requires = 'nvim-telescope/telescope.nvim' }
+    use { 'nvim-telescope/telescope-packer.nvim', requires = 'nvim-telescope/telescope.nvim' }
 
     -- icon
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
