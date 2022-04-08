@@ -40,6 +40,10 @@ augroup Shape
   autocmd ExitPre * set guicursor=a:ver25
 augroup END
 
+" autocmd! TermOpen * set guicursor=a:ver25
+" autocmd! TermEnter * set guicursor=a:ver25
+" autocmd! TermLeave * set guicursor=a:ver25
+
 augroup highlight_yank
   autocmd!
   au TextYankPost * silent! lua vim.highlight.on_yank { higroup = 'IncSearch', timeout = 500 }

@@ -1,4 +1,5 @@
 require('toggleterm').setup({
+  size = 20,
   direction = 'float',
   -- size = 20,
   -- hide_numbers = true,
@@ -13,5 +14,10 @@ require('toggleterm').setup({
     -- width = <value>,
     -- height = <value>,
     winblend = 10,
-  }
+  },
+  shade_filetypes = {},
+  shade_terminals = false,
+  shading_factor = 0.3,
+  start_in_insert = true,
+  persist_size = true,
 })
