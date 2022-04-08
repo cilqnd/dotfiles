@@ -85,7 +85,7 @@ function M.setup()
     use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'stevearc/aerial.nvim', config = [[require('config.aerial')]], requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
-    use { 'lukas-reineke/indent-blankline.nvim', config = [[require('config.indent-blankline')]], requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'lukas-reineke/indent-blankline.nvim', event = 'BufReadPre', config = [[require('config.indent-blankline')]], requires = 'nvim-treesitter/nvim-treesitter' }
 
     -- marks
     use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
