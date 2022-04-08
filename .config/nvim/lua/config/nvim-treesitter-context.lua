@@ -1,5 +1,5 @@
 require('treesitter-context').setup({
-    enable = true,
-    throttle = true,
-    max_lines = 0,
+  enable = false,
+  throttle = true,
+  max_lines = 0,
 })

@@ -149,7 +149,8 @@ function M.setup()
     use { 'farmergreg/vim-lastplace', config = [[require('config.vim-lastplace')]] }
 
     -- quickfix
-    use { 'stevearc/qf_helper.nvim', config = [[require('config.qf_helper')]]}
+    use { 'stevearc/qf_helper.nvim', config = [[require('config.qf_helper')]] }
+    use { 'kevinhwang91/nvim-bqf', config = [[require('config.nvim-bqf')]], ft = 'qf', requires = 'nvim-treesitter/nvim-treesitter' }
 
     -- skk
     use { 'vim-skk/skkeleton', config = [[require('config.skkeleton')]], requires = 'vim-denops/denops.vim' }

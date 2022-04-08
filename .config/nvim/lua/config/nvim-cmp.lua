@@ -57,7 +57,7 @@ cmp.setup({
         },
       },
     }), { 'i' }),
-    ['<C-x><C-c>'] = cmp.mapping(cmp.mapping.complete({
+    ['<C-x><C-a>'] = cmp.mapping(cmp.mapping.complete({
       config = {
         sources = {
           { name = 'cmp_tabnine' },
