@@ -68,6 +68,7 @@ function M.setup()
     use { 'petertriho/cmp-git', requires = 'hrsh7th/nvim-cmp' }
     use { 'hrsh7th/cmp-emoji', requires = 'hrsh7th/nvim-cmp' }
     use { 'romgrk/nvim-treesitter-context', config = [[require('config.nvim-treesitter-context')]], requires = 'nvim-treesitter/nvim-treesitter' }
+    use 'lukas-reineke/cmp-under-comparator'
 
     -- snippet
     -- use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }

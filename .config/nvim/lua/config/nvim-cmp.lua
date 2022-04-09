@@ -9,6 +9,18 @@ cmp.setup({
       vim.fn['vsnip#anonymous'](args.body)
     end,
   },
+  sorting = {
+    comparators = {
+      cmp.config.compare.offset,
+      cmp.config.compare.exact,
+      cmp.config.compare.score,
+      require('cmp-under-comparator').under,
+      cmp.config.compare.kind,
+      cmp.config.compare.sort_text,
+      cmp.config.compare.length,
+      cmp.config.compare.order,
+    },
+  },
   mapping = {
     -- ['<C-o>'] = cmp.mapping(function(fallback)
     --   local fallback_key = vim.api.nvim_replace_termcodes('<Tab>', true, true, true)
