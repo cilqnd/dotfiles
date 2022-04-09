@@ -13,7 +13,7 @@ require('toggleterm').setup({
     border = 'none',
     -- width = <value>,
     -- height = <value>,
-    winblend = 10,
+    winblend = 0,
   },
   shade_filetypes = {},
   shade_terminals = false,
