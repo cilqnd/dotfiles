@@ -171,6 +171,7 @@ function M.setup()
       -- cmd = { 'RangerCurrentDirectory', 'RangerCurrentFile', 'RangerWorkingDirectory' },
       requires = 'rbgrouleff/bclose.vim',
     }
+    use { 'kevinhwang91/rnvimr', config = [[require('config.rnvimr')]] }
 
     -- tig
     use {

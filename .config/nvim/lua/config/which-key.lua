@@ -38,9 +38,9 @@ local function normal_keymap()
     q = { '<cmd>q!<CR>', 'Quit' },
     b = {
       name = 'Buffer',
-      a = { "<cmd>lua require('close_buffers').wipe({ type = 'all' })", 'Close All Buffer' },
+      a = { "<cmd>lua require('close_buffers').wipe({ type = 'all' })<CR>", 'Close All Buffer' },
       c = { "<cmd>lua require('close_buffers').delete({type = 'this'})<CR>", 'Close Buffer' },
-      o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })", 'Close Other Buffer' },
+      o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<CR>", 'Close Other Buffer' },
     },
     g = { name = 'Git' },
     r = { name = 'Ranger' },

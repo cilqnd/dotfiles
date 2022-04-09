@@ -13,6 +13,7 @@ viminfo
 .tags
 
 *.pyo
+*.pyc
 
 curl*.json
 wuzz*.json
