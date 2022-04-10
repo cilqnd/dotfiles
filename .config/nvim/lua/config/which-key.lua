@@ -57,7 +57,34 @@ local local_opts = { mode = 'n',
   nowait = false,
 }
 
--- local bufnr = vim.api.nvim_get_current_buf()
+local normal_no_prefix_opts = {
+  mode = 'n',
+  prefix = '',
+  buffer = nil,
+  silent = true,
+  noremap = true,
+  nowait = false,
+}
+
+local terminal_no_prefix_opts = {
+  mode = 't',
+  prefix = '',
+  buffer = nil,
+  silent = true,
+  noremap = true,
+  nowait = false,
+}
+
+-- local command_no_prefix_opts = {
+--   mode = 'c',
+--   prefix = '',
+--   buffer = nil,
+--   silent = true,
+--   noremap = true,
+--   nowait = false,
+-- }
+
+
 local function normal_keymap()
   local keymap = {
     name = 'Leader',
@@ -170,10 +197,18 @@ local function normal_keymap()
     l = { '<cmd>LLToggle<cr>', 'Toggle Locationlist' },
   }
 
+  local no_prefix_keymap = {
+    -- Q = { '@q' },
+    -- ['ZQ'] = { '' },
+    -- ['ZZ'] = { '' },
+    ['<M-o>'] = { '<cmd>RnvimrToggle<cr>', 'Toggle Ranger' },
+  }
+
   whichkey.register(keymap, opts)
   whichkey.register(next_keymap, next_opts)
   whichkey.register(prev_keymap, prev_opts)
   whichkey.register(local_keymap, local_opts)
+  whichkey.register(no_prefix_keymap, normal_no_prefix_opts)
 end
 
 local function visual_keymap()
@@ -191,9 +226,35 @@ local function visual_keymap()
   whichkey.register(keymap, v_opts)
 end
 
+local function terminal_keymap()
+  local keymap = {
+    -- ['<ESC>'] = { '<C-\\><C-n>' },
+    ['<M-o>'] = { '<C-\\><C-n><cmd>RnvimrToggle<cr>', 'Toggle Ranger' },
+    ['<M-i>'] = { '<C-\\><C-n><cmd>RnvimrResize<cr>', 'Resize Ranger' },
+  }
+
+
+  whichkey.register(keymap, terminal_no_prefix_opts)
+end
+
+-- local function command_keymap()
+--   local keymap = {
+--     ['j'] = { "getcmdline()[getcmdpos()-2] ==# 'j' ? '<BS><C-c>' : 'j'", { expr = true } },
+--     ['<C-a>'] = { '<Home>' },
+--     ['<C-e>'] = { '<End>' },
+--     ['<C-f>'] = { '<Right>' },
+--     ['<C-b>'] = { '<Left>' },
+--     ['<C-d>'] = { '<Del>' },
+--   }
+--
+--   whichkey.register(keymap, command_no_prefix_opts)
+-- end
+
 function M.setup()
   normal_keymap()
   visual_keymap()
+  terminal_keymap()
+  -- command_keymap()
 end
 
 return M
