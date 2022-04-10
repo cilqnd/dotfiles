@@ -47,30 +47,5 @@ marks.setup {
     sign = "",
     virt_text = "",
   },
-  mappings = {
-    -- set_next = "<Leader>m,",
-    -- toggle = "<Leader>m;",
-    -- delete_line = "<Leader>mdl",
-    -- delete_buf = "<Leader>mdb",
-    next = ']m',
-    prev = '[m',
-    -- preview = "<Leader>m:",
-    -- set = "<Leader>m",
-    -- delete = "<Leader>md",
-    set_bookmark0 = '<Leader>bb',
-    -- delete_bookmark0 = "<Leader>bd",
-    -- delete_bookmark = "<Leader>bD",
-    -- next_bookmark = "<Leader>bn",
-    -- prev_bookmark = "<Leader>bN",
-    next_bookmark0 = ']b',
-    prev_bookmark0 = '[b',
-    -- annotate = "<Leader>m?"
-  },
+  mappings = {},
 }
-
-local opts = { noremap = true, silent = true }
-
-vim.api.nvim_set_keymap('n', '<Leader>ml', '<cmd>MarksQFListBuf<CR>', opts)
-vim.api.nvim_set_keymap('n', '<Leader>mL', '<cmd>MarksQFListAll<CR>', opts)
-vim.api.nvim_set_keymap('n', '<Leader>bl', '<cmd>BookmarksQFList<CR>', opts)
-vim.api.nvim_set_keymap('n', '<Leader>bL', '<cmd>BookmarksQFListAll<CR>', opts)

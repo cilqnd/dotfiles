@@ -17,11 +17,11 @@ tnoremap <ESC> <C-\><C-n>
 
 nnoremap Q @q
 
-nnoremap [q :cprevious<CR>zz
-nnoremap ]q :cnext<CR>zz
-
-nnoremap [l :lprevious<CR>zz
-nnoremap ]l :lnext<CR>zz
+" nnoremap [q :cprevious<CR>zz
+" nnoremap ]q :cnext<CR>zz
+"
+" nnoremap [l :lprevious<CR>zz
+" nnoremap ]l :lnext<CR>zz
 
 cnoremap <C-a> <Home>
 cnoremap <C-e> <End>

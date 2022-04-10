@@ -49,9 +49,18 @@ local prev_opts = {
   nowait = false,
 }
 
+local local_opts = { mode = 'n',
+  prefix = '<localleader>',
+  buffer = nil,
+  silent = true,
+  noremap = true,
+  nowait = false,
+}
+
 -- local bufnr = vim.api.nvim_get_current_buf()
 local function normal_keymap()
   local keymap = {
+    name = 'Leader',
     q = { '<cmd>q!<cr>', 'Quit' },
     w = { '<cmd>update!<cr>', 'Save' },
     ['1'] = { '<cmd>BufferLineGoToBuffer 1<cr>', 'Go To Buffer 1' },
@@ -72,6 +81,12 @@ local function normal_keymap()
       a = { "<cmd>lua require('close_buffers').wipe({ type = 'all' })<cr>", 'Close All Buffer' },
       c = { "<cmd>lua require('close_buffers').delete({type = 'this'})<cr>", 'Close Buffer' },
       o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<cr>", 'Close Other Buffer' },
+    },
+    B = {
+      name = 'Bookmark',
+      b = { '<Plug>(Marks-set-bookmark0)<cr>', 'Set' },
+      l = { '<cmd>BookmarksList 0<cr>', 'List' },
+      L = { '<cmd>BookmarksQFListAll<cr>', 'List All' },
     },
     f = {
       name = 'Find',
@@ -105,10 +120,8 @@ local function normal_keymap()
     },
     m = {
       name = 'Mark',
-      b = { '', '' },
-      B = { '', '' },
-      l = { '', '' },
-      L = { '', '' },
+      l = { '<cmd>MarksListBuf<CR>', 'Marks List' },
+      L = { '<cmd>MarksQFListAll<CR>', 'Marks List All' },
     },
     p = {
       name = 'Project',
@@ -127,31 +140,40 @@ local function normal_keymap()
     name = 'Next',
     a = { '<cmd>AerialNext<cr>', 'Aerial' },
     b = { '<cmd>BufferLineCycleNext<cr>', 'Buffer' },
+    B = { '<Plug>(Marks-next-bookmark0)<cr>', 'Bookmark' },
     d = { '<cmd>lua vim.diagnostic.goto_next()<cr>', 'Diagnostic' },
     e = { '<cmd>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<cr>', 'Error Diagnostic' },
     g = { "<cmd>lua require('gitsigns.actions').next_hunk()<cr>", 'Hunk' },
     j = { "<cmd>lua require('harpoon.ui').nav_next()<cr>", 'Jump To File' },
-    m = { "", 'Mark' },
-    l = { "", 'Locationlist' },
-    q = { "", 'Quickfix' },
+    m = { '<Plug>(Marks-next)<cr>', 'Mark' },
+    l = { '<cmd>LLNext<cr>', 'Locationlist' },
+    q = { '<cmd>QNext<cr>', 'Quickfix' },
   }
 
   local prev_keymap = {
     name = 'Prev',
     a = { '<cmd>AerialPrev<cr>', 'Aerial' },
     b = { '<cmd>BufferLineCyclePrev<cr>', 'Buffer' },
+    B = { '<Plug>(Marks-prev-bookmark0)<cr>', 'Bookmark' },
     d = { '<cmd>lua vim.diagnostic.goto_prev()<cr>', 'Diagnostic' },
     e = { '<cmd>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<cr>', 'Error Diagnostic' },
     g = { "<cmd>lua require('gitsigns.actions').prev_hunk()<cr>", 'Hunk' },
     j = { "<cmd>lua require('harpoon.ui').nav_prev()<cr>", 'Jump To File' },
-    m = { "", 'Mark' },
-    l = { "", 'Locationlist' },
-    q = { "", 'Quickfix' },
+    m = { '<Plug>(Marks-prev)<cr>', 'Mark' },
+    l = { '<cmd>LLPrev<cr>', 'Locationlist' },
+    q = { '<cmd>QPrev<cr>', 'Quickfix' },
+  }
+
+  local local_keymap = {
+    name = 'Localleader',
+    q = { '<cmd>QFToggle<cr>', 'Toggle Quickfix' },
+    l = { '<cmd>LLToggle<cr>', 'Toggle Locationlist' },
   }
 
   whichkey.register(keymap, opts)
   whichkey.register(next_keymap, next_opts)
   whichkey.register(prev_keymap, prev_opts)
+  whichkey.register(local_keymap, local_opts)
 end
 
 local function visual_keymap()
