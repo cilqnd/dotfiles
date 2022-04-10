@@ -180,7 +180,7 @@ function M.setup()
     }
 
     -- fzf
-    use { 'junegunn/fzf.vim', config = [[require('config.fzf')]], requires = 'junegunn/fzf' }
+    -- use { 'junegunn/fzf.vim', config = [[require('config.fzf')]], requires = 'junegunn/fzf' }
 
     -- window manager
     use { 'simeji/winresizer', config = [[require('config.winresizer')]] }
