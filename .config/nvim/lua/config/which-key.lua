@@ -52,8 +52,17 @@ local prev_opts = {
 -- local bufnr = vim.api.nvim_get_current_buf()
 local function normal_keymap()
   local keymap = {
-    w = { '<cmd>update!<cr>', 'Save' },
     q = { '<cmd>q!<cr>', 'Quit' },
+    w = { '<cmd>update!<cr>', 'Save' },
+    ['1'] = { '<cmd>BufferLineGoToBuffer 1<cr>', 'Go To Buffer 1' },
+    ['2'] = { '<cmd>BufferLineGoToBuffer 2<cr>', 'Go To Buffer 2' },
+    ['3'] = { '<cmd>BufferLineGoToBuffer 3<cr>', 'Go To Buffer 3' },
+    ['4'] = { '<cmd>BufferLineGoToBuffer 4<cr>', 'Go To Buffer 4' },
+    ['5'] = { '<cmd>BufferLineGoToBuffer 5<cr>', 'Go To Buffer 5' },
+    ['6'] = { '<cmd>BufferLineGoToBuffer 6<cr>', 'Go To Buffer 6' },
+    ['7'] = { '<cmd>BufferLineGoToBuffer 7<cr>', 'Go To Buffer 7' },
+    ['8'] = { '<cmd>BufferLineGoToBuffer 8<cr>', 'Go To Buffer 8' },
+    ['9'] = { '<cmd>BufferLineGoToBuffer 9<cr>', 'Go To Buffer 9' },
     a = {
       name = 'Aerial',
       a = { '<cmd>AerialToggle!<cr>', 'Toggle Aerial' },
@@ -64,23 +73,6 @@ local function normal_keymap()
       c = { "<cmd>lua require('close_buffers').delete({type = 'this'})<cr>", 'Close Buffer' },
       o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<cr>", 'Close Other Buffer' },
     },
-    ['1'] = { '<cmd>BufferLineGoToBuffer 1<cr>', 'Go To Buffer 1' },
-    ['2'] = { '<cmd>BufferLineGoToBuffer 2<cr>', 'Go To Buffer 2' },
-    ['3'] = { '<cmd>BufferLineGoToBuffer 3<cr>', 'Go To Buffer 3' },
-    ['4'] = { '<cmd>BufferLineGoToBuffer 4<cr>', 'Go To Buffer 4' },
-    ['5'] = { '<cmd>BufferLineGoToBuffer 5<cr>', 'Go To Buffer 5' },
-    ['6'] = { '<cmd>BufferLineGoToBuffer 6<cr>', 'Go To Buffer 6' },
-    ['7'] = { '<cmd>BufferLineGoToBuffer 7<cr>', 'Go To Buffer 7' },
-    ['8'] = { '<cmd>BufferLineGoToBuffer 8<cr>', 'Go To Buffer 8' },
-    ['9'] = { '<cmd>BufferLineGoToBuffer 9<cr>', 'Go To Buffer 9' },
-    j = {
-      name = 'Jump',
-      a = { "<cmd>lua require('harpoon.mark').add_file()<cr>", 'Add File' },
-      j = { "<cmd>lua require('harpoon.ui').toggle_quick_menu()<cr>", 'UI Menu' },
-      m = { "<cmd>Telescope harpoon marks<cr>", 'Marks' },
-    },
-    g = { name = 'Git' },
-    r = { name = 'Ranger' },
     f = {
       name = 'Find',
       F = { "<cmd>Telescope find_files<cr>", 'Files' },
@@ -93,6 +85,30 @@ local function normal_keymap()
       r = { "<cmd>Telescope file_browser<cr>", 'Browser' },
       w = { "<cmd>Telescope current_buffer_fuzzy_find<cr>", 'Current Buffer' },
       p = { "<cmd>Telescope packer<cr>", 'Packer' },
+    },
+    g = {
+      name = 'Git',
+      b = { '<cmd>lua require("gitsigns").blame_line()<cr>', 'Blame Line' },
+      c = { '<cmd>TigOpenCurrentFile<cr>', 'Tig Current File' },
+      g = { '<cmd>Tig<cr>', 'Tig' },
+      m = { '<cmd>GitMessenger<cr>', 'Git Blame' },
+      p = { '<cmd>lua require("gitsigns").preview_hunk()<cr>', 'Preview Hunk' },
+      s = { '<cmd>TigStatus<cr>', 'Tig Status' },
+      S = { '<cmd>split | TigStatus<cr>', 'Split Tig Status' },
+      v = { '<cmd>vsplit | TigStatus<cr>', 'Vsplit Tig Status' },
+    },
+    j = {
+      name = 'Jump',
+      a = { "<cmd>lua require('harpoon.mark').add_file()<cr>", 'Add File' },
+      j = { "<cmd>lua require('harpoon.ui').toggle_quick_menu()<cr>", 'UI Menu' },
+      m = { "<cmd>Telescope harpoon marks<cr>", 'Marks' },
+    },
+    m = {
+      name = 'Mark',
+      b = { '', '' },
+      B = { '', '' },
+      l = { '', '' },
+      L = { '', '' },
     },
     p = {
       name = 'Project',
@@ -116,8 +132,8 @@ local function normal_keymap()
     g = { "<cmd>lua require('gitsigns.actions').next_hunk()<cr>", 'Hunk' },
     j = { "<cmd>lua require('harpoon.ui').nav_next()<cr>", 'Jump To File' },
     m = { "", 'Mark' },
-    q = { "", 'Quickfix' },
     l = { "", 'Locationlist' },
+    q = { "", 'Quickfix' },
   }
 
   local prev_keymap = {
@@ -129,8 +145,8 @@ local function normal_keymap()
     g = { "<cmd>lua require('gitsigns.actions').prev_hunk()<cr>", 'Hunk' },
     j = { "<cmd>lua require('harpoon.ui').nav_prev()<cr>", 'Jump To File' },
     m = { "", 'Mark' },
-    q = { "", 'Quickfix' },
     l = { "", 'Locationlist' },
+    q = { "", 'Quickfix' },
   }
 
   whichkey.register(keymap, opts)

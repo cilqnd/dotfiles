@@ -5,7 +5,9 @@ local aerial = require('aerial')
 local whichkey = require('which-key')
 
 local function keymappings(bufnr)
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', 'K', '<cmd>lua vim.lsp.buf.hover()<CR>', { noremap = true, silent = true })
+  local keymap = {
+    K = { '<cmd>lua vim.lsp.buf.hover()<cr>', 'Hover Definition' },
+  }
 
   local keymap_l = {
     l = {
@@ -34,6 +36,7 @@ local function keymappings(bufnr)
     t = { '<cmd>lua vim.lsp.buf.type_definition()<cr>', 'Goto Type Definition' },
   }
 
+  whichkey.register(keymap, { buffer = bufnr, prefix = '' })
   whichkey.register(keymap_l, { buffer = bufnr, prefix = '<leader>' })
   whichkey.register(keymap_g, { buffer = bufnr, prefix = 'g' })
 end
