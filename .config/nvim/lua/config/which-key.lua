@@ -5,8 +5,7 @@ local whichkey = require('which-key')
 local conf = {
   window = {
     border = 'none',
-    position = 'bottom',
-    margin = { 1, 0, 1, 0 },
+    position = 'bottom', margin = { 1, 0, 1, 0 },
     padding = { 2, 2, 2, 2 },
     winblend = 0
   },
@@ -32,15 +31,53 @@ local v_opts = {
   nowait = false,
 }
 
+local next_opts = {
+  mode = 'n',
+  prefix = ']',
+  buffer = nil,
+  silent = true,
+  noremap = true,
+  nowait = false,
+}
+
+local prev_opts = {
+  mode = 'n',
+  prefix = '[',
+  buffer = nil,
+  silent = true,
+  noremap = true,
+  nowait = false,
+}
+
+-- local bufnr = vim.api.nvim_get_current_buf()
 local function normal_keymap()
   local keymap = {
-    w = { '<cmd>update!<CR>', 'Save' },
-    q = { '<cmd>q!<CR>', 'Quit' },
+    w = { '<cmd>update!<cr>', 'Save' },
+    q = { '<cmd>q!<cr>', 'Quit' },
+    a = {
+      name = 'Aerial',
+      a = { '<cmd>AerialToggle!<cr>', 'Toggle Aerial' },
+    },
     b = {
       name = 'Buffer',
-      a = { "<cmd>lua require('close_buffers').wipe({ type = 'all' })<CR>", 'Close All Buffer' },
-      c = { "<cmd>lua require('close_buffers').delete({type = 'this'})<CR>", 'Close Buffer' },
-      o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<CR>", 'Close Other Buffer' },
+      a = { "<cmd>lua require('close_buffers').wipe({ type = 'all' })<cr>", 'Close All Buffer' },
+      c = { "<cmd>lua require('close_buffers').delete({type = 'this'})<cr>", 'Close Buffer' },
+      o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<cr>", 'Close Other Buffer' },
+    },
+    ['1'] = { '<cmd>BufferLineGoToBuffer 1<cr>', 'Go To Buffer 1' },
+    ['2'] = { '<cmd>BufferLineGoToBuffer 2<cr>', 'Go To Buffer 2' },
+    ['3'] = { '<cmd>BufferLineGoToBuffer 3<cr>', 'Go To Buffer 3' },
+    ['4'] = { '<cmd>BufferLineGoToBuffer 4<cr>', 'Go To Buffer 4' },
+    ['5'] = { '<cmd>BufferLineGoToBuffer 5<cr>', 'Go To Buffer 5' },
+    ['6'] = { '<cmd>BufferLineGoToBuffer 6<cr>', 'Go To Buffer 6' },
+    ['7'] = { '<cmd>BufferLineGoToBuffer 7<cr>', 'Go To Buffer 7' },
+    ['8'] = { '<cmd>BufferLineGoToBuffer 8<cr>', 'Go To Buffer 8' },
+    ['9'] = { '<cmd>BufferLineGoToBuffer 9<cr>', 'Go To Buffer 9' },
+    j = {
+      name = 'Jump',
+      a = { "<cmd>lua require('harpoon.mark').add_file()<cr>", 'Add File' },
+      j = { "<cmd>lua require('harpoon.ui').toggle_quick_menu()<cr>", 'UI Menu' },
+      m = { "<cmd>Telescope harpoon marks<cr>", 'Marks' },
     },
     g = { name = 'Git' },
     r = { name = 'Ranger' },
@@ -50,14 +87,12 @@ local function normal_keymap()
       f = { "<cmd>Telescope git_files<cr>", 'Files' },
       b = { "<cmd>Telescope buffers<cr>", 'Buffers' },
       h = { "<cmd>Telescope help_tags<cr>", 'Help' },
-      -- O = { "<cmd>Telescope oldfiles<cr>", 'Old Files' },
       o = { "<cmd>Telescope frecency<cr>", 'Old Files' },
       g = { "<cmd>Telescope live_grep<cr>", 'Live Grep' },
       c = { "<cmd>Telescope commands<cr>", 'Commands' },
       r = { "<cmd>Telescope file_browser<cr>", 'Browser' },
       w = { "<cmd>Telescope current_buffer_fuzzy_find<cr>", 'Current Buffer' },
       p = { "<cmd>Telescope packer<cr>", 'Packer' },
-      -- e = { "<cmd>Ranger<cr>", 'Explorer' },
     },
     p = {
       name = 'Project',
@@ -66,25 +101,52 @@ local function normal_keymap()
     },
     R = {
       name = 'Refactor',
-      i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<CR>]], 'Inline Variable' },
-      p = { [[ <Esc><cmd>lua require('refactoring').debug.printf({below = false})<CR>]], 'Debug Print' },
-      c = { [[ <Esc><cmd>lua require('refactoring').debug.cleanup({below = false})<CR>]], 'Debug Cleanup' },
+      i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<cr>]], 'Inline Variable' },
+      p = { [[ <Esc><cmd>lua require('refactoring').debug.printf({below = false})<cr>]], 'Debug Print' },
+      c = { [[ <Esc><cmd>lua require('refactoring').debug.cleanup({below = false})<cr>]], 'Debug Cleanup' },
     },
-    l = { name = 'LSP' },
+  }
+
+  local next_keymap = {
+    name = 'Next',
+    a = { '<cmd>AerialNext<cr>', 'Aerial' },
+    b = { '<cmd>BufferLineCycleNext<cr>', 'Buffer' },
+    d = { '<cmd>lua vim.diagnostic.goto_next()<cr>', 'Diagnostic' },
+    e = { '<cmd>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<cr>', 'Error Diagnostic' },
+    g = { "<cmd>lua require('gitsigns.actions').next_hunk()<cr>", 'Hunk' },
+    j = { "<cmd>lua require('harpoon.ui').nav_next()<cr>", 'Jump To File' },
+    m = { "", 'Mark' },
+    q = { "", 'Quickfix' },
+    l = { "", 'Locationlist' },
+  }
+
+  local prev_keymap = {
+    name = 'Prev',
+    a = { '<cmd>AerialPrev<cr>', 'Aerial' },
+    b = { '<cmd>BufferLineCyclePrev<cr>', 'Buffer' },
+    d = { '<cmd>lua vim.diagnostic.goto_prev()<cr>', 'Diagnostic' },
+    e = { '<cmd>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<cr>', 'Error Diagnostic' },
+    g = { "<cmd>lua require('gitsigns.actions').prev_hunk()<cr>", 'Hunk' },
+    j = { "<cmd>lua require('harpoon.ui').nav_prev()<cr>", 'Jump To File' },
+    m = { "", 'Mark' },
+    q = { "", 'Quickfix' },
+    l = { "", 'Locationlist' },
   }
 
   whichkey.register(keymap, opts)
+  whichkey.register(next_keymap, next_opts)
+  whichkey.register(prev_keymap, prev_opts)
 end
 
 local function visual_keymap()
   local keymap = {
     r = {
       name = 'Refactor',
-      e = { [[ <Esc><Cmd>lua require('refactoring').refactor('Extract Function')<CR>]], 'Extract Function' },
-      f = { [[ <Esc><Cmd>lua require('refactoring').refactor('Extract Function to File')<CR>]], 'Extract Function to File' },
-      v = { [[ <Esc><Cmd>lua require('refactoring').refactor('Extract Variable')<CR>]], 'Extract Variable' },
-      i = { [[ <Esc><Cmd>lua require('refactoring').refactor('Inline Variable')<CR>]], 'Inline Variable' },
-      V = { [[ <Esc><Cmd>lua require('refactoring').debug.print_var({})<CR>]], 'Debug Print Var' },
+      e = { [[ <Esc><cmd>lua require('refactoring').refactor('Extract Function')<cr>]], 'Extract Function' },
+      f = { [[ <Esc><cmd>lua require('refactoring').refactor('Extract Function to File')<cr>]], 'Extract Function to File' },
+      v = { [[ <Esc><cmd>lua require('refactoring').refactor('Extract Variable')<cr>]], 'Extract Variable' },
+      i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<cr>]], 'Inline Variable' },
+      V = { [[ <Esc><cmd>lua require('refactoring').debug.print_var({})<cr>]], 'Debug Print Var' },
     },
   }
 

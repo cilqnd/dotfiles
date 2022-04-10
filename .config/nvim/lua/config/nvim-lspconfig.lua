@@ -1,48 +1,67 @@
+local M = {}
+
 local virtualtypes = require('virtualtypes')
 local aerial = require('aerial')
+local whichkey = require('which-key')
 
-local on_attach = function(client, bufnr)
-  virtualtypes.on_attach()
-  aerial.on_attach(client, bufnr)
+local function keymappings(bufnr)
+  vim.api.nvim_buf_set_keymap(bufnr, 'n', 'K', '<cmd>lua vim.lsp.buf.hover()<CR>', { noremap = true, silent = true })
 
-  local opts = { noremap = true, silent = true }
+  local keymap_l = {
+    l = {
+      name = 'LSP',
+      R = { '<cmd>Trouble lsp_references<cr>', 'Trouble References' },
+      a = { '<cmd>Telescope lsp_code_actions<CR>', 'Code Action' },
+      d = { '<cmd>Telescope diagnostics<cr>', 'Diagnostics' },
+      f = { '<cmd>lua vim.lsp.buf.formatting()<cr>', 'Format Document' },
+      i = { '<cmd>LspInfo<cr>', 'Lsp Info' },
+      n = { '<cmd>lua vim.lsp.buf.rename()<cr>', 'Rename' },
+      r = { '<cmd>Telescope lsp_references<cr>', 'References' },
+      s = { '<cmd>Telescope lsp_document_symbols<cr>', 'Document Symbols' },
+      t = { '<cmd>TroubleToggle<cr>', 'Trouble' },
+      L = { '<cmd>lua vim.lsp.codelens.refresh()<cr>', 'Refresh CodeLens' },
+      l = { '<cmd>lua vim.lsp.codelens.run()<cr>', 'Run CodeLens' },
+      h = { '<cmd>lua vim.diagnostic.hide()<cr>', 'Hide Diagnostics' },
+    }
+  }
 
-  vim.api.nvim_set_keymap('n', ']d', '<cmd>lua vim.diagnostic.goto_next()<CR>', opts)
-  vim.api.nvim_set_keymap('n', '[d', '<cmd>lua vim.diagnostic.goto_prev()<CR>', opts)
-  vim.api.nvim_set_keymap('n', '[e', '<cmd>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<CR>', opts)
-  vim.api.nvim_set_keymap('n', ']e', '<cmd>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<CR>', opts)
+  local keymap_g = {
+    name = 'Goto',
+    d = { '<cmd>lua vim.lsp.buf.definition()<cr>', 'Definition' },
+    D = { '<Cmd>lua vim.lsp.buf.declaration()<cr>', 'Declaration' },
+    s = { '<cmd>lua vim.lsp.buf.signature_help()<cr>', 'Signature Help' },
+    I = { '<cmd>Telescope lsp_implementations<cr>', 'Goto Implementation' },
+    t = { '<cmd>lua vim.lsp.buf.type_definition()<cr>', 'Goto Type Definition' },
+  }
 
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', 'K', '<cmd>lua vim.lsp.buf.hover()<CR>', opts)
-
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>ll', '<cmd>lua vim.diagnostic.setloclist()<CR>', opts)
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>ld', '<cmd>lua vim.diagnostic.open_float()<CR>', opts)
-
-  -- vim.api.nvim_buf_set_keymap(bufnr, 'n', 'gD', '<cmd>lua vim.lsp.buf.declaration()<CR>', opts)
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', 'gd', '<cmd>lua vim.lsp.buf.definition()<CR>', opts)
-  -- vim.api.nvim_buf_set_keymap(bufnr, 'n', 'gi', '<cmd>lua vim.lsp.buf.implementation()<CR>', opts)
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', '<C-k>', '<cmd>lua vim.lsp.buf.signature_help()<CR>', opts)
-  -- vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>wa', '<cmd>lua vim.lsp.buf.add_workspace_folder()<CR>', opts)
-  -- vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>wr', '<cmd>lua vim.lsp.buf.remove_workspace_folder()<CR>', opts)
-  -- vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>wl', '<cmd>lua print(vim.inspect(vim.lsp.buf.list_workspace_folders()))<CR>', opts)
-  -- vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>D', '<cmd>lua vim.lsp.buf.type_definition()<CR>', opts)
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>lr', '<cmd>lua vim.lsp.buf.rename()<CR>', opts)
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>lc', '<cmd>lua vim.lsp.buf.code_action()<CR>', opts)
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', 'gr', '<cmd>lua vim.lsp.buf.references()<CR>', opts)
-  vim.api.nvim_buf_set_keymap(bufnr, 'n', '<leader>lf', '<cmd>lua vim.lsp.buf.formatting()<CR>', opts)
+  whichkey.register(keymap_l, { buffer = bufnr, prefix = '<leader>' })
+  whichkey.register(keymap_g, { buffer = bufnr, prefix = 'g' })
 end
 
-local cmp_nvim_lsp = require('cmp_nvim_lsp')
-local capabilities = cmp_nvim_lsp.update_capabilities(vim.lsp.protocol.make_client_capabilities())
+local function on_attach(client, bufnr)
+  keymappings(bufnr)
+  virtualtypes.on_attach(client)
+  aerial.on_attach(client, bufnr)
+end
 
-local lsp_installer = require('nvim-lsp-installer')
-lsp_installer.on_server_ready(function(server)
-  local opts = {}
+local capabilities = require('cmp_nvim_lsp').update_capabilities(vim.lsp.protocol.make_client_capabilities())
 
-  opts.on_attach = on_attach
-  opts.capabilities = capabilities
+local opts = {
+  on_attach = on_attach,
+  capabilities = capabilities,
+}
 
-  server:setup(opts)
-end)
+local function installer()
+  require('nvim-lsp-installer').on_server_ready(
+    function(server)
+      server:setup(opts)
+    end
+  )
+end
+
+function M.setup()
+  installer()
+end
 
 local signs = { Error = ' ', Warn = ' ', Hint = ' ', Info = ' ' }
 for type, icon in pairs(signs) do
@@ -53,3 +72,5 @@ end
 -- vim.lsp.handlers['textDocument/publishDiagnostics'] = vim.lsp.with(
 --   vim.lsp.diagnostic.on_publish_diagnostics, { virtual_text = false }
 -- )
+
+return M

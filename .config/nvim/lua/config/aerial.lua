@@ -59,12 +59,12 @@ aerial.setup({
     -- update_when_errors = true,
     -- update_delay = 300,
   },
-  on_attach = function(bufnr)
-    vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>aa', '<cmd>AerialToggle!<CR>', {})
-    vim.api.nvim_buf_set_keymap(bufnr, 'n', '[a', '<cmd>AerialPrev<CR>', {})
-    vim.api.nvim_buf_set_keymap(bufnr, 'n', ']a', '<cmd>AerialNext<CR>', {})
-    -- vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>a{', '<cmd>AerialPrevUp<CR>', {})
-    -- vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>a}', '<cmd>AerialNextUp<CR>', {})
-  end,
+  -- on_attach = function(bufnr)
+  --   vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>aa', '<cmd>AerialToggle!<CR>', {})
+  --   vim.api.nvim_buf_set_keymap(bufnr, 'n', '[a', '<cmd>AerialPrev<CR>', {})
+  --   vim.api.nvim_buf_set_keymap(bufnr, 'n', ']a', '<cmd>AerialNext<CR>', {})
+  --   vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>a{', '<cmd>AerialPrevUp<CR>', {})
+  --   vim.api.nvim_buf_set_keymap(bufnr, 'n', '<Leader>a}', '<cmd>AerialNextUp<CR>', {})
+  -- end,
   show_guides = true,
 })

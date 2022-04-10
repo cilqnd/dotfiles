@@ -43,7 +43,13 @@ function M.setup()
     use { 'wbthomason/packer.nvim' }
 
     -- lsp
-    use { 'neovim/nvim-lspconfig', config = [[require('config.nvim-lspconfig')]] }
+    use {
+      'neovim/nvim-lspconfig',
+      event = 'VimEnter',
+      config = function()
+        require('config.nvim-lspconfig').setup()
+      end,
+    }
     use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
     -- related lsp
     -- use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
@@ -90,6 +96,7 @@ function M.setup()
 
     -- marks
     use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
+    use { 'ThePrimeagen/harpoon', config = [[require('config.harpoon')]], requires = 'nvim-lua/plenary.nvim' }
 
     -- git
     use { 'lewis6991/gitsigns.nvim', config = [[require('config.gitsigns')]], requires = 'nvim-lua/plenary.nvim' }

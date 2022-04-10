@@ -2,6 +2,8 @@ local telescope = require('telescope')
 local actions = require('telescope.actions')
 local trouble = require('trouble.providers.telescope')
 
+vim.cmd[[hi default link TelescopeNormal ToggleTermBG]]
+
 telescope.setup{
   defaults = {
     mappings = {
@@ -82,3 +84,4 @@ telescope.load_extension('project')
 telescope.load_extension('repo')
 telescope.load_extension('file_browser')
 telescope.load_extension('packer')
+telescope.load_extension('harpoon')
