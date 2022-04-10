@@ -7,13 +7,13 @@ local conf = {
     border = 'none',
     position = 'bottom', margin = { 1, 0, 1, 0 },
     padding = { 2, 2, 2, 2 },
-    winblend = 0
+    winblend = 3,
   },
 }
 
 whichkey.setup(conf)
 
-local opts = {
+local n_opts = {
   mode = 'n',
   prefix = '<leader>',
   buffer = nil,
@@ -57,7 +57,7 @@ local local_opts = { mode = 'n',
   nowait = false,
 }
 
-local normal_no_prefix_opts = {
+local n_no_prefix_opts = {
   mode = 'n',
   prefix = '',
   buffer = nil,
@@ -66,7 +66,7 @@ local normal_no_prefix_opts = {
   nowait = false,
 }
 
-local terminal_no_prefix_opts = {
+local t_no_prefix_opts = {
   mode = 't',
   prefix = '',
   buffer = nil,
@@ -75,18 +75,36 @@ local terminal_no_prefix_opts = {
   nowait = false,
 }
 
--- local command_no_prefix_opts = {
---   mode = 'c',
---   prefix = '',
---   buffer = nil,
---   silent = true,
---   noremap = true,
---   nowait = false,
--- }
+local c_no_prefix_opts = {
+  mode = 'c',
+  prefix = '',
+  buffer = nil,
+  silent = true,
+  noremap = true,
+  nowait = false,
+}
+
+local i_no_prefix_opts = {
+  mode = 'i',
+  prefix = '',
+  buffer = nil,
+  silent = true,
+  noremap = true,
+  nowait = false,
+}
+
+local x_no_prefix_opts = {
+  mode = 'x',
+  prefix = '',
+  buffer = nil,
+  silent = true,
+  noremap = true,
+  nowait = false,
+}
 
 
-local function normal_keymap()
-  local keymap = {
+local function keymap()
+  local n_keymap = {
     name = 'Leader',
     q = { '<cmd>q!<cr>', 'Quit' },
     w = { '<cmd>update!<cr>', 'Save' },
@@ -197,22 +215,50 @@ local function normal_keymap()
     l = { '<cmd>LLToggle<cr>', 'Toggle Locationlist' },
   }
 
-  local no_prefix_keymap = {
-    -- Q = { '@q' },
-    -- ['ZQ'] = { '' },
-    -- ['ZZ'] = { '' },
+  local n_no_prefix_keymap = {
+    Q = { '@q', '' },
+    ['ZQ'] = { '', '' },
+    ['ZZ'] = { '', '' },
     ['<M-o>'] = { '<cmd>RnvimrToggle<cr>', 'Toggle Ranger' },
+    ['<C-w>h'] = { '<cmd>TmuxNavigateLeft<cr>', '' },
+    ['<C-w>j'] = { '<cmd>TmuxNavigateDown<cr>', '' },
+    ['<C-w>k'] = { '<cmd>TmuxNavigateUp<cr>', '' },
+    ['<C-w>l'] = { '<cmd>TmuxNavigateRight<cr>', '' },
+    ['<C-w>p'] = { '<cmd>TmuxNavigatePrevious<cr>', '' },
+    ['*'] = { "<Plug>(asterisk-z*)<Cmd>lua require('hlslens').start()<cr>", '' },
+    ['#'] = { "<Plug>(asterisk-z#)<Cmd>lua require('hlslens').start()<cr>", '' },
+    ['g*'] = { "<Plug>(asterisk-gz*)<Cmd>lua require('hlslens').start()<cr>", '' },
+    ['g#'] = { "<Plug>(asterisk-gz#)<Cmd>lua require('hlslens').start()<cr>", '' },
   }
 
-  whichkey.register(keymap, opts)
-  whichkey.register(next_keymap, next_opts)
-  whichkey.register(prev_keymap, prev_opts)
-  whichkey.register(local_keymap, local_opts)
-  whichkey.register(no_prefix_keymap, normal_no_prefix_opts)
-end
+  local x_no_prefix_keymap = {
+    ['*'] = { "<Plug>(asterisk-z*)<Cmd>lua require('hlslens').start()<cr>", '' },
+    ['#'] = { "<Plug>(asterisk-z#)<Cmd>lua require('hlslens').start()<cr>", '' },
+    ['g*'] = { "<Plug>(asterisk-gz*)<Cmd>lua require('hlslens').start()<cr>", '' },
+    ['g#'] = { "<Plug>(asterisk-gz#)<Cmd>lua require('hlslens').start()<cr>", '' },
+  }
 
-local function visual_keymap()
-  local keymap = {
+  local c_no_prefix_keymap = {
+    ['<C-j>'] = { '<Plug>(skkeleton-toggle)', '' },
+    -- j = { [[getcmdline()[getcmdpos()-2] ==# 'j' ? '<BS><C-c>' : 'j']], '', { expr = true } },
+    -- ['<C-a>'] = { '<Home>', '' },
+    -- ['<C-e>'] = { '<End>', '' },
+    -- ['<C-f>'] = { '<Right>', '' },
+    -- ['<C-b>'] = { '<Left>', '' },
+    -- ['<C-d>'] = { '<Del>', '' },
+  }
+
+  local i_no_prefix_keymap = {
+    ['<C-j>'] = { '<Plug>(skkeleton-toggle)', '' },
+  }
+
+  local t_no_prefix_keymap = {
+    -- ['<Esc>'] = { [[<C-\><C-n>]], '' },
+    ['<M-o>'] = { [[<C-\><C-n><cmd>RnvimrToggle<cr>]], 'Toggle Ranger' },
+    ['<M-i>'] = { [[<C-\><C-n><cmd>RnvimrResize<cr>]], 'Resize Ranger' },
+  }
+
+  local v_keymap = {
     r = {
       name = 'Refactor',
       e = { [[ <Esc><cmd>lua require('refactoring').refactor('Extract Function')<cr>]], 'Extract Function' },
@@ -223,38 +269,24 @@ local function visual_keymap()
     },
   }
 
-  whichkey.register(keymap, v_opts)
+  whichkey.register(n_keymap, n_opts)
+
+  whichkey.register(next_keymap, next_opts)
+  whichkey.register(prev_keymap, prev_opts)
+
+  whichkey.register(local_keymap, local_opts)
+
+  whichkey.register(v_keymap, v_opts)
+
+  whichkey.register(n_no_prefix_keymap, n_no_prefix_opts)
+  whichkey.register(i_no_prefix_keymap, i_no_prefix_opts)
+  whichkey.register(x_no_prefix_keymap, x_no_prefix_opts)
+  whichkey.register(c_no_prefix_keymap, c_no_prefix_opts)
+  whichkey.register(t_no_prefix_keymap, t_no_prefix_opts)
 end
-
-local function terminal_keymap()
-  local keymap = {
-    -- ['<ESC>'] = { '<C-\\><C-n>' },
-    ['<M-o>'] = { '<C-\\><C-n><cmd>RnvimrToggle<cr>', 'Toggle Ranger' },
-    ['<M-i>'] = { '<C-\\><C-n><cmd>RnvimrResize<cr>', 'Resize Ranger' },
-  }
-
-
-  whichkey.register(keymap, terminal_no_prefix_opts)
-end
-
--- local function command_keymap()
---   local keymap = {
---     ['j'] = { "getcmdline()[getcmdpos()-2] ==# 'j' ? '<BS><C-c>' : 'j'", { expr = true } },
---     ['<C-a>'] = { '<Home>' },
---     ['<C-e>'] = { '<End>' },
---     ['<C-f>'] = { '<Right>' },
---     ['<C-b>'] = { '<Left>' },
---     ['<C-d>'] = { '<Del>' },
---   }
---
---   whichkey.register(keymap, command_no_prefix_opts)
--- end
 
 function M.setup()
-  normal_keymap()
-  visual_keymap()
-  terminal_keymap()
-  -- command_keymap()
+  keymap()
 end
 
 return M

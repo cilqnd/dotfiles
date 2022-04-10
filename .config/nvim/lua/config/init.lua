@@ -2,10 +2,6 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ','
 
 vim.cmd[[
-nnoremap ZQ <Nop>
-nnoremap ZZ <Nop>
-nnoremap Q @q
-
 tnoremap <ESC> <C-\><C-n>
 
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? '\<BS>\<C-c>' : 'j'

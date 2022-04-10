@@ -51,9 +51,6 @@ augroup skkeleton-mode-changed
   autocmd User skkeleton-mode-changed redrawstatus
 augroup END
 
-imap <C-j> <Plug>(skkeleton-toggle)
-cmap <C-j> <Plug>(skkeleton-toggle)
-
 augroup skkeleton-cmp
   autocmd!
   autocmd User skkeleton-enable-pre lua SetAutoCmp(false)

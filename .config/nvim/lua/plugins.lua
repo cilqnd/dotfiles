@@ -50,7 +50,7 @@ function M.setup()
         require('config.nvim-lspconfig').setup()
       end,
     }
-    use { 'williamboman/nvim-lsp-installer', config = [[require('config.nvim-lsp-installer')]] }
+    use { 'williamboman/nvim-lsp-installer' }
     -- related lsp
     -- use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
     use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
@@ -77,7 +77,6 @@ function M.setup()
     use 'lukas-reineke/cmp-under-comparator'
 
     -- snippet
-    -- use { 'hrsh7th/vim-vsnip', config = [[require('config.vim-vsnip')]] }
     use { 'hrsh7th/vim-vsnip' }
     use { 'hrsh7th/vim-vsnip-integ', requires = 'hrsh7th/vim-vsnip' }
     use { 'rafamadriz/friendly-snippets' }
@@ -172,19 +171,11 @@ function M.setup()
     use { 'delphinus/skkeleton_indicator.nvim', config = [[require('config.skkeleton_indicator')]], requires = 'vim-skk/skkeleton' }
 
     -- ranger
-    use {
-      'francoiscabrol/ranger.vim',
-      config = [[require('config.ranger')]],
-      -- cmd = { 'RangerCurrentDirectory', 'RangerCurrentFile', 'RangerWorkingDirectory' },
-      requires = 'rbgrouleff/bclose.vim',
-    }
     use { 'kevinhwang91/rnvimr', config = [[require('config.rnvimr')]] }
 
     -- tig
     use {
       'iberianpig/tig-explorer.vim',
-      config = [[require('config.tig-explorer')]],
-      -- cmd = { 'Tig', 'TigOpenCurrentFile', 'TigStatus' },
       requires = 'rbgrouleff/bclose.vim'
     }
 
