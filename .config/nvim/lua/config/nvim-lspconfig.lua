@@ -1,13 +1,11 @@
 local M = {}
 
-local virtualtypes = require('virtualtypes')
+-- local virtualtypes = require('virtualtypes')
 local aerial = require('aerial')
 local whichkey = require('which-key')
 
 local function keymappings(bufnr)
-  local keymap = {
-    K = { '<cmd>lua vim.lsp.buf.hover()<cr>', 'Hover Definition' },
-  }
+  vim.api.nvim_set_keymap('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', { noremap = true })
 
   local keymap_l = {
     l = {
@@ -35,14 +33,13 @@ local function keymappings(bufnr)
     t = { '<cmd>lua vim.lsp.buf.type_definition()<cr>', 'Goto Type Definition' },
   }
 
-  whichkey.register(keymap, { buffer = bufnr, prefix = '' })
   whichkey.register(keymap_l, { buffer = bufnr, prefix = '<leader>' })
   whichkey.register(keymap_g, { buffer = bufnr, prefix = 'g' })
 end
 
 local function on_attach(client, bufnr)
   keymappings(bufnr)
-  virtualtypes.on_attach(client)
+  -- virtualtypes.on_attach(client)
   aerial.on_attach(client, bufnr)
 end
 

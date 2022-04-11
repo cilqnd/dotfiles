@@ -1,5 +1,8 @@
 local M = {}
 
+vim.g.mapleader = ' '
+vim.g.maplocalleader = ','
+
 local whichkey = require('which-key')
 
 local conf = {
@@ -57,52 +60,6 @@ local local_opts = {
   noremap = true,
   nowait = false,
 }
-
-local n_no_prefix_opts = {
-  mode = 'n',
-  prefix = '',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
-local t_no_prefix_opts = {
-  mode = 't',
-  prefix = '',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
-local c_no_prefix_opts = {
-  mode = 'c',
-  prefix = '',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
-local i_no_prefix_opts = {
-  mode = 'i',
-  prefix = '',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
-local x_no_prefix_opts = {
-  mode = 'x',
-  prefix = '',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
 
 local function keymap()
   local n_keymap = {
@@ -227,54 +184,6 @@ local function keymap()
     l = { '<cmd>LLToggle<cr>', 'Toggle Locationlist' },
   }
 
-  local n_no_prefix_keymap = {
-    Q = { '@q', '' },
-    ['ZQ'] = { '', '' },
-    ['ZZ'] = { '', '' },
-    ['<M-o>'] = { '<cmd>RnvimrToggle<cr>', 'Toggle Ranger' },
-    ['<C-w>h'] = { '<cmd>TmuxNavigateLeft<cr>', '' },
-    ['<C-w>j'] = { '<cmd>TmuxNavigateDown<cr>', '' },
-    ['<C-w>k'] = { '<cmd>TmuxNavigateUp<cr>', '' },
-    ['<C-w>l'] = { '<cmd>TmuxNavigateRight<cr>', '' },
-    ['<C-w>p'] = { '<cmd>TmuxNavigatePrevious<cr>', '' },
-    ['*'] = { "<Plug>(asterisk-z*)<Cmd>lua require('hlslens').start()<cr>", '' },
-    ['#'] = { "<Plug>(asterisk-z#)<Cmd>lua require('hlslens').start()<cr>", '' },
-    ['g*'] = { "<Plug>(asterisk-gz*)<Cmd>lua require('hlslens').start()<cr>", '' },
-    ['g#'] = { "<Plug>(asterisk-gz#)<Cmd>lua require('hlslens').start()<cr>", '' },
-  }
-
-  local x_no_prefix_keymap = {
-    ['*'] = { "<Plug>(asterisk-z*)<Cmd>lua require('hlslens').start()<cr>", '' },
-    ['#'] = { "<Plug>(asterisk-z#)<Cmd>lua require('hlslens').start()<cr>", '' },
-    ['g*'] = { "<Plug>(asterisk-gz*)<Cmd>lua require('hlslens').start()<cr>", '' },
-    ['g#'] = { "<Plug>(asterisk-gz#)<Cmd>lua require('hlslens').start()<cr>", '' },
-  }
-
-  local c_no_prefix_keymap = {
-    ['<C-j>'] = { '<Plug>(skkeleton-toggle)', '' },
-    -- j = { [[getcmdline()[getcmdpos()-2] ==# 'j' ? '<BS><C-c>' : 'j']], '', { expr = true } },
-    -- ['<C-a>'] = { '<Home>', '' },
-    -- ['<C-e>'] = { '<End>', '' },
-    -- ['<C-f>'] = { '<Right>', '' },
-    -- ['<C-b>'] = { '<Left>', '' },
-    -- ['<C-d>'] = { '<Del>', '' },
-  }
-
-  vim.api.nvim_set_keymap('x', 'iu', ':lua require("treesitter-unit").select()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('o', 'iu', ':<c-u>lua require("treesitter-unit").select()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('o', 'au', ':<c-u>lua require("treesitter-unit").select(true)<CR>', { noremap = true })
-
-  local i_no_prefix_keymap = {
-    ['<C-j>'] = { '<Plug>(skkeleton-toggle)', '' },
-  }
-
-  local t_no_prefix_keymap = {
-    -- ['<Esc>'] = { [[<C-\><C-n>]], '' },
-    ['<M-o>'] = { [[<C-\><C-n><cmd>RnvimrToggle<cr>]], 'Toggle Ranger' },
-    ['<M-i>'] = { [[<C-\><C-n><cmd>RnvimrResize<cr>]], 'Resize Ranger' },
-  }
-
   local v_keymap = {
     r = {
       name = 'Refactor',
@@ -287,32 +196,65 @@ local function keymap()
   }
 
   whichkey.register(n_keymap, n_opts)
-
+  whichkey.register(v_keymap, v_opts)
   whichkey.register(next_keymap, next_opts)
   whichkey.register(prev_keymap, prev_opts)
-
   whichkey.register(local_keymap, local_opts)
-
-  whichkey.register(v_keymap, v_opts)
-
-  whichkey.register(n_no_prefix_keymap, n_no_prefix_opts)
-  whichkey.register(i_no_prefix_keymap, i_no_prefix_opts)
-  whichkey.register(x_no_prefix_keymap, x_no_prefix_opts)
-  whichkey.register(c_no_prefix_keymap, c_no_prefix_opts)
-  whichkey.register(t_no_prefix_keymap, t_no_prefix_opts)
-
-  vim.cmd('autocmd ColorScheme * hi! WhichKeyFloat guibg=#3B4252')
-
-  -- vim.cmd[[
-  -- augroup WhichKeyColorScheme
-  --   autocmd!
-  --   autocmd ColorScheme * highlight! WhichKeyFloat guibg=#3B4252
-  -- augroup END
-  -- ]]
 end
 
 function M.setup()
   keymap()
+
+  vim.api.nvim_set_keymap('n', 'Q', '@q', { noremap = true })
+
+  vim.api.nvim_set_keymap('n', 'ZQ', '<Nop>', { noremap = true })
+  vim.api.nvim_set_keymap('n', 'ZZ', '<Nop>', { noremap = true })
+
+  vim.api.nvim_set_keymap('n', '<M-o>', '<cmd>RnvimrToggle<cr>', { noremap = true })
+
+  vim.api.nvim_set_keymap('n', '<C-w>h', '<cmd>TmuxNavigateLeft<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-w>j', '<cmd>TmuxNavigateDown<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-w>k', '<cmd>TmuxNavigateUp<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-w>l', '<cmd>TmuxNavigateRight<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-w>p', '<cmd>TmuxNavigatePrevious<cr>', { noremap = true })
+
+  vim.api.nvim_set_keymap('n', '*', "<Plug>(asterisk-z*)<Cmd>lua require('hlslens').start()<cr>", {})
+  vim.api.nvim_set_keymap('n', '#', "<Plug>(asterisk-z#)<Cmd>lua require('hlslens').start()<cr>", {})
+  vim.api.nvim_set_keymap('n', 'g*', "<Plug>(asterisk-gz*)<Cmd>lua require('hlslens').start()<cr>", {})
+  vim.api.nvim_set_keymap('n', 'g#', "<Plug>(asterisk-gz#)<Cmd>lua require('hlslens').start()<cr>", {})
+
+  vim.api.nvim_set_keymap('x', '*', "<Plug>(asterisk-z*)<Cmd>lua require('hlslens').start()<cr>", {})
+  vim.api.nvim_set_keymap('x', '#', "<Plug>(asterisk-z#)<Cmd>lua require('hlslens').start()<cr>", {})
+  vim.api.nvim_set_keymap('x', 'g*', "<Plug>(asterisk-gz*)<Cmd>lua require('hlslens').start()<cr>", {})
+  vim.api.nvim_set_keymap('x', 'g#', "<Plug>(asterisk-gz#)<Cmd>lua require('hlslens').start()<cr>", {})
+
+  vim.api.nvim_set_keymap('x', 'iu', ':lua require("treesitter-unit").select()<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap = true })
+
+  vim.api.nvim_set_keymap('c', '<C-j>', '<Plug>(skkeleton-toggle)', { noremap = false })
+  vim.api.nvim_set_keymap('c', 'j', "getcmdline()[getcmdpos()-2] ==# 'j' ? '\\<BS>\\<C-c>' : 'j'", { noremap = true, expr = true })
+
+  vim.api.nvim_set_keymap('c', '<C-a>', '<Home>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-e>', '<End>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-f>', '<Right>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-b>', '<Left>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-d>', '<Del>', { noremap = true })
+
+  vim.api.nvim_set_keymap('o', 'iu', ':<c-u>lua require("treesitter-unit").select()<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('o', 'au', ':<c-u>lua require("treesitter-unit").select(true)<CR>', { noremap = true })
+
+  vim.api.nvim_set_keymap('i', '<C-j>', '<Plug>(skkeleton-toggle)', { noremap = false })
+
+  vim.api.nvim_set_keymap('t', '<ESC>', '<C-\\><C-n>', { noremap = true })
+  vim.api.nvim_set_keymap('t', '<M-o>', '<C-\\><C-n><cmd>RnvimrToggle<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('t', '<M-i>', '<C-\\><C-n><cmd>RnvimrResize<cr>', { noremap = true })
+
+  vim.cmd[[
+  augroup WhichKeyColorScheme
+    autocmd!
+    autocmd ColorScheme * highlight! WhichKeyFloat guibg=#3B4252
+  augroup END
+  ]]
 end
 
 return M

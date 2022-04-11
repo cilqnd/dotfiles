@@ -1,21 +1,8 @@
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ','
-
 vim.cmd[[
 augroup IncSearchColorScheme
   autocmd!
   autocmd ColorScheme * highlight! IncSearch gui=reverse guifg=reverse guibg=reverse
 augroup END
-
-tnoremap <ESC> <C-\><C-n>
-
-cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? '\<BS>\<C-c>' : 'j'
-
-cnoremap <C-a> <Home>
-cnoremap <C-e> <End>
-cnoremap <C-f> <Right>
-cnoremap <C-b> <Left>
-cnoremap <C-d> <Del>
 
 augroup Shape
   autocmd!
@@ -29,12 +16,10 @@ augroup END
 
 set breakindent
 set clipboard& clipboard+=unnamed
-set cmdheight=1
+set cmdheight=2
 " set colorcolumn=80
 set completeopt=menuone,noinsert,noselect
 set confirm
-" set cursorcolumn
-" set cursorline
 set diffopt&
 set diffopt+=algorithm:histogram
 set diffopt+=indent-heuristic
@@ -65,11 +50,9 @@ set shiftwidth=2
 set shortmess&
 set shortmess+=I
 set showmatch
-" set signcolumn=yes:1
-set signcolumn=auto:2
+set signcolumn=yes:2
 set smartcase
 set softtabstop=2
-" set spell
 set splitbelow
 set splitright
 set tabstop=2
