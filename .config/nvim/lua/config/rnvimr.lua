@@ -7,4 +7,9 @@ vim.g.rnvimr_draw_border = 0
 vim.g.rnvimr_enable_bw = 1
 vim.g.rnvimr_shadow_winblend = 100
 
-vim.cmd('hi! RnvimrNormal guibg=#3B4252')
+vim.cmd[[
+augroup RnvimrColorScheme
+  autocmd!
+  autocmd ColorScheme * highlight! link RnvimrNormal CursorLine
+augroup END
+]]

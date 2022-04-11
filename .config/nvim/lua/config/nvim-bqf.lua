@@ -6,4 +6,9 @@ require('bqf').setup({
   },
 })
 
-vim.cmd[[highlight default link BqfPreviewFloat CursorLine]]
+vim.cmd[[
+augroup NvimBqfColorScheme
+  autocmd!
+  autocmd ColorScheme * highlight! BqfPreviewFloat guibg=#3B4252
+augroup END
+]]

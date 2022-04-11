@@ -2,7 +2,10 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ','
 
 vim.cmd[[
-highlight! IncSearch cterm=reverse gui=reverse guifg=reverse guibg=reverse
+augroup IncSearchColorScheme
+  autocmd!
+  autocmd ColorScheme * highlight! IncSearch gui=reverse guifg=reverse guibg=reverse
+augroup END
 
 tnoremap <ESC> <C-\><C-n>
 

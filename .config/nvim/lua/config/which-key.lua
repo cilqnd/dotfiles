@@ -284,6 +284,13 @@ local function keymap()
   whichkey.register(x_no_prefix_keymap, x_no_prefix_opts)
   whichkey.register(c_no_prefix_keymap, c_no_prefix_opts)
   whichkey.register(t_no_prefix_keymap, t_no_prefix_opts)
+
+  vim.cmd[[
+  augroup WhichKeyColorScheme
+    autocmd!
+    autocmd ColorScheme * highlight! WhichKeyFloat guibg=#3B4252
+  augroup END
+  ]]
 end
 
 function M.setup()

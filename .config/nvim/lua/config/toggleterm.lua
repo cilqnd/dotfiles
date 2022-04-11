@@ -1,5 +1,3 @@
-vim.cmd[[highlight ToggleTermBG guibg=#292e39]]
-
 require('toggleterm').setup({
   size = 20,
   direction = 'float',
