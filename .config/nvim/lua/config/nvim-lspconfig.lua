@@ -12,18 +12,16 @@ local function keymappings(bufnr)
   local keymap_l = {
     l = {
       name = 'LSP',
-      R = { '<cmd>Trouble lsp_references<cr>', 'Trouble References' },
-      a = { '<cmd>Telescope lsp_code_actions<CR>', 'Code Action' },
+      a = { '<cmd>lua vim.lsp.buf.code_action()<cr>', 'Code Action' },
+      e = { '<cmd>lua vim.diagnostic.open_float()<cr>', 'Float Error' },
       d = { '<cmd>Telescope diagnostics<cr>', 'Diagnostics' },
       f = { '<cmd>lua vim.lsp.buf.formatting()<cr>', 'Format Document' },
-      i = { '<cmd>LspInfo<cr>', 'Lsp Info' },
-      n = { '<cmd>lua vim.lsp.buf.rename()<cr>', 'Rename' },
-      r = { '<cmd>Telescope lsp_references<cr>', 'References' },
-      s = { '<cmd>Telescope lsp_document_symbols<cr>', 'Document Symbols' },
-      t = { '<cmd>TroubleToggle<cr>', 'Trouble' },
-      L = { '<cmd>lua vim.lsp.codelens.refresh()<cr>', 'Refresh CodeLens' },
-      l = { '<cmd>lua vim.lsp.codelens.run()<cr>', 'Run CodeLens' },
       h = { '<cmd>lua vim.diagnostic.hide()<cr>', 'Hide Diagnostics' },
+      l = { '<cmd>lua vim.lsp.codelens.run()<cr>', 'Run CodeLens' },
+      L = { '<cmd>lua vim.lsp.codelens.refresh()<cr>', 'Refresh CodeLens' },
+      n = { '<cmd>lua vim.lsp.buf.rename()<cr>', 'Rename' },
+      s = { '<cmd>Telescope lsp_document_symbols<cr>', 'Document Symbols' },
+      r = { '<cmd>lua vim.lsp.buf.rename()<cr>', 'Rename' }
     }
   }
 
@@ -31,8 +29,9 @@ local function keymappings(bufnr)
     name = 'Goto',
     d = { '<cmd>lua vim.lsp.buf.definition()<cr>', 'Definition' },
     D = { '<Cmd>lua vim.lsp.buf.declaration()<cr>', 'Declaration' },
+    i = { '<cmd>lua vim.lsp.buf.implementation()<cr>', 'Goto Implementation' },
     s = { '<cmd>lua vim.lsp.buf.signature_help()<cr>', 'Signature Help' },
-    I = { '<cmd>Telescope lsp_implementations<cr>', 'Goto Implementation' },
+    r = { '<cmd>lua vim.lsp.buf.references()<cr>', 'References' },
     t = { '<cmd>lua vim.lsp.buf.type_definition()<cr>', 'Goto Type Definition' },
   }
 

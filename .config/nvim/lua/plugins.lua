@@ -56,7 +56,7 @@ function M.setup()
     use { 'j-hui/fidget.nvim', config = [[require('config.fidget')]] }
     use 'jubnzv/virtual-types.nvim'
     use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
-    use { 'RRethy/vim-illuminate', disable = true }
+    use { 'folke/lsp-colors.nvim', config = [[require('config.lsp-colors')]] }
 
     -- completion
     use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
@@ -92,6 +92,9 @@ function M.setup()
     use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'lukas-reineke/indent-blankline.nvim', event = 'BufReadPre', config = [[require('config.indent-blankline')]], requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'yioneko/nvim-yati', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'm-demare/hlargs.nvim', config = [[require('config.hlargs')]], requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'p00f/nvim-ts-rainbow', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'David-Kunz/treesitter-unit', requires = 'nvim-treesitter/nvim-treesitter' }
 
     -- marks
     use { 'chentau/marks.nvim', config = [[require('config.marks')]] }

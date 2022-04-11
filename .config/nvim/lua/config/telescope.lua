@@ -92,21 +92,21 @@ function M.setup()
   local green = "#A3BE8C"
   local white = "#ffffff"
 
-  vim.cmd("hi! TelescopeNormal guibg=" .. darker_black)
-  vim.cmd("hi! TelescopeSelection guibg=" .. black2)
+  vim.cmd("autocmd ColorScheme * hi! TelescopeNormal guibg=" .. darker_black)
+  vim.cmd("autocmd ColorScheme * hi! TelescopeSelection guibg=" .. black2)
 
-  vim.cmd("hi! TelescopePromptNormal guifg=" .. white .. " guibg=" .. black2)
-  vim.cmd("hi! TelescopePromptPrefix guifg=" .. red .. " guibg=" .. black2)
-  vim.cmd("hi! TelescopePromptCounter guifg=" .. white)
+  vim.cmd("autocmd ColorScheme * hi! TelescopePromptNormal guifg=" .. white .. " guibg=" .. black2)
+  vim.cmd("autocmd ColorScheme * hi! TelescopePromptPrefix guifg=" .. red .. " guibg=" .. black2)
+  vim.cmd("autocmd ColorScheme * hi! TelescopePromptCounter guifg=" .. white)
 
-  vim.cmd("hi! TelescopeBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
-  vim.cmd("hi! TelescopePromptBorder guifg=" .. black2 .. " guibg=" .. black2)
-  vim.cmd("hi! TelescopeResultsBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
-  vim.cmd("hi! TelescopePreviewBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
+  vim.cmd("autocmd ColorScheme * hi! TelescopeBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
+  vim.cmd("autocmd ColorScheme * hi! TelescopePromptBorder guifg=" .. black2 .. " guibg=" .. black2)
+  vim.cmd("autocmd ColorScheme * hi! TelescopeResultsBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
+  vim.cmd("autocmd ColorScheme * hi! TelescopePreviewBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
 
-  vim.cmd("hi! TelescopePreviewTitle guifg=" .. black .. " guibg=" .. green)
-  vim.cmd("hi! TelescopePromptTitle guifg="  .. black .. " guibg=" .. red)
-  vim.cmd("hi! TelescopeResultsTitle guifg=" .. darker_black .. " guibg=" .. darker_black)
+  vim.cmd("autocmd ColorScheme * hi! TelescopePreviewTitle guifg=" .. black .. " guibg=" .. green)
+  vim.cmd("autocmd ColorScheme * hi! TelescopePromptTitle guifg="  .. black .. " guibg=" .. red)
+  vim.cmd("autocmd ColorScheme * hi! TelescopeResultsTitle guifg=" .. darker_black .. " guibg=" .. darker_black)
 end
 
 return M

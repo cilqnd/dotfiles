@@ -180,6 +180,15 @@ local function keymap()
       p = { [[ <Esc><cmd>lua require('refactoring').debug.printf({below = false})<cr>]], 'Debug Print' },
       c = { [[ <Esc><cmd>lua require('refactoring').debug.cleanup({below = false})<cr>]], 'Debug Cleanup' },
     },
+    t = {
+      name = 'Trouble',
+      t = { '<cmd>TroubleToggle<cr>', 'Toggle'},
+      w = { '<cmd>Trouble workspace_diagnostics<cr>', 'Workspace Diagnostic'},
+      d = { '<cmd>Trouble document_diagnostics<cr>', 'Buffer Diagnostic'},
+      l = { '<cmd>Trouble loclist<cr>', 'Locationlist'},
+      q = { '<cmd>Trouble quickfix<cr>', 'Quickfix'},
+      r = { '<cmd>Trouble lsp_references<cr>', 'LSP References'},
+    },
   }
 
   local next_keymap = {
@@ -194,10 +203,11 @@ local function keymap()
     m = { '<Plug>(Marks-next)<cr>', 'Mark' },
     l = { '<cmd>LLNext<cr>', 'Locationlist' },
     q = { '<cmd>QNext<cr>', 'Quickfix' },
+    t = { '<cmd>lua require("trouble").next({skip_groups = true, jump = true})<cr>', 'Trouble' },
   }
 
   local prev_keymap = {
-    name = 'Prev',
+    name = 'Previous',
     a = { '<cmd>AerialPrev<cr>', 'Aerial' },
     b = { '<cmd>BufferLineCyclePrev<cr>', 'Buffer' },
     B = { '<Plug>(Marks-prev-bookmark0)<cr>', 'Bookmark' },
@@ -208,6 +218,7 @@ local function keymap()
     m = { '<Plug>(Marks-prev)<cr>', 'Mark' },
     l = { '<cmd>LLPrev<cr>', 'Locationlist' },
     q = { '<cmd>QPrev<cr>', 'Quickfix' },
+    t = { '<cmd>lua require("trouble").previous({skip_groups = true, jump = true})<cr>', 'Trouble' },
   }
 
   local local_keymap = {
@@ -249,6 +260,11 @@ local function keymap()
     -- ['<C-d>'] = { '<Del>', '' },
   }
 
+  vim.api.nvim_set_keymap('x', 'iu', ':lua require("treesitter-unit").select()<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('o', 'iu', ':<c-u>lua require("treesitter-unit").select()<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('o', 'au', ':<c-u>lua require("treesitter-unit").select(true)<CR>', { noremap = true })
+
   local i_no_prefix_keymap = {
     ['<C-j>'] = { '<Plug>(skkeleton-toggle)', '' },
   }
@@ -285,12 +301,14 @@ local function keymap()
   whichkey.register(c_no_prefix_keymap, c_no_prefix_opts)
   whichkey.register(t_no_prefix_keymap, t_no_prefix_opts)
 
-  vim.cmd[[
-  augroup WhichKeyColorScheme
-    autocmd!
-    autocmd ColorScheme * highlight! WhichKeyFloat guibg=#3B4252
-  augroup END
-  ]]
+  vim.cmd('autocmd ColorScheme * hi! WhichKeyFloat guibg=#3B4252')
+
+  -- vim.cmd[[
+  -- augroup WhichKeyColorScheme
+  --   autocmd!
+  --   autocmd ColorScheme * highlight! WhichKeyFloat guibg=#3B4252
+  -- augroup END
+  -- ]]
 end
 
 function M.setup()
