@@ -52,7 +52,6 @@ function M.setup()
     }
     use { 'williamboman/nvim-lsp-installer' }
     -- related lsp
-    -- use { 'ray-x/lsp_signature.nvim', config = [[require('config.lsp_signature')]] }
     use { 'folke/trouble.nvim', requires = 'kyazdani42/nvim-web-devicons', config = [[require('config.trouble')]] }
     use { 'j-hui/fidget.nvim', config = [[require('config.fidget')]] }
     use 'jubnzv/virtual-types.nvim'
@@ -85,9 +84,8 @@ function M.setup()
     use { 'nvim-treesitter/nvim-treesitter', config = [[require('config.treesitter')]], run = ':TSUpdate' }
     use { 'lewis6991/spellsitter.nvim', config = [[require('config.spellsitter')]], requires = 'nvim-treesitter/nvim-treesitter' }
     -- related treesitter
-    use { 'RRethy/nvim-treesitter-textsubjects', requires = 'nvim-treesitter/nvim-treesitter' }
-    -- remove
     use { 'nvim-treesitter/nvim-treesitter-refactor', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'RRethy/nvim-treesitter-textsubjects', requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'RRethy/nvim-treesitter-endwise', requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'stevearc/aerial.nvim', config = [[require('config.aerial')]], requires = 'nvim-treesitter/nvim-treesitter' }
@@ -126,6 +124,7 @@ function M.setup()
     use { 'cljoly/telescope-repo.nvim', requires = 'nvim-telescope/telescope.nvim' }
     use { 'nvim-telescope/telescope-file-browser.nvim', requires = 'nvim-telescope/telescope.nvim' }
     use { 'nvim-telescope/telescope-packer.nvim', requires = 'nvim-telescope/telescope.nvim' }
+    use { 'nvim-telescope/telescope-fzf-native.nvim', run = 'make' }
 
     -- icon
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
@@ -171,7 +170,6 @@ function M.setup()
     -- quickfix
     use { 'stevearc/qf_helper.nvim', config = [[require('config.qf_helper')]] }
     use { 'kevinhwang91/nvim-bqf', config = [[require('config.nvim-bqf')]], ft = 'qf', requires = 'nvim-treesitter/nvim-treesitter' }
-    use { 'onsails/diaglist.nvim' }
 
     -- skk
     use { 'vim-skk/skkeleton', config = [[require('config.skkeleton')]], requires = 'vim-denops/denops.vim' }
@@ -198,17 +196,6 @@ function M.setup()
 
     -- todo
     use { 'folke/todo-comments.nvim', config = [[require('config.todo-comments')]], requires = 'nvim-lua/plenary.nvim' }
-
-    -- refactoring
-    -- remove
-    use {
-      'ThePrimeagen/refactoring.nvim',
-      config = [[require('config.refactoring')]],
-      requires = {
-        { 'nvim-lua/plenary.nvim' },
-        { 'nvim-treesitter/nvim-treesitter' },
-      },
-    }
 
     -- key bindings
     use {

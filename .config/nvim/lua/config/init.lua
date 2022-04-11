@@ -2,6 +2,8 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ','
 
 vim.cmd[[
+highlight! IncSearch cterm=reverse gui=reverse guifg=reverse guibg=reverse
+
 tnoremap <ESC> <C-\><C-n>
 
 cnoremap <expr> j getcmdline()[getcmdpos()-2] ==# 'j' ? '\<BS>\<C-c>' : 'j'

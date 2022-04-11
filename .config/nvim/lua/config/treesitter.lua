@@ -15,7 +15,7 @@ treesitter.setup({
     },
   },
   refactor = {
-    smart_rename = { enable = true, keymaps = { smart_rename = '<localleader>r' } },
+    smart_rename = { enable = false },
     highlight_definitions = { enable = true, clear_on_cursor_move = true },
     -- めっちゃハイライトされる
     -- highlight_current_scope = { enable = true }

@@ -49,7 +49,8 @@ local prev_opts = {
   nowait = false,
 }
 
-local local_opts = { mode = 'n',
+local local_opts = {
+  mode = 'n',
   prefix = '<localleader>',
   buffer = nil,
   silent = true,
