@@ -91,6 +91,7 @@ function M.setup()
     use { 'stevearc/aerial.nvim', config = [[require('config.aerial')]], requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'nvim-treesitter/nvim-treesitter-textobjects', requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'lukas-reineke/indent-blankline.nvim', event = 'BufReadPre', config = [[require('config.indent-blankline')]], requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'yioneko/nvim-yati', requires = 'nvim-treesitter/nvim-treesitter' }
 
     -- marks
     use { 'chentau/marks.nvim', config = [[require('config.marks')]] }
@@ -152,7 +153,7 @@ function M.setup()
     use { 'andymass/vim-matchup', config = [[require('config.matchup')]], event = 'User ActuallyEditing' }
 
     -- trim trailing space
-    use { 'lewis6991/spaceless.nvim', config = [[require('config.spaceless')]] }
+    use { 'mcauley-penney/tidy.nvim', event = 'BufWritePre' }
 
     -- buffer
     use { 'kazhala/close-buffers.nvim', config = [[require('config.close-buffers')]] }

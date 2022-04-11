@@ -62,4 +62,5 @@ treesitter.setup({
       },
     },
   },
+  yati = { enable = true },
 })
