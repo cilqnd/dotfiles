@@ -6,40 +6,13 @@ function M.setup()
   local trouble = require('trouble.providers.telescope')
 
   telescope.setup({
-    -- defaults = {
-    --   initial_mode = 'insert',
-    --   selection_strategy = 'reset',
-    --   prompt_prefix = ' + ',
-    --   selection_caret = '> ',
-    --   entry_prefix    = '  ',
-    --   sorting_strategy = 'ascending',
-    --   borderchars = {
-    --     prompt  = { " ", " ", " ", " ", " ", " ", " ", " " },
-    --     results = { " ", " ", " ", " ", " ", " ", " ", " " },
-    --     preview = { " ", " ", " ", " ", " ", " ", " ", " " },
-    --   },
-    --   layout_strategy = 'vertical',
-    --   preview = {
-    --     hide_on_startup = true,
-    --   },
-    --   layout_config = {
-    --     preview_cutoff = 1,
-    --     prompt_position = 'top',
-    --     vertical = {
-    --       width = 0.99,
-    --       height = 0.9,
-    --       preview_height = 0.5,
-    --       mirror = true,
-    --     },
-    --   },
-    -- },
     defaults = {
       mappings = {
         i = {
-          ['<C-n>'] = actions.move_selection_next,
-          ['<C-p>'] = actions.move_selection_previous,
-          ['<C-f>'] = actions.cycle_history_next,
-          ['<C-u>'] = actions.cycle_history_prev,
+          -- ['<C-n>'] = actions.move_selection_next,
+          -- ['<C-p>'] = actions.move_selection_previous,
+          ['<C-n>'] = actions.cycle_history_next,
+          ['<C-p>'] = actions.cycle_history_prev,
           ['<c-t>'] = trouble.open_with_trouble,
         },
       },
