@@ -171,6 +171,7 @@ function M.setup()
     -- quickfix
     use { 'stevearc/qf_helper.nvim', config = [[require('config.qf_helper')]] }
     use { 'kevinhwang91/nvim-bqf', config = [[require('config.nvim-bqf')]], ft = 'qf', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'luukvbaal/stabilize.nvim', config = function() require('stabilize').setup() end }
 
     -- skk
     use { 'vim-skk/skkeleton', config = [[require('config.skkeleton')]], requires = 'vim-denops/denops.vim' }
