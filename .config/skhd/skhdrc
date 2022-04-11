@@ -128,6 +128,12 @@ desktop < p : yabai -m space --padding rel:4:4:4:4 ; \
 desktop < ctrl + shift - p : yabai -m space --padding rel:-4:-4:-4:-4 ; \
                              yabai -m space --gap rel:-4
 
+# rotate tree
+desktop < r : yabai -m space --rotate 90
+
+# balance all windows (0x18 is =)
+desktop < 0x18 : yabai -m space --balance ; skhd --key 'escape'
+
 ### launch mode
 launch < return : open -a Alacritty; \
                   open -a "Google Chrome"; \
@@ -174,12 +180,6 @@ size < h : yabai -m window --resize left:-50:0 || yabai -m window --resize right
 size < l : yabai -m window --resize right:50:0 || yabai -m window --resize left:50:0
 size < j : yabai -m window --resize bottom:0:20 || yabai -m window --resize top:0:20
 size < k : yabai -m window --resize top:0:-20 || yabai -m window --resize bottom:0:-20
-
-# rotate tree
-size < r : yabai -m space --rotate 90
-
-# balance all windows (0x18 is =)
-size < 0x18 : yabai -m space --balance ; skhd --key 'escape'
 
 # syntax highlight がずれるため最後に配置
 launch < alt - s : open "x-apple.systempreferences:" ; skhd --key 'escape'
