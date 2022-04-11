@@ -130,8 +130,7 @@ function M.setup()
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
 
     -- surround
-    use { 'ur4ltz/surround.nvim', config = [[require('config.surround')]], wants = 'tpope/vim-repeat' }
-    use 'tpope/vim-repeat'
+    use { 'machakann/vim-sandwich' }
 
     -- comment
     use { 'numToStr/Comment.nvim', keys = { 'gc', 'gcc', 'gbc' }, config = [[require('config.comment')]] }
@@ -150,9 +149,7 @@ function M.setup()
 
     -- motion
     use { 'unblevable/quick-scope', event = 'CursorMoved', config = [[require('config.quick-scope')]] }
-    use 'andymass/vim-matchup'
-    -- 'wellle/targets.vim'
-    -- 'chaoren/vim-wordmotion'
+    use { 'andymass/vim-matchup', config = [[require('config.matchup')]], event = 'User ActuallyEditing' }
 
     -- trim trailing space
     use { 'lewis6991/spaceless.nvim', config = [[require('config.spaceless')]] }
@@ -213,6 +210,9 @@ function M.setup()
       cmd = { 'ToggleTerm', 'TermExec' },
       config = [[require('config.toggleterm')]],
     }
+
+    -- Register
+    use { 'tversteeg/registers.nvim', config = [[require('config.registers')]] }
 
     -- Bootstrap Neovim
     if packer_bootstrap then
