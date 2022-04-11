@@ -86,6 +86,7 @@ function M.setup()
     use { 'lewis6991/spellsitter.nvim', config = [[require('config.spellsitter')]], requires = 'nvim-treesitter/nvim-treesitter' }
     -- related treesitter
     use { 'RRethy/nvim-treesitter-textsubjects', requires = 'nvim-treesitter/nvim-treesitter' }
+    -- remove
     use { 'nvim-treesitter/nvim-treesitter-refactor', requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'RRethy/nvim-treesitter-endwise', requires = 'nvim-treesitter/nvim-treesitter' }
     use { 'SmiteshP/nvim-gps', config = [[require('config.nvim-gps')]], requires = 'nvim-treesitter/nvim-treesitter' }
@@ -113,7 +114,13 @@ function M.setup()
     -- search
     use { 'kevinhwang91/nvim-hlslens', config = [[require('config.nvim-hlslens')]] }
     use 'haya14busa/vim-asterisk'
-    use { 'nvim-telescope/telescope.nvim', config = [[require('config.telescope')]], requires = 'nvim-lua/plenary.nvim' }
+    use {
+      'nvim-telescope/telescope.nvim',
+      config = function()
+        require('config.telescope').setup()
+      end,
+      requires = 'nvim-lua/plenary.nvim',
+    }
     use { 'nvim-telescope/telescope-frecency.nvim', requires = 'tami5/sqlite.lua' }
     use { 'nvim-telescope/telescope-project.nvim', requires = 'nvim-telescope/telescope.nvim' }
     use { 'cljoly/telescope-repo.nvim', requires = 'nvim-telescope/telescope.nvim' }
@@ -164,6 +171,7 @@ function M.setup()
     -- quickfix
     use { 'stevearc/qf_helper.nvim', config = [[require('config.qf_helper')]] }
     use { 'kevinhwang91/nvim-bqf', config = [[require('config.nvim-bqf')]], ft = 'qf', requires = 'nvim-treesitter/nvim-treesitter' }
+    use { 'onsails/diaglist.nvim' }
 
     -- skk
     use { 'vim-skk/skkeleton', config = [[require('config.skkeleton')]], requires = 'vim-denops/denops.vim' }
@@ -192,6 +200,7 @@ function M.setup()
     use { 'folke/todo-comments.nvim', config = [[require('config.todo-comments')]], requires = 'nvim-lua/plenary.nvim' }
 
     -- refactoring
+    -- remove
     use {
       'ThePrimeagen/refactoring.nvim',
       config = [[require('config.refactoring')]],

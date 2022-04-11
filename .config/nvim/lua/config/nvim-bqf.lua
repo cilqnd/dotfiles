@@ -6,10 +6,4 @@ require('bqf').setup({
   },
 })
 
--- vim.cmd[[
--- " hi default link BqfPreviewFloat ToggleTermBG
--- " hi default link BqfPreviewBorder Normal
--- " hi default link BqfPreviewCursor Cursor
--- " hi default link BqfPreviewRange IncSearch
--- " hi default BqfSign ctermfg=14 guifg=Cyan
--- ]]
+vim.cmd[[highlight default link BqfPreviewFloat CursorLine]]

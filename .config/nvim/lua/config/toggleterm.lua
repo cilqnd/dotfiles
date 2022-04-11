@@ -19,7 +19,7 @@ require('toggleterm').setup({
   },
   highlights = {
     NormalFloat = {
-      link = 'ToggleTermBG',
+      link = 'CursorLine',
     },
   },
   shade_filetypes = {},
