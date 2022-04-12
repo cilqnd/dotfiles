@@ -1,7 +1,6 @@
 local M = {}
 
 function M.setup()
-  -- Indicate first time installation
   local packer_bootstrap = false
 
   -- packer.nvim configuration
@@ -13,13 +12,11 @@ function M.setup()
     },
     profile = {
       enable = true,
-      threshold = 0, -- the amount in ms that a plugins load time must be over for it to be included in the profile
+      threshold = 0,
     },
     max_jobs = 10,
   }
 
-  -- Check if packer.nvim is installed
-  -- Run PackerCompile if there are changes in this file
   local function packer_init()
     local fn = vim.fn
     local install_path = fn.stdpath 'data' .. '/site/pack/packer/start/packer.nvim'
@@ -57,7 +54,7 @@ function M.setup()
     use 'jubnzv/virtual-types.nvim'
     use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
     use { 'folke/lsp-colors.nvim', config = [[require('config.lsp-colors')]] }
-    use { 'weilbith/nvim-code-action-menu', config = [[require('config.nvim-code-action-menu')]], cmd = 'CodeActionMenu' }
+    use { 'weilbith/nvim-code-action-menu', config = [[require('config.nvim-code-action-menu')]] }
     use { 'lukas-reineke/lsp-format.nvim' }
 
     -- completion

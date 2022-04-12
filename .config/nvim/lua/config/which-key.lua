@@ -83,6 +83,7 @@ local function keymap()
       c = { "<cmd>lua require('close_buffers').delete({type = 'this'})<cr>", 'Close Buffer' },
       o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<cr>", 'Close Other Buffer' },
     },
+    c = { '<cmd>CodeActionMenu<cr>', 'Code Action Menu' },
     B = {
       name = 'Bookmark',
       b = { '<Plug>(Marks-set-bookmark0)<cr>', 'Set' },
@@ -138,7 +139,7 @@ local function keymap()
       l = { '<cmd>MarksListBuf<CR>', 'Marks List' },
       L = { '<cmd>MarksQFListAll<CR>', 'Marks List All' },
     },
-    q = { '<cmd>q!<cr>', 'Quit' },
+    q = { '<cmd>q<cr>', 'Quit' },
     R = {
       name = 'Refactor',
       i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<cr>]], 'Inline Variable' },
@@ -154,7 +155,7 @@ local function keymap()
       q = { '<cmd>Trouble quickfix<cr>', 'Quickfix'},
       r = { '<cmd>Trouble lsp_references<cr>', 'LSP References'},
     },
-    w = { '<cmd>update!<cr>', 'Save' },
+    w = { '<cmd>update<cr>', 'Save' },
   }
 
   local next_keymap = {

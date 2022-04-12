@@ -19,7 +19,7 @@ local function keymappings(bufnr)
   local keymap_g = {
     name = 'Goto',
     d = { '<cmd>lua vim.lsp.buf.definition()<cr>', 'Definition' },
-    D = { '<Cmd>lua vim.lsp.buf.declaration()<cr>', 'Declaration' },
+    D = { '<cmd>lua vim.lsp.buf.declaration()<cr>', 'Declaration' },
     i = { '<cmd>lua vim.lsp.buf.implementation()<cr>', 'Goto Implementation' },
     s = { '<cmd>lua vim.lsp.buf.signature_help()<cr>', 'Signature Help' },
     r = { '<cmd>lua vim.lsp.buf.references()<cr>', 'References' },
