@@ -10,7 +10,7 @@ local conf = {
     border = 'none',
     position = 'bottom', margin = { 1, 0, 1, 0 },
     padding = { 2, 2, 2, 2 },
-    winblend = 3,
+    winblend = 10,
   },
 }
 
@@ -259,12 +259,7 @@ function M.setup()
   vim.api.nvim_set_keymap('t', '<M-o>', '<C-\\><C-n><cmd>RnvimrToggle<cr>', { noremap = true })
   vim.api.nvim_set_keymap('t', '<M-i>', '<C-\\><C-n><cmd>RnvimrResize<cr>', { noremap = true })
 
-  vim.cmd[[
-  augroup WhichKeyColorScheme
-    autocmd!
-    autocmd ColorScheme * highlight! WhichKeyFloat guibg=#3B4252
-  augroup END
-  ]]
+  vim.cmd('highlight! link WhichKeyFloat CursorLine')
 end
 
 return M

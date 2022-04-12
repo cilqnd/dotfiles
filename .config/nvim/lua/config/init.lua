@@ -23,7 +23,7 @@ vim.api.nvim_set_option('wrap', false)
 vim.api.nvim_set_option('number', true)
 vim.api.nvim_set_option('relativenumber', true)
 vim.api.nvim_set_option('numberwidth', 1)
-vim.api.nvim_set_option('pumblend', 0)
+vim.api.nvim_set_option('pumblend', 10)
 vim.api.nvim_set_option('pumheight', 10)
 vim.api.nvim_set_option('scrolloff', 3)
 vim.api.nvim_set_option('shiftwidth', 2)
@@ -39,7 +39,7 @@ vim.api.nvim_set_option('termguicolors', true)
 vim.api.nvim_set_option('timeoutlen', 500)
 vim.api.nvim_set_option('undofile', true)
 vim.api.nvim_set_option('updatetime', 500)
-vim.api.nvim_set_option('winblend', 0)
+vim.api.nvim_set_option('winblend', 10)
 
 vim.cmd[[
 augroup IncSearchColorScheme

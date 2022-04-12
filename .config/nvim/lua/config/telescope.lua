@@ -50,14 +50,14 @@ function M.setup()
       file_ignore_patterns = { 'node_modules' },
       generic_sorter = require('telescope.sorters').get_generic_fuzzy_sorter,
       path_display = { 'truncate' },
-      winblend = 0,
+      winblend = 10,
       border = {},
-      borderchars = { '─', '│', '─', '│', '╭', '╮', '╯', '╰' },
-      -- borderchars = {
-      --   prompt  = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
-      --   results = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
-      --   preview = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
-      -- },
+      -- borderchars = { '─', '│', '─', '│', '╭', '╮', '╯', '╰' },
+      borderchars = {
+        prompt  = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
+        results = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
+        preview = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
+      },
       color_devicons = true,
       use_less = true,
       set_env = { ['COLORTERM'] = 'truecolor' },
@@ -92,21 +92,21 @@ function M.setup()
   local green = "#A3BE8C"
   local white = "#ffffff"
 
-  vim.cmd("autocmd ColorScheme * hi! TelescopeNormal guibg=" .. darker_black)
-  vim.cmd("autocmd ColorScheme * hi! TelescopeSelection guibg=" .. black2)
+  vim.cmd("highlight! TelescopeNormal guibg=" .. darker_black)
+  vim.cmd("highlight! TelescopeSelection guibg=" .. black2)
 
-  vim.cmd("autocmd ColorScheme * hi! TelescopePromptNormal guifg=" .. white .. " guibg=" .. black2)
-  vim.cmd("autocmd ColorScheme * hi! TelescopePromptPrefix guifg=" .. red .. " guibg=" .. black2)
-  vim.cmd("autocmd ColorScheme * hi! TelescopePromptCounter guifg=" .. white)
+  vim.cmd("highlight! TelescopePromptNormal guifg=" .. white .. " guibg=" .. black2)
+  vim.cmd("highlight! TelescopePromptPrefix guifg=" .. red .. " guibg=" .. black2)
+  vim.cmd("highlight! TelescopePromptCounter guifg=" .. white)
 
-  vim.cmd("autocmd ColorScheme * hi! TelescopeBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
-  vim.cmd("autocmd ColorScheme * hi! TelescopePromptBorder guifg=" .. black2 .. " guibg=" .. black2)
-  vim.cmd("autocmd ColorScheme * hi! TelescopeResultsBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
-  vim.cmd("autocmd ColorScheme * hi! TelescopePreviewBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
+  vim.cmd("highlight! TelescopeBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
+  vim.cmd("highlight! TelescopePromptBorder guifg=" .. black2 .. " guibg=" .. black2)
+  vim.cmd("highlight! TelescopeResultsBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
+  vim.cmd("highlight! TelescopePreviewBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
 
-  vim.cmd("autocmd ColorScheme * hi! TelescopePreviewTitle guifg=" .. black .. " guibg=" .. green)
-  vim.cmd("autocmd ColorScheme * hi! TelescopePromptTitle guifg="  .. black .. " guibg=" .. red)
-  vim.cmd("autocmd ColorScheme * hi! TelescopeResultsTitle guifg=" .. darker_black .. " guibg=" .. darker_black)
+  vim.cmd("highlight! TelescopePreviewTitle guifg=" .. black .. " guibg=" .. green)
+  vim.cmd("highlight! TelescopePromptTitle guifg="  .. black .. " guibg=" .. red)
+  vim.cmd("highlight! TelescopeResultsTitle guifg=" .. darker_black .. " guibg=" .. darker_black)
 end
 
 return M

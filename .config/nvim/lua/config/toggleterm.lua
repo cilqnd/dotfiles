@@ -13,7 +13,7 @@ require('toggleterm').setup({
     border = 'none',
     width = vim.fn.float2nr(vim.fn.round(0.7 * vim.o.columns)),
     height = vim.fn.float2nr(vim.fn.round(0.7 * vim.o.lines)),
-    winblend = 3,
+    winblend = 10,
   },
   highlights = {
     NormalFloat = {
