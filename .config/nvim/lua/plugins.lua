@@ -57,6 +57,7 @@ function M.setup()
     use 'jubnzv/virtual-types.nvim'
     use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
     use { 'folke/lsp-colors.nvim', config = [[require('config.lsp-colors')]] }
+    use { 'weilbith/nvim-code-action-menu', config = [[require('config.nvim-code-action-menu')]], cmd = 'CodeActionMenu' }
 
     -- completion
     use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
