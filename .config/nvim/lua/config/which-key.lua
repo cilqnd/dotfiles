@@ -64,8 +64,6 @@ local local_opts = {
 local function keymap()
   local n_keymap = {
     name = 'Leader',
-    q = { '<cmd>q!<cr>', 'Quit' },
-    w = { '<cmd>update!<cr>', 'Save' },
     ['1'] = { '<cmd>BufferLineGoToBuffer 1<cr>', 'Buffer 1' },
     ['2'] = { '<cmd>BufferLineGoToBuffer 2<cr>', 'Buffer 2' },
     ['3'] = { '<cmd>BufferLineGoToBuffer 3<cr>', 'Buffer 3' },
@@ -93,16 +91,30 @@ local function keymap()
     },
     f = {
       name = 'Find',
-      F = { "<cmd>Telescope find_files<cr>", 'Files' },
-      f = { "<cmd>Telescope git_files<cr>", 'Files' },
-      b = { "<cmd>Telescope buffers<cr>", 'Buffers' },
-      h = { "<cmd>Telescope help_tags<cr>", 'Help' },
-      o = { "<cmd>Telescope frecency<cr>", 'Old Files' },
-      g = { "<cmd>Telescope live_grep<cr>", 'Live Grep' },
-      c = { "<cmd>Telescope commands<cr>", 'Commands' },
-      r = { "<cmd>Telescope file_browser<cr>", 'Browser' },
-      w = { "<cmd>Telescope current_buffer_fuzzy_find<cr>", 'Current Buffer' },
-      p = { "<cmd>Telescope packer<cr>", 'Packer' },
+      b = { '<cmd>buffers<cr>', 'Buffers' },
+      c = { '<cmd>Telescope commands<cr>', 'Commands' },
+      f = { '<cmd>Telescope git_files<cr>', 'Git Files' },
+      F = { '<cmd>Telescope find_files<cr>', 'Files' },
+      g = { '<cmd>Telescope live_grep<cr>', 'Live Grep' },
+      h = { '<cmd>Telescope help_tags<cr>', 'Help' },
+      m = { '<cmd>Telescope harpoon marks<cr>', 'Marks' },
+      o = { '<cmd>Telescope frecency<cr>', 'Old Files' },
+      P = { '<cmd>Telescope packer<cr>', 'Packer' },
+      r = { '<cmd>Telescope file_browser<cr>', 'Browser' },
+      w = { '<cmd>Telescope current_buffer_fuzzy_find<cr>', 'Current Buffer' },
+      l = {
+        name = 'LSP',
+        a = { '<cmd>Telescope lsp_code_actions<cr>', 'Lsp Code Actions' },
+        d = { '<cmd>Telescope diagnostics<cr>', 'Diagnostics' },
+        i = { '<cmd>Telescope lsp_implementations<cr>', 'Goto Implementation' },
+        r = { '<cmd>Telescope lsp_references<cr>', 'Lsp References' },
+        s = { '<cmd>Telescope lsp_document_symbols<cr>', 'Lsp Document Symbols' },
+      },
+      p = {
+        name = 'Project',
+        p = { '<cmd>Telescope project<cr>', 'List' },
+        s = { '<cmd>Telescope repo list<cr>', 'Search' },
+      },
     },
     g = {
       name = 'Git',
@@ -126,11 +138,7 @@ local function keymap()
       l = { '<cmd>MarksListBuf<CR>', 'Marks List' },
       L = { '<cmd>MarksQFListAll<CR>', 'Marks List All' },
     },
-    p = {
-      name = 'Project',
-      p = { "<cmd>Telescope project<cr>", 'List' },
-      s = { "<cmd>Telescope repo list<cr>", 'Search' },
-    },
+    q = { '<cmd>q!<cr>', 'Quit' },
     R = {
       name = 'Refactor',
       i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<cr>]], 'Inline Variable' },
@@ -146,6 +154,7 @@ local function keymap()
       q = { '<cmd>Trouble quickfix<cr>', 'Quickfix'},
       r = { '<cmd>Trouble lsp_references<cr>', 'LSP References'},
     },
+    w = { '<cmd>update!<cr>', 'Save' },
   }
 
   local next_keymap = {
