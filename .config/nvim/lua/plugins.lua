@@ -218,6 +218,14 @@ function M.setup()
     -- Register
     use { 'tversteeg/registers.nvim', config = [[require('config.registers')]] }
 
+    -- Scrollbar
+    use {
+      'petertriho/nvim-scrollbar',
+      config = function()
+        require('config.nvim-scrollbar').setup()
+      end
+    }
+
     -- Bootstrap Neovim
     if packer_bootstrap then
       print 'Restart Neovim required after installation!'
