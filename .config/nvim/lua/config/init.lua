@@ -9,8 +9,36 @@ vim.api.nvim_set_option('foldlevelstart', 99)
 vim.api.nvim_set_option('grepformat', '%f:%l:%c:%m')
 vim.api.nvim_set_option('grepprg', 'rg --vimgrep --no-heading --color=never --ignore-file=$XDG_CONFIG_HOME/git/.gitignore')
 vim.opt.guicursor:append({ 'c:ver25' })
-
+vim.api.nvim_set_option('hidden', true)
+vim.api.nvim_set_option('ignorecase', true)
+vim.api.nvim_set_option('list', true)
+vim.opt.listchars = { extends = '>', precedes = '<' }
+vim.api.nvim_set_option('modelines', 2)
+vim.api.nvim_set_option('mouse', 'a')
+vim.api.nvim_set_option('fixendofline', false)
+vim.api.nvim_set_option('joinspaces', false)
+vim.api.nvim_set_option('showmode', false)
+vim.api.nvim_set_option('startofline', false)
+vim.api.nvim_set_option('wrap', false)
+vim.api.nvim_set_option('number', true)
+vim.api.nvim_set_option('relativenumber', true)
+vim.api.nvim_set_option('numberwidth', 1)
 vim.api.nvim_set_option('pumblend', 0)
+vim.api.nvim_set_option('pumheight', 10)
+vim.api.nvim_set_option('scrolloff', 3)
+vim.api.nvim_set_option('shiftwidth', 2)
+vim.opt.shortmess:append({ I = true })
+vim.api.nvim_set_option('showmatch', true)
+vim.api.nvim_set_option('signcolumn', 'yes:2')
+vim.api.nvim_set_option('smartcase', true)
+vim.api.nvim_set_option('softtabstop', 2)
+vim.api.nvim_set_option('splitbelow', true)
+vim.api.nvim_set_option('splitright', true)
+vim.api.nvim_set_option('tabstop', 2)
+vim.api.nvim_set_option('termguicolors', true)
+vim.api.nvim_set_option('timeoutlen', 500)
+vim.api.nvim_set_option('undofile', true)
+vim.api.nvim_set_option('updatetime', 500)
 vim.api.nvim_set_option('winblend', 0)
 
 vim.cmd[[
@@ -28,52 +56,4 @@ augroup highlight_yank
   autocmd!
   au TextYankPost * silent! lua vim.highlight.on_yank { higroup = 'IncSearch', timeout = 500 }
 augroup END
-
-" set breakindent
-" set clipboard& clipboard+=unnamed
-" set cmdheight=2
-" " set colorcolumn=80
-" set completeopt=menuone,noinsert,noselect
-" set confirm
-" set diffopt&
-" set diffopt+=algorithm:histogram
-" set diffopt+=indent-heuristic
-" set diffopt+=iwhite
-" set expandtab
-" set foldlevelstart=99
-" set grepformat=%f:%l:%c:%m
-" set grepprg=rg\ --vimgrep\ --no-heading\ --color=never\ --ignore-file=$XDG_CONFIG_HOME/git/.gitignore
-" set guicursor+=c:ver25
-set hidden
-set ignorecase
-set list
-set listchars=extends:>,precedes:<
-set modelines=2
-set mouse=a
-set nofixendofline
-set nojoinspaces
-set noshowmode
-set nostartofline
-set nowrap
-set number
-set relativenumber
-set numberwidth=1
-" set pumblend=10
-set pumheight=10
-set scrolloff=3
-set shiftwidth=2
-set shortmess&
-set shortmess+=I
-set showmatch
-set signcolumn=yes:2
-set smartcase
-set softtabstop=2
-set splitbelow
-set splitright
-set tabstop=2
-set termguicolors
-set timeoutlen=500
-set undofile
-set updatetime=300
-" set winblend=10
 ]]
