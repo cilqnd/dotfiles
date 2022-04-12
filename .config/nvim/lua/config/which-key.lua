@@ -102,6 +102,7 @@ local function keymap()
       o = { '<cmd>Telescope frecency<cr>', 'Old Files' },
       P = { '<cmd>Telescope packer<cr>', 'Packer' },
       r = { '<cmd>Telescope file_browser<cr>', 'Browser' },
+      t = { '<cmd>TodoTelescope<cr>', 'TODO' },
       w = { '<cmd>Telescope current_buffer_fuzzy_find<cr>', 'Current Buffer' },
       l = {
         name = 'LSP',

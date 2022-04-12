@@ -1,20 +1,58 @@
 local M = {}
 
+local telescope_custom_actions = {}
+
+local actions = require('telescope.actions')
+local action_state = require('telescope.actions.state')
+
+function telescope_custom_actions._multiopen(prompt_bufnr, open_cmd)
+  local picker = action_state.get_current_picker(prompt_bufnr)
+  -- local selected_entry = action_state.get_selected_entry()
+  local num_selections = #picker:get_multi_selection()
+  if not num_selections or num_selections <= 1 then
+    actions.add_selection(prompt_bufnr)
+  end
+  actions.send_selected_to_qflist(prompt_bufnr)
+  vim.cmd("cfdo " .. open_cmd)
+end
+
+function telescope_custom_actions.multi_selection_open_vsplit(prompt_bufnr)
+  telescope_custom_actions._multiopen(prompt_bufnr, "vsplit")
+end
+
+function telescope_custom_actions.multi_selection_open_split(prompt_bufnr)
+  telescope_custom_actions._multiopen(prompt_bufnr, "split")
+end
+
+function telescope_custom_actions.multi_selection_open_tab(prompt_bufnr)
+  telescope_custom_actions._multiopen(prompt_bufnr, "tabe")
+end
+
+function telescope_custom_actions.multi_selection_open(prompt_bufnr)
+  telescope_custom_actions._multiopen(prompt_bufnr, "edit")
+end
+
 function M.setup()
   local telescope = require('telescope')
-  local actions = require('telescope.actions')
   local trouble = require('trouble.providers.telescope')
+
+  local mappings = {
+    -- ['<C-n>'] = actions.move_selection_next,
+    -- ['<C-p>'] = actions.move_selection_previous,
+    ['<DOWN>'] = actions.cycle_history_next,
+    ['<UP>'] = actions.cycle_history_prev,
+    ['<C-T>'] = trouble.open_with_trouble,
+    ['<CR>'] = telescope_custom_actions.multi_selection_open,
+    -- ['<C-v>'] = telescope_custom_actions.multi_selection_open_vsplit,
+    -- ['<C-s>'] = telescope_custom_actions.multi_selection_open_split,
+    -- ['<C-t>'] = telescope_custom_actions.multi_selection_open_tab,
+  }
 
   telescope.setup({
     defaults = {
       mappings = {
-        i = {
-          -- ['<C-n>'] = actions.move_selection_next,
-          -- ['<C-p>'] = actions.move_selection_previous,
-          ['<C-n>'] = actions.cycle_history_next,
-          ['<C-p>'] = actions.cycle_history_prev,
-          ['<c-t>'] = trouble.open_with_trouble,
-        },
+        i = mappings,
+        n = mappings,
       },
       vimgrep_arguments = {
         'rg',
