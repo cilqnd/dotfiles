@@ -37,8 +37,8 @@ function M.setup()
   local trouble = require('trouble.providers.telescope')
 
   local mappings = {
-    -- ['<C-n>'] = actions.move_selection_next,
-    -- ['<C-p>'] = actions.move_selection_previous,
+    ['<C-n>'] = actions.move_selection_next,
+    ['<C-p>'] = actions.move_selection_previous,
     ['<DOWN>'] = actions.cycle_history_next,
     ['<UP>'] = actions.cycle_history_prev,
     ['<C-T>'] = trouble.open_with_trouble,

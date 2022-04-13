@@ -31,6 +31,8 @@ cmp.setup({
     --     vim.api.nvim_feedkeys(resolved_key, 'n', true)
     --   end
     -- end),
+    ['<C-p>'] = cmp.mapping(cmp.mapping.select_prev_item(), { 'i', 'c' }),
+    ['<C-n>'] = cmp.mapping(cmp.mapping.select_next_item(), { 'i', 'c' }),
     ['<C-e>'] = cmp.mapping({
       i = cmp.mapping.abort(),
       c = cmp.mapping.close(),
