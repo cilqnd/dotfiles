@@ -163,15 +163,6 @@ function M.setup()
       end,
     }
     use { 'andymass/vim-matchup', config = [[require('config.matchup')]], event = 'User ActuallyEditing' }
-    use {
-      'ggandor/lightspeed.nvim',
-      keys = { 's', 'S', 'f', 'F', 't', 'T' },
-      disable = true,
-      config = function()
-        require('config.lightspeed').setup()
-      end,
-      requires = 'tpope/vim-repeat',
-    }
 
     -- trim trailing space
     use { 'mcauley-penney/tidy.nvim', event = 'BufWritePre' }
