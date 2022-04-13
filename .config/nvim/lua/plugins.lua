@@ -158,7 +158,9 @@ function M.setup()
     -- motion
     use {
       'unblevable/quick-scope',
-      config = [[require('config.quick-scope')]],
+      config = function()
+        require('config.quick-scope').setup()
+      end,
     }
     use { 'andymass/vim-matchup', config = [[require('config.matchup')]], event = 'User ActuallyEditing' }
     use {
