@@ -7,12 +7,16 @@ local function keymappings(bufnr)
     l = {
       name = 'LSP',
       a = { '<cmd>lua vim.lsp.buf.code_action()<cr>', 'Code Action' },
+      c = { '<cmd>lua vim.lsp.codelens.run()<cr>', 'Run CodeLens' },
+      C = { '<cmd>lua vim.lsp.codelens.refresh()<cr>', 'Refresh CodeLens' },
       e = { '<cmd>lua vim.diagnostic.open_float()<cr>', 'Float Error' },
       f = { '<cmd>lua vim.lsp.buf.formatting()<cr>', 'Format Document' },
       h = { '<cmd>lua vim.diagnostic.hide()<cr>', 'Hide Diagnostics' },
-      l = { '<cmd>lua vim.lsp.codelens.run()<cr>', 'Run CodeLens' },
-      L = { '<cmd>lua vim.lsp.codelens.refresh()<cr>', 'Refresh CodeLens' },
-      r = { '<cmd>lua vim.lsp.buf.rename()<cr>', 'Rename' }
+      l = { '<cmd>lua vim.diagnostic.setloclist()<cr>', 'Diagnostic Locationlist' },
+      r = { '<cmd>lua vim.lsp.buf.rename()<cr>', 'Rename' },
+      q = { '<cmd>lua vim.diagnostic.setqflist()<cr>', 'Diagnostic QuickFix' },
+      s = { '<cmd>lua vim.lsp.buf.document_symbol()<cr>', 'Document Symbol' },
+      w = { '<cmd>lua vim.lsp.buf.workspace_symbol()<cr>', 'Workspace Symbol' },
     }
   }
 

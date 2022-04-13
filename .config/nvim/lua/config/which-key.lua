@@ -111,6 +111,7 @@ local function keymap()
         i = { '<cmd>Telescope lsp_implementations<cr>', 'Goto Implementation' },
         r = { '<cmd>Telescope lsp_references<cr>', 'Lsp References' },
         s = { '<cmd>Telescope lsp_document_symbols<cr>', 'Lsp Document Symbols' },
+        w = { '<cmd>Telescope lsp_workspace_symbols<cr>', 'Lsp Workspace Document Symbols' },
       },
       p = {
         name = 'Project',

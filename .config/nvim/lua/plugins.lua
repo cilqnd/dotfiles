@@ -133,7 +133,12 @@ function M.setup()
     use { 'kyazdani42/nvim-web-devicons', config = [[require('config.nvim-web-devicons')]] }
 
     -- surround
-    use { 'machakann/vim-sandwich' }
+    use {
+      'machakann/vim-sandwich',
+      config = function()
+        require('config.vim-sandwich').setup()
+      end,
+    }
 
     -- comment
     use { 'numToStr/Comment.nvim', keys = { 'gc', 'gcc', 'gbc' }, config = [[require('config.comment')]] }
@@ -151,8 +156,20 @@ function M.setup()
     use { 'dstein64/vim-startuptime', cmd = 'StartupTime' }
 
     -- motion
-    use { 'unblevable/quick-scope', event = 'CursorMoved', config = [[require('config.quick-scope')]] }
+    use {
+      'unblevable/quick-scope',
+      config = [[require('config.quick-scope')]],
+    }
     use { 'andymass/vim-matchup', config = [[require('config.matchup')]], event = 'User ActuallyEditing' }
+    use {
+      'ggandor/lightspeed.nvim',
+      keys = { 's', 'S', 'f', 'F', 't', 'T' },
+      disable = true,
+      config = function()
+        require('config.lightspeed').setup()
+      end,
+      requires = 'tpope/vim-repeat',
+    }
 
     -- trim trailing space
     use { 'mcauley-penney/tidy.nvim', event = 'BufWritePre' }
