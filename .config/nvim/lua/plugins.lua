@@ -199,7 +199,13 @@ function M.setup()
     -- skk
     use { 'vim-skk/skkeleton', config = [[require('config.skkeleton')]], requires = 'vim-denops/denops.vim' }
     use { 'rinx/cmp-skkeleton', after = { 'nvim-cmp', 'skkeleton' } }
-    use { 'delphinus/skkeleton_indicator.nvim', config = [[require('config.skkeleton_indicator')]], requires = 'vim-skk/skkeleton' }
+    use {
+      'delphinus/skkeleton_indicator.nvim',
+      config = function()
+        require('config.skkeleton_indicator').setup()
+      end,
+      requires = 'vim-skk/skkeleton',
+    }
 
     -- ranger
     use { 'kevinhwang91/rnvimr', config = [[require('config.rnvimr')]] }

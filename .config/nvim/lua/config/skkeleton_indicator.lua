@@ -1,9 +1,13 @@
-local skkeleton_indicator = require('skkeleton_indicator')
+local M = {}
 
-skkeleton_indicator.setup({
-  -- eijiHlName = 'LineNr',
-  -- hiraHlName = 'String',
-  -- kataHlName = 'Todo',
-  -- hankataHlName = 'Special',
-  -- zenkakuHlName = 'LineNr',
-})
+function M.setup()
+  require('skkeleton_indicator').setup({
+    eijiHlName = 'LineNr',
+    hiraHlName = 'String',
+    kataHlName = 'Todo',
+    hankataHlName = 'Special',
+    zenkakuHlName = 'LineNr',
+  })
+end
+
+return M
