@@ -5,5 +5,3 @@ require('bqf').setup({
     border_chars = {'', '', '', '', '', '', '', '', ''},
   },
 })
-
-vim.cmd('highlight! link BqfPreviewFloat CursorLine')

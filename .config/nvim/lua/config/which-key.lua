@@ -82,6 +82,7 @@ local function keymap()
       a = { "<cmd>lua require('close_buffers').wipe({ type = 'all' })<cr>", 'Close All Buffer' },
       c = { "<cmd>lua require('close_buffers').delete({type = 'this'})<cr>", 'Close Buffer' },
       o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<cr>", 'Close Other Buffer' },
+      s = { "<cmd>BufferLinePick<cr>", 'Select Buffer' },
     },
     c = { '<cmd>CodeActionMenu<cr>', 'Code Action Menu' },
     B = {
@@ -260,8 +261,6 @@ function M.setup()
   vim.api.nvim_set_keymap('t', '<ESC>', '<C-\\><C-n>', { noremap = true })
   vim.api.nvim_set_keymap('t', '<M-o>', '<C-\\><C-n><cmd>RnvimrToggle<cr>', { noremap = true })
   vim.api.nvim_set_keymap('t', '<M-i>', '<C-\\><C-n><cmd>RnvimrResize<cr>', { noremap = true })
-
-  vim.cmd('highlight! link WhichKeyFloat CursorLine')
 end
 
 return M

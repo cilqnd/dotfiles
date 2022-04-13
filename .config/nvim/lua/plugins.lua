@@ -39,6 +39,16 @@ function M.setup()
     -- plugin manager
     use { 'wbthomason/packer.nvim' }
 
+    -- colorscheme
+    use {
+      'shaunsingh/nord.nvim',
+      config = function()
+        require('config.nord').setup()
+      end,
+    }
+    use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
+    use { 'norcalli/nvim-colorizer.lua', config = [[require('config.nvim-colorizer')]] }
+
     -- lsp
     use {
       'neovim/nvim-lspconfig',
@@ -103,13 +113,17 @@ function M.setup()
     use { 'lewis6991/gitsigns.nvim', config = [[require('config.gitsigns')]], requires = 'nvim-lua/plenary.nvim' }
     use { 'rhysd/git-messenger.vim', config = [[require('config.git-messenger')]] }
 
-    -- colorscheme
-    use { 'shaunsingh/nord.nvim', config = [[require('config.nord')]] }
-    use { 'xiyaowong/nvim-transparent', config = [[require('config.nvim-transparent')]] }
-    use { 'norcalli/nvim-colorizer.lua', config = [[require('config.nvim-colorizer')]] }
-
     -- statusline
-    use { 'nvim-lualine/lualine.nvim', config = [[require('config.lualine')]], requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
+    use {
+     'nvim-lualine/lualine.nvim',
+      config = function()
+        require('config.lualine').setup()
+      end,
+      requires = {
+        'kyazdani42/nvim-web-devicons',
+        opt = true,
+      },
+    }
     use { 'akinsho/bufferline.nvim', config = [[require('config.bufferline')]], requires = 'kyazdani42/nvim-web-devicons' }
 
     -- search

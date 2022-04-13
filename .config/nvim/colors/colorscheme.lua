@@ -1,0 +1,37 @@
+local darker_black = '#2a2f3a'
+local black = '#2a2f3a'
+local black2 = '#3B4252'
+local red = "#B48EAD"
+local green = "#A3BE8C"
+local white = "#ffffff"
+
+-- default
+vim.cmd('autocmd ColorScheme * highlight IncSearch gui=reverse guifg=reverse guibg=reverse')
+
+-- telescope
+vim.cmd('autocmd ColorScheme * highlight TelescopeNormal guibg=' .. darker_black)
+vim.cmd('autocmd ColorScheme * highlight TelescopeSelection guibg=' .. black2)
+
+vim.cmd('autocmd ColorScheme * highlight TelescopePromptNormal guifg=' .. white .. ' guibg=' .. black2)
+vim.cmd('autocmd ColorScheme * highlight TelescopePromptPrefix guifg=' .. red .. ' guibg=' .. black2)
+vim.cmd('autocmd ColorScheme * highlight TelescopePromptCounter guifg=' .. white)
+
+vim.cmd('autocmd ColorScheme * highlight TelescopeBorder guifg=' .. darker_black .. ' guibg=' .. darker_black)
+vim.cmd('autocmd ColorScheme * highlight TelescopePromptBorder guifg=' .. black2 .. ' guibg=' .. black2)
+vim.cmd('autocmd ColorScheme * highlight TelescopeResultsBorder guifg=' .. darker_black .. ' guibg=' .. darker_black)
+vim.cmd('autocmd ColorScheme * highlight TelescopePreviewBorder guifg=' .. darker_black .. ' guibg=' .. darker_black)
+
+vim.cmd('autocmd ColorScheme * highlight TelescopePreviewTitle guifg=' .. black .. ' guibg=' .. green)
+vim.cmd('autocmd ColorScheme * highlight TelescopePromptTitle guifg='  .. black .. ' guibg=' .. red)
+vim.cmd('autocmd ColorScheme * highlight TelescopeResultsTitle guifg=' .. darker_black .. ' guibg=' .. darker_black)
+
+-- nvim-bqf
+vim.cmd('autocmd ColorScheme * highlight default link BqfPreviewFloat NormalFloat')
+vim.cmd('autocmd ColorScheme * highlight default link BqfPreviewBorder NormalFloat')
+
+-- bufferline
+vim.cmd('autocmd ColorScheme * highlight BufferLineSeparator guifg=' .. black .. ' guibg=' .. black)
+
+-- quick-scope
+vim.cmd('autocmd ColorScheme * highlight QuickScopePrimary gui=bold,italic guifg=#BF616A')
+vim.cmd('autocmd ColorScheme * highlight QuickScopeSecondary gui=bold,italic,underline guifg=#EBCB8B')

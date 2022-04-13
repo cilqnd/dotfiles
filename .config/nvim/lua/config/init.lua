@@ -42,11 +42,6 @@ vim.api.nvim_set_option('updatetime', 500)
 vim.api.nvim_set_option('winblend', 10)
 
 vim.cmd[[
-augroup IncSearchColorScheme
-  autocmd!
-  autocmd ColorScheme * highlight! IncSearch gui=reverse guifg=reverse guibg=reverse
-augroup END
-
 augroup Shape
   autocmd!
   autocmd ExitPre * set guicursor=a:ver25
@@ -54,6 +49,6 @@ augroup END
 
 augroup highlight_yank
   autocmd!
-  au TextYankPost * silent! lua vim.highlight.on_yank { higroup = 'IncSearch', timeout = 500 }
+  autocmd TextYankPost * silent! lua vim.highlight.on_yank { higroup = 'IncSearch', timeout = 500 }
 augroup END
 ]]

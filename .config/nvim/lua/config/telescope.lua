@@ -122,29 +122,6 @@ function M.setup()
   telescope.load_extension('packer')
   telescope.load_extension('harpoon')
   telescope.load_extension('fzf')
-
-  local darker_black = '#2a2f3a'
-  local black = '#2a2f3a'
-  local black2 = '#3B4252'
-  local red = "#B48EAD"
-  local green = "#A3BE8C"
-  local white = "#ffffff"
-
-  vim.cmd("highlight! TelescopeNormal guibg=" .. darker_black)
-  vim.cmd("highlight! TelescopeSelection guibg=" .. black2)
-
-  vim.cmd("highlight! TelescopePromptNormal guifg=" .. white .. " guibg=" .. black2)
-  vim.cmd("highlight! TelescopePromptPrefix guifg=" .. red .. " guibg=" .. black2)
-  vim.cmd("highlight! TelescopePromptCounter guifg=" .. white)
-
-  vim.cmd("highlight! TelescopeBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
-  vim.cmd("highlight! TelescopePromptBorder guifg=" .. black2 .. " guibg=" .. black2)
-  vim.cmd("highlight! TelescopeResultsBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
-  vim.cmd("highlight! TelescopePreviewBorder guifg=" .. darker_black .. " guibg=" .. darker_black)
-
-  vim.cmd("highlight! TelescopePreviewTitle guifg=" .. black .. " guibg=" .. green)
-  vim.cmd("highlight! TelescopePromptTitle guifg="  .. black .. " guibg=" .. red)
-  vim.cmd("highlight! TelescopeResultsTitle guifg=" .. darker_black .. " guibg=" .. darker_black)
 end
 
 return M

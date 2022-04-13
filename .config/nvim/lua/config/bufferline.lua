@@ -2,6 +2,7 @@ local bufferline = require('bufferline')
 
 bufferline.setup({
   options = {
+    mode = 'buffers',
     numbers = 'none',
     diagnostics = 'nvim_lsp',
     separator_style = 'thin',
