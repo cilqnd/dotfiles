@@ -42,3 +42,5 @@ opt.timeoutlen = 500
 opt.undofile = true
 opt.updatetime = 500
 opt.winblend = 10
+
+vim.cmd('colorscheme custom')

@@ -11,7 +11,6 @@ function M.setup()
   require('nord').set()
 
   vim.cmd('colorscheme nord')
-  vim.cmd('colorscheme custom')
 end
 
 return M
