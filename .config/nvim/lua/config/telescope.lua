@@ -3,12 +3,14 @@ local M = {}
 function M.setup()
   local telescope = require('telescope')
   local actions = require('telescope.actions')
+  local actions_layout = require('telescope.actions.layout')
 
   local mappings = {
     ['<DOWN>'] = actions.cycle_history_next,
     ['<UP>'] = actions.cycle_history_prev,
     ['<C-N>'] = actions.move_selection_next,
     ['<C-P>'] = actions.move_selection_previous,
+    ['<C-\\>'] = actions_layout.toggle_preview,
   }
 
   telescope.setup({
