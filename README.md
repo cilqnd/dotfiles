@@ -16,11 +16,11 @@
 - [x] lazy import できるようにしたい
 - [x] plugin config file を setup にして、packer で setup() するようにしたい
 - [x] indent-blankline の色をNormalFloatと同じにしたい
+- [x] telescope を色々カスタマイズしたい
 
 - [ ] lsp の色、アイコンを変更したい
 - [ ] neovim でセッション管理できるように
   - possetion
-- [ ] telescope を色々カスタマイズしたい
 - [ ] skk の辞書を拡張したい
   - ipadic neologd とか使えるようにしたい
 - [ ] bash をカスタマイズしたい
