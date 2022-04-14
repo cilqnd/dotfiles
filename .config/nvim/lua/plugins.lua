@@ -84,9 +84,10 @@ function M.setup()
       },
     }
 
-    -- related lsp
+    -- trouble
     use {
       'folke/trouble.nvim',
+      cmd = { 'TroubleToggle', 'Trouble' },
       requires = 'kyazdani42/nvim-web-devicons',
       config = function()
         require('config.trouble').setup()
