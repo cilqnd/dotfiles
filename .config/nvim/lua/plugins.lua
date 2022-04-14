@@ -35,12 +35,6 @@ function M.setup()
       end,
     }
     use {
-      'xiyaowong/nvim-transparent',
-      config = function()
-        require('config.nvim-transparent').setup()
-      end,
-    }
-    use {
       'norcalli/nvim-colorizer.lua',
       config = function()
         require('config.nvim-colorizer').setup()
