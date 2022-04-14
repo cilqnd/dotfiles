@@ -25,6 +25,8 @@ function M.setup()
     -- plugin manager
     use { 'wbthomason/packer.nvim' }
 
+    use { 'nvim-lua/plenary.nvim', module = 'plenary' }
+
     -- colorscheme
     use {
       'shaunsingh/nord.nvim',
@@ -52,8 +54,35 @@ function M.setup()
       config = function()
         require('config.nvim-lspconfig').setup()
       end,
+      requires = {
+        { 'williamboman/nvim-lsp-installer' },
+        {
+          'jose-elias-alvarez/null-ls.nvim',
+          config = function()
+            require('config.null-ls').setup()
+          end,
+        },
+        {
+          'j-hui/fidget.nvim',
+          config = function()
+            require('config.fidget').setup()
+          end,
+        },
+        { 'jubnzv/virtual-types.nvim' },
+        {
+          'folke/lsp-colors.nvim',
+          config = function()
+            require('config.lsp-colors').setup()
+          end,
+        },
+        {
+          'weilbith/nvim-code-action-menu',
+          config = function()
+            require('config.nvim-code-action-menu').setup()
+          end,
+        },
+      },
     }
-    use { 'williamboman/nvim-lsp-installer' }
 
     -- related lsp
     use {
@@ -62,36 +91,6 @@ function M.setup()
       config = function()
         require('config.trouble').setup()
       end,
-    }
-    use {
-      'j-hui/fidget.nvim',
-      config = function()
-        require('config.fidget').setup()
-      end,
-    }
-    use { 'jubnzv/virtual-types.nvim' }
-    use {
-      'jose-elias-alvarez/null-ls.nvim',
-      config = function()
-        require('config.null-ls').setup()
-      end,
-      requires = 'nvim-lua/plenary.nvim',
-    }
-    use {
-      'folke/lsp-colors.nvim',
-      config = function()
-        require('config.lsp-colors').setup()
-      end,
-    }
-    use {
-      'weilbith/nvim-code-action-menu',
-      config = function()
-        require('config.nvim-code-action-menu').setup()
-      end,
-    }
-    use {
-      'lukas-reineke/lsp-format.nvim',
-      disable = true,
     }
 
     -- completion
