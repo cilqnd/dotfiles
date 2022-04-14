@@ -8,7 +8,7 @@ function M.setup()
       text = ' ',
       color = nil,
       cterm = nil,
-      highlight = 'CursorColumn',
+      highlight = 'NormalFloat',
       hide_if_all_visible = true,
     },
     marks = {

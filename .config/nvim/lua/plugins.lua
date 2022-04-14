@@ -301,11 +301,24 @@ function M.setup()
     -- search
     use {
       'kevinhwang91/nvim-hlslens',
+      event ='BufReadPre',
       config = function()
         require('config.nvim-hlslens').setup()
       end,
+      requires = {
+        {
+          'haya14busa/vim-asterisk',
+          after = 'nvim-hlslens',
+        },
+        {
+          'petertriho/nvim-scrollbar',
+          config = function()
+            require('config.nvim-scrollbar').setup()
+          end,
+          after = 'nvim-hlslens',
+        }
+      },
     }
-    use { 'haya14busa/vim-asterisk' }
 
     -- Telescope
     use {
@@ -552,14 +565,6 @@ function M.setup()
       'tversteeg/registers.nvim',
       config = function()
         require('config.registers').setup()
-      end
-    }
-
-    -- Scrollbar
-    use {
-      'petertriho/nvim-scrollbar',
-      config = function()
-        require('config.nvim-scrollbar').setup()
       end
     }
 
