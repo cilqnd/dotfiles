@@ -65,7 +65,7 @@ function M.setup()
     use { 'jose-elias-alvarez/null-ls.nvim', config = [[require('config.null-ls')]], requires = 'nvim-lua/plenary.nvim' }
     use { 'folke/lsp-colors.nvim', config = [[require('config.lsp-colors')]] }
     use { 'weilbith/nvim-code-action-menu', config = [[require('config.nvim-code-action-menu')]] }
-    use { 'lukas-reineke/lsp-format.nvim' }
+    use { 'lukas-reineke/lsp-format.nvim', disable = true }
 
     -- completion
     use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
