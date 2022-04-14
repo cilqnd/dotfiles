@@ -25,24 +25,10 @@ function M.setup()
     -- plugin manager
     use { 'wbthomason/packer.nvim' }
 
+    -- performance
+    use 'lewis6991/impatient.nvim'
+
     use { 'nvim-lua/plenary.nvim', module = 'plenary' }
-
-    -- colorscheme
-    use {
-      'shaunsingh/nord.nvim',
-      config = function()
-        require('config.nord').setup()
-      end,
-    }
-
-    use {
-      'norcalli/nvim-colorizer.lua',
-      event ='BufReadPre',
-      cmd = { 'ColorizerToggle' },
-      config = function()
-        require('config.nvim-colorizer').setup()
-      end,
-    }
 
     -- lsp
     use {
@@ -88,16 +74,6 @@ function M.setup()
         'neovim/nvim-lspconfig',
         'nvim-lua/plenary.nvim',
       },
-    }
-
-    -- trouble
-    use {
-      'folke/trouble.nvim',
-      cmd = { 'TroubleToggle', 'Trouble' },
-      requires = 'kyazdani42/nvim-web-devicons',
-      config = function()
-        require('config.trouble').setup()
-      end,
     }
 
     -- completion
@@ -162,14 +138,6 @@ function M.setup()
       },
     }
 
-    use {
-      'romgrk/nvim-treesitter-context',
-      config = function()
-        require('config.nvim-treesitter-context').setup()
-      end,
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-
     -- snippet
     use {
       'hrsh7th/vim-vsnip',
@@ -178,149 +146,6 @@ function M.setup()
         'rafamadriz/friendly-snippets',
       },
       after = { 'nvim-cmp' },
-    }
-
-    -- syntax hightlight
-    use {
-      'nvim-treesitter/nvim-treesitter',
-      config = function()
-        require('config.treesitter').setup()
-      end,
-      run = ':TSUpdate',
-    }
-    use {
-      'lewis6991/spellsitter.nvim',
-      config = function()
-        require('config.spellsitter').setup()
-      end,
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-
-    -- related treesitter
-    use {
-      'nvim-treesitter/nvim-treesitter-refactor',
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'RRethy/nvim-treesitter-textsubjects',
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'RRethy/nvim-treesitter-endwise',
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'SmiteshP/nvim-gps',
-      config = function()
-        require('config.nvim-gps').setup()
-      end,
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'stevearc/aerial.nvim',
-      config = function()
-        require('config.aerial').setup()
-      end,
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'nvim-treesitter/nvim-treesitter-textobjects',
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'lukas-reineke/indent-blankline.nvim',
-      event ='BufReadPre',
-      config = function()
-        require('config.indent-blankline').setup()
-      end,
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'yioneko/nvim-yati',
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'm-demare/hlargs.nvim',
-      config = function()
-        require('config.hlargs').setup()
-      end,
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'p00f/nvim-ts-rainbow',
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-    use {
-      'David-Kunz/treesitter-unit',
-      requires = 'nvim-treesitter/nvim-treesitter',
-    }
-
-    -- marks
-    use {
-      'chentau/marks.nvim',
-      config = function()
-        require('config.marks').setup()
-      end,
-    }
-    use {
-      'ThePrimeagen/harpoon',
-      config = function()
-        require('config.harpoon').setup()
-      end,
-      requires = 'nvim-lua/plenary.nvim',
-    }
-
-    -- git
-    use {
-      'lewis6991/gitsigns.nvim',
-      config = function()
-        require('config.gitsigns').setup()
-      end,
-      requires = 'nvim-lua/plenary.nvim',
-    }
-    use {
-      'rhysd/git-messenger.vim',
-      config = function()
-        require('config.git-messenger').setup()
-      end,
-    }
-
-    -- statusline
-    use {
-     'nvim-lualine/lualine.nvim',
-      config = function()
-        require('config.lualine').setup()
-      end,
-      requires = { 'kyazdani42/nvim-web-devicons' },
-    }
-    use {
-      'akinsho/bufferline.nvim',
-      config = function()
-        require('config.bufferline').setup()
-      end,
-      requires = 'kyazdani42/nvim-web-devicons',
-    }
-
-    -- search
-    use {
-      'kevinhwang91/nvim-hlslens',
-      event ='BufReadPre',
-      config = function()
-        require('config.nvim-hlslens').setup()
-      end,
-      requires = {
-        {
-          'haya14busa/vim-asterisk',
-          after = 'nvim-hlslens',
-        },
-        {
-          'petertriho/nvim-scrollbar',
-          config = function()
-            require('config.nvim-scrollbar').setup()
-          end,
-          after = 'nvim-hlslens',
-        }
-      },
     }
 
     -- Telescope
@@ -353,7 +178,210 @@ function M.setup()
           'nvim-telescope/telescope-fzf-native.nvim',
           run = 'make',
         },
+        {
+          'folke/todo-comments.nvim',
+          config = function()
+            require('config.todo-comments').setup()
+          end,
+          requires = 'nvim-lua/plenary.nvim',
+        },
         'nvim-lua/plenary.nvim'
+      },
+    }
+
+    -- treesitter
+    use {
+      'nvim-treesitter/nvim-treesitter',
+      event = 'BufWinEnter',
+      config = function()
+        require('config.treesitter').setup()
+      end,
+      run = ':TSUpdate',
+      requires = {
+        {
+          'romgrk/nvim-treesitter-context',
+          config = function()
+            require('config.nvim-treesitter-context').setup()
+          end,
+          after = 'nvim-treesitter',
+        },
+        {
+          'lewis6991/spellsitter.nvim',
+          config = function()
+            require('config.spellsitter').setup()
+          end,
+          after = 'nvim-treesitter',
+        },
+        {
+          'nvim-treesitter/nvim-treesitter-refactor',
+          after = 'nvim-treesitter',
+        },
+        {
+          'RRethy/nvim-treesitter-textsubjects',
+          after = 'nvim-treesitter',
+        },
+        {
+          'RRethy/nvim-treesitter-endwise',
+          after = 'nvim-treesitter',
+        },
+        {
+          'SmiteshP/nvim-gps',
+          module = 'nvim-gps',
+          config = function()
+            require('config.nvim-gps').setup()
+          end,
+        },
+        {
+          'stevearc/aerial.nvim',
+          config = function()
+            require('config.aerial').setup()
+          end,
+        },
+        {
+          'nvim-treesitter/nvim-treesitter-textobjects',
+          after = 'nvim-treesitter',
+        },
+        {
+          'lukas-reineke/indent-blankline.nvim',
+          config = function()
+            require('config.indent-blankline').setup()
+          end,
+          after = 'nvim-treesitter',
+        },
+        {
+          'yioneko/nvim-yati',
+          after = 'nvim-treesitter',
+        },
+        {
+          'm-demare/hlargs.nvim',
+          config = function()
+            require('config.hlargs').setup()
+          end,
+          after = 'nvim-treesitter',
+        },
+        {
+          'p00f/nvim-ts-rainbow',
+          after = 'nvim-treesitter',
+        },
+        {
+          'David-Kunz/treesitter-unit',
+          after = 'nvim-treesitter',
+        },
+        {
+          'JoosepAlviste/nvim-ts-context-commentstring',
+          after = 'nvim-treesitter',
+        },
+        {
+          'windwp/nvim-autopairs',
+          config = function()
+            require('config.nvim-autopairs').setup()
+          end,
+          after = 'nvim-treesitter',
+        },
+        {
+          'windwp/nvim-ts-autotag',
+          config = function()
+            require('config.nvim-ts-autotag').setup()
+          end,
+          after = 'nvim-treesitter',
+        },
+      },
+    }
+
+    -- color
+    use {
+      'shaunsingh/nord.nvim',
+      config = function()
+        require('config.nord').setup()
+      end,
+    }
+    use {
+      'norcalli/nvim-colorizer.lua',
+      event ='BufReadPre',
+      cmd = { 'ColorizerToggle' },
+      config = function()
+        require('config.nvim-colorizer').setup()
+      end,
+    }
+
+    -- statusline
+    use {
+     'nvim-lualine/lualine.nvim',
+      event = 'VimEnter',
+      after = 'nvim-treesitter',
+      config = function()
+        require('config.lualine').setup()
+      end,
+      requires = { 'kyazdani42/nvim-web-devicons' },
+    }
+
+    use {
+      'akinsho/bufferline.nvim',
+      config = function()
+        require('config.bufferline').setup()
+      end,
+      requires = 'kyazdani42/nvim-web-devicons',
+    }
+
+    -- trouble
+    use {
+      'folke/trouble.nvim',
+      cmd = { 'TroubleToggle', 'Trouble' },
+      requires = 'kyazdani42/nvim-web-devicons',
+      config = function()
+        require('config.trouble').setup()
+      end,
+    }
+
+    -- marks
+    use {
+      'chentau/marks.nvim',
+      config = function()
+        require('config.marks').setup()
+      end,
+    }
+    use {
+      'ThePrimeagen/harpoon',
+      config = function()
+        require('config.harpoon').setup()
+      end,
+      requires = 'nvim-lua/plenary.nvim',
+    }
+
+    -- git
+    use {
+      'lewis6991/gitsigns.nvim',
+      config = function()
+        require('config.gitsigns').setup()
+      end,
+      requires = 'nvim-lua/plenary.nvim',
+    }
+    use {
+      'rhysd/git-messenger.vim',
+      config = function()
+        require('config.git-messenger').setup()
+      end,
+    }
+
+    -- search
+    use {
+      'kevinhwang91/nvim-hlslens',
+      event ='BufReadPre',
+      config = function()
+        require('config.nvim-hlslens').setup()
+      end,
+      requires = {
+        {
+          'haya14busa/vim-asterisk',
+          after = 'nvim-hlslens',
+        },
+        {
+          'petertriho/nvim-scrollbar',
+          config = function()
+            require('config.nvim-scrollbar').setup()
+          end,
+          after = 'nvim-hlslens',
+        }
       },
     }
 
@@ -381,31 +409,7 @@ function M.setup()
         require('config.comment').setup()
       end,
     }
-    use {
-      'JoosepAlviste/nvim-ts-context-commentstring',
-      require = 'nvim-treesitter/nvim-treesitter',
-    }
 
-    -- auto pairs
-    use {
-      'windwp/nvim-autopairs',
-      config = function()
-        require('config.nvim-autopairs').setup()
-      end,
-      requires = 'nvim-treesitter',
-    }
-
-    -- auto tag
-    use {
-      'windwp/nvim-ts-autotag',
-      config = function()
-        require('config.nvim-ts-autotag').setup()
-      end,
-      requires = 'nvim-treesitter',
-    }
-
-    -- performance
-    use 'lewis6991/impatient.nvim'
     use {
       'nathom/filetype.nvim',
       config = function()
@@ -537,15 +541,6 @@ function M.setup()
       end,
     }
 
-    -- todo
-    use {
-      'folke/todo-comments.nvim',
-      config = function()
-        require('config.todo-comments').setup()
-      end,
-      requires = 'nvim-lua/plenary.nvim',
-    }
-
     -- key bindings
     use {
       'folke/which-key.nvim',
@@ -566,6 +561,10 @@ function M.setup()
     -- Register
     use {
       'tversteeg/registers.nvim',
+      keys = {
+        { 'n', '"' },
+        { 'i', '<c-r>' },
+      },
       config = function()
         require('config.registers').setup()
       end
