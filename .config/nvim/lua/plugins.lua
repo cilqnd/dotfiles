@@ -317,6 +317,7 @@ function M.setup()
 
     use {
       'akinsho/bufferline.nvim',
+      event = 'BufReadPre',
       config = function()
         require('config.bufferline').setup()
       end,
