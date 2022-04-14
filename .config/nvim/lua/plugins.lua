@@ -202,7 +202,7 @@ function M.setup()
     -- treesitter
     use {
       'nvim-treesitter/nvim-treesitter',
-      event = 'BufWinEnter',
+      event = 'BufRead',
       config = function()
         require('config.treesitter').setup()
       end,
@@ -377,7 +377,7 @@ function M.setup()
     -- search
     use {
       'kevinhwang91/nvim-hlslens',
-      event ='BufReadPre',
+      event = 'BufReadPre',
       config = function()
         require('config.nvim-hlslens').setup()
       end,
@@ -399,6 +399,7 @@ function M.setup()
     -- icon
     use {
       'kyazdani42/nvim-web-devicons',
+      event = 'VimEnter',
       config = function()
         require('config.nvim-web-devicons').setup()
       end,
@@ -470,6 +471,7 @@ function M.setup()
     -- cursor
     use {
       'farmergreg/vim-lastplace',
+      event = 'BufRead',
       config = function()
         require('config.vim-lastplace').setup()
       end,
@@ -478,16 +480,17 @@ function M.setup()
     -- quickfix
     use {
       'stevearc/qf_helper.nvim',
+      ft = { 'qf' },
       config = function()
         require('config.qf_helper').setup()
       end,
     }
     use {
       'kevinhwang91/nvim-bqf',
+      ft = { 'qf' },
       config = function()
         require('config.nvim-bqf').setup()
       end,
-      ft = 'qf',
       requires = 'nvim-treesitter/nvim-treesitter',
     }
     use {
@@ -558,6 +561,9 @@ function M.setup()
     -- Terminal
     use {
       'akinsho/toggleterm.nvim',
+      keys = { [[<C-\>]] },
+      cmd = { 'ToggleTerm', 'TermExec' },
+      module = 'toggleterm.terminal',
       config = function()
         require('config.toggleterm').setup()
       end,
@@ -567,7 +573,7 @@ function M.setup()
     use {
       'tversteeg/registers.nvim',
       keys = {
-        { 'n', '"' },
+        -- { 'n', '"' },
         { 'i', '<c-r>' },
       },
       config = function()
