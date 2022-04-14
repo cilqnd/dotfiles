@@ -37,7 +37,10 @@ function M.setup()
   -- Plugins
   local function plugins(use)
     -- plugin manager
-    use { 'wbthomason/packer.nvim' }
+    use {
+      'wbthomason/packer.nvim',
+      opt = true,
+    }
 
     -- colorscheme
     use {
