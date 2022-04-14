@@ -51,16 +51,11 @@ function M.setup()
       requires = {
         { 'williamboman/nvim-lsp-installer' },
         {
-          'jose-elias-alvarez/null-ls.nvim',
-          config = function()
-            require('config.null-ls').setup()
-          end,
-        },
-        {
           'j-hui/fidget.nvim',
           config = function()
             require('config.fidget').setup()
           end,
+          after = 'nvim-lspconfig',
         },
         { 'jubnzv/virtual-types.nvim' },
         {
@@ -68,13 +63,27 @@ function M.setup()
           config = function()
             require('config.lsp-colors').setup()
           end,
+          after = 'nvim-lspconfig',
         },
         {
           'weilbith/nvim-code-action-menu',
           config = function()
             require('config.nvim-code-action-menu').setup()
           end,
+          after = 'nvim-lspconfig',
         },
+      },
+    }
+
+    use {
+      'jose-elias-alvarez/null-ls.nvim',
+      event = 'VimEnter',
+      config = function()
+        require('config.null-ls').setup()
+      end,
+      requires = {
+        'neovim/nvim-lspconfig',
+        'nvim-lua/plenary.nvim',
       },
     }
 
