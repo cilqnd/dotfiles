@@ -1,42 +1,44 @@
-vim.api.nvim_set_option('breakindent', true)
-vim.opt.clipboard:append({ 'unnamed' })
-vim.api.nvim_set_option('cmdheight', 2)
-vim.opt.completeopt = { 'menuone', 'noinsert', 'noselect' }
-vim.api.nvim_set_option('confirm', true)
-vim.opt.diffopt:append({ 'algorithm:histogram', 'indent-heuristic', 'iwhite' })
-vim.api.nvim_set_option('expandtab', true)
-vim.api.nvim_set_option('foldlevelstart', 99)
-vim.api.nvim_set_option('grepformat', '%f:%l:%c:%m')
-vim.api.nvim_set_option('grepprg', 'rg --vimgrep --no-heading --color=never --ignore-file=$XDG_CONFIG_HOME/git/.gitignore')
-vim.opt.guicursor:append({ 'c:ver25' })
-vim.api.nvim_set_option('hidden', true)
-vim.api.nvim_set_option('ignorecase', true)
-vim.api.nvim_set_option('list', true)
-vim.opt.listchars = { extends = '>', precedes = '<' }
-vim.api.nvim_set_option('modelines', 2)
-vim.api.nvim_set_option('mouse', 'a')
-vim.api.nvim_set_option('fixendofline', false)
-vim.api.nvim_set_option('joinspaces', false)
-vim.api.nvim_set_option('showmode', false)
-vim.api.nvim_set_option('startofline', false)
-vim.api.nvim_set_option('wrap', false)
-vim.api.nvim_set_option('number', false)
-vim.api.nvim_set_option('relativenumber', false)
-vim.api.nvim_set_option('numberwidth', 1)
-vim.api.nvim_set_option('pumblend', 10)
-vim.api.nvim_set_option('pumheight', 10)
-vim.api.nvim_set_option('scrolloff', 3)
-vim.api.nvim_set_option('shiftwidth', 2)
-vim.opt.shortmess:append({ I = true })
-vim.api.nvim_set_option('showmatch', true)
-vim.api.nvim_set_option('signcolumn', 'yes:1')
-vim.api.nvim_set_option('smartcase', true)
-vim.api.nvim_set_option('softtabstop', 2)
-vim.api.nvim_set_option('splitbelow', true)
-vim.api.nvim_set_option('splitright', true)
-vim.api.nvim_set_option('tabstop', 2)
-vim.api.nvim_set_option('termguicolors', true)
-vim.api.nvim_set_option('timeoutlen', 500)
-vim.api.nvim_set_option('undofile', true)
-vim.api.nvim_set_option('updatetime', 500)
-vim.api.nvim_set_option('winblend', 10)
+local opt = vim.opt
+
+opt.breakindent = true
+opt.clipboard:append('unnamedplus')
+opt.cmdheight = 2
+opt.completeopt = 'menuone,noinsert,noselect'
+opt.confirm = true
+opt.diffopt:append('algorithm:histogram,indent-heuristic,iwhite')
+opt.expandtab = true
+opt.foldlevelstart = 99
+opt.grepformat = '%f:%l:%c:%m'
+opt.grepprg = 'rg --vimgrep --no-heading --color=never --ignore-file=$XDG_CONFIG_HOME/git/.gitignore'
+opt.guicursor:append('c:ver25')
+opt.hidden = true
+opt.ignorecase = true
+opt.list = true
+opt.listchars = 'extends:>,precedes:<'
+opt.modelines = 2
+opt.mouse = 'a'
+opt.fixendofline = false
+opt.joinspaces = false
+opt.showmode = false
+opt.startofline = false
+opt.wrap = false
+opt.number = false
+opt.relativenumber = false
+opt.numberwidth = 1
+opt.pumblend = 10
+opt.pumheight = 10
+opt.scrolloff = 3
+opt.shiftwidth = 2
+opt.shortmess:append('sI')
+opt.showmatch = true
+opt.signcolumn = 'yes:1'
+opt.smartcase = true
+opt.softtabstop = 2
+opt.splitbelow = true
+opt.splitright = true
+opt.tabstop = 2
+opt.termguicolors = true
+opt.timeoutlen = 500
+opt.undofile = true
+opt.updatetime = 500
+opt.winblend = 10
