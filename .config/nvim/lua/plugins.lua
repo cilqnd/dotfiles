@@ -306,36 +306,39 @@ function M.setup()
       end,
     }
     use { 'haya14busa/vim-asterisk' }
+
+    -- Telescope
     use {
       'nvim-telescope/telescope.nvim',
+      keys = { '<leader>f', '<leader>p' },
+      cmd = { 'Telescope' },
+      module = { 'telescope' },
       config = function()
         require('config.telescope').setup()
       end,
-      requires = 'nvim-lua/plenary.nvim',
-    }
-    use {
-      'nvim-telescope/telescope-frecency.nvim',
-      requires = 'tami5/sqlite.lua',
-    }
-    use {
-      'nvim-telescope/telescope-project.nvim',
-      requires = 'nvim-telescope/telescope.nvim',
-    }
-    use {
-      'cljoly/telescope-repo.nvim',
-      requires = 'nvim-telescope/telescope.nvim',
-    }
-    use {
-      'nvim-telescope/telescope-file-browser.nvim',
-      requires = 'nvim-telescope/telescope.nvim',
-    }
-    use {
-      'nvim-telescope/telescope-packer.nvim',
-      requires = 'nvim-telescope/telescope.nvim',
-    }
-    use {
-      'nvim-telescope/telescope-fzf-native.nvim',
-      run = 'make',
+      requires = {
+        {
+          'nvim-telescope/telescope-frecency.nvim',
+          requires = 'tami5/sqlite.lua',
+        },
+        {
+          'nvim-telescope/telescope-project.nvim',
+        },
+        {
+          'cljoly/telescope-repo.nvim',
+        },
+        {
+          'nvim-telescope/telescope-file-browser.nvim',
+        },
+        {
+          'nvim-telescope/telescope-packer.nvim',
+        },
+        {
+          'nvim-telescope/telescope-fzf-native.nvim',
+          run = 'make',
+        },
+        'nvim-lua/plenary.nvim'
+      },
     }
 
     -- icon
