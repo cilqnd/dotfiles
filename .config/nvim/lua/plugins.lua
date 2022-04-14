@@ -34,8 +34,11 @@ function M.setup()
         require('config.nord').setup()
       end,
     }
+
     use {
       'norcalli/nvim-colorizer.lua',
+      event ='BufReadPre',
+      cmd = { 'ColorizerToggle' },
       config = function()
         require('config.nvim-colorizer').setup()
       end,
