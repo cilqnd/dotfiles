@@ -27,6 +27,16 @@ function M.setup()
 
     -- performance
     use 'lewis6991/impatient.nvim'
+    use {
+      'nathom/filetype.nvim',
+      config = function()
+        vim.g.did_load_filetypes = 1
+      end,
+    }
+    use {
+      'dstein64/vim-startuptime',
+      cmd = 'StartupTime',
+    }
 
     use { 'nvim-lua/plenary.nvim', module = 'plenary' }
 
@@ -397,6 +407,7 @@ function M.setup()
     -- surround
     use {
       'machakann/vim-sandwich',
+      event = 'CursorMoved',
       config = function()
         require('config.vim-sandwich').setup()
       end,
@@ -411,17 +422,6 @@ function M.setup()
       end,
     }
 
-    use {
-      'nathom/filetype.nvim',
-      config = function()
-        vim.g.did_load_filetypes = 1
-      end,
-    }
-    use {
-      'dstein64/vim-startuptime',
-      cmd = 'StartupTime',
-    }
-
     -- motion
     use {
       'unblevable/quick-scope',
@@ -431,6 +431,7 @@ function M.setup()
     }
     use {
       'andymass/vim-matchup',
+      event = 'CursorMoved',
       config = function()
         require('config.matchup').setup()
       end,
@@ -499,17 +500,20 @@ function M.setup()
     -- skk
     use {
       'vim-skk/skkeleton',
+      event = 'VimEnter',
       config = function()
         require('config.skkeleton').setup()
       end,
-      requires = 'vim-denops/denops.vim',
-    }
-    use {
-      'delphinus/skkeleton_indicator.nvim',
-      config = function()
-        require('config.skkeleton_indicator').setup()
-      end,
-      requires = 'vim-skk/skkeleton',
+      requires = {
+        { 'vim-denops/denops.vim' },
+        {
+          'delphinus/skkeleton_indicator.nvim',
+          config = function()
+            require('config.skkeleton_indicator').setup()
+          end,
+          after = 'skkeleton',
+        }
+      },
     }
 
     -- ranger
