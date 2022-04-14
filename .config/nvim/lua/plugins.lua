@@ -1,45 +1,31 @@
 local M = {}
 
 function M.setup()
-  local packer_bootstrap = false
+  -- local packer_bootstrap = false
 
-  -- packer.nvim configuration
-  local conf = {
-    display = {
-      open_fn = function()
-        return require('packer.util').float({ border = 'none' })
-      end,
-    },
-    profile = {
-      enable = true,
-      threshold = 0,
-    },
-    max_jobs = 10,
-  }
-
-  local function packer_init()
-    local fn = vim.fn
-    local install_path = fn.stdpath 'data' .. '/site/pack/packer/start/packer.nvim'
-    if fn.empty(fn.glob(install_path)) > 0 then
-      packer_bootstrap = fn.system {
-        'git',
-        'clone',
-        '--depth',
-        '1',
-        'https://github.com/wbthomason/packer.nvim',
-        install_path,
-      }
-      vim.cmd [[packadd packer.nvim]]
-    end
-    vim.cmd 'autocmd BufWritePost plugins.lua source <afile> | PackerCompile'
-  end
+  -- local function packer_init()
+  --   local fn = vim.fn
+  --   local install_path = fn.stdpath 'data' .. '/site/pack/packer/start/packer.nvim'
+  --   if fn.empty(fn.glob(install_path)) > 0 then
+  --     packer_bootstrap = fn.system {
+  --       'git',
+  --       'clone',
+  --       '--depth',
+  --       '1',
+  --       'https://github.com/wbthomason/packer.nvim',
+  --       install_path,
+  --     }
+  --     vim.cmd [[packadd packer.nvim]]
+  --   end
+  --   vim.cmd 'autocmd BufWritePost plugins.lua source <afile> | PackerCompile'
+  -- end
 
   -- Plugins
   local function plugins(use)
     -- plugin manager
     use {
       'wbthomason/packer.nvim',
-      -- opt = true,
+      opt = true,
     }
 
     -- colorscheme
@@ -260,20 +246,33 @@ function M.setup()
     }
 
     -- Bootstrap Neovim
-    if packer_bootstrap then
-      print 'Restart Neovim required after installation!'
-      require('packer').sync()
-    end
+    -- if packer_bootstrap then
+    --   print 'Restart Neovim required after installation!'
+    --   require('packer').sync()
+    -- end
   end
 
   -- Init and start packer
-  packer_init()
-  local packer = require('packer')
-
+  -- packer_init()
+  --
   -- Performance
   pcall(require, 'impatient')
 
-  packer.init(conf)
+  local packer = require('packer')
+
+  packer.init({
+    display = {
+      open_fn = function()
+        return require('packer.util').float({ border = 'none' })
+      end,
+    },
+    profile = {
+      enable = true,
+      threshold = 0,
+    },
+    max_jobs = 10,
+  })
+
   packer.startup(plugins)
 end
 
