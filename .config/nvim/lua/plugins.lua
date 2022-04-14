@@ -23,10 +23,7 @@ function M.setup()
   -- Plugins
   local function plugins(use)
     -- plugin manager
-    use {
-      'wbthomason/packer.nvim',
-      opt = true,
-    }
+    use { 'wbthomason/packer.nvim' }
 
     -- colorscheme
     use {
@@ -284,10 +281,7 @@ function M.setup()
       config = function()
         require('config.lualine').setup()
       end,
-      requires = {
-        'kyazdani42/nvim-web-devicons',
-        opt = true,
-      },
+      requires = { 'kyazdani42/nvim-web-devicons' },
     }
     use {
       'akinsho/bufferline.nvim',
@@ -409,7 +403,6 @@ function M.setup()
       config = function()
         require('config.matchup').setup()
       end,
-      event = 'User ActuallyEditing',
     }
 
     -- trim trailing space
