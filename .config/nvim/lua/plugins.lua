@@ -97,62 +97,65 @@ function M.setup()
     -- completion
     use {
       'hrsh7th/nvim-cmp',
+      event = 'InsertEnter',
       config = function ()
         require('config.nvim-cmp').setup()
       end,
-    }
-    use {
-      'hrsh7th/cmp-nvim-lsp',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'hrsh7th/cmp-nvim-lsp-signature-help',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'hrsh7th/cmp-nvim-lsp-document-symbol',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'hrsh7th/cmp-vsnip',
       requires = {
-        'hrsh7th/nvim-cmp',
-        'hrsh7th/vim-vsnip',
+        {
+          'hrsh7th/cmp-nvim-lsp',
+          after = 'nvim-cmp',
+        },
+        {
+          'hrsh7th/cmp-nvim-lsp-signature-help',
+          after = 'nvim-cmp',
+        },
+        {
+          'hrsh7th/cmp-nvim-lsp-document-symbol',
+          after = 'nvim-cmp',
+        },
+        {
+          'hrsh7th/cmp-vsnip',
+          after = 'nvim-cmp',
+        },
+        {
+          'tzachar/cmp-tabnine',
+          run='./install.sh',
+          after = 'nvim-cmp',
+        },
+        {
+          'hrsh7th/cmp-buffer',
+          after = 'nvim-cmp',
+        },
+        {
+          'hrsh7th/cmp-cmdline',
+          after = 'nvim-cmp',
+        },
+        {
+          'ray-x/cmp-treesitter',
+          after = 'nvim-cmp',
+        },
+        {
+          'hrsh7th/cmp-path',
+          after = 'nvim-cmp',
+        },
+        { 'petertriho/cmp-git' },
+        {
+          'hrsh7th/cmp-emoji',
+          after = 'nvim-cmp',
+        },
+        {
+          'rinx/cmp-skkeleton',
+          after = {
+            'nvim-cmp',
+            'skkeleton',
+          },
+        },
+        { 'onsails/lspkind-nvim' },
+        { 'lukas-reineke/cmp-under-comparator' },
       },
     }
-    use {
-      'onsails/lspkind-nvim',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'tzachar/cmp-tabnine',
-      run='./install.sh',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'hrsh7th/cmp-buffer',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'hrsh7th/cmp-cmdline',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'ray-x/cmp-treesitter',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'hrsh7th/cmp-path',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'petertriho/cmp-git',
-      requires = 'hrsh7th/nvim-cmp',
-    }
-    use {
-      'hrsh7th/cmp-emoji',
-      requires = 'hrsh7th/nvim-cmp',
-    }
+
     use {
       'romgrk/nvim-treesitter-context',
       config = function()
@@ -160,15 +163,16 @@ function M.setup()
       end,
       requires = 'nvim-treesitter/nvim-treesitter',
     }
-    use 'lukas-reineke/cmp-under-comparator'
 
     -- snippet
-    use { 'hrsh7th/vim-vsnip' }
     use {
-      'hrsh7th/vim-vsnip-integ',
-      requires = 'hrsh7th/vim-vsnip',
+      'hrsh7th/vim-vsnip',
+       requires = {
+        'hrsh7th/vim-vsnip-integ',
+        'rafamadriz/friendly-snippets',
+      },
+      after = { 'nvim-cmp' },
     }
-    use { 'rafamadriz/friendly-snippets' }
 
     -- syntax hightlight
     use {
@@ -472,10 +476,6 @@ function M.setup()
         require('config.skkeleton').setup()
       end,
       requires = 'vim-denops/denops.vim',
-    }
-    use {
-      'rinx/cmp-skkeleton',
-      after = { 'nvim-cmp', 'skkeleton' },
     }
     use {
       'delphinus/skkeleton_indicator.nvim',
