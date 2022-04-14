@@ -71,7 +71,7 @@ function M.setup()
     use { 'lukas-reineke/lsp-format.nvim', disable = true }
 
     -- completion
-    use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]] }
+    use { 'hrsh7th/nvim-cmp', config = [[require('config.nvim-cmp')]], commit = '4f1358e659d51c69055ac935e618b684cf4f1429' }
     use { 'hrsh7th/cmp-nvim-lsp', requires = 'hrsh7th/nvim-cmp' }
     use { 'hrsh7th/cmp-nvim-lsp-signature-help', requires = 'hrsh7th/nvim-cmp' }
     use { 'hrsh7th/cmp-nvim-lsp-document-symbol', requires = 'hrsh7th/nvim-cmp' }
