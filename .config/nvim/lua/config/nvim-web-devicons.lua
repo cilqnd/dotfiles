@@ -1,3 +1,7 @@
-local nvim_web_devicons = require('nvim-web-devicons')
+local M = {}
 
-nvim_web_devicons.setup({ default = true })
+function M.setup()
+  require('nvim-web-devicons').setup({ default = true })
+end
+
+return M

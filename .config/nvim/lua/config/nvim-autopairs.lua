@@ -1,12 +1,15 @@
-local nvim_autopairs = require('nvim-autopairs')
+local M = {}
 
-nvim_autopairs.setup({
-  check_ts = true,
-})
+function M.setup()
+  local nvim_autopairs = require('nvim-autopairs')
 
-nvim_autopairs.add_rules(require('nvim-autopairs.rules.endwise-lua'))
+  nvim_autopairs.setup({
+    check_ts = true,
+  })
 
-local cmp_autopairs = require('nvim-autopairs.completion.cmp')
-local cmp = require('cmp')
+  nvim_autopairs.add_rules(require('nvim-autopairs.rules.endwise-lua'))
 
-cmp.event:on('confirm_done', cmp_autopairs.on_confirm_done { map_char = { tex = '' } })
+  require('cmp').event:on('confirm_done', require('nvim-autopairs.completion.cmp').on_confirm_done { map_char = { tex = '' } })
+end
+
+return M

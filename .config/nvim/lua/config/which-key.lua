@@ -1,76 +1,63 @@
 local M = {}
 
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ','
-
-local whichkey = require('which-key')
-
-local conf = {
-  window = {
-    border = 'none',
-    position = 'bottom', margin = { 1, 0, 1, 0 },
-    padding = { 2, 2, 2, 2 },
-    winblend = 10,
-  },
-}
-
-whichkey.setup(conf)
-
-local n_opts = {
-  mode = 'n',
-  prefix = '<leader>',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
-local v_opts = {
-  mode = 'v',
-  prefix = '<leader>',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
--- local t_opts = {
---   mode = 't',
---   prefix = '<leader>',
---   buffer = nil,
---   silent = true,
---   noremap = true,
---   nowait = false,
--- }
-
-local next_opts = {
-  mode = 'n',
-  prefix = ']',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
-local prev_opts = {
-  mode = 'n',
-  prefix = '[',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
-local local_opts = {
-  mode = 'n',
-  prefix = '<localleader>',
-  buffer = nil,
-  silent = true,
-  noremap = true,
-  nowait = false,
-}
-
 local function keymap()
+  vim.g.mapleader = ' '
+  vim.g.maplocalleader = ','
+
+  local n_opts = {
+    mode = 'n',
+    prefix = '<leader>',
+    buffer = nil,
+    silent = true,
+    noremap = true,
+    nowait = false,
+  }
+
+  local v_opts = {
+    mode = 'v',
+    prefix = '<leader>',
+    buffer = nil,
+    silent = true,
+    noremap = true,
+    nowait = false,
+  }
+
+  -- local t_opts = {
+  --   mode = 't',
+  --   prefix = '<leader>',
+  --   buffer = nil,
+  --   silent = true,
+  --   noremap = true,
+  --   nowait = false,
+  -- }
+
+  local next_opts = {
+    mode = 'n',
+    prefix = ']',
+    buffer = nil,
+    silent = true,
+    noremap = true,
+    nowait = false,
+  }
+
+  local prev_opts = {
+    mode = 'n',
+    prefix = '[',
+    buffer = nil,
+    silent = true,
+    noremap = true,
+    nowait = false,
+  }
+
+  local local_opts = {
+    mode = 'n',
+    prefix = '<localleader>',
+    buffer = nil,
+    silent = true,
+    noremap = true,
+    nowait = false,
+  }
+
   local n_keymap = {
     name = 'Leader',
     ['1'] = { '<cmd>BufferLineGoToBuffer 1<cr>', 'Buffer 1' },
@@ -219,6 +206,17 @@ local function keymap()
 
   -- local t_keymap = {
   -- }
+
+  local whichkey = require('which-key')
+
+  whichkey.setup({
+    window = {
+      border = 'none',
+      position = 'bottom', margin = { 1, 0, 1, 0 },
+      padding = { 2, 2, 2, 2 },
+      winblend = 10,
+    },
+  })
 
   whichkey.register(n_keymap, n_opts)
   whichkey.register(v_keymap, v_opts)

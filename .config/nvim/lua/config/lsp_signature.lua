@@ -1,3 +1,7 @@
-local lsp_signature = require('lsp_signature')
+local M = {}
 
-lsp_signature.setup({})
+function M.setup()
+  require('lsp_signature').setup({})
+end
+
+return M

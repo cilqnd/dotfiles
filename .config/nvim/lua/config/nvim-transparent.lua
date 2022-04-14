@@ -1,5 +1,9 @@
-local transparent = require('transparent')
+local M = {}
 
-transparent.setup({
-  enable = false,
-})
+function M.setup()
+  require('transparent').setup({
+    enable = false,
+  })
+end
+
+return M

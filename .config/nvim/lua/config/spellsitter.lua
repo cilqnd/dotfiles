@@ -1,3 +1,7 @@
-local spellsitter = require('spellsitter')
+local M = {}
 
-spellsitter.setup({ enable = true })
+function M.setup()
+  require('spellsitter').setup({ enable = true })
+end
+
+return M

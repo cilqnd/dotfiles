@@ -1,8 +1,12 @@
-local nvim_gps = require('nvim-gps')
+local M = {}
 
-nvim_gps.setup({
-  depth = 0,
-  depth_limit_indicator = '..',
-  disable_icons = false,
-  separator = ' > ',
-})
+function M.setup()
+  require('nvim-gps').setup({
+    depth = 0,
+    depth_limit_indicator = '..',
+    disable_icons = false,
+    separator = ' > ',
+  })
+end
+
+return M
