@@ -11,16 +11,16 @@
 - [x] bufferline で白いバーをなくしたい
 - [x] skkeleton indicator の色を変更したい
 - [?] ステータスバーのLSPアイコンの色がおかしくなるのを解決したい
+- [x] tig を toggleterm で実行できるようにしたい
   - なんかなおった？
-- [ ] neovim でセッション管理できるように
-  - possetion
-- [ ] tig を toggleterm で実行できるようにしたい
-- [ ] indent-blankline の色をNormalFloatと同じにしたい
 - [ ] lazy import できるようにしたい
 - [ ] plugin config file を setup にして、packer で setup() するようにしたい
+- [ ] neovim でセッション管理できるように
+  - possetion
+- [ ] indent-blankline の色をNormalFloatと同じにしたい
 - [ ] lsp の色、アイコンを変更したい
-- [ ] telescope を色々カスタマイズしたい
 
+- [ ] telescope を色々カスタマイズしたい
 - [ ] skk の辞書を拡張したい
   - ipadic neologd とか使えるようにしたい
 - [ ] bash をカスタマイズしたい

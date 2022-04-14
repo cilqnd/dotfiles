@@ -37,7 +37,10 @@ local tig = Terminal:new({
   cmd = 'tig',
   hidden = true,
   direction = 'float',
-  float_opts = { border = 'none' },
+  float_opts = {
+    border = 'none',
+    winblend = 10,
+  },
 })
 
 function TigToggle()

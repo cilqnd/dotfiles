@@ -39,7 +39,7 @@ function M.setup()
     -- plugin manager
     use {
       'wbthomason/packer.nvim',
-      opt = true,
+      -- opt = true,
     }
 
     -- colorscheme
