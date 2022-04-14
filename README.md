@@ -13,13 +13,13 @@
 - [?] ステータスバーのLSPアイコンの色がおかしくなるのを解決したい
 - [x] tig を toggleterm で実行できるようにしたい
   - なんかなおった？
-- [ ] lazy import できるようにしたい
-- [ ] plugin config file を setup にして、packer で setup() するようにしたい
+- [x] lazy import できるようにしたい
+- [x] plugin config file を setup にして、packer で setup() するようにしたい
+- [x] indent-blankline の色をNormalFloatと同じにしたい
+
+- [ ] lsp の色、アイコンを変更したい
 - [ ] neovim でセッション管理できるように
   - possetion
-- [ ] indent-blankline の色をNormalFloatと同じにしたい
-- [ ] lsp の色、アイコンを変更したい
-
 - [ ] telescope を色々カスタマイズしたい
 - [ ] skk の辞書を拡張したい
   - ipadic neologd とか使えるようにしたい
