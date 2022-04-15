@@ -1,12 +1,15 @@
 local darker_black = '#2a2f3a'
 local black = '#2a2f3a'
 local black2 = '#3B4252'
-local red = "#B48EAD"
-local green = "#A3BE8C"
-local white = "#ffffff"
+local red = '#BF616A'
+local pink = '#B48EAD'
+local green = '#A3BE8C'
+local yellow = '#EBCB8B'
+local white = '#D8DEE9'
 
 -- default
 vim.cmd('autocmd ColorScheme * highlight IncSearch gui=reverse guifg=reverse guibg=reverse')
+vim.cmd('autocmd ColorScheme * highlight NormalFloat guifg=' .. white .. ' guibg=' .. darker_black)
 
 -- telescope
 vim.cmd('autocmd ColorScheme * highlight TelescopeNormal guibg=' .. darker_black)
@@ -33,8 +36,8 @@ vim.cmd('autocmd ColorScheme * highlight default link BqfPreviewBorder NormalFlo
 vim.cmd('autocmd ColorScheme * highlight BufferLineSeparator guifg=' .. black .. ' guibg=' .. black)
 
 -- quick-scope
-vim.cmd('autocmd ColorScheme * highlight QuickScopePrimary gui=bold,italic guifg=#BF616A')
-vim.cmd('autocmd ColorScheme * highlight QuickScopeSecondary gui=bold,italic,underline guifg=#EBCB8B')
+vim.cmd('autocmd ColorScheme * highlight QuickScopePrimary gui=bold,italic guifg=' .. pink)
+vim.cmd('autocmd ColorScheme * highlight QuickScopeSecondary gui=bold,italic,underline guifg=' .. yellow)
 
 -- harpoon
 vim.cmd('autocmd ColorScheme * highlight link HarpoonWindow NormalFloat')

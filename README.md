@@ -22,6 +22,7 @@
 - [x] telescope で直近に開いたファイルを検索できるようにしたい
 - [x] harpoon の色を変更したい
 - [x] telescope でファイルをまとめてバッファに展開したい
+- [x] terminal, tig がみづらいためどうにかしたい
 
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
   - 一度空のバッファを開かないとエラー
