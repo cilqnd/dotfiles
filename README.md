@@ -17,6 +17,8 @@
 - [x] plugin config file を setup にして、packer で setup() するようにしたい
 - [x] indent-blankline の色をNormalFloatと同じにしたい
 - [x] telescope を色々カスタマイズしたい
+- [x] packer の keybind を設定したい
+- [ ] gitsigns の設定をしたい
 
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
 - [ ] lsp の色、アイコンを変更したい
