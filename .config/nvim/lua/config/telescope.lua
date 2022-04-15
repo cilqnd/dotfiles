@@ -4,13 +4,58 @@ function M.setup()
   local telescope = require('telescope')
   local actions = require('telescope.actions')
   local actions_layout = require('telescope.actions.layout')
+  local actions_state = require('telescope.actions.state')
+
+  local custom_actions = {}
+
+  function custom_actions._multiopen(prompt_bufnr, open_cmd)
+    local picker = actions_state.get_current_picker(prompt_bufnr)
+    local num_selections = #picker:get_multi_selection()
+    if num_selections > 1 then
+      vim.cmd('bw!')
+      for _, entry in ipairs(picker:get_multi_selection()) do
+        vim.cmd(string.format('%s %s', open_cmd, entry.value))
+      end
+      vim.cmd('stopinsert')
+    else
+      if open_cmd == 'vsplit' then
+        actions.file_vsplit(prompt_bufnr)
+      elseif open_cmd == 'split' then
+        actions.file_split(prompt_bufnr)
+      elseif open_cmd == 'tabe' then
+        actions.file_tab(prompt_bufnr)
+      else
+        actions.file_edit(prompt_bufnr)
+      end
+    end
+  end
+
+  function custom_actions.multi_selection_open_vsplit(prompt_bufnr)
+    custom_actions._multiopen(prompt_bufnr, 'vsplit')
+  end
+
+  function custom_actions.multi_selection_open_split(prompt_bufnr)
+    custom_actions._multiopen(prompt_bufnr, 'split')
+  end
+
+  function custom_actions.multi_selection_open_tab(prompt_bufnr)
+    custom_actions._multiopen(prompt_bufnr, 'tabe')
+  end
+
+  function custom_actions.multi_selection_open(prompt_bufnr)
+    custom_actions._multiopen(prompt_bufnr, 'edit')
+  end
 
   local mappings = {
+    ['<ESC>'] = actions.close,
+    ['<TAB>'] = actions.toggle_selection + actions.move_selection_next,
+    ['<S-TAB>'] = actions.toggle_selection + actions.move_selection_previous,
     ['<DOWN>'] = actions.cycle_history_next,
     ['<UP>'] = actions.cycle_history_prev,
     ['<C-N>'] = actions.move_selection_next,
     ['<C-P>'] = actions.move_selection_previous,
     ['<C-\\>'] = actions_layout.toggle_preview,
+    ['<C-B>'] = custom_actions.multi_selection_open,
   }
 
   telescope.setup({
@@ -55,7 +100,6 @@ function M.setup()
       path_display = { 'truncate' },
       winblend = 10,
       border = {},
-      -- borderchars = { '─', '│', '─', '│', '╭', '╮', '╯', '╰' },
       borderchars = {
         prompt  = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
         results = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
