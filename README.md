@@ -26,16 +26,16 @@
 - [x] neovim でセッション管理できるように
 - [x] scrollbar の色を変更
 - [x] neoclip
+- [x] possetion
+- [x] lsp の色、アイコンを変更したい
 - [x] marks の linenr を変更
 - [ ] vsnip -> luasnip に移行
   - [ ] nvim-hclipboard
-- [ ] neogit
-- [ ] nvim-tree
 
+- [?] neogit
+- [?] nvim-tree
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
   - 一度空のバッファを開かないとエラー
-- [ ] lsp の色、アイコンを変更したい
-  - possetion
 - [ ] skk の辞書を拡張したい
   - ipadic neologd とか使えるようにしたい
 - [ ] bash をカスタマイズしたい
