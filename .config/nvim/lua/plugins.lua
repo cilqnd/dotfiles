@@ -38,7 +38,24 @@ function M.setup()
       cmd = 'StartupTime',
     }
 
-    use { 'nvim-lua/plenary.nvim', module = 'plenary' }
+    -- for lazy-load
+    use {
+      'nvim-lua/plenary.nvim',
+      module = 'plenary',
+    }
+    use {
+      'tami5/sqlite.lua',
+      module = 'sqlite',
+    }
+    use {
+      'kyazdani42/nvim-web-devicons',
+      module = 'nvim-web-devicons',
+      event = 'VimEnter',
+      config = function()
+        require('config.nvim-web-devicons').setup()
+      end,
+    }
+
 
     -- lsp
     use {
@@ -199,6 +216,14 @@ function M.setup()
           end,
           requires = 'nvim-lua/plenary.nvim',
         },
+        {
+          'AckslD/nvim-neoclip.lua',
+          -- event = 'TextYankPost',
+          requires = 'tami5/sqlite.lua',
+          config = function()
+            require('config.nvim-neoclip').setup()
+          end,
+        },
         { 'nvim-lua/plenary.nvim' },
       },
     }
@@ -326,7 +351,7 @@ function M.setup()
       config = function()
         require('config.lualine').setup()
       end,
-      requires = { 'kyazdani42/nvim-web-devicons' },
+      requires = 'kyazdani42/nvim-web-devicons',
     }
 
     use {
@@ -426,15 +451,6 @@ function M.setup()
           after = 'nvim-hlslens',
         }
       },
-    }
-
-    -- icon
-    use {
-      'kyazdani42/nvim-web-devicons',
-      event = 'VimEnter',
-      config = function()
-        require('config.nvim-web-devicons').setup()
-      end,
     }
 
     -- surround

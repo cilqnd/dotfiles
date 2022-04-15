@@ -116,6 +116,7 @@ function M.setup()
       grep_previewer = require('telescope.previewers').vim_buffer_vimgrep.new,
       qflist_previewer = require('telescope.previewers').vim_buffer_qflist.new,
       buffer_previewer_maker = require('telescope.previewers').buffer_previewer_maker,
+      dynamic_preview_title = true,
     },
     pickers = {},
     extensions = {
@@ -137,6 +138,7 @@ function M.setup()
   telescope.load_extension('fzf')
   telescope.load_extension('smart_history')
   telescope.load_extension('possession')
+  -- telescope.load_extension('neoclip')
 end
 
 return M

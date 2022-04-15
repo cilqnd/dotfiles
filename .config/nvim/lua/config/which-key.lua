@@ -99,7 +99,8 @@ local function keymap()
     f = {
       name = 'Find',
       b = { '<cmd>Telescope buffers<cr>', 'Buffers' },
-      c = { '<cmd>Telescope commands<cr>', 'Commands' },
+      c = { '<cmd>lua require("telescope").extensions.neoclip.default()<cr>', 'Clipboard' },
+      C = { '<cmd>Telescope commands<cr>', 'Commands' },
       f = { '<cmd>Telescope git_files<cr>', 'Git Files' },
       F = { '<cmd>Telescope find_files<cr>', 'Files' },
       g = { '<cmd>Telescope live_grep<cr>', 'Live Grep' },
