@@ -92,6 +92,7 @@ local function keymap()
       c = { '<cmd>DiffviewClose<cr>', 'Close' },
       f = { '<cmd>DiffviewToggleFiles<cr>', 'Toggle Files' },
       F = { '<cmd>DiffviewFocusFiles<cr>', 'Focus Files' },
+      h = { '<cmd>DiffviewFileHistory', 'History' },
       o = { '<cmd>DiffviewOpen<cr>', 'Open' },
       r = { '<cmd>DiffviewRefresh<cr>', 'Refresh' },
     },
