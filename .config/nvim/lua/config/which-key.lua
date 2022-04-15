@@ -60,181 +60,181 @@ local function keymap()
 
   local n_keymap = {
     name = 'Leader',
-    ['1'] = { '<cmd>BufferLineGoToBuffer 1<cr>', 'Buffer 1' },
-    ['2'] = { '<cmd>BufferLineGoToBuffer 2<cr>', 'Buffer 2' },
-    ['3'] = { '<cmd>BufferLineGoToBuffer 3<cr>', 'Buffer 3' },
-    ['4'] = { '<cmd>BufferLineGoToBuffer 4<cr>', 'Buffer 4' },
-    ['5'] = { '<cmd>BufferLineGoToBuffer 5<cr>', 'Buffer 5' },
-    ['6'] = { '<cmd>BufferLineGoToBuffer 6<cr>', 'Buffer 6' },
-    ['7'] = { '<cmd>BufferLineGoToBuffer 7<cr>', 'Buffer 7' },
-    ['8'] = { '<cmd>BufferLineGoToBuffer 8<cr>', 'Buffer 8' },
-    ['9'] = { '<cmd>BufferLineGoToBuffer 9<cr>', 'Buffer 9' },
+    ['1'] = { '<CMD>BufferLineGoToBuffer 1<CR>', 'Buffer 1' },
+    ['2'] = { '<CMD>BufferLineGoToBuffer 2<CR>', 'Buffer 2' },
+    ['3'] = { '<CMD>BufferLineGoToBuffer 3<CR>', 'Buffer 3' },
+    ['4'] = { '<CMD>BufferLineGoToBuffer 4<CR>', 'Buffer 4' },
+    ['5'] = { '<CMD>BufferLineGoToBuffer 5<CR>', 'Buffer 5' },
+    ['6'] = { '<CMD>BufferLineGoToBuffer 6<CR>', 'Buffer 6' },
+    ['7'] = { '<CMD>BufferLineGoToBuffer 7<CR>', 'Buffer 7' },
+    ['8'] = { '<CMD>BufferLineGoToBuffer 8<CR>', 'Buffer 8' },
+    ['9'] = { '<CMD>BufferLineGoToBuffer 9<CR>', 'Buffer 9' },
     a = {
       name = 'Aerial',
-      a = { '<cmd>AerialToggle!<cr>', 'Toggle Aerial' },
+      a = { '<CMD>AerialToggle!<CR>', 'Toggle Aerial' },
     },
     b = {
       name = 'Buffer',
-      a = { "<cmd>lua require('close_buffers').wipe({ type = 'all' })<cr>", 'Close All Buffer' },
-      c = { "<cmd>lua require('close_buffers').delete({type = 'this'})<cr>", 'Close Buffer' },
-      o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<cr>", 'Close Other Buffer' },
-      s = { "<cmd>BufferLinePick<cr>", 'Select Buffer' },
+      a = { "<CMD>lua require('close_buffers').wipe({ type = 'all' })<CR>", 'Close All Buffer' },
+      c = { "<CMD>lua require('close_buffers').delete({type = 'this'})<CR>", 'Close Buffer' },
+      o = { "<CMD>lua require('close_buffers').wipe({ type = 'other' })<CR>", 'Close Other Buffer' },
+      s = { "<CMD>BufferLinePick<CR>", 'Select Buffer' },
     },
     B = {
       name = 'Bookmark',
-      b = { '<Plug>(Marks-set-bookmark0)<cr>', 'Set' },
-      l = { '<cmd>BookmarksList 0<cr>', 'List' },
-      L = { '<cmd>BookmarksQFListAll<cr>', 'List All' },
+      b = { '<Plug>(Marks-set-bookmark0)<CR>', 'Set' },
+      l = { '<CMD>BookmarksList 0<CR>', 'List' },
+      L = { '<CMD>BookmarksQFListAll<CR>', 'List All' },
     },
-    c = { '<cmd>CodeActionMenu<cr>', 'Code Action Menu' },
+    c = { '<CMD>CodeActionMenu<CR>', 'Code Action Menu' },
     d = {
       name = 'Diff',
-      c = { '<cmd>DiffviewClose<cr>', 'Close' },
-      f = { '<cmd>DiffviewToggleFiles<cr>', 'Toggle Files' },
-      F = { '<cmd>DiffviewFocusFiles<cr>', 'Focus Files' },
-      h = { '<cmd>DiffviewFileHistory<cr>', 'History' },
-      o = { '<cmd>DiffviewOpen<cr>', 'Open' },
-      r = { '<cmd>DiffviewRefresh<cr>', 'Refresh' },
+      c = { '<CMD>DiffviewClose<CR>', 'Close' },
+      f = { '<CMD>DiffviewToggleFiles<CR>', 'Toggle Files' },
+      F = { '<CMD>DiffviewFocusFiles<CR>', 'Focus Files' },
+      h = { '<CMD>DiffviewFileHistory<CR>', 'History' },
+      o = { '<CMD>DiffviewOpen<CR>', 'Open' },
+      r = { '<CMD>DiffviewRefresh<CR>', 'Refresh' },
     },
     f = {
       name = 'Find',
-      b = { '<cmd>Telescope buffers<cr>', 'Buffers' },
-      c = { '<cmd>lua require("telescope").extensions.neoclip.default()<cr>', 'Clipboard' },
-      C = { '<cmd>Telescope commands<cr>', 'Commands' },
-      f = { '<cmd>Telescope git_files<cr>', 'Git Files' },
-      F = { '<cmd>Telescope find_files<cr>', 'Files' },
-      g = { '<cmd>Telescope live_grep<cr>', 'Live Grep' },
-      h = { '<cmd>Telescope help_tags<cr>', 'Help' },
-      m = { '<cmd>Telescope harpoon marks<cr>', 'Marks' },
-      o = { '<cmd>Telescope oldfiles<cr>', 'Old Files' },
-      O = { '<cmd>Telescope frecency<cr>', 'Frecency' },
-      P = { '<cmd>Telescope packer<cr>', 'Packer' },
-      r = { '<cmd>Telescope file_browser<cr>', 'Browser' },
-      s = { '<cmd>Telescope possession list<cr>', 'Session' },
-      t = { '<cmd>TodoTelescope<cr>', 'TODO' },
-      w = { '<cmd>Telescope current_buffer_fuzzy_find<cr>', 'Current Buffer' },
+      b = { '<CMD>Telescope buffers<CR>', 'Buffers' },
+      c = { '<CMD>lua require("telescope").extensions.neoclip.default()<CR>', 'Clipboard' },
+      C = { '<CMD>Telescope commands<CR>', 'Commands' },
+      f = { '<CMD>Telescope git_files<CR>', 'Git Files' },
+      F = { '<CMD>Telescope find_files<CR>', 'Files' },
+      g = { '<CMD>Telescope live_grep<CR>', 'Live Grep' },
+      h = { '<CMD>Telescope help_tags<CR>', 'Help' },
+      m = { '<CMD>Telescope harpoon marks<CR>', 'Marks' },
+      o = { '<CMD>Telescope oldfiles<CR>', 'Old Files' },
+      O = { '<CMD>Telescope frecency<CR>', 'Frecency' },
+      P = { '<CMD>Telescope packer<CR>', 'Packer' },
+      r = { '<CMD>Telescope file_browser<CR>', 'Browser' },
+      s = { '<CMD>Telescope possession list<CR>', 'Session' },
+      t = { '<CMD>TodoTelescope<CR>', 'TODO' },
+      w = { '<CMD>Telescope current_buffer_fuzzy_find<CR>', 'Current Buffer' },
       l = {
         name = 'LSP',
-        a = { '<cmd>Telescope lsp_code_actions<cr>', 'Lsp Code Actions' },
-        d = { '<cmd>Telescope diagnostics<cr>', 'Diagnostics' },
-        i = { '<cmd>Telescope lsp_implementations<cr>', 'Goto Implementation' },
-        r = { '<cmd>Telescope lsp_references<cr>', 'Lsp References' },
-        s = { '<cmd>Telescope lsp_document_symbols<cr>', 'Lsp Document Symbols' },
-        w = { '<cmd>Telescope lsp_workspace_symbols<cr>', 'Lsp Workspace Document Symbols' },
+        a = { '<CMD>Telescope lsp_code_actions<CR>', 'Lsp Code Actions' },
+        d = { '<CMD>Telescope diagnostics<CR>', 'Diagnostics' },
+        i = { '<CMD>Telescope lsp_implementations<CR>', 'Goto Implementation' },
+        r = { '<CMD>Telescope lsp_references<CR>', 'Lsp References' },
+        s = { '<CMD>Telescope lsp_document_symbols<CR>', 'Lsp Document Symbols' },
+        w = { '<CMD>Telescope lsp_workspace_symbols<CR>', 'Lsp Workspace Document Symbols' },
       },
       p = {
         name = 'Project',
-        p = { '<cmd>Telescope project<cr>', 'List' },
-        s = { '<cmd>Telescope repo list<cr>', 'Search' },
+        p = { '<CMD>Telescope project<CR>', 'List' },
+        s = { '<CMD>Telescope repo list<CR>', 'Search' },
       },
     },
     g = {
       name = 'Git',
-      b = { '<cmd>lua require("gitsigns").blame_line()<cr>', 'Blame Line' },
-      c = { '<cmd>TigOpenCurrentFile<cr>', 'Tig Current File' },
-      g = { '<cmd>Tig<cr>', 'Tig' },
-      l = { '<cmd>Gitsigns setloclist<cr>', 'Locationlist'},
-      m = { '<cmd>GitMessenger<cr>', 'Git Blame' },
-      p = { '<cmd>lua require("gitsigns").preview_hunk()<cr>', 'Preview Hunk' },
-      s = { '<cmd>TigStatus<cr>', 'Tig Status' },
-      S = { '<cmd>split | TigStatus<cr>', 'Split Tig Status' },
-      q = { '<cmd>Gitsigns setqflist<cr>', 'Quickfix'},
-      v = { '<cmd>vsplit | TigStatus<cr>', 'Vsplit Tig Status' },
+      b = { '<CMD>lua require("gitsigns").blame_line()<CR>', 'Blame Line' },
+      c = { '<CMD>TigOpenCurrentFile<CR>', 'Tig Current File' },
+      g = { '<CMD>Tig<CR>', 'Tig' },
+      l = { '<CMD>Gitsigns setloclist<CR>', 'Locationlist'},
+      m = { '<CMD>GitMessenger<CR>', 'Git Blame' },
+      p = { '<CMD>lua require("gitsigns").preview_hunk()<CR>', 'Preview Hunk' },
+      s = { '<CMD>TigStatus<CR>', 'Tig Status' },
+      S = { '<CMD>split | TigStatus<CR>', 'Split Tig Status' },
+      q = { '<CMD>Gitsigns setqflist<CR>', 'Quickfix'},
+      v = { '<CMD>vsplit | TigStatus<CR>', 'Vsplit Tig Status' },
     },
     j = {
       name = 'Jump',
-      a = { "<cmd>lua require('harpoon.mark').add_file()<cr>", 'Add File' },
-      j = { "<cmd>lua require('harpoon.ui').toggle_quick_menu()<cr>", 'UI Menu' },
-      m = { "<cmd>Telescope harpoon marks<cr>", 'Marks' },
+      a = { "<CMD>lua require('harpoon.mark').add_file()<CR>", 'Add File' },
+      j = { "<CMD>lua require('harpoon.ui').toggle_quick_menu()<CR>", 'UI Menu' },
+      m = { "<CMD>Telescope harpoon marks<CR>", 'Marks' },
     },
     m = {
       name = 'Mark',
-      l = { '<cmd>MarksListBuf<cr>', 'Marks List' },
-      L = { '<cmd>MarksQFListAll<cr>', 'Marks List All' },
+      l = { '<CMD>MarksListBuf<CR>', 'Marks List' },
+      L = { '<CMD>MarksQFListAll<CR>', 'Marks List All' },
     },
     p = {
       name = 'Packer',
-      i = { '<cmd>lua require("packer").install()<cr>', 'Install' },
-      u = { '<cmd>lua require("packer").update()<cr>', 'Update' },
-      s = { '<cmd>lua require("packer").sync()<cr>', 'Sync' },
-      r = { '<cmd>lua require("packer").clean()<cr>', 'Clean' },
-      c = { '<cmd>lua require("packer").compile()<cr>', 'Compile' },
+      i = { '<CMD>lua require("packer").install()<CR>', 'Install' },
+      u = { '<CMD>lua require("packer").update()<CR>', 'Update' },
+      s = { '<CMD>lua require("packer").sync()<CR>', 'Sync' },
+      r = { '<CMD>lua require("packer").clean()<CR>', 'Clean' },
+      c = { '<CMD>lua require("packer").compile()<CR>', 'Compile' },
     },
-    q = { '<cmd>q<cr>', 'Quit' },
+    q = { '<CMD>q<CR>', 'Quit' },
     R = {
       name = 'Refactor',
-      i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<cr>]], 'Inline Variable' },
-      p = { [[ <Esc><cmd>lua require('refactoring').debug.printf({below = false})<cr>]], 'Debug Print' },
-      c = { [[ <Esc><cmd>lua require('refactoring').debug.cleanup({below = false})<cr>]], 'Debug Cleanup' },
+      i = { [[ <Esc><CMD>lua require('refactoring').refactor('Inline Variable')<CR>]], 'Inline Variable' },
+      p = { [[ <Esc><CMD>lua require('refactoring').debug.printf({below = false})<CR>]], 'Debug Print' },
+      c = { [[ <Esc><CMD>lua require('refactoring').debug.cleanup({below = false})<CR>]], 'Debug Cleanup' },
     },
     s = {
       name = 'Session',
-      s = { '<cmd>PossessionSave<cr>', 'Save' },
-      S = { '<cmd>PossessionShow<cr>', 'Show' },
-      l = { '<cmd>PossessionLoad<cr>', 'Load' },
-      L = { '<cmd>PossessionList<cr>', 'List' },
-      d = { '<cmd>PossessionDelete<cr>', 'Delete' },
-      m = { '<cmd>PossessionMigrate<cr>', 'Migrate' },
+      s = { '<CMD>PossessionSave<CR>', 'Save' },
+      S = { '<CMD>PossessionShow<CR>', 'Show' },
+      l = { '<CMD>PossessionLoad<CR>', 'Load' },
+      L = { '<CMD>PossessionList<CR>', 'List' },
+      d = { '<CMD>PossessionDelete<CR>', 'Delete' },
+      m = { '<CMD>PossessionMigrate<CR>', 'Migrate' },
     },
     t = {
       name = 'Trouble',
-      t = { '<cmd>TroubleToggle<cr>', 'Toggle'},
-      w = { '<cmd>Trouble workspace_diagnostics<cr>', 'Workspace Diagnostic'},
-      d = { '<cmd>Trouble document_diagnostics<cr>', 'Buffer Diagnostic'},
-      l = { '<cmd>Trouble loclist<cr>', 'Locationlist'},
-      q = { '<cmd>Trouble quickfix<cr>', 'Quickfix'},
-      r = { '<cmd>Trouble lsp_references<cr>', 'LSP References'},
+      t = { '<CMD>TroubleToggle<CR>', 'Toggle'},
+      w = { '<CMD>Trouble workspace_diagnostics<CR>', 'Workspace Diagnostic'},
+      d = { '<CMD>Trouble document_diagnostics<CR>', 'Buffer Diagnostic'},
+      l = { '<CMD>Trouble loclist<CR>', 'Locationlist'},
+      q = { '<CMD>Trouble quickfix<CR>', 'Quickfix'},
+      r = { '<CMD>Trouble lsp_references<CR>', 'LSP References'},
     },
-    w = { '<cmd>update<cr>', 'Save' },
+    w = { '<CMD>update<CR>', 'Save' },
   }
 
   local next_keymap = {
     name = 'Next',
-    a = { '<cmd>AerialNext<cr>', 'Aerial' },
-    b = { '<cmd>BufferLineCycleNext<cr>', 'Buffer' },
-    B = { '<Plug>(Marks-next-bookmark0)<cr>', 'Bookmark' },
-    c = { '<Plug>(git-conflict-next-conflict)<cr>', 'Conflict' },
-    d = { '<cmd>lua vim.diagnostic.goto_next()<cr>', 'Diagnostic' },
-    e = { '<cmd>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<cr>', 'Error Diagnostic' },
-    g = { "<cmd>lua require('gitsigns.actions').next_hunk()<cr>", 'Hunk' },
-    j = { "<cmd>lua require('harpoon.ui').nav_next()<cr>", 'Jump To File' },
-    m = { '<Plug>(Marks-next)<cr>', 'Mark' },
-    l = { '<cmd>LLNext<cr>', 'Locationlist' },
-    q = { '<cmd>QNext<cr>', 'Quickfix' },
-    t = { '<cmd>lua require("trouble").next({skip_groups = true, jump = true})<cr>', 'Trouble' },
+    a = { '<CMD>AerialNext<CR>', 'Aerial' },
+    b = { '<CMD>BufferLineCycleNext<CR>', 'Buffer' },
+    B = { '<Plug>(Marks-next-bookmark0)<CR>', 'Bookmark' },
+    c = { '<Plug>(git-conflict-next-conflict)<CR>', 'Conflict' },
+    d = { '<CMD>lua vim.diagnostic.goto_next()<CR>', 'Diagnostic' },
+    e = { '<CMD>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<CR>', 'Error Diagnostic' },
+    g = { "<CMD>lua require('gitsigns.actions').next_hunk()<CR>", 'Hunk' },
+    j = { "<CMD>lua require('harpoon.ui').nav_next()<CR>", 'Jump To File' },
+    m = { '<Plug>(Marks-next)<CR>', 'Mark' },
+    l = { '<CMD>LLNext<CR>', 'Locationlist' },
+    q = { '<CMD>QNext<CR>', 'Quickfix' },
+    t = { '<CMD>lua require("trouble").next({skip_groups = true, jump = true})<CR>', 'Trouble' },
   }
 
   local prev_keymap = {
     name = 'Previous',
-    a = { '<cmd>AerialPrev<cr>', 'Aerial' },
-    b = { '<cmd>BufferLineCyclePrev<cr>', 'Buffer' },
-    B = { '<Plug>(Marks-prev-bookmark0)<cr>', 'Bookmark' },
-    c = { '<Plug>(git-conflict-prev-conflict)<cr>', 'Conflict' },
-    d = { '<cmd>lua vim.diagnostic.goto_prev()<cr>', 'Diagnostic' },
-    e = { '<cmd>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<cr>', 'Error Diagnostic' },
-    g = { "<cmd>lua require('gitsigns.actions').prev_hunk()<cr>", 'Hunk' },
-    j = { "<cmd>lua require('harpoon.ui').nav_prev()<cr>", 'Jump To File' },
-    m = { '<Plug>(Marks-prev)<cr>', 'Mark' },
-    l = { '<cmd>LLPrev<cr>', 'Locationlist' },
-    q = { '<cmd>QPrev<cr>', 'Quickfix' },
-    t = { '<cmd>lua require("trouble").previous({skip_groups = true, jump = true})<cr>', 'Trouble' },
+    a = { '<CMD>AerialPrev<CR>', 'Aerial' },
+    b = { '<CMD>BufferLineCyclePrev<CR>', 'Buffer' },
+    B = { '<Plug>(Marks-prev-bookmark0)<CR>', 'Bookmark' },
+    c = { '<Plug>(git-conflict-prev-conflict)<CR>', 'Conflict' },
+    d = { '<CMD>lua vim.diagnostic.goto_prev()<CR>', 'Diagnostic' },
+    e = { '<CMD>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<CR>', 'Error Diagnostic' },
+    g = { "<CMD>lua require('gitsigns.actions').prev_hunk()<CR>", 'Hunk' },
+    j = { "<CMD>lua require('harpoon.ui').nav_prev()<CR>", 'Jump To File' },
+    m = { '<Plug>(Marks-prev)<CR>', 'Mark' },
+    l = { '<CMD>LLPrev<CR>', 'Locationlist' },
+    q = { '<CMD>QPrev<CR>', 'Quickfix' },
+    t = { '<CMD>lua require("trouble").previous({skip_groups = true, jump = true})<CR>', 'Trouble' },
   }
 
   local local_keymap = {
     name = 'Localleader',
-    q = { '<cmd>QFToggle<cr>', 'Toggle Quickfix' },
-    l = { '<cmd>LLToggle<cr>', 'Toggle Locationlist' },
+    q = { '<CMD>QFToggle<CR>', 'Toggle Quickfix' },
+    l = { '<CMD>LLToggle<CR>', 'Toggle Locationlist' },
   }
 
   local v_keymap = {
-    c = { '<cmd>CodeActionMenu<cr>', 'Code Action Menu' },
+    c = { '<CMD>CodeActionMenu<CR>', 'Code Action Menu' },
     r = {
       name = 'Refactor',
-      e = { [[ <Esc><cmd>lua require('refactoring').refactor('Extract Function')<cr>]], 'Extract Function' },
-      f = { [[ <Esc><cmd>lua require('refactoring').refactor('Extract Function to File')<cr>]], 'Extract Function to File' },
-      v = { [[ <Esc><cmd>lua require('refactoring').refactor('Extract Variable')<cr>]], 'Extract Variable' },
-      i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<cr>]], 'Inline Variable' },
-      V = { [[ <Esc><cmd>lua require('refactoring').debug.print_var({})<cr>]], 'Debug Print Var' },
+      e = { [[ <Esc><CMD>lua require('refactoring').refactor('Extract Function')<CR>]], 'Extract Function' },
+      f = { [[ <Esc><CMD>lua require('refactoring').refactor('Extract Function to File')<CR>]], 'Extract Function to File' },
+      v = { [[ <Esc><CMD>lua require('refactoring').refactor('Extract Variable')<CR>]], 'Extract Variable' },
+      i = { [[ <Esc><CMD>lua require('refactoring').refactor('Inline Variable')<CR>]], 'Inline Variable' },
+      V = { [[ <Esc><CMD>lua require('refactoring').debug.print_var({})<CR>]], 'Debug Print Var' },
     },
   }
 
@@ -268,52 +268,52 @@ function M.setup()
   vim.api.nvim_set_keymap('n', 'ZQ', '<Nop>', { noremap = true })
   vim.api.nvim_set_keymap('n', 'ZZ', '<Nop>', { noremap = true })
 
-  vim.api.nvim_set_keymap('n', '<M-o>', '<cmd>RnvimrToggle<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<M-o>', '<CMD>RnvimrToggle<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('n', '<M-g>', '<cmd>lua TigToggle()<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<M-g>', '<CMD>lua TigToggle()<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('n', '<C-w>h', '<cmd>TmuxNavigateLeft<cr>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<C-w>j', '<cmd>TmuxNavigateDown<cr>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<C-w>k', '<cmd>TmuxNavigateUp<cr>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<C-w>l', '<cmd>TmuxNavigateRight<cr>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<C-w>p', '<cmd>TmuxNavigatePrevious<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-W>h', '<CMD>TmuxNavigateLeft<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-W>j', '<CMD>TmuxNavigateDown<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-W>k', '<CMD>TmuxNavigateUp<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-W>l', '<CMD>TmuxNavigateRight<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<C-W>p', '<CMD>TmuxNavigatePrevious<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('n', '*', "<Plug>(asterisk-z*)<Cmd>lua require('hlslens').start()<cr>", {})
-  vim.api.nvim_set_keymap('n', '#', "<Plug>(asterisk-z#)<Cmd>lua require('hlslens').start()<cr>", {})
-  vim.api.nvim_set_keymap('n', 'g*', "<Plug>(asterisk-gz*)<Cmd>lua require('hlslens').start()<cr>", {})
-  vim.api.nvim_set_keymap('n', 'g#', "<Plug>(asterisk-gz#)<Cmd>lua require('hlslens').start()<cr>", {})
+  vim.api.nvim_set_keymap('n', '*', "<Plug>(asterisk-z*)<CMD>lua require('hlslens').start()<CR>", {})
+  vim.api.nvim_set_keymap('n', '#', "<Plug>(asterisk-z#)<CMD>lua require('hlslens').start()<CR>", {})
+  vim.api.nvim_set_keymap('n', 'g*', "<Plug>(asterisk-gz*)<CMD>lua require('hlslens').start()<CR>", {})
+  vim.api.nvim_set_keymap('n', 'g#', "<Plug>(asterisk-gz#)<CMD>lua require('hlslens').start()<CR>", {})
 
-  vim.api.nvim_set_keymap('x', '*', "<Plug>(asterisk-z*)<Cmd>lua require('hlslens').start()<cr>", {})
-  vim.api.nvim_set_keymap('x', '#', "<Plug>(asterisk-z#)<Cmd>lua require('hlslens').start()<cr>", {})
-  vim.api.nvim_set_keymap('x', 'g*', "<Plug>(asterisk-gz*)<Cmd>lua require('hlslens').start()<cr>", {})
-  vim.api.nvim_set_keymap('x', 'g#', "<Plug>(asterisk-gz#)<Cmd>lua require('hlslens').start()<cr>", {})
+  vim.api.nvim_set_keymap('x', '*', "<Plug>(asterisk-z*)<CMD>lua require('hlslens').start()<CR>", {})
+  vim.api.nvim_set_keymap('x', '#', "<Plug>(asterisk-z#)<CMD>lua require('hlslens').start()<CR>", {})
+  vim.api.nvim_set_keymap('x', 'g*', "<Plug>(asterisk-gz*)<CMD>lua require('hlslens').start()<CR>", {})
+  vim.api.nvim_set_keymap('x', 'g#', "<Plug>(asterisk-gz#)<CMD>lua require('hlslens').start()<CR>", {})
 
-  vim.api.nvim_set_keymap('x', 'iu', ':lua require("treesitter-unit").select()<cr>', { noremap = true })
-  vim.api.nvim_set_keymap('x', 'au', ':lua require("treesitter-unit").select(true)<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('x', 'iu', ':lua require("treesitter-unit").select()<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('x', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('x', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('c', '<C-j>', '<Plug>(skkeleton-toggle)', { noremap = false })
+  vim.api.nvim_set_keymap('c', '<C-J>', '<Plug>(skkeleton-toggle)', { noremap = false })
   vim.api.nvim_set_keymap('c', 'j', "getcmdline()[getcmdpos()-2] ==# 'j' ? '\\<BS>\\<C-c>' : 'j'", { noremap = true, expr = true })
 
-  vim.api.nvim_set_keymap('c', '<C-a>', '<Home>', { noremap = true })
-  vim.api.nvim_set_keymap('c', '<C-e>', '<End>', { noremap = true })
-  vim.api.nvim_set_keymap('c', '<C-f>', '<Right>', { noremap = true })
-  vim.api.nvim_set_keymap('c', '<C-b>', '<Left>', { noremap = true })
-  vim.api.nvim_set_keymap('c', '<C-d>', '<Del>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-A>', '<Home>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-E>', '<End>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-F>', '<Right>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-B>', '<Left>', { noremap = true })
+  vim.api.nvim_set_keymap('c', '<C-D>', '<Del>', { noremap = true })
 
-  vim.api.nvim_set_keymap('o', 'iu', ':<c-u>lua require("treesitter-unit").select()<cr>', { noremap = true })
-  vim.api.nvim_set_keymap('o', 'au', ':<c-u>lua require("treesitter-unit").select(true)<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('o', 'iu', ':<C-U>lua require("treesitter-unit").select()<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('o', 'au', ':<C-U>lua require("treesitter-unit").select(true)<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('o', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('o', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('i', '<C-j>', '<Plug>(skkeleton-toggle)', { noremap = false })
+  vim.api.nvim_set_keymap('i', '<C-J>', '<Plug>(skkeleton-toggle)', { noremap = false })
 
   vim.api.nvim_set_keymap('t', '<ESC>', '<C-\\><C-n>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-o>', '<C-\\><C-n><cmd>RnvimrToggle<cr>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-i>', '<C-\\><C-n><cmd>RnvimrResize<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('t', '<M-o>', '<C-\\><C-n><CMD>RnvimrToggle<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('t', '<M-i>', '<C-\\><C-n><CMD>RnvimrResize<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('t', '<M-g>', '<cmd>lua TigToggle()<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('t', '<M-g>', '<CMD>lua TigToggle()<CR>', { noremap = true })
 end
 
 return M

@@ -1,33 +1,33 @@
 local M = {}
 
 local function keymappings(bufnr)
-  vim.api.nvim_set_keymap('n', 'K', '<cmd>lua vim.lsp.buf.hover()<cr>', { noremap = true })
+  vim.api.nvim_set_keymap('n', 'K', '<CMD>lua vim.lsp.buf.hover()<CR>', { noremap = true })
 
   local keymap_l = {
     l = {
       name = 'LSP',
-      a = { '<cmd>lua vim.lsp.buf.code_action()<cr>', 'Code Action' },
-      c = { '<cmd>lua vim.lsp.codelens.run()<cr>', 'Run CodeLens' },
-      C = { '<cmd>lua vim.lsp.codelens.refresh()<cr>', 'Refresh CodeLens' },
-      e = { '<cmd>lua vim.diagnostic.open_float()<cr>', 'Float Error' },
-      f = { '<cmd>lua vim.lsp.buf.formatting()<cr>', 'Format Document' },
-      h = { '<cmd>lua vim.diagnostic.hide()<cr>', 'Hide Diagnostics' },
-      l = { '<cmd>lua vim.diagnostic.setloclist()<cr>', 'Diagnostic Locationlist' },
-      r = { '<cmd>lua vim.lsp.buf.rename()<cr>', 'Rename' },
-      q = { '<cmd>lua vim.diagnostic.setqflist()<cr>', 'Diagnostic QuickFix' },
-      s = { '<cmd>lua vim.lsp.buf.document_symbol()<cr>', 'Document Symbol' },
-      w = { '<cmd>lua vim.lsp.buf.workspace_symbol()<cr>', 'Workspace Symbol' },
+      a = { '<CMD>lua vim.lsp.buf.code_action()<CR>', 'Code Action' },
+      c = { '<CMD>lua vim.lsp.codelens.run()<CR>', 'Run CodeLens' },
+      C = { '<CMD>lua vim.lsp.codelens.refresh()<CR>', 'Refresh CodeLens' },
+      e = { '<CMD>lua vim.diagnostic.open_float()<CR>', 'Float Error' },
+      f = { '<CMD>lua vim.lsp.buf.formatting()<CR>', 'Format Document' },
+      h = { '<CMD>lua vim.diagnostic.hide()<CR>', 'Hide Diagnostics' },
+      l = { '<CMD>lua vim.diagnostic.setloclist()<CR>', 'Diagnostic Locationlist' },
+      r = { '<CMD>lua vim.lsp.buf.rename()<CR>', 'Rename' },
+      q = { '<CMD>lua vim.diagnostic.setqflist()<CR>', 'Diagnostic QuickFix' },
+      s = { '<CMD>lua vim.lsp.buf.document_symbol()<CR>', 'Document Symbol' },
+      w = { '<CMD>lua vim.lsp.buf.workspace_symbol()<CR>', 'Workspace Symbol' },
     }
   }
 
   local keymap_g = {
     name = 'Goto',
-    d = { '<cmd>lua vim.lsp.buf.definition()<cr>', 'Definition' },
-    D = { '<cmd>lua vim.lsp.buf.declaration()<cr>', 'Declaration' },
-    i = { '<cmd>lua vim.lsp.buf.implementation()<cr>', 'Goto Implementation' },
-    s = { '<cmd>lua vim.lsp.buf.signature_help()<cr>', 'Signature Help' },
-    r = { '<cmd>lua vim.lsp.buf.references()<cr>', 'References' },
-    t = { '<cmd>lua vim.lsp.buf.type_definition()<cr>', 'Goto Type Definition' },
+    d = { '<CMD>lua vim.lsp.buf.definition()<CR>', 'Definition' },
+    D = { '<CMD>lua vim.lsp.buf.declaration()<CR>', 'Declaration' },
+    i = { '<CMD>lua vim.lsp.buf.implementation()<CR>', 'Goto Implementation' },
+    s = { '<CMD>lua vim.lsp.buf.signature_help()<CR>', 'Signature Help' },
+    r = { '<CMD>lua vim.lsp.buf.references()<CR>', 'References' },
+    t = { '<CMD>lua vim.lsp.buf.type_definition()<CR>', 'Goto Type Definition' },
   }
 
   local whichkey = require('which-key')

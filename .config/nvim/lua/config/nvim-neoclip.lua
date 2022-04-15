@@ -21,7 +21,7 @@ function M.setup()
     keys = {
       telescope = {
         i = {
-          select = '<cr>',
+          select = '<CR>',
           paste = '<Nop>',
           paste_behind = '<Nop>',
           replay = '<Nop>',
@@ -29,7 +29,7 @@ function M.setup()
           custom = {},
         },
         n = {
-          select = '<cr>',
+          select = '<CR>',
           paste = '<Nop>',
           paste_behind = '<Nop>',
           replay = '<Nop>',

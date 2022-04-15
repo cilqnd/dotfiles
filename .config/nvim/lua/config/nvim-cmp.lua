@@ -33,68 +33,68 @@ function M.setup()
       --     vim.api.nvim_feedkeys(resolved_key, 'n', true)
       --   end
       -- end),
-      ['<C-p>'] = cmp.mapping(cmp.mapping.select_prev_item(), { 'i', 'c' }),
-      ['<C-n>'] = cmp.mapping(cmp.mapping.select_next_item(), { 'i', 'c' }),
-      ['<C-e>'] = cmp.mapping({
+      ['<C-P>'] = cmp.mapping(cmp.mapping.select_prev_item(), { 'i', 'c' }),
+      ['<C-N>'] = cmp.mapping(cmp.mapping.select_next_item(), { 'i', 'c' }),
+      ['<C-E>'] = cmp.mapping({
         i = cmp.mapping.abort(),
         c = cmp.mapping.close(),
       }),
-      ['<C-y>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Replace }),
+      ['<C-Y>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Replace }),
       -- ['<CR>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Insert }),
       -- 選択しないでCRしたら最初の候補を選択してしまうため、select = false に
       ['<CR>'] = cmp.mapping.confirm({ select = false, behavior = cmp.ConfirmBehavior.Insert }),
-      ['<C-d>'] = cmp.mapping(cmp.mapping.scroll_docs(-4), { 'i', 'c' }),
-      ['<C-f>'] = cmp.mapping(cmp.mapping.scroll_docs(4), { 'i', 'c' }),
-      ['<C-x><C-e>'] = cmp.mapping(cmp.mapping.complete({
+      ['<C-D>'] = cmp.mapping(cmp.mapping.scroll_docs(-4), { 'i', 'c' }),
+      ['<C-F>'] = cmp.mapping(cmp.mapping.scroll_docs(4), { 'i', 'c' }),
+      ['<C-X><C-E>'] = cmp.mapping(cmp.mapping.complete({
         config = {
           sources = {
             { name = 'emoji' },
           },
         },
       }), { 'i' }),
-      ['<C-x><C-b>'] = cmp.mapping(cmp.mapping.complete({
+      ['<C-X><C-B>'] = cmp.mapping(cmp.mapping.complete({
         config = {
           sources = {
             { name = 'buffer' },
           },
         },
       }), { 'i' }),
-      ['<C-x><C-p>'] = cmp.mapping(cmp.mapping.complete({
+      ['<C-X><C-P>'] = cmp.mapping(cmp.mapping.complete({
         config = {
           sources = {
             { name = 'path' },
           },
         },
       }), { 'i' }),
-      ['<C-x><C-t>'] = cmp.mapping(cmp.mapping.complete({
+      ['<C-X><C-T>'] = cmp.mapping(cmp.mapping.complete({
         config = {
           sources = {
             { name = 'treesitter' },
           },
         },
       }), { 'i' }),
-      ['<C-x><C-a>'] = cmp.mapping(cmp.mapping.complete({
+      ['<C-X><C-A>'] = cmp.mapping(cmp.mapping.complete({
         config = {
           sources = {
             { name = 'cmp_tabnine' },
           },
         },
       }), { 'i' }),
-      ['<C-x><C-l>'] = cmp.mapping(cmp.mapping.complete({
+      ['<C-X><C-L>'] = cmp.mapping(cmp.mapping.complete({
         config = {
           sources = {
             { name = 'nvim_lsp' },
           },
         },
       }), { 'i' }),
-      ['<C-x><C-s>'] = cmp.mapping(cmp.mapping.complete({
+      ['<C-X><C-S>'] = cmp.mapping(cmp.mapping.complete({
         config = {
           sources = {
             { name = 'vsnip' },
           },
         },
       }), { 'i' }),
-      ['<C-x><C-x>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
+      ['<C-X><C-X>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
     },
     formatting = {
       fields = { 'kind', 'abbr', 'menu' },
