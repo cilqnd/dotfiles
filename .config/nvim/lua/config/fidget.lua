@@ -8,7 +8,7 @@ function M.setup()
     },
     window = {
       relative = 'win',
-      blend = 10,
+      blend = 5,
       zindex = nil,
     },
   })

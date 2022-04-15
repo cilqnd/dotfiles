@@ -25,7 +25,7 @@ opt.wrap = false
 opt.number = true
 opt.relativenumber = false
 opt.numberwidth = 1
-opt.pumblend = 10
+opt.pumblend = 5
 opt.pumheight = 10
 opt.scrolloff = 3
 opt.shiftwidth = 2
@@ -41,7 +41,7 @@ opt.termguicolors = true
 opt.timeoutlen = 500
 opt.undofile = true
 opt.updatetime = 500
-opt.winblend = 10
+opt.winblend = 5
 
 vim.cmd('colorscheme custom')
 
