@@ -421,7 +421,6 @@ function M.setup()
     use {
       'chentau/marks.nvim',
       event = 'VimEnter',
-      cmd = { 'BookmarksList', 'BookmarksQFListAll', '<Plug>(Marks-next)', '<Plug>(Marks-prev)', '<Plug>(Marks-next-bookmark0)', '<Plug>(Marks-prev-bookmark0)', '<Plug>(Marks-set-bookmark0)' },
       config = function()
         require('config.marks').setup()
       end,
@@ -466,8 +465,8 @@ function M.setup()
     use {
       'kevinhwang91/nvim-hlslens',
       module = 'hlslens',
-      keys = { '/' },
-      event = 'InsertEnter',
+      event = 'VimEnter',
+      -- event = 'InsertEnter',
       config = function()
         require('config.nvim-hlslens').setup()
       end,
@@ -475,7 +474,6 @@ function M.setup()
         {
           'haya14busa/vim-asterisk',
           after = 'nvim-hlslens',
-          cmd = { '<Plug>(asterisk-z*)', '<Plug>(asterisk-z#)', '<Plug>(asterisk-gz*)', '<Plug>(asterisk-gz#)' },
         },
         {
           'petertriho/nvim-scrollbar',
@@ -591,7 +589,7 @@ function M.setup()
           config = function()
             require('config.skkeleton_indicator').setup()
           end,
-          after = 'skkeleton',
+          event = 'InsertEnter',
         }
       },
     }
