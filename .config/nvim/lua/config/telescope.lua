@@ -11,39 +11,27 @@ function M.setup()
   function custom_actions._multiopen(prompt_bufnr, open_cmd)
     local picker = actions_state.get_current_picker(prompt_bufnr)
     local num_selections = #picker:get_multi_selection()
-    if num_selections > 1 then
-      vim.cmd('bw!')
-      for _, entry in ipairs(picker:get_multi_selection()) do
-        vim.cmd(string.format('%s %s', open_cmd, entry.value))
-      end
-      vim.cmd('stopinsert')
-    else
-      if open_cmd == 'vsplit' then
-        actions.file_vsplit(prompt_bufnr)
-      elseif open_cmd == 'split' then
-        actions.file_split(prompt_bufnr)
-      elseif open_cmd == 'tabe' then
-        actions.file_tab(prompt_bufnr)
-      else
-        actions.file_edit(prompt_bufnr)
-      end
+    if not num_selections or num_selections <= 1 then
+      actions.add_selection(prompt_bufnr)
     end
+    actions.send_selected_to_qflist(prompt_bufnr)
+    vim.cmd('cfdo ' .. open_cmd)
   end
 
   function custom_actions.multi_selection_open_vsplit(prompt_bufnr)
-    custom_actions._multiopen(prompt_bufnr, 'vsplit')
+    custom_actions._multiopen(prompt_bufnr, "vsplit")
   end
 
   function custom_actions.multi_selection_open_split(prompt_bufnr)
-    custom_actions._multiopen(prompt_bufnr, 'split')
+    custom_actions._multiopen(prompt_bufnr, "split")
   end
 
   function custom_actions.multi_selection_open_tab(prompt_bufnr)
-    custom_actions._multiopen(prompt_bufnr, 'tabe')
+    custom_actions._multiopen(prompt_bufnr, "tabe")
   end
 
   function custom_actions.multi_selection_open(prompt_bufnr)
-    custom_actions._multiopen(prompt_bufnr, 'edit')
+    custom_actions._multiopen(prompt_bufnr, "edit")
   end
 
   local mappings = {
@@ -98,7 +86,7 @@ function M.setup()
       file_ignore_patterns = { 'node_modules' },
       generic_sorter = require('telescope.sorters').get_generic_fuzzy_sorter,
       path_display = { 'truncate' },
-      winblend = 10,
+      winblend = 5,
       border = {},
       borderchars = {
         prompt  = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },

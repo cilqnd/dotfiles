@@ -180,7 +180,7 @@ function M.setup()
       'nvim-telescope/telescope.nvim',
       keys = { '<leader>f', '<leader>p' },
       cmd = { 'Telescope' },
-      module = { 'telescope' },
+      module = 'telescope',
       config = function()
         require('config.telescope').setup()
       end,
