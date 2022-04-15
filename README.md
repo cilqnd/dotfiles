@@ -29,9 +29,12 @@
 - [x] possetion
 - [x] lsp の色、アイコンを変更したい
 - [x] marks の linenr を変更
+- [ ] bufferline の色が適用されない
+- [ ] quick-scope -> fFtT
+- [ ] tmux-navigator を lua 製に
+
 - [ ] vsnip -> luasnip に移行
   - [ ] nvim-hclipboard
-
 - [?] neogit
 - [?] nvim-tree
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
