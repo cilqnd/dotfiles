@@ -22,15 +22,6 @@ local function keymap()
     nowait = false,
   }
 
-  -- local t_opts = {
-  --   mode = 't',
-  --   prefix = '<leader>',
-  --   buffer = nil,
-  --   silent = true,
-  --   noremap = true,
-  --   nowait = false,
-  -- }
-
   local next_opts = {
     mode = 'n',
     prefix = ']',
@@ -237,9 +228,6 @@ local function keymap()
     },
   }
 
-  -- local t_keymap = {
-  -- }
-
   local whichkey = require('which-key')
 
   whichkey.setup({
@@ -253,7 +241,6 @@ local function keymap()
 
   whichkey.register(n_keymap, n_opts)
   whichkey.register(v_keymap, v_opts)
-  -- whichkey.register(t_keymap, t_opts)
   whichkey.register(next_keymap, next_opts)
   whichkey.register(prev_keymap, prev_opts)
   whichkey.register(local_keymap, local_opts)
@@ -295,7 +282,7 @@ function M.setup()
   vim.api.nvim_set_keymap('x', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap = true })
 
   vim.api.nvim_set_keymap('c', '<C-J>', '<Plug>(skkeleton-toggle)', { noremap = false })
-  vim.api.nvim_set_keymap('c', 'j', "getcmdline()[getcmdpos()-2] ==# 'j' ? '\\<BS>\\<C-c>' : 'j'", { noremap = true, expr = true })
+  vim.api.nvim_set_keymap('c', 'j', [[getcmdline()[getcmdpos()-2] ==# 'j' ? '<BS><C-c>' : 'j']], { noremap = true, expr = true })
 
   vim.api.nvim_set_keymap('c', '<C-A>', '<Home>', { noremap = true })
   vim.api.nvim_set_keymap('c', '<C-E>', '<End>', { noremap = true })
@@ -310,9 +297,9 @@ function M.setup()
 
   vim.api.nvim_set_keymap('i', '<C-J>', '<Plug>(skkeleton-toggle)', { noremap = false })
 
-  vim.api.nvim_set_keymap('t', '<ESC>', '<C-\\><C-n>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-o>', '<C-\\><C-n><CMD>RnvimrToggle<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-i>', '<C-\\><C-n><CMD>RnvimrResize<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('t', '<ESC>', [[<C-\><C-n>]], { noremap = true })
+  vim.api.nvim_set_keymap('t', '<M-o>', [[<C-\><C-n><CMD>RnvimrToggle<CR>]], { noremap = true })
+  vim.api.nvim_set_keymap('t', '<M-i>', [[<C-\><C-n><CMD>RnvimrResize<CR>]], { noremap = true })
 
   vim.api.nvim_set_keymap('t', '<M-g>', '<CMD>TigToggle<CR>', { noremap = true })
 end
