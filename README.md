@@ -19,8 +19,11 @@
 - [x] telescope を色々カスタマイズしたい
 - [x] packer の keybind を設定したい
 - [x] gitsigns の設定をしたい
+- [x] telescope で直近に開いたファイルを検索できるようにしたい
+- [x] harpoon の色を変更したい
 
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
+  - 一度空のバッファを開かないとエラー
 - [ ] lsp の色、アイコンを変更したい
 - [ ] neovim でセッション管理できるように
   - possetion
