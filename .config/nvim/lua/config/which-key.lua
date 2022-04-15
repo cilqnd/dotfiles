@@ -262,6 +262,8 @@ end
 function M.setup()
   keymap()
 
+  vim.api.nvim_set_keymap('n', '<C-L>', ':nohlsearch<CR>', { noremap = true, silent = true })
+
   vim.api.nvim_set_keymap('n', 'Q', '@q', { noremap = true })
 
   vim.api.nvim_set_keymap('n', 'ZQ', '<Nop>', { noremap = true })
