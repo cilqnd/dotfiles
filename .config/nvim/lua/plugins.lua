@@ -397,6 +397,12 @@ function M.setup()
         require('config.git-messenger').setup()
       end,
     }
+    use {
+      'akinsho/git-conflict.nvim',
+      config = function()
+        require('config.git-conflict').setup()
+      end,
+    }
 
     -- search
     use {
