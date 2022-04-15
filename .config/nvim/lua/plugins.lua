@@ -250,14 +250,14 @@ function M.setup()
       requires = {
         {
           'romgrk/nvim-treesitter-context',
-          event = { 'CursorMoved' },
+          event = 'CursorMoved',
           config = function()
             require('config.nvim-treesitter-context').setup()
           end,
         },
         {
           'lewis6991/spellsitter.nvim',
-          event = { 'InsertEnter' },
+          event = 'InsertEnter',
           config = function()
             require('config.spellsitter').setup()
           end,
@@ -272,7 +272,7 @@ function M.setup()
         },
         {
           'RRethy/nvim-treesitter-endwise',
-          event = { 'InsertEnter' },
+          event = 'InsertEnter',
         },
         {
           'SmiteshP/nvim-gps',
@@ -295,7 +295,7 @@ function M.setup()
         },
         {
           'lukas-reineke/indent-blankline.nvim',
-          event = { 'CursorMoved' },
+          event = 'CursorMoved',
           config = function()
             require('config.indent-blankline').setup()
           end,
@@ -321,7 +321,7 @@ function M.setup()
         },
         {
           'JoosepAlviste/nvim-ts-context-commentstring',
-          event = { 'CursorMoved' },
+          event = 'CursorMoved',
         },
         {
           'windwp/nvim-autopairs',
@@ -332,7 +332,7 @@ function M.setup()
         },
         {
           'windwp/nvim-ts-autotag',
-          event = { 'InsertEnter' },
+          event = 'InsertEnter',
           config = function()
             require('config.nvim-ts-autotag').setup()
           end,
@@ -465,7 +465,9 @@ function M.setup()
     -- search
     use {
       'kevinhwang91/nvim-hlslens',
+      module = 'hlslens',
       keys = { '/' },
+      event = 'InsertEnter',
       config = function()
         require('config.nvim-hlslens').setup()
       end,
@@ -473,6 +475,7 @@ function M.setup()
         {
           'haya14busa/vim-asterisk',
           after = 'nvim-hlslens',
+          cmd = { '<Plug>(asterisk-z*)', '<Plug>(asterisk-z#)', '<Plug>(asterisk-gz*)', '<Plug>(asterisk-gz#)' },
         },
         {
           'petertriho/nvim-scrollbar',
@@ -534,7 +537,7 @@ function M.setup()
     }
     use {
       'max397574/better-escape.nvim',
-      event = { 'InsertEnter' },
+      event = 'InsertEnter',
       config = function()
         require('config.better-escape').setup()
       end,
@@ -552,6 +555,7 @@ function M.setup()
     -- quickfix
     use {
       'stevearc/qf_helper.nvim',
+      cmd = { 'QNext', 'QPrev', 'QFToggle', 'LLNext', 'LLPrev', 'LLToggle' },
       ft = { 'qf' },
       config = function()
         require('config.qf_helper').setup()
@@ -611,7 +615,7 @@ function M.setup()
     -- window manager
     use {
       'simeji/winresizer',
-      cmd = { 'WinResizerStartMove' },
+      -- cmd = { 'WinResizerStartMove' },
       config = function()
         require('config.winresizer').setup()
       end,
