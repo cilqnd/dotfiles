@@ -18,6 +18,7 @@
 - [x] indent-blankline の色をNormalFloatと同じにしたい
 - [x] telescope を色々カスタマイズしたい
 
+- [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
 - [ ] lsp の色、アイコンを変更したい
 - [ ] neovim でセッション管理できるように
   - possetion
