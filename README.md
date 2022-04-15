@@ -24,7 +24,7 @@
 - [x] telescope でファイルをまとめてバッファに展開したい
 - [x] terminal, tig がみづらいためどうにかしたい
 - [x] neovim でセッション管理できるように
-- [ ] alpha-vim を試す
+- [ ] marks の linenr を変更
 
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
   - 一度空のバッファを開かないとエラー
