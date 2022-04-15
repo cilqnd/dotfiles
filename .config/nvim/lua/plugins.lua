@@ -454,8 +454,7 @@ function M.setup()
     }
     use {
       'akinsho/git-conflict.nvim',
-      -- neovim 0.7 以上必要
-      disable = true,
+      cmd = { 'GitConflictNextConflict', 'GitConflictPrevConflict', 'GitConflictListQf' },
       config = function()
         require('config.git-conflict').setup()
       end,
