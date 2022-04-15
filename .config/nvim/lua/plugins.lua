@@ -173,6 +173,10 @@ function M.setup()
           requires = 'tami5/sqlite.lua',
         },
         {
+          'nvim-telescope/telescope-smart-history.nvim',
+          requires = 'tami5/sqlite.lua',
+        },
+        {
           'nvim-telescope/telescope-project.nvim',
         },
         {
@@ -195,7 +199,7 @@ function M.setup()
           end,
           requires = 'nvim-lua/plenary.nvim',
         },
-        'nvim-lua/plenary.nvim'
+        { 'nvim-lua/plenary.nvim' },
       },
     }
 

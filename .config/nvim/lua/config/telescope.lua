@@ -105,6 +105,10 @@ function M.setup()
         results = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
         preview = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' },
       },
+      history = {
+        path = '~/.local/share/nvim/databases/telescope_history.sqlite3',
+        limit = 100,
+      },
       color_devicons = true,
       use_less = true,
       set_env = { ['COLORTERM'] = 'truecolor' },
@@ -131,6 +135,7 @@ function M.setup()
   telescope.load_extension('packer')
   telescope.load_extension('harpoon')
   telescope.load_extension('fzf')
+  telescope.load_extension('smart_history')
 end
 
 return M
