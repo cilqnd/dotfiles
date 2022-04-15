@@ -80,13 +80,13 @@ local function keymap()
       o = { "<cmd>lua require('close_buffers').wipe({ type = 'other' })<cr>", 'Close Other Buffer' },
       s = { "<cmd>BufferLinePick<cr>", 'Select Buffer' },
     },
-    c = { '<cmd>CodeActionMenu<cr>', 'Code Action Menu' },
     B = {
       name = 'Bookmark',
       b = { '<Plug>(Marks-set-bookmark0)<cr>', 'Set' },
       l = { '<cmd>BookmarksList 0<cr>', 'List' },
       L = { '<cmd>BookmarksQFListAll<cr>', 'List All' },
     },
+    c = { '<cmd>CodeActionMenu<cr>', 'Code Action Menu' },
     f = {
       name = 'Find',
       b = { '<cmd>Telescope buffers<cr>', 'Buffers' },
