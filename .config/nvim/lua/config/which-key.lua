@@ -100,6 +100,7 @@ local function keymap()
       O = { '<cmd>Telescope frecency<cr>', 'Frecency' },
       P = { '<cmd>Telescope packer<cr>', 'Packer' },
       r = { '<cmd>Telescope file_browser<cr>', 'Browser' },
+      s = { '<cmd>Telescope possession list<cr>', 'Session' },
       t = { '<cmd>TodoTelescope<cr>', 'TODO' },
       w = { '<cmd>Telescope current_buffer_fuzzy_find<cr>', 'Current Buffer' },
       l = {
@@ -155,6 +156,15 @@ local function keymap()
       i = { [[ <Esc><cmd>lua require('refactoring').refactor('Inline Variable')<cr>]], 'Inline Variable' },
       p = { [[ <Esc><cmd>lua require('refactoring').debug.printf({below = false})<cr>]], 'Debug Print' },
       c = { [[ <Esc><cmd>lua require('refactoring').debug.cleanup({below = false})<cr>]], 'Debug Cleanup' },
+    },
+    s = {
+      name = 'Session',
+      s = { '<cmd>PossessionSave<cr>', 'Save' },
+      S = { '<cmd>PossessionShow<cr>', 'Show' },
+      l = { '<cmd>PossessionLoad<cr>', 'Load' },
+      L = { '<cmd>PossessionList<cr>', 'List' },
+      d = { '<cmd>PossessionDelete<cr>', 'Delete' },
+      m = { '<cmd>PossessionMigrate<cr>', 'Migrate' },
     },
     t = {
       name = 'Trouble',

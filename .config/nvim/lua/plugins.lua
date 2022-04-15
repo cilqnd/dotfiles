@@ -348,6 +348,17 @@ function M.setup()
       end,
     }
 
+    -- session
+    use {
+      'jedrzejboczar/possession.nvim',
+      after = 'telescope.nvim',
+      module = 'possession',
+      config = function()
+        require('config.possession').setup()
+      end,
+      requires = { 'nvim-lua/plenary.nvim' },
+    }
+
     -- marks
     use {
       'chentau/marks.nvim',

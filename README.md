@@ -23,11 +23,12 @@
 - [x] harpoon の色を変更したい
 - [x] telescope でファイルをまとめてバッファに展開したい
 - [x] terminal, tig がみづらいためどうにかしたい
+- [x] neovim でセッション管理できるように
+- [ ] alpha-vim を試す
 
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
   - 一度空のバッファを開かないとエラー
 - [ ] lsp の色、アイコンを変更したい
-- [ ] neovim でセッション管理できるように
   - possetion
 - [ ] skk の辞書を拡張したい
   - ipadic neologd とか使えるようにしたい

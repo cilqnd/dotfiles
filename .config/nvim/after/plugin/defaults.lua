@@ -44,3 +44,5 @@ opt.updatetime = 500
 opt.winblend = 10
 
 vim.cmd('colorscheme custom')
+
+vim.cmd('set sessionoptions-=buffers')

@@ -136,6 +136,7 @@ function M.setup()
   telescope.load_extension('harpoon')
   telescope.load_extension('fzf')
   telescope.load_extension('smart_history')
+  telescope.load_extension('possession')
 end
 
 return M
