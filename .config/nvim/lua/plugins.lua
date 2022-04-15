@@ -465,7 +465,7 @@ function M.setup()
     -- search
     use {
       'kevinhwang91/nvim-hlslens',
-      event = 'BufReadPre',
+      keys = { '/' },
       config = function()
         require('config.nvim-hlslens').setup()
       end,
