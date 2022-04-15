@@ -81,6 +81,7 @@ function M.setup()
         },
         {
           'weilbith/nvim-code-action-menu',
+          cmd = { 'CodeActionMenu' },
           config = function()
             require('config.nvim-code-action-menu').setup()
           end,
@@ -234,6 +235,7 @@ function M.setup()
       requires = {
         {
           'romgrk/nvim-treesitter-context',
+          event = { 'CursorMoved' },
           config = function()
             require('config.nvim-treesitter-context').setup()
           end,
@@ -241,6 +243,7 @@ function M.setup()
         },
         {
           'lewis6991/spellsitter.nvim',
+          event = { 'InsertEnter' },
           config = function()
             require('config.spellsitter').setup()
           end,
@@ -256,6 +259,7 @@ function M.setup()
         },
         {
           'RRethy/nvim-treesitter-endwise',
+          event = { 'InsertEnter' },
           after = 'nvim-treesitter',
         },
         {
@@ -267,6 +271,8 @@ function M.setup()
         },
         {
           'stevearc/aerial.nvim',
+          module = 'aerial',
+          cmd = { 'AerialToggle', 'AerialNext', 'AerialPrev' },
           config = function()
             require('config.aerial').setup()
           end,
@@ -277,6 +283,7 @@ function M.setup()
         },
         {
           'lukas-reineke/indent-blankline.nvim',
+          event = { 'CursorMoved' },
           config = function()
             require('config.indent-blankline').setup()
           end,
@@ -303,6 +310,7 @@ function M.setup()
         },
         {
           'JoosepAlviste/nvim-ts-context-commentstring',
+          event = { 'CursorMoved' },
           after = 'nvim-treesitter',
         },
         {
@@ -314,6 +322,7 @@ function M.setup()
         },
         {
           'windwp/nvim-ts-autotag',
+          event = { 'InsertEnter' },
           config = function()
             require('config.nvim-ts-autotag').setup()
           end,
@@ -332,7 +341,7 @@ function M.setup()
     use {
       'norcalli/nvim-colorizer.lua',
       event ='BufReadPre',
-      cmd = { 'ColorizerToggle' },
+      cmd = { 'ColorizerToggle', 'ColorizerReloadAllBuffers' },
       config = function()
         require('config.nvim-colorizer').setup()
       end,
@@ -351,11 +360,21 @@ function M.setup()
 
     use {
       'akinsho/bufferline.nvim',
+      cmd = { 'BufferLineGoToBuffer', 'BufferLinePick' },
       event = 'BufReadPre',
       config = function()
         require('config.bufferline').setup()
       end,
-      requires = 'kyazdani42/nvim-web-devicons',
+      requires = {
+        {
+          'kazhala/close-buffers.nvim',
+          module = 'close_buffers',
+          config = function()
+            require('config.close-buffers').setup()
+          end,
+        },
+        { 'kyazdani42/nvim-web-devicons' },
+      },
     }
 
     -- trouble
@@ -371,6 +390,8 @@ function M.setup()
     -- session
     use {
       'jedrzejboczar/possession.nvim',
+      after = 'telescope.nvim',
+      cmd = { 'PossessionSave', 'PossessionShow', 'PossessionLoad', 'PossessionListvim', 'PossessionDelete', 'PossessionMigrate' },
       config = function()
         require('config.possession').setup()
       end,
@@ -380,6 +401,7 @@ function M.setup()
     -- diff
     use {
       'sindrets/diffview.nvim',
+      cmd = { 'DiffviewOpen', 'DiffviewClose', 'DiffviewToggleFiles', 'DiffviewFocusFiles', 'DiffviewFileHistory', 'DiffviewOpen', 'DiffviewRefresh' },
       config = function()
         require('config.diffview').setup()
       end,
@@ -389,12 +411,16 @@ function M.setup()
     -- marks
     use {
       'chentau/marks.nvim',
+      event = 'VimEnter',
+      cmd = { 'BookmarksList', 'BookmarksQFListAll', '<Plug>(Marks-next)', '<Plug>(Marks-prev)', '<Plug>(Marks-next-bookmark0)', '<Plug>(Marks-prev-bookmark0)', '<Plug>(Marks-set-bookmark0)' },
       config = function()
         require('config.marks').setup()
       end,
     }
     use {
       'ThePrimeagen/harpoon',
+      after = 'telescope.nvim',
+      module = { 'harpoon.mark', 'harpoon.ui' },
       config = function()
         require('config.harpoon').setup()
       end,
@@ -404,6 +430,8 @@ function M.setup()
     -- git
     use {
       'lewis6991/gitsigns.nvim',
+      event = 'VimEnter',
+      module = { 'gitsigns.actions' },
       config = function()
         require('config.gitsigns').setup()
       end,
@@ -411,6 +439,7 @@ function M.setup()
     }
     use {
       'rhysd/git-messenger.vim',
+      cmd = { 'GitMessenger' },
       config = function()
         require('config.git-messenger').setup()
       end,
@@ -483,14 +512,6 @@ function M.setup()
     use {
       'mcauley-penney/tidy.nvim',
       event = 'BufWritePre',
-    }
-
-    -- buffer
-    use {
-      'kazhala/close-buffers.nvim',
-      config = function()
-        require('config.close-buffers').setup()
-      end,
     }
 
     -- IDE
@@ -580,6 +601,7 @@ function M.setup()
     -- window manager
     use {
       'simeji/winresizer',
+      cmd = { 'WinResizerStartMove' },
       config = function()
         require('config.winresizer').setup()
       end,
@@ -588,7 +610,6 @@ function M.setup()
     -- tmux
     use {
       'christoomey/vim-tmux-navigator',
-      keys = { '<C-W>' },
       cmd = { 'TmuxNavigateLeft', 'TmuxNavigateRight', 'TmuxNavigateDown', 'TmuxNavigateUp', 'TmuxNavigatePrevious' },
       config = function()
         require('config.vim-tmux-navigator').setup()
@@ -599,7 +620,7 @@ function M.setup()
     use {
       'folke/which-key.nvim',
       event = 'VimEnter',
-      keys = { '<leader>', '<localleader>' },
+      -- keys = { '<leader>', '<localleader>' },
       module = 'which-key',
       config = function ()
         require('config.which-key').setup()
