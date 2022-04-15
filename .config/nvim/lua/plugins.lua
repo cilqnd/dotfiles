@@ -359,6 +359,15 @@ function M.setup()
       requires = { 'nvim-lua/plenary.nvim' },
     }
 
+    -- diff
+    use {
+      'sindrets/diffview.nvim',
+      config = function()
+        require('config.diffview').setup()
+      end,
+      requires = 'nvim-lua/plenary.nvim',
+    }
+
     -- marks
     use {
       'chentau/marks.nvim',

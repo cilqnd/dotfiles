@@ -87,6 +87,14 @@ local function keymap()
       L = { '<cmd>BookmarksQFListAll<cr>', 'List All' },
     },
     c = { '<cmd>CodeActionMenu<cr>', 'Code Action Menu' },
+    d = {
+      name = 'Diff',
+      c = { '<cmd>DiffviewClose<cr>', 'Close' },
+      f = { '<cmd>DiffviewToggleFiles<cr>', 'Toggle Files' },
+      F = { '<cmd>DiffviewFocusFiles<cr>', 'Focus Files' },
+      o = { '<cmd>DiffviewOpen<cr>', 'Open' },
+      r = { '<cmd>DiffviewRefresh<cr>', 'Refresh' },
+    },
     f = {
       name = 'Find',
       b = { '<cmd>Telescope buffers<cr>', 'Buffers' },
