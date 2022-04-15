@@ -561,9 +561,9 @@ function M.setup()
     -- Terminal
     use {
       'akinsho/toggleterm.nvim',
-      keys = { [[<C-\>]] },
-      cmd = { 'ToggleTerm', 'TermExec' },
-      module = 'toggleterm.terminal',
+      -- keys = { [[<C-\>]] },
+      -- cmd = { 'ToggleTerm', 'TermExec' },
+      -- module = 'toggleterm.terminal',
       config = function()
         require('config.toggleterm').setup()
       end,
