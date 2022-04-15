@@ -24,7 +24,13 @@
 - [x] telescope でファイルをまとめてバッファに展開したい
 - [x] terminal, tig がみづらいためどうにかしたい
 - [x] neovim でセッション管理できるように
+- [x] scrollbar の色を変更
 - [ ] marks の linenr を変更
+- [ ] neoclip
+- [ ] vsnip -> luasnip に移行
+  - [ ] nvim-hclipboard
+- [ ] neogit
+- [ ] nvim-tree
 
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
   - 一度空のバッファを開かないとエラー
