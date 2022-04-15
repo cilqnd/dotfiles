@@ -47,4 +47,6 @@ function TigToggle()
   tig:toggle()
 end
 
+vim.cmd('command! TigToggle lua TigToggle()')
+
 return M

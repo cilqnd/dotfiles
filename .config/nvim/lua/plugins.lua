@@ -50,12 +50,10 @@ function M.setup()
     use {
       'kyazdani42/nvim-web-devicons',
       module = 'nvim-web-devicons',
-      event = 'VimEnter',
       config = function()
         require('config.nvim-web-devicons').setup()
       end,
     }
-
 
     -- lsp
     use {
@@ -106,6 +104,7 @@ function M.setup()
     -- completion
     use {
       'hrsh7th/nvim-cmp',
+      keys = { '/', ':' },
       event = 'InsertEnter',
       config = function ()
         require('config.nvim-cmp').setup()
@@ -537,6 +536,7 @@ function M.setup()
     }
     use {
       'luukvbaal/stabilize.nvim',
+      ft = { 'qf' },
       config = function()
         require('stabilize').setup()
       end,
@@ -564,6 +564,7 @@ function M.setup()
     -- ranger
     use {
       'kevinhwang91/rnvimr',
+      cmd = { 'RnvimrToggle' },
       config = function()
         require('config.rnvimr').setup()
       end,
@@ -572,6 +573,7 @@ function M.setup()
     -- tig
     use {
       'iberianpig/tig-explorer.vim',
+      cmd = { 'Tig', 'TigStatus', 'TigOpenCurrentFile' },
       requires = 'rbgrouleff/bclose.vim'
     }
 
@@ -586,6 +588,8 @@ function M.setup()
     -- tmux
     use {
       'christoomey/vim-tmux-navigator',
+      keys = { '<C-W>' },
+      cmd = { 'TmuxNavigateLeft', 'TmuxNavigateRight', 'TmuxNavigateDown', 'TmuxNavigateUp', 'TmuxNavigatePrevious' },
       config = function()
         require('config.vim-tmux-navigator').setup()
       end,
@@ -595,6 +599,8 @@ function M.setup()
     use {
       'folke/which-key.nvim',
       event = 'VimEnter',
+      keys = { '<leader>', '<localleader>' },
+      module = 'which-key',
       config = function ()
         require('config.which-key').setup()
       end,
@@ -603,9 +609,9 @@ function M.setup()
     -- Terminal
     use {
       'akinsho/toggleterm.nvim',
-      -- keys = { [[<C-\>]], '<M-' },
-      -- cmd = { 'ToggleTerm', 'TermExec' },
-      -- module = { 'toggleterm', 'toggleterm.terminal' },
+      keys = { [[<C-\>]] },
+      cmd = { 'ToggleTerm', 'TermExec', 'TigToggle' },
+      module = { 'toggleterm', 'toggleterm.terminal' },
       config = function()
         require('config.toggleterm').setup()
       end,

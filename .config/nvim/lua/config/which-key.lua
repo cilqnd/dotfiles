@@ -269,7 +269,7 @@ function M.setup()
 
   vim.api.nvim_set_keymap('n', '<M-o>', '<CMD>RnvimrToggle<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('n', '<M-g>', '<CMD>lua TigToggle()<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('n', '<M-g>', '<CMD>TigToggle<CR>', { noremap = true })
 
   vim.api.nvim_set_keymap('n', '<C-W>h', '<CMD>TmuxNavigateLeft<CR>', { noremap = true })
   vim.api.nvim_set_keymap('n', '<C-W>j', '<CMD>TmuxNavigateDown<CR>', { noremap = true })
@@ -312,7 +312,7 @@ function M.setup()
   vim.api.nvim_set_keymap('t', '<M-o>', '<C-\\><C-n><CMD>RnvimrToggle<CR>', { noremap = true })
   vim.api.nvim_set_keymap('t', '<M-i>', '<C-\\><C-n><CMD>RnvimrResize<CR>', { noremap = true })
 
-  vim.api.nvim_set_keymap('t', '<M-g>', '<CMD>lua TigToggle()<CR>', { noremap = true })
+  vim.api.nvim_set_keymap('t', '<M-g>', '<CMD>TigToggle<CR>', { noremap = true })
 end
 
 return M
