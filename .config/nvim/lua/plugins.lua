@@ -71,7 +71,10 @@ function M.setup()
           end,
           after = 'nvim-lspconfig',
         },
-        { 'jubnzv/virtual-types.nvim' },
+        {
+          'jubnzv/virtual-types.nvim',
+          module = 'virtualtypes',
+        },
         {
           'folke/lsp-colors.nvim',
           config = function()
@@ -85,7 +88,6 @@ function M.setup()
           config = function()
             require('config.nvim-code-action-menu').setup()
           end,
-          after = 'nvim-lspconfig',
         },
       },
     }
@@ -148,7 +150,10 @@ function M.setup()
           'hrsh7th/cmp-path',
           after = 'nvim-cmp',
         },
-        { 'petertriho/cmp-git' },
+        {
+          'petertriho/cmp-git',
+          module = 'cmp_git',
+        },
         {
           'hrsh7th/cmp-emoji',
           after = 'nvim-cmp',
@@ -160,8 +165,14 @@ function M.setup()
             'skkeleton',
           },
         },
-        { 'onsails/lspkind-nvim' },
-        { 'lukas-reineke/cmp-under-comparator' },
+        {
+          'onsails/lspkind-nvim',
+          module = 'lspkind',
+        },
+        {
+          'lukas-reineke/cmp-under-comparator',
+          module = 'cmp-under-comparator',
+        },
       },
     }
 
@@ -187,6 +198,7 @@ function M.setup()
         {
           'nvim-telescope/telescope-frecency.nvim',
           requires = 'tami5/sqlite.lua',
+          after = 'telescope.nvim',
         },
         {
           'nvim-telescope/telescope-smart-history.nvim',
@@ -194,12 +206,15 @@ function M.setup()
         },
         {
           'nvim-telescope/telescope-project.nvim',
+          after = 'telescope.nvim',
         },
         {
           'cljoly/telescope-repo.nvim',
+          after = 'telescope.nvim',
         },
         {
           'nvim-telescope/telescope-packer.nvim',
+          after = 'telescope.nvim',
         },
         {
           'nvim-telescope/telescope-fzf-native.nvim',
@@ -239,7 +254,6 @@ function M.setup()
           config = function()
             require('config.nvim-treesitter-context').setup()
           end,
-          after = 'nvim-treesitter',
         },
         {
           'lewis6991/spellsitter.nvim',
@@ -247,7 +261,6 @@ function M.setup()
           config = function()
             require('config.spellsitter').setup()
           end,
-          after = 'nvim-treesitter',
         },
         {
           'nvim-treesitter/nvim-treesitter-refactor',
@@ -260,7 +273,6 @@ function M.setup()
         {
           'RRethy/nvim-treesitter-endwise',
           event = { 'InsertEnter' },
-          after = 'nvim-treesitter',
         },
         {
           'SmiteshP/nvim-gps',
@@ -287,7 +299,6 @@ function M.setup()
           config = function()
             require('config.indent-blankline').setup()
           end,
-          after = 'nvim-treesitter',
         },
         {
           'yioneko/nvim-yati',
@@ -311,7 +322,6 @@ function M.setup()
         {
           'JoosepAlviste/nvim-ts-context-commentstring',
           event = { 'CursorMoved' },
-          after = 'nvim-treesitter',
         },
         {
           'windwp/nvim-autopairs',
@@ -326,7 +336,6 @@ function M.setup()
           config = function()
             require('config.nvim-ts-autotag').setup()
           end,
-          after = 'nvim-treesitter',
         },
       },
     }
@@ -496,6 +505,7 @@ function M.setup()
     -- motion
     use {
       'unblevable/quick-scope',
+      -- event = 'CursorMoved',
       config = function()
         require('config.quick-scope').setup()
       end,
@@ -517,7 +527,7 @@ function M.setup()
     -- IDE
     use {
       'antoinemadec/FixCursorHold.nvim',
-      event = 'BufReadPre',
+      event = 'CursorMoved',
       config = function()
         require('config.fix-cursor-hold').setup()
       end,
@@ -533,7 +543,7 @@ function M.setup()
     -- cursor
     use {
       'farmergreg/vim-lastplace',
-      event = 'BufRead',
+      event = 'CursorMoved',
       config = function()
         require('config.vim-lastplace').setup()
       end,
@@ -620,7 +630,6 @@ function M.setup()
     use {
       'folke/which-key.nvim',
       event = 'VimEnter',
-      -- keys = { '<leader>', '<localleader>' },
       module = 'which-key',
       config = function ()
         require('config.which-key').setup()
