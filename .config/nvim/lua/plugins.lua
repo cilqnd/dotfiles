@@ -178,7 +178,6 @@ function M.setup()
     -- Telescope
     use {
       'nvim-telescope/telescope.nvim',
-      keys = { '<leader>f', '<leader>p' },
       cmd = { 'Telescope' },
       module = 'telescope',
       config = function()
@@ -198,9 +197,6 @@ function M.setup()
         },
         {
           'cljoly/telescope-repo.nvim',
-        },
-        {
-          'nvim-telescope/telescope-file-browser.nvim',
         },
         {
           'nvim-telescope/telescope-packer.nvim',
@@ -376,12 +372,10 @@ function M.setup()
     -- session
     use {
       'jedrzejboczar/possession.nvim',
-      after = 'telescope.nvim',
-      module = 'possession',
       config = function()
         require('config.possession').setup()
       end,
-      requires = { 'nvim-lua/plenary.nvim' },
+      requires = 'nvim-lua/plenary.nvim',
     }
 
     -- diff
@@ -621,8 +615,9 @@ function M.setup()
     use {
       'tversteeg/registers.nvim',
       keys = {
-        -- { 'n', '"' },
-        { 'i', '<c-r>' },
+        { 'n', '"' },
+        { 'i', '<C-R>' },
+        { 'v', '"' },
       },
       config = function()
         require('config.registers').setup()

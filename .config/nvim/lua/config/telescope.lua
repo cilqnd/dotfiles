@@ -95,7 +95,7 @@ function M.setup()
       },
       history = {
         path = '~/.local/share/nvim/databases/telescope_history.sqlite3',
-        limit = 100,
+        limit = 10000,
       },
       color_devicons = true,
       use_less = true,
@@ -113,20 +113,22 @@ function M.setup()
         override_generic_sorter = true,
         override_file_sorter = true,
         case_mode = 'smart_case',
+      },
+      frecency = {
+        show_scores = true,
+        show_unindexed = true,
+        ignore_patterns = {
+          '*.git/*',
+          '*/tmp/*',
+        },
+        disable_devicons = false,
       }
     },
   })
 
-  telescope.load_extension('frecency')
-  telescope.load_extension('project')
-  telescope.load_extension('repo')
-  telescope.load_extension('file_browser')
-  telescope.load_extension('packer')
   telescope.load_extension('harpoon')
   telescope.load_extension('fzf')
   telescope.load_extension('smart_history')
-  telescope.load_extension('possession')
-  -- telescope.load_extension('neoclip')
 end
 
 return M

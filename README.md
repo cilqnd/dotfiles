@@ -25,8 +25,8 @@
 - [x] terminal, tig がみづらいためどうにかしたい
 - [x] neovim でセッション管理できるように
 - [x] scrollbar の色を変更
-- [ ] marks の linenr を変更
-- [ ] neoclip
+- [x] neoclip
+- [x] marks の linenr を変更
 - [ ] vsnip -> luasnip に移行
   - [ ] nvim-hclipboard
 - [ ] neogit
