@@ -29,8 +29,8 @@ vim.cmd('autocmd ColorScheme * highlight TelescopePromptTitle guifg='  .. black 
 vim.cmd('autocmd ColorScheme * highlight TelescopeResultsTitle guifg=' .. darker_black .. ' guibg=' .. darker_black)
 
 -- nvim-bqf
-vim.cmd('autocmd ColorScheme * highlight default link BqfPreviewFloat NormalFloat')
-vim.cmd('autocmd ColorScheme * highlight default link BqfPreviewBorder NormalFloat')
+vim.cmd('autocmd ColorScheme * highlight link BqfPreviewFloat NormalFloat')
+vim.cmd('autocmd ColorScheme * highlight link BqfPreviewBorder NormalFloat')
 
 -- bufferline
 vim.cmd('autocmd ColorScheme * highlight BufferLineSeparator guifg=' .. black .. ' guibg=' .. black)
@@ -42,3 +42,7 @@ vim.cmd('autocmd ColorScheme * highlight QuickScopeSecondary gui=bold,italic,und
 -- harpoon
 vim.cmd('autocmd ColorScheme * highlight link HarpoonWindow NormalFloat')
 vim.cmd('autocmd ColorScheme * highlight link HarpoonBorder NormalFloat')
+
+-- whichkey
+-- vim.cmd('autocmd ColorScheme * highlight link WhichKeyFloat NormalFloat')
+vim.cmd('autocmd ColorScheme * highlight WhichKeyFloat guibg=' .. darker_black)
