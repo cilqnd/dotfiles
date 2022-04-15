@@ -121,10 +121,12 @@ local function keymap()
       b = { '<cmd>lua require("gitsigns").blame_line()<cr>', 'Blame Line' },
       c = { '<cmd>TigOpenCurrentFile<cr>', 'Tig Current File' },
       g = { '<cmd>Tig<cr>', 'Tig' },
+      l = { '<cmd>Gitsigns setloclist<cr>', 'Locationlist'},
       m = { '<cmd>GitMessenger<cr>', 'Git Blame' },
       p = { '<cmd>lua require("gitsigns").preview_hunk()<cr>', 'Preview Hunk' },
       s = { '<cmd>TigStatus<cr>', 'Tig Status' },
       S = { '<cmd>split | TigStatus<cr>', 'Split Tig Status' },
+      q = { '<cmd>Gitsigns setqflist<cr>', 'Quickfix'},
       v = { '<cmd>vsplit | TigStatus<cr>', 'Vsplit Tig Status' },
     },
     j = {
@@ -202,6 +204,7 @@ local function keymap()
   }
 
   local v_keymap = {
+    c = { '<cmd>CodeActionMenu<cr>', 'Code Action Menu' },
     r = {
       name = 'Refactor',
       e = { [[ <Esc><cmd>lua require('refactoring').refactor('Extract Function')<cr>]], 'Extract Function' },
@@ -265,6 +268,8 @@ function M.setup()
   vim.api.nvim_set_keymap('x', 'iu', ':lua require("treesitter-unit").select()<cr>', { noremap = true })
   vim.api.nvim_set_keymap('x', 'au', ':lua require("treesitter-unit").select(true)<cr>', { noremap = true })
 
+  vim.api.nvim_set_keymap('x', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<cr>', { noremap = true })
+
   vim.api.nvim_set_keymap('c', '<C-j>', '<Plug>(skkeleton-toggle)', { noremap = false })
   vim.api.nvim_set_keymap('c', 'j', "getcmdline()[getcmdpos()-2] ==# 'j' ? '\\<BS>\\<C-c>' : 'j'", { noremap = true, expr = true })
 
@@ -276,6 +281,8 @@ function M.setup()
 
   vim.api.nvim_set_keymap('o', 'iu', ':<c-u>lua require("treesitter-unit").select()<cr>', { noremap = true })
   vim.api.nvim_set_keymap('o', 'au', ':<c-u>lua require("treesitter-unit").select(true)<cr>', { noremap = true })
+
+  vim.api.nvim_set_keymap('o', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<cr>', { noremap = true })
 
   vim.api.nvim_set_keymap('i', '<C-j>', '<Plug>(skkeleton-toggle)', { noremap = false })
 

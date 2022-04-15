@@ -9,7 +9,18 @@ function M.setup()
       topdelete    = { hl = 'GitSignsDelete', text = '▎', numhl='GitSignsDeleteNr', linehl='GitSignsDeleteLn' },
       changedelete = { hl = 'GitSignsChange', text = '▎', numhl='GitSignsChangeNr', linehl='GitSignsChangeLn' },
     },
+    signcolumn = true,
+    numhl = true,
+    linehl = false,
+    word_diff = false,
     keymaps = {},
+    preview_config = {
+      border = 'none',
+      style = 'minimal',
+      relative = 'cursor',
+      row = 0,
+      col = 1
+    },
   })
 end
 

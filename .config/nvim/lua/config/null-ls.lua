@@ -15,7 +15,7 @@ function M.setup()
         -- null_ls.builtins.completion.spell,
 
         -- code_actions
-        -- null_ls.builtins.code_actions.gitsigns,
+        null_ls.builtins.code_actions.gitsigns,
         -- null_ls.builtins.code_actions.gitrebase,
 
         -- hover
