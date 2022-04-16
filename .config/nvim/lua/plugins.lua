@@ -93,6 +93,12 @@ function M.setup()
           'b0o/schemastore.nvim',
           module = 'schemastore',
         },
+        {
+          'jose-elias-alvarez/nvim-lsp-ts-utils',
+          cmd = { 'TSLspOrganize', 'TSLspRenameFile', 'TSLspImportAll', 'TSLspImportCurrent', 'TSLspToggleInlayHints' },
+          module = 'nvim-lsp-ts-utils',
+          requires = 'nvim-lua/plenary.nvim',
+        }
       },
     }
 

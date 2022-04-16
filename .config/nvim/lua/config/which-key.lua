@@ -107,7 +107,7 @@ function M.setup()
         i = { '<CMD>lua require("telescope.builtin").lsp_implementations()<CR>', 'Goto Implementation' },
         r = { '<CMD>lua require("telescope.builtin").lsp_references()<CR>', 'Lsp References' },
         s = { '<CMD>lua require("telescope.builtin").lsp_document_symbols()<CR>', 'Lsp Document Symbols' },
-        w = { '<CMD>lua require("telescope.builtin").lsp_workspace_symbols()<CR>', 'Lsp Workspace Document Symbols' },
+        w = { '<CMD>lua require("telescope.builtin").lsp_dynamic_workspace_symbols()<CR>', 'Lsp Workspace Document Symbols' },
       },
       p = {
         name = 'Project',
@@ -133,6 +133,17 @@ function M.setup()
       a = { "<CMD>lua require('harpoon.mark').add_file()<CR>", 'Add File' },
       j = { "<CMD>lua require('harpoon.ui').toggle_quick_menu()<CR>", 'UI Menu' },
       m = { "<CMD>Telescope harpoon marks<CR>", 'Marks' },
+    },
+    l = {
+      name = 'LSP',
+      t = {
+        name = 'Typescript',
+        o = { '<CMD>TSLspOrganize<CR>', 'Organize Import' },
+        r = { '<CMD>TSLspRenameFile<CR>', 'Rename File' },
+        a = { '<CMD>TSLspImportAll<CR>', 'Import All' },
+        c = { '<CMD>TSLspImportCurrent<CR>', 'Import Under Cursor Line' },
+        i = { '<CMD>TSLspToggleInlayHints<CR>', 'Toggle Inlay Hints' },
+      },
     },
     m = {
       name = 'Mark',

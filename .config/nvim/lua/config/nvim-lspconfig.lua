@@ -1,7 +1,7 @@
 local M = {}
 
 local function keymappings(bufnr)
-  vim.api.nvim_set_keymap('n', 'K', '<CMD>lua vim.lsp.buf.hover()<CR>', { noremap = true })
+  vim.api.nvim_buf_set_keymap(bufnr, 'n', 'K', '<CMD>lua vim.lsp.buf.hover()<CR>', { noremap = true, silent = true })
 
   local keymap_l = {
     l = {
@@ -32,8 +32,8 @@ local function keymappings(bufnr)
 
   local whichkey = require('which-key')
 
-  whichkey.register(keymap_l, { buffer = bufnr, prefix = '<leader>' })
-  whichkey.register(keymap_g, { buffer = bufnr, prefix = 'g' })
+  whichkey.register(keymap_l, { noremap = true, buffer = bufnr, prefix = '<leader>', silent = true })
+  whichkey.register(keymap_g, { noremap = true, buffer = bufnr, prefix = 'g', silent = true })
 end
 
 local function updateLspSettings()
@@ -51,9 +51,22 @@ end
 
 local function installer()
   local function on_attach(client, bufnr)
-    require('virtualtypes').on_attach(client)
     require('aerial').on_attach(client, bufnr)
+    -- require('virtualtypes').on_attach(client)
     -- require('lsp-format').on_attach(client)
+
+    if client.name == 'tsserver' then
+      local ts_utils = require('nvim-lsp-ts-utils')
+
+      ts_utils.setup({
+        enable_import_on_completion = true,
+        -- eslint_bin = 'eslint_d',
+        -- eslint_enable_diagnostics = true,
+        -- eslint_enable_disable_comments = true,
+      })
+
+      ts_utils.setup_client(client)
+    end
 
     keymappings(bufnr)
   end

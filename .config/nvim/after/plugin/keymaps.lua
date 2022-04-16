@@ -3,7 +3,7 @@ vim.g.maplocalleader = ','
 
 local keymap = vim.api.nvim_set_keymap
 
-keymap('n', '<C-L>', ':nohlsearch<CR>', { noremap = true, silent = true })
+keymap('n', '<C-L>', ':nohlsearch<CR><C-L>', { noremap = true, silent = true })
 
 keymap('n', 'Q', '@q', { noremap = true })
 
