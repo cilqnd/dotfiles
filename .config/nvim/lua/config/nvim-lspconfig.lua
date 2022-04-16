@@ -65,6 +65,20 @@ local function installer()
 
   require('nvim-lsp-installer').on_server_ready(
     function(server)
+      if server.name == 'jsonls' then
+        opts.settings = {
+          json = {
+            schemas = require('schemastore').json.schemas({
+              select = {
+                'package.json',
+                'tsconfig.json',
+                '.eslintrc',
+              }
+            }),
+          },
+        }
+      end
+
       server:setup(opts)
     end
   )

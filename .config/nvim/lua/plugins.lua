@@ -89,6 +89,10 @@ function M.setup()
             require('config.nvim-code-action-menu').setup()
           end,
         },
+        {
+          'b0o/schemastore.nvim',
+          module = 'schemastore',
+        },
       },
     }
 
@@ -115,6 +119,7 @@ function M.setup()
       requires = {
         {
           'hrsh7th/cmp-nvim-lsp',
+          module = 'cmp_nvim_lsp,',
           after = 'nvim-cmp',
         },
         {

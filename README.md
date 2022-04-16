@@ -29,9 +29,9 @@
 - [x] possetion
 - [x] lsp の色、アイコンを変更したい
 - [x] marks の linenr を変更
+- [x] tmux-navigator を lua 製に
 - [ ] bufferline の色が適用されない
 - [ ] quick-scope -> fFtT
-- [ ] tmux-navigator を lua 製に
 - [ ] nvim-dap を試めす
 
 - [ ] vsnip -> luasnip に移行
