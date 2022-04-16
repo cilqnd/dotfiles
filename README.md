@@ -37,6 +37,7 @@
 - [x] vsnip -> luasnip に移行
   - [!] nvim-hclipboard
     - レジスタにはいってきてたから無効に
+    - insertenter でよみこんだらできた
 - [ ] nvim-dap を試めす
 
 - [?] neogit
