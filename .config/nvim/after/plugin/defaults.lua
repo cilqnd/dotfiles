@@ -64,3 +64,14 @@ opt.winblend = 5
 vim.cmd('colorscheme custom')
 
 vim.cmd('set sessionoptions-=buffers')
+
+-- quick-scope
+-- ここで設定しないと遅延読み込みできなかった
+vim.g.qs_enable = 1
+vim.g.qs_highlight_on_keys = { 'f', 'F', 't', 'T' }
+vim.g.qs_max_chars = 150
+vim.g.qs_lazy_highlight = 1
+vim.g.qs_ignorecase = 1
+vim.g.qs_delay = 0
+vim.g.qs_second_highlight = 1
+vim.g.qs_hi_priority = 2

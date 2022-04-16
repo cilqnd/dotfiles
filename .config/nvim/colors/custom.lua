@@ -38,7 +38,7 @@ vim.cmd('autocmd ColorScheme * highlight BufferLineSeparatorVisible guifg=' .. b
 vim.cmd('autocmd ColorScheme * highlight BufferLineSeparatorSelected guifg=' .. black .. ' guibg=' .. black)
 
 -- quick-scope
-vim.cmd('autocmd ColorScheme * highlight QuickScopePrimary gui=bold,italic guifg=' .. pink)
+vim.cmd('autocmd ColorScheme * highlight QuickScopePrimary gui=bold,italic guifg=' .. red)
 vim.cmd('autocmd ColorScheme * highlight QuickScopeSecondary gui=bold,italic,underline guifg=' .. yellow)
 
 -- harpoon

@@ -521,10 +521,10 @@ function M.setup()
     -- motion
     use {
       'unblevable/quick-scope',
-      -- event = 'CursorMoved',
-      config = function()
-        require('config.quick-scope').setup()
-      end,
+      keys = { 'f', 't', 'F', 'T' },
+      -- config = function()
+      --   require('config.quick-scope').setup()
+      -- end,
     }
 
     -- trim trailing space
