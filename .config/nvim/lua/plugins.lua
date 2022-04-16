@@ -1,26 +1,7 @@
 local M = {}
 
 function M.setup()
-  -- local packer_bootstrap = false
-
-  -- local function packer_init()
-  --   local fn = vim.fn
-  --   local install_path = fn.stdpath 'data' .. '/site/pack/packer/start/packer.nvim'
-  --   if fn.empty(fn.glob(install_path)) > 0 then
-  --     packer_bootstrap = fn.system {
-  --       'git',
-  --       'clone',
-  --       '--depth',
-  --       '1',
-  --       'https://github.com/wbthomason/packer.nvim',
-  --       install_path,
-  --     }
-  --     vim.cmd [[packadd packer.nvim]]
-  --   end
-  --   vim.cmd 'autocmd BufWritePost plugins.lua source <afile> | PackerCompile'
-  -- end
-
-  -- Plugins
+  -- plugins
   local function plugins(use)
     -- plugin manager
     use { 'wbthomason/packer.nvim' }
@@ -646,7 +627,7 @@ function M.setup()
       end
     }
 
-    -- key bindings
+    -- keymap
     use {
       'folke/which-key.nvim',
       keys = { '<Space>', ',' },
@@ -657,7 +638,7 @@ function M.setup()
       end,
     }
 
-    -- Terminal
+    -- terminal
     use {
       'akinsho/toggleterm.nvim',
       keys = { [[<C-\>]] },
@@ -668,7 +649,7 @@ function M.setup()
       end,
     }
 
-    -- Register
+    -- register
     use {
       'tversteeg/registers.nvim',
       keys = {
@@ -680,18 +661,9 @@ function M.setup()
         require('config.registers').setup()
       end
     }
-
-    -- Bootstrap Neovim
-    -- if packer_bootstrap then
-    --   print 'Restart Neovim required after installation!'
-    --   require('packer').sync()
-    -- end
   end
 
-  -- Init and start packer
-  -- packer_init()
-  --
-  -- Performance
+  -- performance
   pcall(require, 'impatient')
 
   local packer = require('packer')

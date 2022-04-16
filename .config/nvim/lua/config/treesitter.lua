@@ -4,14 +4,24 @@ function M.setup()
   require('nvim-treesitter.configs').setup({
     ensure_installed = 'all',
     sync_install = false,
-    highlight = { enable = true, use_languagetree = true },
-    indent = { enable = true },
+    highlight = {
+      enable = true,
+      use_languagetree = true,
+    },
+    indent = {
+      enable = true,
+    },
     incremental_selection = {
       enable = true,
     },
     refactor = {
-      smart_rename = { enable = false },
-      highlight_definitions = { enable = true, clear_on_cursor_move = true },
+      smart_rename = {
+        enable = false,
+      },
+      highlight_definitions = {
+        enable = true,
+        clear_on_cursor_move = true,
+      },
       -- めっちゃハイライトされる
       -- highlight_current_scope = { enable = true }
     },
@@ -41,7 +51,9 @@ function M.setup()
         border = 'none',
       },
     },
-    yati = { enable = true },
+    yati = {
+      enable = true,
+    },
     rainbow = {
       enable = true,
       extended_mode = true,
