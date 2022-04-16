@@ -317,10 +317,12 @@ function M.setup()
         },
         {
           'David-Kunz/treesitter-unit',
+          -- module = 'treesitter-unit',
           after = 'nvim-treesitter',
         },
         {
           'JoosepAlviste/nvim-ts-context-commentstring',
+          -- keys = { 'gc', 'gcc', 'gbc' },
           event = 'CursorMoved',
         },
         {
@@ -472,6 +474,7 @@ function M.setup()
       requires = {
         {
           'haya14busa/vim-asterisk',
+          -- fn = { '<Plug>(asterisk-z*)', '<Plug>(asterisk-z#)', '<Plug>(asterisk-gz*)', '<Plug>(asterisk-gz#)' },
           after = 'nvim-hlslens',
         },
         {
@@ -610,21 +613,28 @@ function M.setup()
     }
 
     -- window manager
-    use {
-      'simeji/winresizer',
-      -- cmd = { 'WinResizerStartMove' },
-      config = function()
-        require('config.winresizer').setup()
-      end,
-    }
+    -- use {
+    --   'simeji/winresizer',
+    --   -- cmd = { 'WinResizerStartMove' },
+    --   config = function()
+    --     require('config.winresizer').setup()
+    --   end,
+    -- }
 
     -- tmux
+    -- use {
+    --   'christoomey/vim-tmux-navigator',
+    --   cmd = { 'TmuxNavigateLeft', 'TmuxNavigateRight', 'TmuxNavigateDown', 'TmuxNavigateUp', 'TmuxNavigatePrevious' },
+    --   config = function()
+    --     require('config.vim-tmux-navigator').setup()
+    --   end,
+    -- }
     use {
-      'christoomey/vim-tmux-navigator',
-      cmd = { 'TmuxNavigateLeft', 'TmuxNavigateRight', 'TmuxNavigateDown', 'TmuxNavigateUp', 'TmuxNavigatePrevious' },
+      'aserowy/tmux.nvim',
+      module = 'tmux',
       config = function()
-        require('config.vim-tmux-navigator').setup()
-      end,
+        require('config.tmux').setup()
+      end
     }
 
     -- key bindings
