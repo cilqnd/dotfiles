@@ -30,8 +30,10 @@
 - [x] lsp の色、アイコンを変更したい
 - [x] marks の linenr を変更
 - [x] tmux-navigator を lua 製に
-- [ ] bufferline の色が適用されない
-- [ ] quick-scope -> fFtT
+- [x] quick-scope -> fFtT
+  - 使い物にならなく、quick_scopeがいいと判断
+- [!] bufferline の色が適用されない
+  - なんか適用されてる？
 - [ ] nvim-dap を試めす
 
 - [ ] vsnip -> luasnip に移行
