@@ -2,13 +2,19 @@ local M = {}
 
 function M.setup()
   local cmp = require('cmp')
+  local luasnip = require('luasnip')
+
+  local has_words_before = function()
+    local line, col = unpack(vim.api.nvim_win_get_cursor(0))
+    return col ~= 0 and vim.api.nvim_buf_get_lines(0, line - 1, line, true)[1]:sub(col, col):match("%s") == nil
+  end
 
   cmp.setup({
     -- preselect = cmp.PreselectMode.None,
     experimental = { ghost_text = true },
     snippet = {
       expand = function(args)
-        vim.fn['vsnip#anonymous'](args.body)
+        require('luasnip').lsp_expand(args.body)
       end,
     },
     sorting = {
@@ -36,7 +42,7 @@ function M.setup()
       ['<C-P>'] = cmp.mapping(cmp.mapping.select_prev_item(), { 'i', 'c' }),
       ['<C-N>'] = cmp.mapping(cmp.mapping.select_next_item(), { 'i', 'c' }),
       ['<C-E>'] = cmp.mapping({
-        i = cmp.mapping.abort(),
+        i = cmp.mapping.close(),
         c = cmp.mapping.close(),
       }),
       ['<C-Y>'] = cmp.mapping.confirm({ select = true, behavior = cmp.ConfirmBehavior.Replace }),
@@ -90,11 +96,37 @@ function M.setup()
       ['<C-X><C-S>'] = cmp.mapping(cmp.mapping.complete({
         config = {
           sources = {
-            { name = 'vsnip' },
+            { name = 'luasnip' },
           },
         },
       }), { 'i' }),
       ['<C-X><C-X>'] = cmp.mapping(cmp.mapping.complete(), { 'i', 'c' }),
+      ['<Tab>'] = cmp.mapping(
+        function(fallback)
+          if cmp.visible() then
+            cmp.select_next_item()
+          elseif luasnip.expand_or_jumpable() then
+            luasnip.expand_or_jump()
+          elseif has_words_before() then
+            cmp.complete()
+          else
+            fallback()
+          end
+        end,
+        { 'i', 's', 'c' }
+      ),
+      ['<S-Tab>'] = cmp.mapping(
+        function(fallback)
+          if cmp.visible() then
+            cmp.select_prev_item()
+          elseif luasnip.jumpable(-1) then
+            luasnip.jump(-1)
+          else
+            fallback()
+          end
+        end,
+        { 'i', 's', 'c' }
+      ),
     },
     formatting = {
       fields = { 'kind', 'abbr', 'menu' },
@@ -111,7 +143,7 @@ function M.setup()
             nvim_lsp_signature_help = '[SIGN]',
             path = '[PATH]',
             treesitter = '[T]',
-            vsnip = '[SNIP]',
+            luasnip = '[SNIP]',
           })[entry.source.name]
 
           return vim_item
@@ -124,7 +156,7 @@ function M.setup()
       { name = 'nvim_lsp' },
     }, {
       { name = 'treesitter' },
-      { name = 'vsnip' },
+      { name = 'luasnip' },
       { name = 'cmp_tabnine' },
       -- : を入力すると出る
       { name = 'emoji' },

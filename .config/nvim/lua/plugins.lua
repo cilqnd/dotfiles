@@ -125,7 +125,7 @@ function M.setup()
           after = 'nvim-cmp',
         },
         {
-          'hrsh7th/cmp-vsnip',
+          'saadparwaiz1/cmp_luasnip',
           after = 'nvim-cmp',
         },
         {
@@ -177,12 +177,25 @@ function M.setup()
 
     -- snippet
     use {
-      'hrsh7th/vim-vsnip',
-       requires = {
-        'hrsh7th/vim-vsnip-integ',
-        'rafamadriz/friendly-snippets',
+      'L3MON4D3/LuaSnip',
+      module = 'luasnip',
+      requires = {
+        {
+          'rafamadriz/friendly-snippets',
+          -- event = 'VimEnter',
+        },
+        {
+          'kevinhwang91/nvim-hclipboard',
+          -- 使用方法がよくわからない
+          disable = true,
+          config = function()
+            require('config.nvim-hclipboard').setup()
+          end,
+        },
       },
-      after = { 'nvim-cmp' },
+      config = function()
+        require('config.LuaSnip').setup()
+      end
     }
 
     -- Telescope
