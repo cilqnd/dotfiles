@@ -8,7 +8,8 @@ local yellow = '#EBCB8B'
 local white = '#D8DEE9'
 
 -- default
-vim.cmd('autocmd ColorScheme * highlight IncSearch gui=reverse guifg=reverse guibg=reverse')
+vim.cmd('autocmd ColorScheme * highlight Cursor gui=reverse guifg=NONE guibg=NONE')
+vim.cmd('autocmd ColorScheme * highlight IncSearch gui=reverse guifg=NONE guibg=NONE')
 vim.cmd('autocmd ColorScheme * highlight NormalFloat guifg=' .. white .. ' guibg=' .. darker_black)
 
 -- telescope
@@ -27,6 +28,7 @@ vim.cmd('autocmd ColorScheme * highlight TelescopePreviewBorder guifg=' .. darke
 vim.cmd('autocmd ColorScheme * highlight TelescopePreviewTitle guifg=' .. black .. ' guibg=' .. green)
 vim.cmd('autocmd ColorScheme * highlight TelescopePromptTitle guifg='  .. black .. ' guibg=' .. red)
 vim.cmd('autocmd ColorScheme * highlight TelescopeResultsTitle guifg=' .. darker_black .. ' guibg=' .. darker_black)
+vim.cmd('autocmd ColorScheme * highlight TelescopeMatching gui=bold,italic guifg=' .. pink)
 
 -- nvim-bqf
 vim.cmd('autocmd ColorScheme * highlight link BqfPreviewFloat NormalFloat')
