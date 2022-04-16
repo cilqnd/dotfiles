@@ -34,15 +34,15 @@ keymap('t', '<M-w>j', '<CMD>lua require("tmux").resize_bottom()<CR>', { noremap 
 keymap('t', '<M-w>k', '<CMD>lua require("tmux").resize_top()<CR>', { noremap = true })
 keymap('t', '<M-w>l', '<CMD>lua require("tmux").resize_right()<CR>', { noremap = true })
 
-keymap('n', '*', "<Plug>(asterisk-z*)<CMD>lua require('hlslens').start()<CR>", {})
-keymap('n', '#', "<Plug>(asterisk-z#)<CMD>lua require('hlslens').start()<CR>", {})
-keymap('n', 'g*', "<Plug>(asterisk-gz*)<CMD>lua require('hlslens').start()<CR>", {})
-keymap('n', 'g#', "<Plug>(asterisk-gz#)<CMD>lua require('hlslens').start()<CR>", {})
+keymap('n', '*', [[<Plug>(asterisk-z*)<CMD>lua require('hlslens').start()<CR>]], {})
+keymap('n', '#', [[<Plug>(asterisk-z#)<CMD>lua require('hlslens').start()<CR>]], {})
+keymap('n', 'g*', [[<Plug>(asterisk-gz*)<CMD>lua require('hlslens').start()<CR>]], {})
+keymap('n', 'g#', [[<Plug>(asterisk-gz#)<CMD>lua require('hlslens').start()<CR>]], {})
 
-keymap('x', '*', "<Plug>(asterisk-z*)<CMD>lua require('hlslens').start()<CR>", {})
-keymap('x', '#', "<Plug>(asterisk-z#)<CMD>lua require('hlslens').start()<CR>", {})
-keymap('x', 'g*', "<Plug>(asterisk-gz*)<CMD>lua require('hlslens').start()<CR>", {})
-keymap('x', 'g#', "<Plug>(asterisk-gz#)<CMD>lua require('hlslens').start()<CR>", {})
+keymap('x', '*', [[<Plug>(asterisk-z*)<CMD>lua require('hlslens').start()<CR>]], {})
+keymap('x', '#', [[<Plug>(asterisk-z#)<CMD>lua require('hlslens').start()<CR>]], {})
+keymap('x', 'g*', [[<Plug>(asterisk-gz*)<CMD>lua require('hlslens').start()<CR>]], {})
+keymap('x', 'g#', [[<Plug>(asterisk-gz#)<CMD>lua require('hlslens').start()<CR>]], {})
 
 keymap('x', 'iu', ':lua require("treesitter-unit").select()<CR>', { noremap = true })
 keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap = true })
