@@ -186,7 +186,8 @@ function M.setup()
         },
         {
           'kevinhwang91/nvim-hclipboard',
-          -- コマンドからその都度 start しないと有効にならない
+          -- コマンドからその都度 start しないと有効にならないため、InsertEnter で start するようにしたら有効になった。
+          event = 'InsertEnter',
           config = function()
             require('config.nvim-hclipboard').setup()
           end,
