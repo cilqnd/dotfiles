@@ -34,10 +34,11 @@
   - 使い物にならなく、quick_scopeがいいと判断
 - [!] bufferline の色が適用されない
   - なんか適用されてる？
+- [x] vsnip -> luasnip に移行
+  - [!] nvim-hclipboard
+    - レジスタにはいってきてたから無効に
 - [ ] nvim-dap を試めす
 
-- [ ] vsnip -> luasnip に移行
-  - [ ] nvim-hclipboard
 - [?] neogit
 - [?] nvim-tree
 - [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
