@@ -46,6 +46,24 @@ function M.setup()
     nowait = false,
   }
 
+  local local_x_opts = {
+    mode = 'x',
+    prefix = '<localleader>',
+    buffer = nil,
+    silent = true,
+    noremap = true,
+    nowait = false,
+  }
+
+  local local_o_opts = {
+    mode = 'o',
+    prefix = '<localleader>',
+    buffer = nil,
+    silent = true,
+    noremap = true,
+    nowait = false,
+  }
+
   local n_keymap = {
     name = 'Leader',
     ['1'] = { '<CMD>BufferLineGoToBuffer 1<CR>', 'Buffer 1' },
@@ -220,19 +238,44 @@ function M.setup()
 
   local local_keymap = {
     name = 'Localleader',
-    q = { '<CMD>QFToggle<CR>', 'Toggle Quickfix' },
+    d = {
+      name = 'Definition',
+      f = { '<CMD>lua require("nvim-treesitter.textobjects.lsp_interop").peek_definition_code("@class.outer")<CR>', 'Peek Definition Function' },
+      F = { '<CMD>lua require("nvim-treesitter.textobjects.lsp_interop").peek_definition_code("@function.outer")<CR>', 'Peek Definition Class' },
+    },
     l = { '<CMD>LLToggle<CR>', 'Toggle Locationlist' },
+    q = { '<CMD>QFToggle<CR>', 'Toggle Quickfix' },
+    v = { ':lua require("nvim-treesitter.incremental_selection").init_selection()<CR>', 'Init Selection' },
+  }
+
+  local local_x_keymap = {
+    name = 'X Mode Localleader',
+    d = { ':lua require("nvim-treesitter.incremental_selection").node_decremental()<CR>', 'Node Decremental' },
+    i = { ':lua require("nvim-treesitter.incremental_selection").node_incremental()<CR>', 'Node Incremental' },
+    s = { ':lua require("nvim-treesitter.incremental_selection").scope_incremental()<CR>', 'Scope Incremental' },
+    [','] = { [[:lua require("nvim-treesitter.textsubjects").prev_select(vim.fn.getpos("'<"), vim.fn.getpos("'>"))<CR>]], 'Prev Select' },
+    ['.'] = { [[:lua require("nvim-treesitter.textsubjects").select("textsubjects-smart", true, vim.fn.getpos("'<"), vim.fn.getpos("'>"))<CR>]], 'Smart Select' },
+    [':'] = { [[:lua require("nvim-treesitter.textsubjects").select("textsubjects-container-inner", true, vim.fn.getpos("'<"), vim.fn.getpos("'>"))<CR>]], 'Inner Select' },
+    [';'] = { [[:lua require("nvim-treesitter.textsubjects").select("textsubjects-container-outer", true, vim.fn.getpos("'<"), vim.fn.getpos("'>"))<CR>]], 'Outer Select' },
+  }
+
+  local local_o_keymap = {
+    name = 'O Mode Localleader',
+    [','] = { [[:lua require("nvim-treesitter.textsubjects").prev_select(vim.fn.getpos("."), vim.fn.getpos("."))<CR>]], 'Prev Select' },
+    ['.'] = { [[:lua require("nvim-treesitter.textsubjects").select("textsubjects-smart", false, vim.fn.getpos("."), vim.fn.getpos("."))<CR>]], 'Smart Select' },
+    [':'] = { [[:lua require("nvim-treesitter.textsubjects").select("textsubjects-container-inner", false, vim.fn.getpos("."), vim.fn.getpos("."))<CR>]], 'Inner Select' },
+    [';'] = { [[:lua require("nvim-treesitter.textsubjects").select("textsubjects-container-outer", false, vim.fn.getpos("."), vim.fn.getpos("."))<CR>]], 'Outer Select' },
   }
 
   local v_keymap = {
     c = { '<CMD>CodeActionMenu<CR>', 'Code Action Menu' },
     r = {
       name = 'Refactor',
-      e = { [[ <Esc><CMD>lua require('refactoring').refactor('Extract Function')<CR>]], 'Extract Function' },
-      f = { [[ <Esc><CMD>lua require('refactoring').refactor('Extract Function to File')<CR>]], 'Extract Function to File' },
-      v = { [[ <Esc><CMD>lua require('refactoring').refactor('Extract Variable')<CR>]], 'Extract Variable' },
-      i = { [[ <Esc><CMD>lua require('refactoring').refactor('Inline Variable')<CR>]], 'Inline Variable' },
-      V = { [[ <Esc><CMD>lua require('refactoring').debug.print_var({})<CR>]], 'Debug Print Var' },
+      e = { [[<Esc><CMD>lua require('refactoring').refactor('Extract Function')<CR>]], 'Extract Function' },
+      f = { [[<Esc><CMD>lua require('refactoring').refactor('Extract Function to File')<CR>]], 'Extract Function to File' },
+      v = { [[<Esc><CMD>lua require('refactoring').refactor('Extract Variable')<CR>]], 'Extract Variable' },
+      i = { [[<Esc><CMD>lua require('refactoring').refactor('Inline Variable')<CR>]], 'Inline Variable' },
+      V = { [[<Esc><CMD>lua require('refactoring').debug.print_var({})<CR>]], 'Debug Print Var' },
     },
   }
 
@@ -252,6 +295,9 @@ function M.setup()
   whichkey.register(next_keymap, next_opts)
   whichkey.register(prev_keymap, prev_opts)
   whichkey.register(local_keymap, local_opts)
+  whichkey.register(local_x_keymap, local_x_opts)
+  whichkey.register(local_o_keymap, local_o_opts)
 end
+
 
 return M

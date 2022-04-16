@@ -246,6 +246,7 @@ function M.setup()
     -- treesitter
     use {
       'nvim-treesitter/nvim-treesitter',
+      -- module = 'nvim-treesitter',
       event = 'BufRead',
       config = function()
         require('config.treesitter').setup()
@@ -272,7 +273,8 @@ function M.setup()
         },
         {
           'RRethy/nvim-treesitter-textsubjects',
-          after = 'nvim-treesitter',
+          module = 'nvim-treesitter.textsubjects',
+          -- after = 'nvim-treesitter',
         },
         {
           'RRethy/nvim-treesitter-endwise',
@@ -295,7 +297,8 @@ function M.setup()
         },
         {
           'nvim-treesitter/nvim-treesitter-textobjects',
-          after = 'nvim-treesitter',
+          module = 'nvim-treesitter.textobjects',
+          -- after = 'nvim-treesitter',
         },
         {
           'lukas-reineke/indent-blankline.nvim',

@@ -8,12 +8,6 @@ function M.setup()
     indent = { enable = true },
     incremental_selection = {
       enable = true,
-      keymaps = {
-        init_selection = '<localleader>v',
-        node_incremental = '<localleader>i',
-        scope_incremental ='<localleader>s',
-        node_decremental = '<localleader>d',
-      },
     },
     refactor = {
       smart_rename = { enable = false },
@@ -23,14 +17,6 @@ function M.setup()
     },
     textsubjects = {
       enable = true,
-        -- select mode のときに , がバッティングする
-      prev_selection = '<localleader>,',
-      keymaps = {
-        ['<localleader>.'] = 'textsubjects-smart',
-        -- select mode のときに ; がバッティングする
-        ['<localleader>;'] = 'textsubjects-container-outer',
-        ['<localleader>:'] = 'textsubjects-container-inner',
-      },
     },
     autotag = {
       enable = true,
@@ -49,18 +35,10 @@ function M.setup()
       select = {
         enable = true,
         lookahead = true,
-        -- keymaps = {
-        --   ['il'] = '@block.inner',
-        --   ['al'] = '@block.outer',
-        -- },
       },
       lsp_interop = {
         enable = true,
         border = 'none',
-        peek_definition_code = {
-          ['<leader>df'] = '@function.outer',
-          ['<leader>dF'] = '@class.outer',
-        },
       },
     },
     yati = { enable = true },
