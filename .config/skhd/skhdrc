@@ -159,13 +159,13 @@ desktop < r : yabai -m space --rotate 90
 desktop < 0x18 : yabai -m space --balance ; skhd --key 'escape'
 
 ### launch mode
-launch < return : open -a Alacritty; \
-                  open -a "Google Chrome"; \
-                  open -a Asana; \
-                  open -a Figma; \
-                  open -a Slack; \
-                  open "/Users/${USER}/Downloads"; \
-                  skhd --key 'escape'
+# launch < return : open -a Alacritty; \
+#                   open -a "Google Chrome"; \
+#                   open -a Asana; \
+#                   open -a Figma; \
+#                   open -a Slack; \
+#                   open "/Users/${USER}/Downloads"; \
+#                   skhd --key 'escape'
 launch < a : open -na Alacritty ; skhd --key 'escape'
 launch < c : open -na "Google Chrome" ; skhd --key 'escape'
 launch < d : open -na "Deepl" ; skhd --key 'escape'
