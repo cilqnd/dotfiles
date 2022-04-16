@@ -38,12 +38,14 @@ function M.setup()
     ['<ESC>'] = actions.close,
     ['<TAB>'] = actions.toggle_selection + actions.move_selection_next,
     ['<S-TAB>'] = actions.toggle_selection + actions.move_selection_previous,
-    ['<DOWN>'] = actions.cycle_history_next,
-    ['<UP>'] = actions.cycle_history_prev,
+    ['<S-DOWN>'] = actions.cycle_history_next,
+    ['<S-UP>'] = actions.cycle_history_prev,
     ['<C-N>'] = actions.move_selection_next,
     ['<C-P>'] = actions.move_selection_previous,
     ['<C-\\>'] = actions_layout.toggle_preview,
     ['<C-B>'] = custom_actions.multi_selection_open,
+    ['<DOWN>'] = actions.results_scrolling_down,
+    ['<UP>'] = actions.results_scrolling_up,
   }
 
   telescope.setup({
@@ -66,7 +68,7 @@ function M.setup()
       entry_prefix = '  ',
       initial_mode = 'insert',
       selection_strategy = 'reset',
-      scroll_strategy = 'cycle',
+      scroll_strategy = 'limit',
       sorting_strategy = 'ascending',
       layout_strategy = 'horizontal',
       layout_config = {
