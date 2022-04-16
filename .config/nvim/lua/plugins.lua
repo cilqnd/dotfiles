@@ -310,13 +310,11 @@ function M.setup()
         },
         {
           'David-Kunz/treesitter-unit',
-          -- module = 'treesitter-unit',
-          after = 'nvim-treesitter',
+          module = 'treesitter-unit',
         },
         {
           'JoosepAlviste/nvim-ts-context-commentstring',
-          -- keys = { 'gc', 'gcc', 'gbc' },
-          event = 'CursorMoved',
+          after = 'Comment.nvim',
         },
         {
           'windwp/nvim-autopairs',
@@ -346,6 +344,13 @@ function M.setup()
             'nvim-lua/plenary.nvim',
           },
         },
+        {
+          'andymass/vim-matchup',
+          after = 'nvim-treesitter',
+          config = function()
+            require('config.matchup').setup()
+          end,
+        }
       },
     }
 
@@ -472,16 +477,15 @@ function M.setup()
     -- search
     use {
       'kevinhwang91/nvim-hlslens',
+      -- keys = { 'n', 'N', '*', '#', 'g*', 'g#' },
       module = 'hlslens',
-      event = 'VimEnter',
-      -- event = 'InsertEnter',
+      event = { 'InsertEnter', 'CmdlineEnter' },
       config = function()
         require('config.nvim-hlslens').setup()
       end,
       requires = {
         {
           'haya14busa/vim-asterisk',
-          -- fn = { '<Plug>(asterisk-z*)', '<Plug>(asterisk-z#)', '<Plug>(asterisk-gz*)', '<Plug>(asterisk-gz#)' },
           after = 'nvim-hlslens',
         },
         {
@@ -518,13 +522,6 @@ function M.setup()
       -- event = 'CursorMoved',
       config = function()
         require('config.quick-scope').setup()
-      end,
-    }
-    use {
-      'andymass/vim-matchup',
-      event = 'CursorMoved',
-      config = function()
-        require('config.matchup').setup()
       end,
     }
 
