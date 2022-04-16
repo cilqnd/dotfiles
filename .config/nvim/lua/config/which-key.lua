@@ -102,6 +102,11 @@ function M.setup()
       o = { '<CMD>DiffviewOpen<CR>', 'Open' },
       r = { '<CMD>DiffviewRefresh<CR>', 'Refresh' },
     },
+    D = {
+      name = 'Diagnostics',
+      a = { '<CMD>lua require("diaglist").open_all_diagnostics()<CR>', 'All' },
+      b = { '<CMD>lua require("diaglist").open_buffer_diagnostics()<CR>', 'Buffer' },
+    },
     f = {
       name = 'Find',
       b = { '<CMD>lua require("telescope.builtin").buffers()<CR>', 'Buffers' },

@@ -98,7 +98,14 @@ function M.setup()
           cmd = { 'TSLspOrganize', 'TSLspRenameFile', 'TSLspImportAll', 'TSLspImportCurrent', 'TSLspToggleInlayHints' },
           module = 'nvim-lsp-ts-utils',
           requires = 'nvim-lua/plenary.nvim',
-        }
+        },
+        {
+          'onsails/diaglist.nvim',
+          config = function()
+            require('config.diaglist').setup()
+          end,
+          module = 'diaglist',
+        },
       },
     }
 
