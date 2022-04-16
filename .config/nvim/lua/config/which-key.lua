@@ -1,9 +1,6 @@
 local M = {}
 
-local function keymap()
-  vim.g.mapleader = ' '
-  vim.g.maplocalleader = ','
-
+function M.setup()
   local n_opts = {
     mode = 'n',
     prefix = '<leader>',
@@ -244,83 +241,6 @@ local function keymap()
   whichkey.register(next_keymap, next_opts)
   whichkey.register(prev_keymap, prev_opts)
   whichkey.register(local_keymap, local_opts)
-end
-
-function M.setup()
-  keymap()
-
-  vim.api.nvim_set_keymap('n', '<C-L>', ':nohlsearch<CR>', { noremap = true, silent = true })
-
-  vim.api.nvim_set_keymap('n', 'Q', '@q', { noremap = true })
-
-  vim.api.nvim_set_keymap('n', 'ZQ', '<Nop>', { noremap = true })
-  vim.api.nvim_set_keymap('n', 'ZZ', '<Nop>', { noremap = true })
-
-  vim.api.nvim_set_keymap('n', '<M-o>', '<CMD>RnvimrToggle<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('n', '<M-g>', '<CMD>TigToggle<CR>', { noremap = true })
-
-  -- vim.api.nvim_set_keymap('n', '<C-W>h', '<CMD>TmuxNavigateLeft<CR>', { noremap = true })
-  -- vim.api.nvim_set_keymap('n', '<C-W>j', '<CMD>TmuxNavigateDown<CR>', { noremap = true })
-  -- vim.api.nvim_set_keymap('n', '<C-W>k', '<CMD>TmuxNavigateUp<CR>', { noremap = true })
-  -- vim.api.nvim_set_keymap('n', '<C-W>l', '<CMD>TmuxNavigateRight<CR>', { noremap = true })
-  -- vim.api.nvim_set_keymap('n', '<C-W>p', '<CMD>TmuxNavigatePrevious<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<C-W>h', '<CMD>lua require("tmux").move_left()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<C-W>j', '<CMD>lua require("tmux").move_bottom()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<C-W>k', '<CMD>lua require("tmux").move_top()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<C-W>l', '<CMD>lua require("tmux").move_right()<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('t', '<C-W>h', '<CMD>lua require("tmux").move_left()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<C-W>j', '<CMD>lua require("tmux").move_bottom()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<C-W>k', '<CMD>lua require("tmux").move_top()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<C-W>l', '<CMD>lua require("tmux").move_right()<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('n', '<M-w>h', '<CMD>lua require("tmux").resize_left()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<M-w>j', '<CMD>lua require("tmux").resize_bottom()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<M-w>k', '<CMD>lua require("tmux").resize_top()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('n', '<M-w>l', '<CMD>lua require("tmux").resize_right()<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('t', '<M-w>h', '<CMD>lua require("tmux").resize_left()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-w>j', '<CMD>lua require("tmux").resize_bottom()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-w>k', '<CMD>lua require("tmux").resize_top()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-w>l', '<CMD>lua require("tmux").resize_right()<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('n', '*', "<Plug>(asterisk-z*)<CMD>lua require('hlslens').start()<CR>", {})
-  vim.api.nvim_set_keymap('n', '#', "<Plug>(asterisk-z#)<CMD>lua require('hlslens').start()<CR>", {})
-  vim.api.nvim_set_keymap('n', 'g*', "<Plug>(asterisk-gz*)<CMD>lua require('hlslens').start()<CR>", {})
-  vim.api.nvim_set_keymap('n', 'g#', "<Plug>(asterisk-gz#)<CMD>lua require('hlslens').start()<CR>", {})
-
-  vim.api.nvim_set_keymap('x', '*', "<Plug>(asterisk-z*)<CMD>lua require('hlslens').start()<CR>", {})
-  vim.api.nvim_set_keymap('x', '#', "<Plug>(asterisk-z#)<CMD>lua require('hlslens').start()<CR>", {})
-  vim.api.nvim_set_keymap('x', 'g*', "<Plug>(asterisk-gz*)<CMD>lua require('hlslens').start()<CR>", {})
-  vim.api.nvim_set_keymap('x', 'g#', "<Plug>(asterisk-gz#)<CMD>lua require('hlslens').start()<CR>", {})
-
-  vim.api.nvim_set_keymap('x', 'iu', ':lua require("treesitter-unit").select()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('x', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('c', '<C-J>', '<Plug>(skkeleton-toggle)', { noremap = false })
-  vim.api.nvim_set_keymap('c', 'j', [[getcmdline()[getcmdpos()-2] ==# 'j' ? '<BS><C-c>' : 'j']], { noremap = true, expr = true })
-
-  vim.api.nvim_set_keymap('c', '<C-A>', '<Home>', { noremap = true })
-  vim.api.nvim_set_keymap('c', '<C-E>', '<End>', { noremap = true })
-  vim.api.nvim_set_keymap('c', '<C-F>', '<Right>', { noremap = true })
-  vim.api.nvim_set_keymap('c', '<C-B>', '<Left>', { noremap = true })
-  vim.api.nvim_set_keymap('c', '<C-D>', '<Del>', { noremap = true })
-
-  vim.api.nvim_set_keymap('o', 'iu', ':<C-U>lua require("treesitter-unit").select()<CR>', { noremap = true })
-  vim.api.nvim_set_keymap('o', 'au', ':<C-U>lua require("treesitter-unit").select(true)<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('o', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap = true })
-
-  vim.api.nvim_set_keymap('i', '<C-J>', '<Plug>(skkeleton-toggle)', { noremap = false })
-
-  vim.api.nvim_set_keymap('t', '<ESC>', [[<C-\><C-n>]], { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-o>', [[<C-\><C-n><CMD>RnvimrToggle<CR>]], { noremap = true })
-  vim.api.nvim_set_keymap('t', '<M-i>', [[<C-\><C-n><CMD>RnvimrResize<CR>]], { noremap = true })
-
-  vim.api.nvim_set_keymap('t', '<M-g>', '<CMD>TigToggle<CR>', { noremap = true })
 end
 
 return M

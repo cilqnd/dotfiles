@@ -221,13 +221,6 @@ function M.setup()
           run = 'make',
         },
         {
-          'folke/todo-comments.nvim',
-          config = function()
-            require('config.todo-comments').setup()
-          end,
-          requires = 'nvim-lua/plenary.nvim',
-        },
-        {
           'AckslD/nvim-neoclip.lua',
           -- event = 'TextYankPost',
           requires = 'tami5/sqlite.lua',
@@ -338,6 +331,20 @@ function M.setup()
           config = function()
             require('config.nvim-ts-autotag').setup()
           end,
+        },
+        {
+          'folke/todo-comments.nvim',
+          cmd = { 'TodoTelescope', 'TodoTrouble', 'TodoQuickFix', 'TodoLocList' },
+          config = function()
+            require('config.todo-comments').setup()
+          end,
+          after = 'nvim-treesitter',
+          requires = {
+            'nvim-treesitter/nvim-treesitter',
+            'nvim-telescope/telescope.nvim',
+            'folke/trouble.nvim',
+            'nvim-lua/plenary.nvim',
+          },
         },
       },
     }
@@ -612,23 +619,7 @@ function M.setup()
       requires = 'rbgrouleff/bclose.vim'
     }
 
-    -- window manager
-    -- use {
-    --   'simeji/winresizer',
-    --   -- cmd = { 'WinResizerStartMove' },
-    --   config = function()
-    --     require('config.winresizer').setup()
-    --   end,
-    -- }
-
     -- tmux
-    -- use {
-    --   'christoomey/vim-tmux-navigator',
-    --   cmd = { 'TmuxNavigateLeft', 'TmuxNavigateRight', 'TmuxNavigateDown', 'TmuxNavigateUp', 'TmuxNavigatePrevious' },
-    --   config = function()
-    --     require('config.vim-tmux-navigator').setup()
-    --   end,
-    -- }
     use {
       'aserowy/tmux.nvim',
       module = 'tmux',
@@ -640,7 +631,8 @@ function M.setup()
     -- key bindings
     use {
       'folke/which-key.nvim',
-      event = 'VimEnter',
+      keys = { '<Space>', ',' },
+      -- keys = { vim.g.mapleader, vim.g.maplocalleader },
       module = 'which-key',
       config = function ()
         require('config.which-key').setup()
