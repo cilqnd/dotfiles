@@ -186,8 +186,7 @@ function M.setup()
         },
         {
           'kevinhwang91/nvim-hclipboard',
-          -- 使用方法がよくわからない
-          disable = true,
+          -- コマンドからその都度 start しないと有効にならない
           config = function()
             require('config.nvim-hclipboard').setup()
           end,
