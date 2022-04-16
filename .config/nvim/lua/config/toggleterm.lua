@@ -16,7 +16,7 @@ function M.setup()
       border = 'none',
       width = vim.fn.float2nr(vim.fn.round(0.7 * vim.o.columns)),
       height = vim.fn.float2nr(vim.fn.round(0.7 * vim.o.lines)),
-      winblend = 5,
+      winblend = 0,
     },
     highlights = {
       NormalFloat = {
