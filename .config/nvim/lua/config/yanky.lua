@@ -16,7 +16,7 @@ function M.setup()
       timer = 500,
     },
     preserve_cursor_position = {
-      enabled = true,
+      enabled = false,
     },
   })
 end
