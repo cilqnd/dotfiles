@@ -159,6 +159,7 @@ function M.setup()
         },
         {
           'rinx/cmp-skkeleton',
+          disable = true,
           after = {
             'nvim-cmp',
             'skkeleton',
