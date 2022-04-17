@@ -138,11 +138,12 @@ function M.setup()
             buffer = '[BUF]',
             cmdline = '[CMD]',
             cmp_tabnine = '[T9]',
+            emoji = '[EMOJI]',
             nvim_lsp = '[LSP]',
             nvim_lsp_document_symbol = '[SYM]',
             nvim_lsp_signature_help = '[SIGN]',
             path = '[PATH]',
-            treesitter = '[T]',
+            treesitter = '[TS]',
             luasnip = '[SNIP]',
           })[entry.source.name]
 
