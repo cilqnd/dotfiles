@@ -677,6 +677,15 @@ function M.setup()
     }
     use {
       'gbprod/yanky.nvim',
+      keys = {
+        '<Plug>(YankyPutAfter)',
+        '<Plug>(YankyPutBefore)',
+        '<Plug>(YankyGPutAfter)',
+        '<Plug>(YankyGPutBefore)',
+        '<Plug>(YankyCycleForward)',
+        '<Plug>(YankyCycleBackward)',
+        '<Plug>(YankyYank)',
+      },
       config = function()
         require('config.yanky').setup()
       end
