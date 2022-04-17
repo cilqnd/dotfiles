@@ -646,10 +646,8 @@ function M.setup()
     -- keymap
     use {
       'folke/which-key.nvim',
-      keys = { '<Space>', ',' },
-      -- keys = { vim.g.mapleader, vim.g.maplocalleader },
       module = 'which-key',
-      config = function ()
+      setup = function ()
         require('config.which-key').setup()
       end,
     }
