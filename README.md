@@ -38,6 +38,9 @@
   - [!] nvim-hclipboard
     - レジスタにはいってきてたから無効に
     - insertenter でよみこんだらできた
+- [ ] yanky を試す
+- [x] marks.nvim で next, prev がひとつ下の行になる。bug?
+  - `<CR>`をなくしたら治った
 - [ ] nvim-dap を試めす
 
 - [?] neogit

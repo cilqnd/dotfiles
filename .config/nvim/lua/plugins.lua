@@ -599,6 +599,7 @@ function M.setup()
     -- skk
     use {
       'vim-skk/skkeleton',
+      -- keys = { '<Plug>(skkeleton-toggle)' },
       event = 'VimEnter',
       config = function()
         require('config.skkeleton').setup()
@@ -674,6 +675,12 @@ function M.setup()
         require('config.registers').setup()
       end
     }
+    -- use({
+    --   'gbprod/yanky.nvim',
+    --   config = function()
+    --     require('config.yanky').setup()
+    --   end
+    -- })
   end
 
   -- performance

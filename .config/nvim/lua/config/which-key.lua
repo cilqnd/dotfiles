@@ -88,7 +88,7 @@ function M.setup()
     },
     B = {
       name = 'Bookmark',
-      b = { '<Plug>(Marks-set-bookmark0)<CR>', 'Set' },
+      b = { '<Plug>(Marks-set-bookmark0)', 'Set' },
       l = { '<CMD>BookmarksList 0<CR>', 'List' },
       L = { '<CMD>BookmarksQFListAll<CR>', 'List All' },
     },
@@ -213,13 +213,13 @@ function M.setup()
     name = 'Next',
     a = { '<CMD>AerialNext<CR>', 'Aerial' },
     b = { '<CMD>BufferLineCycleNext<CR>', 'Buffer' },
-    B = { '<Plug>(Marks-next-bookmark0)<CR>', 'Bookmark' },
+    B = { '<Plug>(Marks-next-bookmark0)', 'Bookmark' },
     c = { '<Plug>(git-conflict-next-conflict)<CR>', 'Conflict' },
     d = { '<CMD>lua vim.diagnostic.goto_next()<CR>', 'Diagnostic' },
     e = { '<CMD>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<CR>', 'Error Diagnostic' },
     g = { "<CMD>lua require('gitsigns.actions').next_hunk()<CR>", 'Hunk' },
     j = { "<CMD>lua require('harpoon.ui').nav_next()<CR>", 'Jump To File' },
-    m = { '<Plug>(Marks-next)<CR>', 'Mark' },
+    m = { '<Plug>(Marks-next)', 'Mark' },
     l = { '<CMD>LLNext<CR>', 'Locationlist' },
     q = { '<CMD>QNext<CR>', 'Quickfix' },
     t = { '<CMD>lua require("trouble").next({skip_groups = true, jump = true})<CR>', 'Trouble' },
@@ -229,13 +229,13 @@ function M.setup()
     name = 'Previous',
     a = { '<CMD>AerialPrev<CR>', 'Aerial' },
     b = { '<CMD>BufferLineCyclePrev<CR>', 'Buffer' },
-    B = { '<Plug>(Marks-prev-bookmark0)<CR>', 'Bookmark' },
+    B = { '<Plug>(Marks-prev-bookmark0)', 'Bookmark' },
     c = { '<Plug>(git-conflict-prev-conflict)<CR>', 'Conflict' },
     d = { '<CMD>lua vim.diagnostic.goto_prev()<CR>', 'Diagnostic' },
     e = { '<CMD>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<CR>', 'Error Diagnostic' },
     g = { "<CMD>lua require('gitsigns.actions').prev_hunk()<CR>", 'Hunk' },
     j = { "<CMD>lua require('harpoon.ui').nav_prev()<CR>", 'Jump To File' },
-    m = { '<Plug>(Marks-prev)<CR>', 'Mark' },
+    m = { '<Plug>(Marks-prev)', 'Mark' },
     l = { '<CMD>LLPrev<CR>', 'Locationlist' },
     q = { '<CMD>QPrev<CR>', 'Quickfix' },
     t = { '<CMD>lua require("trouble").previous({skip_groups = true, jump = true})<CR>', 'Trouble' },
@@ -287,12 +287,48 @@ function M.setup()
   local whichkey = require('which-key')
 
   whichkey.setup({
+    -- plugins = {
+    --   marks = false,
+    --   registers = false,
+    --   spelling = {
+    --     enabled = false,
+    --     suggestions = 20,
+    --   },
+    --   presets = {
+    --     operators = false,
+    --     motions = false,
+    --     text_objects = false,
+    --     windows = false,
+    --     nav = false,
+    --     z = false,
+    --     g = false,
+    --   },
+    -- },
     window = {
       border = 'none',
-      position = 'bottom', margin = { 1, 0, 1, 0 },
+      position = 'bottom',
+      margin = { 1, 0, 1, 0 },
       padding = { 2, 2, 2, 2 },
       winblend = 5,
     },
+    layout = {
+      height = { min = 4, max = 25 },
+      width = { min = 20, max = 50 },
+      spacing = 3,
+      align = 'left',
+    },
+    -- ignore_missing = false,
+    -- hidden = { '<silent>', '<cmd>', '<Cmd>', '<CR>', 'call', 'lua', '^:', '^ ' },
+    show_help = true,
+    -- triggers = 'auto',
+    -- triggers = {
+    --   '<leader>',
+    --   '<localleader>',
+    -- },
+    -- triggers_blacklist = {
+    --   i = { 'j', 'k' },
+    --   v = { 'j', 'k' },
+    -- },
   })
 
   whichkey.register(n_keymap, n_opts)
