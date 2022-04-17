@@ -4,9 +4,12 @@ function M.setup()
   vim.cmd[[
   function! s:skkeleton_init() abort
     call skkeleton#config({
+      \ 'acceptIllegalResult': v:false,
       \ 'completionRankFile': '~/.skkeleton-rank.json',
       \ 'eggLikeNewline': v:true,
-      \ 'globalJisyo': '~/Dev/dict/SKK-JISYO.L',
+      \ 'globalJisyo': '~/Dev/skk-dict/SKK-JISYO.FULL',
+      \ 'keepState': v:true,
+      \ 'showCandidatesCount': 0,
       \ })
 
     call skkeleton#register_kanatable('rom', {

@@ -38,17 +38,19 @@
   - [!] nvim-hclipboard
     - レジスタにはいってきてたから無効に
     - insertenter でよみこんだらできた
-- [ ] yanky を試す
+- [x] yanky を試す
 - [x] marks.nvim で next, prev がひとつ下の行になる。bug?
   - `<CR>`をなくしたら治った
-- [ ] nvim-dap を試めす
+- [x] skk の辞書を拡張したい
+  - [!] ipadic neologd とか使えるようにしたい
+  - skkdic-expr2 を使用いて、全ての辞書を一つにまとめたため、割としたいことはできた。
 
+- [ ] nvim-dap を試めす
 - [?] neogit
 - [?] nvim-tree
-- [ ] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
+- [!] terminal -> ranger -> neovim に入るとエラーでるため、lazy load の見直ししたい
   - 一度空のバッファを開かないとエラー
-- [ ] skk の辞書を拡張したい
-  - ipadic neologd とか使えるようにしたい
+  - なんか治ってた
 - [ ] bash をカスタマイズしたい
   - fish に変更？
   - ターミナルを warp にする？
