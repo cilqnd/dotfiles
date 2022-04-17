@@ -159,6 +159,14 @@ function M.setup()
     },
     l = {
       name = 'LSP',
+      i = {
+        name = 'Install',
+        c = { '<CMD>LspInfo<CR>', 'Current Info' },
+        i = { '<CMD>LspInstallInfo<CR>', 'Info' },
+        r = { '<CMD>LspRestart<CR>', 'Restart' },
+        s = { '<CMD>LspStart<CR>', 'Start' },
+        S = { '<CMD>LspStop<CR>', 'Stop' },
+      },
       t = {
         name = 'Typescript',
         o = { '<CMD>TSLspOrganize<CR>', 'Organize Import' },
