@@ -2,14 +2,21 @@ local M = {}
 
 function M.setup()
   vim.cmd[[
+  call skkeleton#register_keymap('henkan', '<C-e>', 'cancel')
+  call skkeleton#register_keymap('henkan', '<Tab>', 'henkanForward')
+  call skkeleton#register_keymap('henkan', '<S-Tab>', 'henkanBackward')
+
   function! s:skkeleton_init() abort
     call skkeleton#config({
       \ 'acceptIllegalResult': v:false,
       \ 'completionRankFile': '~/.skkeleton-rank.json',
       \ 'eggLikeNewline': v:true,
       \ 'globalJisyo': '~/Dev/skk-dict/SKK-JISYO.FULL',
+      \ 'immediatelyCancel': v:true,
       \ 'keepState': v:true,
       \ 'showCandidatesCount': 0,
+      \ 'tabCompletion': v:true,
+      \ 'usePopup': v:true,
       \ })
 
     call skkeleton#register_kanatable('rom', {
