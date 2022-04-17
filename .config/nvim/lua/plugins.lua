@@ -4,7 +4,11 @@ function M.setup()
   -- plugins
   local function plugins(use)
     -- plugin manager
-    use { 'wbthomason/packer.nvim' }
+    use {
+      'wbthomason/packer.nvim',
+      module = 'packer',
+      opt = true,
+    }
 
     -- performance
     use 'lewis6991/impatient.nvim'
@@ -547,6 +551,7 @@ function M.setup()
     }
 
     -- IDE
+    -- TODO: setup に
     use {
       'antoinemadec/FixCursorHold.nvim',
       event = 'CursorMoved',
