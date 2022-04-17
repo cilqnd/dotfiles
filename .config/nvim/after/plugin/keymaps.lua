@@ -49,7 +49,7 @@ keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap 
 
 keymap('x', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap = true })
 
-keymap('c', '<C-J>', '<Plug>(skkeleton-toggle)', { noremap = false })
+keymap('c', '<C-J>', [[<Plug>(skkeleton-toggle)]], { noremap = false })
 keymap('c', 'j', [[getcmdline()[getcmdpos()-2] ==# 'j' ? '<BS><C-c>' : 'j']], { noremap = true, expr = true })
 
 keymap('c', '<C-A>', '<Home>', { noremap = true })

@@ -535,9 +535,9 @@ function M.setup()
     use {
       'unblevable/quick-scope',
       keys = { 'f', 't', 'F', 'T' },
-      -- config = function()
-      --   require('config.quick-scope').setup()
-      -- end,
+      setup = function()
+        require('config.quick-scope').setup()
+      end,
     }
 
     -- trim trailing space
@@ -599,8 +599,8 @@ function M.setup()
     -- skk
     use {
       'vim-skk/skkeleton',
-      -- keys = { '<Plug>(skkeleton-toggle)' },
       event = 'VimEnter',
+      keys = { '<Plug>(skkeleton-toggle)' },
       config = function()
         require('config.skkeleton').setup()
       end,
@@ -667,11 +667,11 @@ function M.setup()
     use {
       'tversteeg/registers.nvim',
       keys = {
-        { 'n', '"' },
         { 'i', '<C-R>' },
+        { 'n', '"' },
         { 'v', '"' },
       },
-      config = function()
+      setup = function()
         require('config.registers').setup()
       end
     }
