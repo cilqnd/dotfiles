@@ -599,19 +599,21 @@ function M.setup()
     -- skk
     use {
       'vim-skk/skkeleton',
-      event = 'VimEnter',
-      keys = { '<Plug>(skkeleton-toggle)' },
+      after = 'denops.vim',
       config = function()
         require('config.skkeleton').setup()
       end,
       requires = {
-        { 'vim-denops/denops.vim' },
+        {
+          'vim-denops/denops.vim',
+          event = 'InsertEnter',
+        },
         {
           'delphinus/skkeleton_indicator.nvim',
           config = function()
             require('config.skkeleton_indicator').setup()
           end,
-          event = 'InsertEnter',
+          after = 'skkeleton',
         }
       },
     }
