@@ -493,7 +493,7 @@ function M.setup()
     use {
       'kevinhwang91/nvim-hlslens',
       module = 'hlslens',
-      event = { 'VimEnter', 'InsertEnter', 'CmdlineEnter' },
+      event = { 'SearchWrapped', 'CmdlineEnter' },
       config = function()
         require('config.nvim-hlslens').setup()
       end,
@@ -501,7 +501,6 @@ function M.setup()
         {
           'haya14busa/vim-asterisk',
           keys = { '<Plug>(asterisk-z*)', '<Plug>(asterisk-z#)', '<Plug>(asterisk-gz*)', '<Plug>(asterisk-gz#)' },
-          after = 'nvim-hlslens',
         },
         {
           'petertriho/nvim-scrollbar',
