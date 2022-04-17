@@ -7,9 +7,12 @@ local green = '#A3BE8C'
 local yellow = '#EBCB8B'
 local white = '#D8DEE9'
 
+-- custom
+vim.cmd('autocmd ColorScheme * highlight Reverse gui=reverse guifg=NONE guibg=NONE')
+
 -- default
-vim.cmd('autocmd ColorScheme * highlight Cursor gui=reverse guifg=NONE guibg=NONE')
-vim.cmd('autocmd ColorScheme * highlight IncSearch gui=reverse guifg=NONE guibg=NONE')
+vim.cmd('autocmd ColorScheme * highlight link Cursor Reverse')
+-- vim.cmd('autocmd ColorScheme * highlight link IncSearch Reverse)
 vim.cmd('autocmd ColorScheme * highlight NormalFloat guifg=' .. white .. ' guibg=' .. darker_black)
 
 -- telescope
@@ -53,3 +56,7 @@ vim.cmd('autocmd ColorScheme * highlight WhichKeyFloat guibg=' .. darker_black)
 
 -- marks
 vim.cmd('autocmd ColorScheme * highlight link MarkSignNumHL Identifier')
+
+-- yanky
+vim.cmd('autocmd ColorScheme * highlight link YankyPut Reverse')
+vim.cmd('autocmd ColorScheme * highlight link YankyYanked Reverse')

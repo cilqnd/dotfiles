@@ -675,12 +675,12 @@ function M.setup()
         require('config.registers').setup()
       end
     }
-    -- use({
-    --   'gbprod/yanky.nvim',
-    --   config = function()
-    --     require('config.yanky').setup()
-    --   end
-    -- })
+    use {
+      'gbprod/yanky.nvim',
+      config = function()
+        require('config.yanky').setup()
+      end
+    }
   end
 
   -- performance
