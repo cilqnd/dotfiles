@@ -551,11 +551,10 @@ function M.setup()
     }
 
     -- IDE
-    -- TODO: setup に
     use {
       'antoinemadec/FixCursorHold.nvim',
       event = 'CursorMoved',
-      config = function()
+      setup = function()
         require('config.fix-cursor-hold').setup()
       end,
     }
