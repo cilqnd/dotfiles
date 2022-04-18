@@ -38,8 +38,8 @@ vim.cmd('autocmd ColorScheme * highlight link BqfPreviewBorder NormalFloat')
 
 -- bufferline
 vim.cmd('autocmd ColorScheme * highlight BufferLineSeparator guifg=' .. black .. ' guibg=' .. black)
-vim.cmd('autocmd ColorScheme * highlight BufferLineSeparatorVisible guifg=' .. black .. ' guibg=' .. black)
-vim.cmd('autocmd ColorScheme * highlight BufferLineSeparatorSelected guifg=' .. black .. ' guibg=' .. black)
+-- vim.cmd('autocmd ColorScheme * highlight BufferLineSeparatorVisible guifg=' .. black .. ' guibg=' .. black)
+-- vim.cmd('autocmd ColorScheme * highlight BufferLineSeparatorSelected guifg=' .. black .. ' guibg=' .. black)
 
 -- quick-scope
 vim.cmd('autocmd ColorScheme * highlight QuickScopePrimary gui=bold,italic guifg=' .. red)
