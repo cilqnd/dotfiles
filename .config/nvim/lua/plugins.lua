@@ -6,12 +6,12 @@ function M.setup()
     -- plugin manager
     use {
       'wbthomason/packer.nvim',
-      module = 'packer',
-      opt = true,
+      -- module = 'packer',
+      -- opt = true,
     }
 
     -- performance
-    use 'lewis6991/impatient.nvim'
+    -- use 'lewis6991/impatient.nvim'
     use {
       'nathom/filetype.nvim',
       config = function()
@@ -109,6 +109,7 @@ function M.setup()
     -- completion
     use {
       'hrsh7th/nvim-cmp',
+      module = 'cmp',
       keys = { '/', ':' },
       event = 'InsertEnter',
       config = function ()
@@ -117,7 +118,7 @@ function M.setup()
       requires = {
         {
           'hrsh7th/cmp-nvim-lsp',
-          module = 'cmp_nvim_lsp,',
+          module = 'cmp_nvim_lsp',
           after = 'nvim-cmp',
         },
         {
@@ -252,7 +253,7 @@ function M.setup()
     -- treesitter
     use {
       'nvim-treesitter/nvim-treesitter',
-      -- module = 'nvim-treesitter',
+      module = 'nvim-treesitter',
       event = 'BufRead',
       config = function()
         require('config.treesitter').setup()
@@ -698,7 +699,7 @@ function M.setup()
   end
 
   -- performance
-  pcall(require, 'impatient')
+  -- pcall(require, 'impatient')
 
   local packer = require('packer')
 
