@@ -44,6 +44,9 @@
 - [x] skk の辞書を拡張したい
   - [!] ipadic neologd とか使えるようにしたい
   - skkdic-expr2 を使用いて、全ての辞書を一つにまとめたため、割としたいことはできた。
+- [ ] keymap と whichkey を各モジュールに移動
+- [ ] command 読み込み、実行をluaに変更して遅延読み込み
+- [ ] bufferline で グループタブの実験
 
 - [ ] nvim-dap を試めす
 - [?] neogit

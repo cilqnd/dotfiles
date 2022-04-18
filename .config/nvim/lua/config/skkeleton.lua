@@ -14,6 +14,7 @@ function M.setup()
       \ 'globalJisyo': '~/Dev/skk-dict/SKK-JISYO.FULL',
       \ 'immediatelyCancel': v:true,
       \ 'keepState': v:true,
+      \ 'registerConvertResult': v:true,
       \ 'showCandidatesCount': 0,
       \ 'tabCompletion': v:true,
       \ 'usePopup': v:true,
