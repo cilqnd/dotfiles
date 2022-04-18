@@ -4,14 +4,10 @@ function M.setup()
   -- plugins
   local function plugins(use)
     -- plugin manager
-    use {
-      'wbthomason/packer.nvim',
-      -- module = 'packer',
-      -- opt = true,
-    }
+    use 'wbthomason/packer.nvim'
 
     -- performance
-    -- use 'lewis6991/impatient.nvim'
+    use 'lewis6991/impatient.nvim'
     use {
       'nathom/filetype.nvim',
       config = function()
@@ -698,7 +694,7 @@ function M.setup()
   end
 
   -- performance
-  -- pcall(require, 'impatient')
+  pcall(require, 'impatient')
 
   local packer = require('packer')
 
