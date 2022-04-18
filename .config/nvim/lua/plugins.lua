@@ -182,7 +182,7 @@ local function plugins(use)
     requires = {
       {
         'rafamadriz/friendly-snippets',
-        -- event = 'VimEnter',
+        event = 'VimEnter',
       },
       {
         'kevinhwang91/nvim-hclipboard',
