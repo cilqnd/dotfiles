@@ -117,7 +117,9 @@ function M.setup()
       F = { '<CMD>lua require("telescope.builtin").find_files()<CR>', 'Files' },
       g = { '<CMD>lua require("telescope.builtin").live_grep()<CR>', 'Live Grep' },
       h = { '<CMD>lua require("telescope.builtin").help_tags()<CR>', 'Help' },
-      m = { '<CMD>Telescope harpoon marks<CR>', 'Marks' },
+      -- あまり使用しないため
+      -- lazy-load 対応まで待機
+      -- m = { '<CMD>lua require("telescope").extensions.harpoon.marks()<CR>', 'Marks' },
       o = { '<CMD>lua require("telescope.builtin").oldfiles()<CR>', 'Old Files' },
       O = { '<CMD>lua require("telescope").extensions.frecency.frecency()<CR>', 'Frecency' },
       P = { '<CMD>lua require("telescope").extensions.packer.packer({})<CR>', 'Packer' },
@@ -157,7 +159,6 @@ function M.setup()
       name = 'Jump',
       a = { "<CMD>lua require('harpoon.mark').add_file()<CR>", 'Add File' },
       j = { "<CMD>lua require('harpoon.ui').toggle_quick_menu()<CR>", 'UI Menu' },
-      m = { "<CMD>Telescope harpoon marks<CR>", 'Marks' },
     },
     l = {
       name = 'LSP',

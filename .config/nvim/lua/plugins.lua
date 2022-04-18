@@ -462,8 +462,7 @@ function M.setup()
     }
     use {
       'ThePrimeagen/harpoon',
-      after = 'telescope.nvim',
-      module = { 'harpoon.mark', 'harpoon.ui' },
+      module = 'harpoon',
       config = function()
         require('config.harpoon').setup()
       end,
