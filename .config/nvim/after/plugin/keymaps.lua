@@ -83,3 +83,8 @@ keymap('n', '<C-N>', [[<Plug>(YankyCycleForward)]], {})
 keymap('n', '<C-P>', [[<Plug>(YankyCycleBackward)]], {})
 keymap('n', 'y', [[<Plug>(YankyYank)]], {})
 keymap('x', 'y', [[<Plug>(YankyYank)]], {})
+
+keymap('n', 'm', '<CMD>lua require("marks").set()<CR>', { noremap = true })
+keymap('n', 'm;', '<CMD>lua require("marks").toggle()<CR>', { noremap = true })
+keymap('n', 'dm', '<CMD>lua require("marks").delete()<CR>', { noremap = true })
+keymap('n', 'dm<Space>', '<CMD>lua require("marks").delete_buf()<CR>', { noremap = true })

@@ -454,7 +454,7 @@ function M.setup()
     -- marks
     use {
       'chentau/marks.nvim',
-      event = 'VimEnter',
+      module = 'marks',
       config = function()
         require('config.marks').setup()
       end,
