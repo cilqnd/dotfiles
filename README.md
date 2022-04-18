@@ -47,6 +47,9 @@
 - [ ] keymap と whichkey を各モジュールに移動
 - [ ] command 読み込み、実行をluaに変更して遅延読み込み
 - [ ] bufferline で グループタブの実験
+- [ ] autotag が機能してない
+  - readme では機能する
+- [ ] registers が機能してない
 
 - [ ] nvim-dap を試めす
 - [?] neogit

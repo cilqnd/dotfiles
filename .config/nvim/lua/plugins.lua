@@ -339,10 +339,7 @@ local function plugins(use)
       },
       {
         'windwp/nvim-ts-autotag',
-        event = 'InsertEnter',
-        config = function()
-          require('config.nvim-ts-autotag').setup()
-        end,
+        -- event = 'InsertEnter',
       },
       {
         'folke/todo-comments.nvim',
