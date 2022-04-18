@@ -12,7 +12,6 @@ vim.cmd('autocmd ColorScheme * highlight Reverse gui=reverse guifg=NONE guibg=NO
 
 -- default
 vim.cmd('autocmd ColorScheme * highlight link Cursor Reverse')
--- vim.cmd('autocmd ColorScheme * highlight link IncSearch Reverse)
 vim.cmd('autocmd ColorScheme * highlight NormalFloat guifg=' .. white .. ' guibg=' .. darker_black)
 
 -- telescope
