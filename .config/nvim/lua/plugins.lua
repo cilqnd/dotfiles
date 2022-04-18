@@ -488,7 +488,8 @@ function M.setup()
     }
     use {
       'akinsho/git-conflict.nvim',
-      cmd = { 'GitConflictNextConflict', 'GitConflictPrevConflict', 'GitConflictListQf' },
+      cmd = { 'GitConflictListQf' },
+      keys = { '<Plug>(git-conflict-next-conflict)', '<Plug>(git-conflict-prev-conflict)' },
       config = function()
         require('config.git-conflict').setup()
       end,

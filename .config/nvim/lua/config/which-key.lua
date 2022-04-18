@@ -149,6 +149,7 @@ function M.setup()
       s = { '<CMD>TigStatus<CR>', 'Tig Status' },
       S = { '<CMD>split | TigStatus<CR>', 'Split Tig Status' },
       q = { '<CMD>Gitsigns setqflist<CR>', 'Quickfix'},
+      Q = { '<CMD>GitConflictListQf<CR>', 'Conflict To Quickfix' },
       v = { '<CMD>vsplit | TigStatus<CR>', 'Vsplit Tig Status' },
     },
     j = {
