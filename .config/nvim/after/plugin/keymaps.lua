@@ -10,9 +10,9 @@ keymap('n', 'Q', '@q', { noremap = true })
 keymap('n', 'ZQ', '<Nop>', { noremap = true })
 keymap('n', 'ZZ', '<Nop>', { noremap = true })
 
-keymap('n', '<M-o>', '<CMD>RnvimrToggle<CR>', { noremap = true })
+keymap('n', [[<C-\><C-r>]], '<CMD>RnvimrToggle<CR>', { noremap = true })
 
-keymap('n', '<M-g>', '<CMD>TigToggle<CR>', { noremap = true })
+keymap('n', [[<C-\><C-g>]], '<CMD>TigToggle<CR>', { noremap = true })
 
 keymap('n', '<C-W>h', '<CMD>lua require("tmux").move_left()<CR>', { noremap = true })
 keymap('n', '<C-W>j', '<CMD>lua require("tmux").move_bottom()<CR>', { noremap = true })
@@ -66,10 +66,11 @@ keymap('o', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap =
 keymap('i', '<C-J>', [[<Plug>(skkeleton-toggle)]], {})
 
 keymap('t', '<ESC>', [[<C-\><C-n>]], { noremap = true })
-keymap('t', '<M-o>', [[<C-\><C-n><CMD>RnvimrToggle<CR>]], { noremap = true })
-keymap('t', '<M-i>', [[<C-\><C-n><CMD>RnvimrResize<CR>]], { noremap = true })
+keymap('t', [[<C-\><C-r>]], [[<C-\><C-n><CMD>RnvimrToggle<CR>]], { noremap = true })
+keymap('t', [[<C-\><C-s>]], [[<C-\><C-n><CMD>RnvimrResize<CR>]], { noremap = true })
 
 keymap('t', '<M-g>', '<CMD>TigToggle<CR>', { noremap = true })
+keymap('t', [[<C-\><C-g>]], '<CMD>TigToggle<CR>', { noremap = true })
 
 keymap('n', 'p', [[<Plug>(YankyPutAfter)]], {})
 keymap('n', 'P', [[<Plug>(YankyPutBefore)]], {})
