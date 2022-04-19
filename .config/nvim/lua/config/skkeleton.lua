@@ -12,10 +12,10 @@ function M.setup()
       \ 'completionRankFile': '~/.skkeleton-rank.json',
       \ 'eggLikeNewline': v:true,
       \ 'globalJisyo': '~/Dev/skk-dict/SKK-JISYO.FULL',
-      \ 'immediatelyCancel': v:true,
+      \ 'immediatelyCancel': v:false,
       \ 'keepState': v:true,
       \ 'registerConvertResult': v:true,
-      \ 'showCandidatesCount': 0,
+      \ 'showCandidatesCount': 1,
       \ 'tabCompletion': v:true,
       \ 'usePopup': v:true,
       \ })
