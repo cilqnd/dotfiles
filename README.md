@@ -44,12 +44,17 @@
 - [x] skk の辞書を拡張したい
   - [!] ipadic neologd とか使えるようにしたい
   - skkdic-expr2 を使用いて、全ての辞書を一つにまとめたため、割としたいことはできた。
+- [!] autotag が機能してない
+  - readme では機能する
+  - lazy-load を全て辞めたら機能した
+- [!] registers が機能してない
+  - lazy-load を全て辞めたら機能した
+- [ ] luasnip がtypescriptreact で展開できない
+  - readme では展開できる
+  - ${0} が悪さしてるみたいだから、friendly-snippets の更新を待とう
 - [ ] keymap と whichkey を各モジュールに移動
 - [ ] command 読み込み、実行をluaに変更して遅延読み込み
 - [ ] bufferline で グループタブの実験
-- [ ] autotag が機能してない
-  - readme では機能する
-- [ ] registers が機能してない
 
 - [ ] nvim-dap を試めす
 - [?] neogit
