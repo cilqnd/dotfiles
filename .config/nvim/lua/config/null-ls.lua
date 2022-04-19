@@ -10,16 +10,25 @@ function M.setup()
       sources = {
         -- diagnostics
         null_ls.builtins.diagnostics.markdownlint,
-        -- null_ls.builtins.formatting.stylua,
-        -- null_ls.builtins.diagnostics.eslint,
-        -- null_ls.builtins.completion.spell,
+        null_ls.builtins.diagnostics.tidy,
+        null_ls.builtins.diagnostics.gitlint,
+
+        -- formatting
+        null_ls.builtins.formatting.markdownlint,
+        null_ls.builtins.formatting.trim_newlines,
+        null_ls.builtins.formatting.trim_whitespace,
+        null_ls.builtins.formatting.jq,
 
         -- code_actions
         null_ls.builtins.code_actions.gitsigns,
-        -- null_ls.builtins.code_actions.gitrebase,
+        null_ls.builtins.code_actions.gitrebase,
+
+        -- completion
+        null_ls.builtins.completion.luasnip,
+        null_ls.builtins.completion.spell,
 
         -- hover
-        -- null_ls.builtins.hover.dictionary,
+        null_ls.builtins.hover.dictionary,
       },
   })
 end
