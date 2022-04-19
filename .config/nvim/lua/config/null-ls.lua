@@ -15,8 +15,8 @@ function M.setup()
 
       -- formatting
       null_ls.builtins.formatting.markdownlint,
-      null_ls.builtins.formatting.trim_newlines,
-      null_ls.builtins.formatting.trim_whitespace,
+      -- null_ls.builtins.formatting.trim_newlines,
+      -- null_ls.builtins.formatting.trim_whitespace,
       null_ls.builtins.formatting.fixjson,
 
       -- code_actions
@@ -24,7 +24,7 @@ function M.setup()
       null_ls.builtins.code_actions.gitrebase,
 
       -- completion
-      null_ls.builtins.completion.spell,
+      -- null_ls.builtins.completion.spell,
 
       -- hover
       null_ls.builtins.hover.dictionary,
