@@ -7,14 +7,8 @@ local function keymappings(bufnr)
     l = {
       name = 'LSP',
       a = { '<CMD>lua vim.lsp.buf.code_action()<CR>', 'Code Action' },
-      c = { '<CMD>lua vim.lsp.codelens.run()<CR>', 'Run CodeLens' },
-      C = { '<CMD>lua vim.lsp.codelens.refresh()<CR>', 'Refresh CodeLens' },
-      e = { '<CMD>lua vim.diagnostic.open_float()<CR>', 'Float Error' },
       f = { '<CMD>lua vim.lsp.buf.formatting()<CR>', 'Format Document' },
-      h = { '<CMD>lua vim.diagnostic.hide()<CR>', 'Hide Diagnostics' },
-      l = { '<CMD>lua vim.diagnostic.setloclist()<CR>', 'Diagnostic Locationlist' },
       r = { '<CMD>lua vim.lsp.buf.rename()<CR>', 'Rename' },
-      q = { '<CMD>lua vim.diagnostic.setqflist()<CR>', 'Diagnostic QuickFix' },
       s = { '<CMD>lua vim.lsp.buf.document_symbol()<CR>', 'Document Symbol' },
       w = { '<CMD>lua vim.lsp.buf.workspace_symbol()<CR>', 'Workspace Symbol' },
     }

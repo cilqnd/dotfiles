@@ -108,7 +108,6 @@ function M.setup()
       a = { '<CMD>lua require("diaglist").open_all_diagnostics()<CR>', 'All' },
       b = { '<CMD>lua require("diaglist").open_buffer_diagnostics()<CR>', 'Buffer' },
     },
-    e = { '<CMD>lua vim.diagnostic.open_float()<CR>', 'Float Diagnostics' },
     f = {
       name = 'Find',
       b = { '<CMD>lua require("telescope.builtin").buffers()<CR>', 'Buffers' },
@@ -164,6 +163,10 @@ function M.setup()
     },
     l = {
       name = 'LSP',
+      c = { '<CMD>lua vim.lsp.codelens.run()<CR>', 'Run CodeLens' },
+      C = { '<CMD>lua vim.lsp.codelens.refresh()<CR>', 'Refresh CodeLens' },
+      e = { '<CMD>lua vim.diagnostic.open_float()<CR>', 'Float Error' },
+      h = { '<CMD>lua vim.diagnostic.hide()<CR>', 'Hide Diagnostics' },
       i = {
         name = 'Install',
         c = { '<CMD>LspInfo<CR>', 'Current Info' },
@@ -172,6 +175,8 @@ function M.setup()
         s = { '<CMD>LspStart<CR>', 'Start' },
         S = { '<CMD>LspStop<CR>', 'Stop' },
       },
+      l = { '<CMD>lua vim.diagnostic.setloclist()<CR>', 'Diagnostic Locationlist' },
+      q = { '<CMD>lua vim.diagnostic.setqflist()<CR>', 'Diagnostic QuickFix' },
       t = {
         name = 'Typescript',
         o = { '<CMD>TSLspOrganize<CR>', 'Organize Import' },
