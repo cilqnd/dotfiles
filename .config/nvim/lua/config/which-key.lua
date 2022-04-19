@@ -108,6 +108,7 @@ function M.setup()
       a = { '<CMD>lua require("diaglist").open_all_diagnostics()<CR>', 'All' },
       b = { '<CMD>lua require("diaglist").open_buffer_diagnostics()<CR>', 'Buffer' },
     },
+    e = { '<CMD>lua vim.diagnostic.open_float()<CR>', 'Float Diagnostics' },
     f = {
       name = 'Find',
       b = { '<CMD>lua require("telescope.builtin").buffers()<CR>', 'Buffers' },
