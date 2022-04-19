@@ -153,7 +153,6 @@ local function plugins(use)
       },
       {
         'kevinhwang91/nvim-hclipboard',
-        -- TODO: 有効にならない
         -- コマンドからその都度 start しないと有効にならないため、InsertEnter で start するようにしたら有効になった。
         event = 'InsertEnter',
         config = function()
@@ -400,6 +399,8 @@ local function plugins(use)
   }
   use {
     'akinsho/git-conflict.nvim',
+    -- TODO: 行削除の位置がおかしくなる
+    disable = true,
     config = function()
       require('config.git-conflict').setup()
     end,

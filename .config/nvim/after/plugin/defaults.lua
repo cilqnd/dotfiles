@@ -19,7 +19,7 @@ g.skip_loading_mswin = 1
 local opt = vim.opt
 
 opt.breakindent = true
-opt.clipboard:append('unnamedplus')
+opt.clipboard:append('unnamed')
 opt.cmdheight = 2
 opt.completeopt = 'menuone,noinsert,noselect'
 opt.confirm = true
@@ -55,7 +55,6 @@ opt.softtabstop = 2
 opt.splitbelow = true
 opt.splitright = true
 opt.tabstop = 2
-opt.termguicolors = true
 opt.timeoutlen = 500
 opt.undofile = true
 opt.updatetime = 500

@@ -3,7 +3,8 @@ local M = {}
 function M.setup()
   require('tmux').setup({
     copy_sync = {
-      enable = true,
+      -- NOTE: 有効にすると、tmux からのクリップボードをシステムより先に同期してブラウザから直接渡せなくなった。
+      enable = false,
       ignore_buffers = { empty = false },
       redirect_to_clipboard = true,
       register_offset = 0,

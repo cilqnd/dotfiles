@@ -13,7 +13,7 @@ function M.setup()
     enable_macro_history = true,
     content_spec_column = true,
     on_paste = {
-      set_reg = false,
+      set_reg = true,
     },
     on_replay = {
       set_reg = false,
