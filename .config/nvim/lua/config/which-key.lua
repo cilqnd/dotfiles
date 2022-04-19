@@ -141,6 +141,7 @@ function M.setup()
         s = { '<CMD>lua require("telescope").extensions.repo.list({})<CR>', 'Search' },
       },
     },
+    F = { '<CMD>lua vim.lsp.buf.formatting()<CR>', 'Format' },
     g = {
       name = 'Git',
       b = { '<CMD>lua require("gitsigns").blame_line()<CR>', 'Blame Line' },

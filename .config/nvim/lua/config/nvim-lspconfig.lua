@@ -55,6 +55,20 @@ local function installer()
     -- require('virtualtypes').on_attach(client)
     -- require('lsp-format').on_attach(client)
 
+    keymappings(bufnr)
+
+    -- client.resolved_capabilities.document_formatting = false
+    -- client.resolved_capabilities.document_range_formatting = false
+    --
+    -- if client.resolved_capabilities.document_formatting then
+    --   vim.cmd([[
+    --     augroup LspFormatting
+    --       autocmd! * <buffer>
+    --       autocmd BufWritePre <buffer> lua vim.lsp.buf.formatting_sync()
+    --     augroup END
+    --   ]])
+    -- end
+
     if client.name == 'tsserver' then
       local ts_utils = require('nvim-lsp-ts-utils')
 
@@ -67,8 +81,6 @@ local function installer()
 
       ts_utils.setup_client(client)
     end
-
-    keymappings(bufnr)
   end
 
   local opts = {
