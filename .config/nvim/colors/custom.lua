@@ -3,6 +3,7 @@ local black = '#2a2f3a'
 local black2 = '#3B4252'
 local red = '#BF616A'
 local pink = '#B48EAD'
+local blue = '#81a1c1'
 local green = '#A3BE8C'
 local yellow = '#EBCB8B'
 local white = '#D8DEE9'
@@ -37,9 +38,8 @@ vim.cmd('autocmd ColorScheme * highlight link BqfPreviewFloat NormalFloat')
 vim.cmd('autocmd ColorScheme * highlight link BqfPreviewBorder NormalFloat')
 
 -- bufferline
-vim.cmd('autocmd ColorScheme * highlight BufferLineSeparator guifg=' .. black .. ' guibg=' .. black)
--- vim.cmd('autocmd ColorScheme * highlight BufferLineSeparatorVisible guifg=' .. black .. ' guibg=' .. black)
--- vim.cmd('autocmd ColorScheme * highlight BufferLineSeparatorSelected guifg=' .. black .. ' guibg=' .. black)
+vim.cmd('autocmd ColorScheme * highlight BufferLineIndicatorSelected guibg=' .. blue)
+vim.cmd('autocmd ColorScheme * highlight BufferLineSeparator guifg=' .. black)
 
 -- quick-scope
 vim.cmd('autocmd ColorScheme * highlight QuickScopePrimary gui=bold,italic guifg=' .. red)

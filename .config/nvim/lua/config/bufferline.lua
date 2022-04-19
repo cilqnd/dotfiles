@@ -12,7 +12,7 @@ function M.setup()
       show_buffer_close_icons = false,
       -- show_buffer_default_icon = true,
       show_close_icon = false,
-      show_tab_indicators = false,
+      -- show_tab_indicators = true,
       -- enforce_regular_tabs = true,
       -- always_show_bufferline = true,
     },
