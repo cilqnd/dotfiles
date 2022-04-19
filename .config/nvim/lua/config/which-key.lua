@@ -90,7 +90,7 @@ function M.setup()
       name = 'Bookmark',
       b = { '<CMD>lua require("marks").set_bookmark0()<CR>', 'Set' },
       d = { '<CMD>lua require("marks").delete_bookmark0()<CR>', 'Delete' },
-      l = { [[:<C-U>lua require("marks").bookmark_state:to_list("loclist", 0)<CR>:<C-U>lopen<CR>]], 'List' },
+      l = { [[:<C-U>lua require("marks").bookmark_state:to_list("quickfixlist", 0)<CR>:<C-U>copen<CR>]], 'List' },
       L = { [[:<C-U>lua require("marks").bookmark_state:all_to_list("quickfixlist")<CR>:<C-U>copen<CR>]], 'List All' },
     },
     c = { '<CMD>CodeActionMenu<CR>', 'Code Action Menu' },
@@ -182,7 +182,7 @@ function M.setup()
     },
     m = {
       name = 'Mark',
-      l = { [[:<C-U>lua require("marks").mark_state:buffer_to_list()<CR>:<C-U>lopen<CR>]], 'Marks List' },
+      l = { [[:<C-U>lua require("marks").mark_state:buffer_to_list("quickfixlist")<CR>:<C-U>copen<CR>]], 'Marks List' },
       L = { [[:<C-U>lua require("marks").mark_state:all_to_list("quickfixlist")<CR>:<C-U>copen<CR>]], 'Marks List All' },
     },
     p = {
