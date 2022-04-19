@@ -49,12 +49,13 @@
   - lazy-load を全て辞めたら機能した
 - [!] registers が機能してない
   - lazy-load を全て辞めたら機能した
-- [ ] luasnip がtypescriptreact で展開できない
+- [!] luasnip がtypescriptreact で展開できない
   - readme では展開できる
   - ${0} が悪さしてるみたいだから、friendly-snippets の更新を待とう
 - [ ] keymap と whichkey を各モジュールに移動
 - [ ] command 読み込み、実行をluaに変更して遅延読み込み
 - [ ] bufferline で グループタブの実験
+- [ ] lsp の buf ではないマッピングをwhichkey に移動
 
 - [ ] nvim-dap を試めす
 - [?] neogit

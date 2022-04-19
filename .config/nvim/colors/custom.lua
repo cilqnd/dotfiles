@@ -59,3 +59,7 @@ vim.cmd('autocmd ColorScheme * highlight link MarkSignNumHL Identifier')
 -- yanky
 vim.cmd('autocmd ColorScheme * highlight link YankyPut Reverse')
 vim.cmd('autocmd ColorScheme * highlight link YankyYanked Reverse')
+
+-- cmp
+vim.cmd('autocmd ColorScheme * highlight CmpItemAbbrMatchFuzzy gui=bold guifg=' .. pink)
+vim.cmd('autocmd ColorScheme * highlight CmpItemAbbrMatch gui=bold guifg=' .. pink)
