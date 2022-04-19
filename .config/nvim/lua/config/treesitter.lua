@@ -19,8 +19,9 @@ function M.setup()
         enable = false,
       },
       highlight_definitions = {
-        enable = true,
-        clear_on_cursor_move = true,
+        -- FIX: これが変なハイライトの原因だった
+        enable = false,
+        clear_on_cursor_move = false,
       },
       -- めっちゃハイライトされる
       -- highlight_current_scope = { enable = true }
