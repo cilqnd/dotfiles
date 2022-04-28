@@ -16,7 +16,6 @@ function M.setup()
       \ 'keepState': v:true,
       \ 'registerConvertResult': v:true,
       \ 'showCandidatesCount': 1,
-      \ 'tabCompletion': v:true,
       \ 'usePopup': v:true,
       \ })
 
