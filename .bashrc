@@ -17,3 +17,5 @@ source $BASH_HOME/dircolors.bash
 source $BASH_HOME/ripgrep.bash
 source $BASH_HOME/fzf.bash
 # source $BASH_HOME/tmux.bash
+
+eval "$(zoxide init bash)"

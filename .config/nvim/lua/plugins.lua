@@ -194,6 +194,16 @@ local function plugins(use)
         run = 'make',
       },
       {
+        'jvgrootveld/telescope-zoxide',
+        config = function()
+          require('config.telescope-zoxide').setup()
+        end,
+        requires = {
+          'nvim-lua/popup.nvim',
+          'nvim-lua/plenary.nvim',
+        },
+      },
+      {
         'AckslD/nvim-neoclip.lua',
         requires = 'tami5/sqlite.lua',
         config = function()

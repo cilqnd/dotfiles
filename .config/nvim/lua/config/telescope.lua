@@ -124,7 +124,7 @@ function M.setup()
           '*/tmp/*',
         },
         disable_devicons = false,
-      }
+      },
     },
   })
 

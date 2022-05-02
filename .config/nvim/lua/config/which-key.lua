@@ -126,6 +126,7 @@ function M.setup()
       s = { '<CMD>lua require("telescope").extensions.possession.list()<CR>', 'Session' },
       t = { '<CMD>TodoTelescope<CR>', 'TODO' },
       w = { '<CMD>lua require("telescope.builtin").current_buffer_fuzzy_find()<CR>', 'Current Buffer' },
+      z = { '<CMD>lua require("telescope").extensions.zoxide.list({})<CR>', 'Change Directory (ZOXIDE)' },
       l = {
         name = 'LSP',
         a = { '<CMD>lua require("telescope.builtin").lsp_code_actions()<CR>', 'Lsp Code Actions' },
