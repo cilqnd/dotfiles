@@ -1,22 +1,24 @@
 #!/usr/bin/env sh
 
-# black
-:: default : spacebar -m config left_shell_icon_color 0xff4c566a ; \
-             spacebar -m config left_shell_icon '  DEFAULT'
+# default color
+:: default : spacebar -m config background_color 0xff2e3440 ; \
+             spacebar -m config foreground_color 0xffd8dee9
 
 # green
-:: desktop @ : spacebar -m config left_shell_icon_color 0xffa3be8c ; \
-               spacebar -m config left_shell_icon '  DESKTOP'
+:: desktop @ : spacebar -m config background_color 0xffa3be8c ; \
+               spacebar -m config foreground_color 0xff2e3440
 
 # yellow
-:: launch @ : spacebar -m config left_shell_icon_color 0xffebcb8b ; \
-              spacebar -m config left_shell_icon '  LAUNCH'
+:: launch @ : spacebar -m config background_color 0xffebcb8b ; \
+              spacebar -m config foreground_color 0xff2e3440
+
 # red
-:: size @ : spacebar -m config left_shell_icon_color 0xffbf616a ; \
-            spacebar -m config left_shell_icon '  SIZE'
+:: size @ : spacebar -m config background_color 0xffbf616a ; \
+            spacebar -m config foreground_color 0xff2e3440
+
 # blue
-:: window @ : spacebar -m config left_shell_icon_color 0xff81a1c1 ; \
-              spacebar -m config left_shell_icon '  WINDOW'
+:: window @ : spacebar -m config background_color 0xff81a1c1 ; \
+              spacebar -m config foreground_color 0xff2e3440
 
 # activate
 default < ctrl + shift - d ; desktop

@@ -20,7 +20,7 @@ local opt = vim.opt
 
 opt.breakindent = true
 opt.clipboard:append('unnamed')
-opt.cmdheight = 2
+opt.cmdheight = 1
 opt.completeopt = 'menuone,noinsert,noselect'
 opt.confirm = true
 opt.diffopt:append('algorithm:histogram,indent-heuristic,iwhite')
