@@ -42,8 +42,8 @@ function M.setup()
     ['<S-UP>'] = actions.cycle_history_prev,
     ['<C-N>'] = actions.move_selection_next,
     ['<C-P>'] = actions.move_selection_previous,
-    ['<C-\\>'] = actions_layout.toggle_preview,
     ['<C-B>'] = custom_actions.multi_selection_open,
+    ['<C-]>'] = actions_layout.toggle_preview,
     ['<DOWN>'] = actions.results_scrolling_down,
     ['<UP>'] = actions.results_scrolling_up,
   }
