@@ -380,7 +380,7 @@ local function plugins(use)
 
   -- marks
   use {
-    'chentau/marks.nvim',
+    'chentoast/marks.nvim',
     config = function()
       require('config.marks').setup()
     end,
