@@ -26,3 +26,5 @@ graph.png
 .tool-versions
 
 startup.log
+
+*.csv
