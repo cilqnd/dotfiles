@@ -7,7 +7,6 @@ function M.setup()
 
   luasnip.filetype_extend('typescript', { 'javascript' })
   luasnip.filetype_extend('typescriptreact', { 'javascript', 'typescript' })
-  luasnip.filetype_extend('gitcommit', { 'markdown' })
 
   -- luasnip.snippets = {
   --   all = {},
