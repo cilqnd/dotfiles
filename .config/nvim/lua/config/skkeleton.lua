@@ -17,6 +17,7 @@ function M.setup()
       \ 'registerConvertResult': v:true,
       \ 'showCandidatesCount': 1,
       \ 'usePopup': v:true,
+      \ 'userJisyo': '~/.skk-user-jisyo',
       \ })
 
     call skkeleton#register_kanatable('rom', {
