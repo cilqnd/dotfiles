@@ -18,6 +18,7 @@ function M.setup()
       -- null_ls.builtins.formatting.trim_newlines,
       -- null_ls.builtins.formatting.trim_whitespace,
       null_ls.builtins.formatting.fixjson,
+      null_ls.builtins.formatting.prettier,
 
       -- code_actions
       null_ls.builtins.code_actions.gitsigns,
