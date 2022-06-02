@@ -462,6 +462,9 @@ local function plugins(use)
   -- trim trailing space
   use {
     'mcauley-penney/tidy.nvim',
+    config = function()
+      require('tidy').setup()
+    end,
   }
 
   -- IDE
