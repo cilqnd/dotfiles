@@ -115,7 +115,10 @@ function M.setup()
       C = { '<CMD>lua require("telescope.builtin").commands()<CR>', 'Commands' },
       f = { '<CMD>lua require("telescope.builtin").git_files()<CR>', 'Git Files' },
       F = { '<CMD>lua require("telescope.builtin").find_files()<CR>', 'Files' },
-      g = { '<CMD>lua require("telescope.builtin").live_grep()<CR>', 'Live Grep' },
+      ga = { '<CMD>lua require("telescope.builtin").live_grep({ grep_open_files = true })<CR>', 'Live Grep All Buffer' },
+      gc = { '<CMD>lua require("telescope.builtin").current_buffer_fuzzy_find()<CR>', 'Live Grep Current Buffer' },
+      gd = { '<CMD>lua require("telescope.builtin").live_grep({ search_dirs = { vim.fn.expand("%:p:h") } })<CR>', 'Live Grep Current Directory' },
+      gg = { '<CMD>lua require("telescope.builtin").live_grep()<CR>', 'Live Grep Git Repository' },
       h = { '<CMD>lua require("telescope.builtin").help_tags()<CR>', 'Help' },
       -- あまり使用しないため
       -- lazy-load 対応まで待機
@@ -125,7 +128,6 @@ function M.setup()
       P = { '<CMD>lua require("telescope").extensions.packer.packer({})<CR>', 'Packer' },
       s = { '<CMD>lua require("telescope").extensions.possession.list()<CR>', 'Session' },
       t = { '<CMD>TodoTelescope<CR>', 'TODO' },
-      w = { '<CMD>lua require("telescope.builtin").current_buffer_fuzzy_find()<CR>', 'Current Buffer' },
       z = { '<CMD>lua require("telescope").extensions.zoxide.list({})<CR>', 'Change Directory (ZOXIDE)' },
       l = {
         name = 'LSP',
