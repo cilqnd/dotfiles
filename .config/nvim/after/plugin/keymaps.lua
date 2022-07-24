@@ -44,8 +44,8 @@ keymap('x', '#', [[<Plug>(asterisk-z#):<C-U>lua require('hlslens').start()<CR>]]
 keymap('x', 'g*', [[<Plug>(asterisk-gz*):<C-U>lua require('hlslens').start()<CR>]], {})
 keymap('x', 'g#', [[<Plug>(asterisk-gz#):<C-U>lua require('hlslens').start()<CR>]], {})
 
-keymap('x', 'iu', ':lua require("treesitter-unit").select()<CR>', { noremap = true })
-keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap = true })
+-- keymap('x', 'iu', ':lua require("treesitter-unit").select()<CR>', { noremap = true })
+-- keymap('x', 'au', ':lua require("treesitter-unit").select(true)<CR>', { noremap = true })
 
 keymap('x', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap = true })
 
@@ -58,8 +58,8 @@ keymap('c', '<C-F>', '<Right>', { noremap = true })
 keymap('c', '<C-B>', '<Left>', { noremap = true })
 keymap('c', '<C-D>', '<Del>', { noremap = true })
 
-keymap('o', 'iu', ':<C-U>lua require("treesitter-unit").select()<CR>', { noremap = true })
-keymap('o', 'au', ':<C-U>lua require("treesitter-unit").select(true)<CR>', { noremap = true })
+-- keymap('o', 'iu', ':<C-U>lua require("treesitter-unit").select()<CR>', { noremap = true })
+-- keymap('o', 'au', ':<C-U>lua require("treesitter-unit").select(true)<CR>', { noremap = true })
 
 keymap('o', 'ih', ':<C-U>lua require("gitsigns").select_hunk()<CR>', { noremap = true })
 
@@ -85,7 +85,7 @@ keymap('n', '<C-P>', [[<Plug>(YankyCycleBackward)]], {})
 keymap('n', 'y', [[<Plug>(YankyYank)]], {})
 keymap('x', 'y', [[<Plug>(YankyYank)]], {})
 
-keymap('n', 'm', '<CMD>lua require("marks").set()<CR>', { noremap = true })
-keymap('n', 'm;', '<CMD>lua require("marks").toggle()<CR>', { noremap = true })
-keymap('n', 'dm', '<CMD>lua require("marks").delete_line()<CR>', { noremap = true })
-keymap('n', 'dm<Space>', '<CMD>lua require("marks").delete_buf()<CR>', { noremap = true })
+-- keymap('n', 'm', '<CMD>lua require("marks").set()<CR>', { noremap = true })
+-- keymap('n', 'm;', '<CMD>lua require("marks").toggle()<CR>', { noremap = true })
+-- keymap('n', 'dm', '<CMD>lua require("marks").delete_line()<CR>', { noremap = true })
+-- keymap('n', 'dm<Space>', '<CMD>lua require("marks").delete_buf()<CR>', { noremap = true })

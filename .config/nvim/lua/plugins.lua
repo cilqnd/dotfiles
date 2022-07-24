@@ -72,6 +72,7 @@ local function plugins(use)
       },
       {
         'onsails/diaglist.nvim',
+        disable = true,
         config = function()
           require('config.diaglist').setup()
         end,
@@ -153,6 +154,7 @@ local function plugins(use)
       },
       {
         'kevinhwang91/nvim-hclipboard',
+        disable = true,
         -- コマンドからその都度 start しないと有効にならないため、InsertEnter で start するようにしたら有効になった。
         event = 'InsertEnter',
         config = function()
@@ -182,12 +184,15 @@ local function plugins(use)
       },
       {
         'nvim-telescope/telescope-project.nvim',
+        disable = true,
       },
       {
         'cljoly/telescope-repo.nvim',
+        disable = true,
       },
       {
         'nvim-telescope/telescope-packer.nvim',
+        disable = true,
       },
       {
         'nvim-telescope/telescope-fzf-native.nvim',
@@ -205,6 +210,7 @@ local function plugins(use)
       },
       {
         'AckslD/nvim-neoclip.lua',
+        disable = true,
         requires = 'tami5/sqlite.lua',
         config = function()
           require('config.nvim-neoclip').setup()
@@ -224,24 +230,29 @@ local function plugins(use)
     requires = {
       {
         'romgrk/nvim-treesitter-context',
+        -- disable = true,
         config = function()
           require('config.nvim-treesitter-context').setup()
         end,
       },
       {
         'lewis6991/spellsitter.nvim',
+        disable = true,
         config = function()
           require('config.spellsitter').setup()
         end,
       },
       {
         'nvim-treesitter/nvim-treesitter-refactor',
+        disable = true,
       },
       {
         'RRethy/nvim-treesitter-textsubjects',
+        -- disable = true,
       },
       {
         'RRethy/nvim-treesitter-endwise',
+        -- disable = true,
       },
       {
         'SmiteshP/nvim-gps',
@@ -251,6 +262,7 @@ local function plugins(use)
       },
       {
         'stevearc/aerial.nvim',
+        disable = true,
         config = function()
           require('config.aerial').setup()
         end,
@@ -260,36 +272,43 @@ local function plugins(use)
       },
       {
         'lukas-reineke/indent-blankline.nvim',
+        disable = true,
         config = function()
           require('config.indent-blankline').setup()
         end,
       },
       {
         'yioneko/nvim-yati',
+        -- disable = true,
       },
       {
         'm-demare/hlargs.nvim',
+        disable = true,
         config = function()
           require('config.hlargs').setup()
         end,
       },
       {
         'p00f/nvim-ts-rainbow',
+        -- disable = true,
       },
       {
         'David-Kunz/treesitter-unit',
+        -- disable = true,
       },
       {
         'JoosepAlviste/nvim-ts-context-commentstring',
       },
       {
         'windwp/nvim-autopairs',
+        -- disable = true,
         config = function()
           require('config.nvim-autopairs').setup()
         end,
       },
       {
         'windwp/nvim-ts-autotag',
+        -- disable = true,
       },
       {
         'folke/todo-comments.nvim',
@@ -305,6 +324,7 @@ local function plugins(use)
       },
       {
         'andymass/vim-matchup',
+        -- disable = true,
         config = function()
           require('config.matchup').setup()
         end,
@@ -354,6 +374,7 @@ local function plugins(use)
   -- trouble
   use {
     'folke/trouble.nvim',
+    disable = true,
     requires = 'kyazdani42/nvim-web-devicons',
     config = function()
       require('config.trouble').setup()
@@ -363,6 +384,7 @@ local function plugins(use)
   -- session
   use {
     'jedrzejboczar/possession.nvim',
+    disable = true,
     config = function()
       require('config.possession').setup()
     end,
@@ -372,6 +394,7 @@ local function plugins(use)
   -- diff
   use {
     'sindrets/diffview.nvim',
+    disable = true,
     config = function()
       require('config.diffview').setup()
     end,
@@ -381,12 +404,14 @@ local function plugins(use)
   -- marks
   use {
     'chentoast/marks.nvim',
+    disable = true,
     config = function()
       require('config.marks').setup()
     end,
   }
   use {
     'ThePrimeagen/harpoon',
+    disable = true,
     config = function()
       require('config.harpoon').setup()
     end,
@@ -505,6 +530,7 @@ local function plugins(use)
   }
   use {
     'luukvbaal/stabilize.nvim',
+    disable = true,
     config = function()
       require('stabilize').setup()
     end,
@@ -572,12 +598,14 @@ local function plugins(use)
   -- register
   use {
     'tversteeg/registers.nvim',
+    disable = true,
     config = function()
       require('config.registers').setup()
     end
   }
   use {
     'gbprod/yanky.nvim',
+    -- disable = true,
     config = function()
       require('config.yanky').setup()
     end

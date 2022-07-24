@@ -45,7 +45,7 @@ end
 
 local function installer()
   local function on_attach(client, bufnr)
-    require('aerial').on_attach(client, bufnr)
+    -- require('aerial').on_attach(client, bufnr)
     -- require('virtualtypes').on_attach(client)
     -- require('lsp-format').on_attach(client)
 
