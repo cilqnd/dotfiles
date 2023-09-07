@@ -1,26 +1,38 @@
 local M = {}
 
 function M.setup()
+  local keymap = vim.api.nvim_set_keymap
+  local opts = { noremap = true, silent = true }
+
+  -- tmux と nvim の移動を円滑にする
+  keymap('n', '<C-W>h', '<CMD>lua require("tmux").move_left()<CR>', opts)
+  keymap('n', '<C-W>j', '<CMD>lua require("tmux").move_bottom()<CR>', opts)
+  keymap('n', '<C-W>k', '<CMD>lua require("tmux").move_top()<CR>', opts)
+  keymap('n', '<C-W>l', '<CMD>lua require("tmux").move_right()<CR>', opts)
+  keymap('n', '<M-w>h', '<CMD>lua require("tmux").resize_left()<CR>', opts)
+  keymap('n', '<M-w>j', '<CMD>lua require("tmux").resize_bottom()<CR>', opts)
+  keymap('n', '<M-w>k', '<CMD>lua require("tmux").resize_top()<CR>', opts)
+  keymap('n', '<M-w>l', '<CMD>lua require("tmux").resize_right()<CR>', opts)
+
+  keymap('t', '<C-W>h', '<CMD>lua require("tmux").move_left()<CR>', opts)
+  keymap('t', '<C-W>j', '<CMD>lua require("tmux").move_bottom()<CR>', opts)
+  keymap('t', '<C-W>k', '<CMD>lua require("tmux").move_top()<CR>', opts)
+  keymap('t', '<C-W>l', '<CMD>lua require("tmux").move_right()<CR>', opts)
+  keymap('t', '<M-w>h', '<CMD>lua require("tmux").resize_left()<CR>', opts)
+  keymap('t', '<M-w>j', '<CMD>lua require("tmux").resize_bottom()<CR>', opts)
+  keymap('t', '<M-w>k', '<CMD>lua require("tmux").resize_top()<CR>', opts)
+  keymap('t', '<M-w>l', '<CMD>lua require("tmux").resize_right()<CR>', opts)
+
   require('tmux').setup({
-    copy_sync = {
-      -- NOTE: 有効にすると、tmux からのクリップボードをシステムより先に同期してブラウザから直接渡せなくなった。
-      enable = false,
-      ignore_buffers = { empty = false },
-      redirect_to_clipboard = true,
-      register_offset = 0,
-      sync_clipboard = true,
-      sync_deletes = true,
-      sync_unnamed = true,
+     copy_sync = {
+       -- OS から渡せなくなったため無効に
+       enable = false,
     },
     navigation = {
-      cycle_navigation = true,
       enable_default_keybindings = false,
-      persist_zoom = false,
     },
     resize = {
       enable_default_keybindings = false,
-      resize_step_x = 1,
-      resize_step_y = 1,
     }
   })
 end

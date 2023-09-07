@@ -1,5 +1,3 @@
-color cursor      default 0 bold
-color title-focus 0       4
-color title-blur  0       2
+color cursor white 1 bold
 
 # vim: ft=config

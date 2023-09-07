@@ -14,6 +14,8 @@ bind main    @c    ?git co %(commit)
 bind main    @f    >git ci --fixup %(commit) --no-verify
 bind main    @i    ?git rebase -i %(commit)
 bind main    @r    ?git revert %(commit)
+# tmux popup で delta で diff を表示
+bind main    d     @tmux popup -w 80% -h 80% -E 'DELTA_PAGER="less -RKc" git show %(commit)'
 
 bind diff    <C-n> :/^@@
 bind diff    <C-p> :?^@@
@@ -35,6 +37,8 @@ bind status  @U    ?>git restore --staged .
 bind status  @!    ?>git restore .
 bind status  @r    ?>rm %(file)
 bind status  @s    ?git stash save "%(prompt Enter stash name: )"
+# tmux popup で delta で diff を表示
+bind status  d     @tmux popup -w 80% -h 80% -E 'DELTA_PAGER="less -RKc" git diff %(file)'
 
 bind stash   P     ?>git stash pop %(stash)
 bind stash   @!    ?>git stash clear

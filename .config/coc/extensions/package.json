@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "coc-json": ">=1.4.1",
-    "coc-tsserver": ">=1.9.13"
-  }
-}

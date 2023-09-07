@@ -1,4 +1,4 @@
-\setenv PAGER 'pspg -s 17 -X --no-mouse'
+\setenv PAGER 'less -S -n -i -F -X'
 
 \pset linestyle unicode
 \pset border 2

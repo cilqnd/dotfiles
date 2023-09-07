@@ -25,6 +25,7 @@ bind-key C command-prompt -p 'save history to filename:' -I '$XDG_DATA_HOME/tmux
 
 bind-key C-t run-shell "$XDG_CONFIG_HOME/tmux/bin/tmux-popup"
 
+# tmux と nvim の連携
 is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|n?vim?x?)(diff)?$'"
 
 bind-key -n C-w if-shell "$is_vim" "send-keys C-w" "switch-client -T NAVIGATOR"

@@ -11,21 +11,6 @@ set blame-view-date-format = "%Y-%m-%d"
 set blame-view-author      = email-user
 set blame-view-line-number = yes,interval=1
 
-# set blame-view	= id:yes,color file-name:auto author:full date:default line-number:yes,interval=1 text
-# set grep-view	= file-name:no line-number:yes,interval=1 text
-# set main-view	= line-number:no,interval=5 id:yes date:relative-compact author:no commit-title:yes,graph,refs,overflow=no
-# set reflog-view	= line-number:no,interval=5 id:yes date:no author:no commit-title:yes,refs,overflow=no
-# set refs-view	= line-number:no id:no date:default author:full ref commit-title
-# set stash-view	= line-number:no,interval=5 id:no date:default author:full commit-title
-# set status-view	= line-number:no,interval=5 status:short file-name
-# set tree-view	= line-number:no,interval=5 mode author:full file-size date:default id:no file-name
-
-# set pager-view	= line-number:no,interval=5 text
-# set stage-view	= line-number:no,interval=5 text
-# set log-view	= line-number:no,interval=5 text
-# set blob-view	= line-number:no,interval=5 text
-# set diff-view	= line-number:no,interval=5 text:yes,commit-title-overflow=no
-
 set wrap-lines = true
 set line-graphics = utf-8
 set tab-size = 4
@@ -36,7 +21,6 @@ set diff-highlight = true
 set diff-options = -m --first-parent
 set diff-context = 5
 
-# set vertical-split = yes
 set vertical-split = no
 set split-view-height = 80%
 set split-view-width = 80%

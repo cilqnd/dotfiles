@@ -1,4 +1,9 @@
-firebase
-configstore
-grv
-gcloud
+firebase/
+configstore/
+grv/
+gcloud/
+grammarly-languageserver/
+
+zsh/.zsh_history
+zsh/.zcompdump
+zsh/.zsh_sessions/

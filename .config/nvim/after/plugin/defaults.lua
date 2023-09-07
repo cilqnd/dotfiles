@@ -1,65 +1,55 @@
-local g = vim.g
-
-g.did_install_default_menus = 1
-g.did_install_syntax_menu = 1
-g.loaded_shada_plugin = 1
-g.loaded_2html_plugin = 1
-g.loaded_gzip = 1
-g.loaded_man = 1
-g.loaded_matchit = 1
-g.loaded_matchparen = 1
-g.loaded_netrwPlugin = 1
-g.loaded_remote_plugins = 1
-g.loaded_spellfile_plugin = 1
-g.loaded_tarPlugin = 1
-g.loaded_tutor_mode_plugin = 1
-g.loaded_zipPlugin = 1
-g.skip_loading_mswin = 1
-
 local opt = vim.opt
 
-opt.breakindent = true
-opt.clipboard:append('unnamed')
-opt.cmdheight = 1
-opt.completeopt = 'menuone,noinsert,noselect'
-opt.confirm = true
-opt.diffopt:append('algorithm:histogram,indent-heuristic,iwhite')
+-- 色設定
+opt.termguicolors = true
+
+-- タブ設定
 opt.expandtab = true
-opt.foldlevelstart = 99
-opt.grepformat = '%f:%l:%c:%m'
-opt.grepprg = 'rg --vimgrep --no-heading --color=never --ignore-file=$XDG_CONFIG_HOME/git/.gitignore'
-opt.guicursor:append('c:ver25')
-opt.hidden = true
-opt.ignorecase = true
-opt.list = true
-opt.listchars = 'extends:>,precedes:<'
-opt.modelines = 2
-opt.mouse = 'a'
-opt.fixendofline = false
-opt.joinspaces = false
-opt.showmode = false
-opt.startofline = false
-opt.wrap = false
-opt.number = true
-opt.relativenumber = true
-opt.numberwidth = 1
-opt.pumblend = 5
-opt.pumheight = 10
-opt.scrolloff = 3
 opt.shiftwidth = 2
-opt.shortmess:append('sI')
-opt.showmatch = true
+opt.softtabstop = 0
+opt.tabstop = 2
+
+-- インデント設定
+opt.autoindent = true
+opt.cindent = true
+opt.smartindent = true
+
+-- 同じファイルを別で開いている時に自動で読み込まないように
+opt.autoread = false
+-- クリップボードを OS と共有できるように
+opt.clipboard:append('unnamed')
+-- 保存しないで閉じる時に確認するように
+opt.confirm = true
+-- undo できるように
+opt.undofile = true
+
+-- ルーラー設定
+opt.number = true
+opt.numberwidth = 1
 opt.signcolumn = 'yes:1'
-opt.smartcase = true
-opt.softtabstop = 2
+
 opt.splitbelow = true
 opt.splitright = true
-opt.tabstop = 2
-opt.timeoutlen = 500
-opt.undofile = true
-opt.updatetime = 500
-opt.winblend = 5
 
-vim.cmd('colorscheme custom')
+-- 検索設定
+opt.ignorecase = true
+opt.smartcase = true
 
-vim.cmd('set sessionoptions-=buffers')
+-- カーソル設定
+opt.guicursor = 'i:block'
+
+-- diagnostic 設定
+vim.diagnostic.config({
+    virtual_text = false,
+    float = { border = 'rounded', prefix = ' ', source = 'always' }
+})
+
+-- lsp のホバースタイル
+vim.lsp.handlers['textDocument/hover'] = vim.lsp.with(vim.lsp.handlers.hover, { border = 'rounded' })
+vim.lsp.handlers['textDocument/signatureHelp'] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = 'rounded' })
+
+-- grep のコマンド設定
+if vim.fn.executable('rg') == 1 then
+  opt.grepprg = 'rg --vimgrep --ignore-case'
+  opt.grepformat = '%f:%l:%c:%m'
+end

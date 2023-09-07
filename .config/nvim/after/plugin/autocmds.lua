@@ -1,16 +1,12 @@
+-- ヤンクした時にハイライト
 vim.cmd[[
-  augroup CursorShape
+  augroup highlight_yank
     autocmd!
-    autocmd ExitPre * set guicursor=a:ver25
+    au TextYankPost * silent! lua vim.highlight.on_yank{higroup='IncSearch', timeout=500}
+  augroup END
+
+  augroup quickfix
+    autocmd!
+    autocmd QuickFixCmdPost *grep* cwindow
   augroup END
 ]]
---
--- vim.api.nvim_create_autocommand('User', {
---   pattern = 'GitConflictDetected',
---   callback = function()
---     vim.notify('Conflict detected in '..vim.fn.expand('<afile>'))
---     vim.keymap.set('n', 'cww', function()
---       engage.conflict_buster()
---     end)
---   end
--- })

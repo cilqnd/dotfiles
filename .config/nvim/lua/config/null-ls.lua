@@ -2,33 +2,25 @@ local M = {}
 
 function M.setup()
   local null_ls = require('null-ls')
-
   null_ls.setup({
-    debounce = 150,
-    save_after_format = false,
-    root_dir = require('null-ls.utils').root_pattern '.git',
     sources = {
-      -- diagnostics
+      -- markdown
       null_ls.builtins.diagnostics.markdownlint,
-      null_ls.builtins.diagnostics.tidy,
-      null_ls.builtins.diagnostics.gitlint,
-
-      -- formatting
       null_ls.builtins.formatting.markdownlint,
-      -- null_ls.builtins.formatting.trim_newlines,
-      -- null_ls.builtins.formatting.trim_whitespace,
-      null_ls.builtins.formatting.fixjson,
-      null_ls.builtins.formatting.prettier,
 
-      -- code_actions
+      -- -- prettier
+      null_ls.builtins.formatting.prettierd,
+
+      -- eslint
+      null_ls.builtins.diagnostics.eslint_d,
+      null_ls.builtins.formatting.eslint_d,
+      null_ls.builtins.code_actions.eslint_d,
+
+      -- git
       null_ls.builtins.code_actions.gitsigns,
-      null_ls.builtins.code_actions.gitrebase,
 
-      -- completion
-      -- null_ls.builtins.completion.spell,
-
-      -- hover
-      null_ls.builtins.hover.dictionary,
+      -- stylelint
+      null_ls.builtins.formatting.stylelint,
     },
   })
 end

@@ -1,5 +1,5 @@
---color=always
---glob=!.git/*
+--glob
+!.git/
 --hidden
 --ignore-file-case-insensitive
 --smart-case

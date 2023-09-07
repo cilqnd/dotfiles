@@ -1,16 +1,15 @@
 #!/usr/bin/env sh
 
-# golang
-asdf plugin-add golang
-asdf install golang 1.15.1
-asdf global golang 1.15.1
-
-# install packages
-go get -u -v github.com/arl/gitmux
-go get -u -v github.com/mattn/memo
-go get -u -v github.com/mattn/skk-cli
-
-asdf reshim golang
+# # golang
+# asdf plugin-add golang
+# asdf install golang 1.15.1
+# asdf global golang 1.15.1
+# 
+# # install packages
+# go get -u -v github.com/arl/gitmux
+# 
+# asdf reshim golang
+brew install arl/arl/gitmux
 
 # java
 asdf plugin-add java
@@ -21,7 +20,6 @@ asdf reshim java
 
 # node
 asdf plugin-add nodejs
-# ${ASDF_DATA_DIR:=$HOME/.asdf}/plugins/nodejs/bin/import-release-team-keyring
 asdf install nodejs 12.20.0
 asdf global nodejs 12.20.0
 
@@ -38,12 +36,6 @@ asdf reshim nodejs
 asdf plugin-add python
 asdf install python 3.8.5
 asdf global python 3.8.5
-
-## install packages
-pip install requests
-pip install pipx
-
-pipx install stig
 
 asdf reshim python
 

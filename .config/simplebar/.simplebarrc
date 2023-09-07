@@ -2,20 +2,20 @@
   "global": {
     "theme": "dark",
     "floatingBar": true,
-    "noBarBg": true,
+    "noBarBg": false,
     "noColorInData": true,
     "bottomBar": false,
     "inlineSpacesOptions": true,
-    "disableNotifications": true,
+    "disableNotifications": false,
     "compactMode": true,
-    "widgetMaxWidth": "180",
+    "widgetMaxWidth": "160px",
     "spacesBackgroundColorAsForeground": false,
     "widgetsBackgroundColorAsForeground": false,
-    "font": "Hack Nerd Font",
-    "fontSize": "11px",
+    "font": "Hasklug Nerd Font, JetBrains Mono, Monaco, Menlo, monospace",
+    "fontSize": "10px",
     "yabaiPath": "/usr/local/bin/yabai",
     "shell": "bash",
-    "slidingAnimationPace": "10",
+    "slidingAnimationPace": "1",
     "externalConfigFile": true
   },
   "themes": {
@@ -24,17 +24,19 @@
   },
   "process": {
     "displayOnlyCurrent": false,
+    "centered": false,
     "showCurrentSpaceMode": false,
     "hideWindowTitle": false,
-    "displayOnlyIcon": true
+    "displayOnlyIcon": false
   },
   "spacesDisplay": {
     "exclusions": "",
     "titleExclusions": "",
+    "spacesExclusions": "",
     "exclusionsAsRegex": false,
     "displayAllSpacesOnAllScreens": false,
-    "hideDuplicateAppsInSpaces": true,
-    "displayStickyWindowsSeparately": true,
+    "hideDuplicateAppsInSpaces": false,
+    "displayStickyWindowsSeparately": false,
     "hideEmptySpaces": false,
     "showOptionsOnHover": true,
     "switchSpacesWithoutYabai": false
@@ -50,7 +52,7 @@
     "micWidget": true,
     "dateWidget": true,
     "timeWidget": true,
-    "keyboardWidget": false,
+    "keyboardWidget": true,
     "spotifyWidget": false,
     "cryptoWidget": false,
     "stockWidget": false,
@@ -63,7 +65,7 @@
     "refreshFrequency": 1800000,
     "unit": "C",
     "hideLocation": true,
-    "hideGradient": true,
+    "hideGradient": false,
     "customLocation": ""
   },
   "batteryWidgetOptions": {
@@ -74,7 +76,9 @@
   "networkWidgetOptions": {
     "refreshFrequency": 20000,
     "networkDevice": "en0",
-    "toggleWifiOnClick": true
+    "hideWifiIfDisabled": false,
+    "toggleWifiOnClick": false,
+    "hideNetworkName": false
   },
   "vpnWidgetOptions": {
     "refreshFrequency": 8000,
@@ -95,7 +99,7 @@
   "dateWidgetOptions": {
     "refreshFrequency": 30000,
     "shortDateFormat": true,
-    "locale": "en-UK",
+    "locale": "ja-JP",
     "calendarApp": ""
   },
   "timeWidgetOptions": {

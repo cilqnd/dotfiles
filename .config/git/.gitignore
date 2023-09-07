@@ -20,9 +20,6 @@ wuzz*.json
 
 .madgerc
 
-graph.svg
-graph.png
-
 .tool-versions
 
 startup.log

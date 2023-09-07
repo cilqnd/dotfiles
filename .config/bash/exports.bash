@@ -6,17 +6,19 @@ export ASDF_CONFIG_FILE="$XDG_CONFIG_HOME/asdf/asdfrc"
 
 export BASH_HOME="$XDG_CONFIG_HOME/bash"
 
+export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
+
+export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/rc"
+
 export BAT_THEME="Nord"
 
 export CURL_HOME="$XDG_CONFIG_HOME/curl"
 
-export EXINIT='let $MYVIMRC="$XDG_CONFIG_HOME/vim/vimrc" | source $MYVIMRC'
-
 export FPP_DISABLE_SPLIT=1
 
-export INPUTRC="$XDG_CONFIG_HOME/readline/inputrc"
-
 export LESS="--no-init --shift 4 --LONG-PROMPT --RAW-CONTROL-CHARS --hilite-search --ignore-case --HILITE-UNREAD"
+export LESSKEY="$XDG_CONFIG_HOME/less/.less"
+export LESSHISTFILE="$XDG_CACHE_HOME/less/history"
 
 export LESS_TERMCAP_mb=$'\e[01;31m'
 export LESS_TERMCAP_md=$'\e[01;38;5;111m'
@@ -26,45 +28,34 @@ export LESS_TERMCAP_so=$'\e[07;38;5;110m'
 export LESS_TERMCAP_ue=$'\e[0m'
 export LESS_TERMCAP_us=$'\e[01;32m'
 
-export LESSHISTFILE="$XDG_CACHE_HOME/less/history"
-
-export MYSQL_HOME="$XDG_CONFIG_HOME/mysql"
-
 export PSQLRC="$XDG_CONFIG_HOME/pg/psqlrc"
-
 export PSQL_HISTORY="$XDG_CACHE_HOME/pg/history"
 
-export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/rc"
+export LC_CTYPE="ja_JP.UTF-8"
 
-export LC_CTYPE=en_US.UTF-8
-
-HISTSIZE=10000
-HISTFILESIZE=10000
+HISTSIZE=100000
+HISTFILESIZE=100000
 HISTCONTROL=ignoreboth:erasedups
-HISTIGNORE="!(+(*\ *))"
-
-PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
-
-export EDITOR="nvim"
-
-export PAGER=less
+# HISTIGNORE='history:pwd:ls:cd'
+# HISTTIMEFORMAT='%F %T '
+#export PROMPT_COMMAND="history -n; history -w; history -c; history -r; $PROMPT_COMMAND"
+# export PROMPT_COMMAND="history -w; history -c; history -r; $PROMPT_COMMAND"
 
 export PROMPT_DIRTRIM=2
 
-COREUTILS_PATH="/usr/local/opt/coreutils/libexec/gnubin"
+export EDITOR="nvim"
 
-CARGO_PATH="$HOME/.cargo/bin"
-
-export GOPATH="$HOME/go"
-
-export GOBIN="$GOPATH/bin"
+export PAGER="less"
 
 MYSQL_PATH="/usr/local/opt/mysql@5.7/bin"
+export MYSQL_HOME="$XDG_CONFIG_HOME/mysql"
 
+export GOPATH="$HOME/go"
+export GOBIN="$GOPATH/bin"
 export DEFAULT_PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-
 export MYBIN="$HOME/bin"
-
+COREUTILS_PATH="/usr/local/opt/coreutils/libexec/gnubin"
+CARGO_PATH="$HOME/.cargo/bin"
 export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH:$GOBIN:$MYSQL_PATH:$MYBIN"
 
-export TERM=xterm-256color
+export TERM="xterm-256color"

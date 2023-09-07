@@ -1,40 +1,63 @@
 #!/usr/bin/env sh
 
 # default color
-:: default : spacebar -m config background_color 0xff2e3440 ; \
-             spacebar -m config foreground_color 0xffd8dee9
-
+:: default : spacebar -m config background_color 0xff2e3440
 # green
-:: desktop @ : spacebar -m config background_color 0xffa3be8c ; \
-               spacebar -m config foreground_color 0xff2e3440
-
+:: desktop @ : spacebar -m config background_color 0xffa3be8c
 # yellow
-:: launch @ : spacebar -m config background_color 0xffebcb8b ; \
-              spacebar -m config foreground_color 0xff2e3440
-
+:: launch @ : spacebar -m config background_color 0xffebcb8b
 # red
-:: size @ : spacebar -m config background_color 0xffbf616a ; \
-            spacebar -m config foreground_color 0xff2e3440
-
+:: size @ : spacebar -m config background_color 0xffbf616a
 # blue
-:: window @ : spacebar -m config background_color 0xff81a1c1 ; \
-              spacebar -m config foreground_color 0xff2e3440
+:: window @ : spacebar -m config background_color 0xff81a1c1
+# purple
+:: waiting @ : spacebar -m config background_color 0xff9a9ac2
+# purple
+# :: move @ : spacebar -m config background_color 0xffffffff
 
 # activate
-default < ctrl + shift - d ; desktop
-default < ctrl + shift - l ; launch
-default < ctrl + shift - s ; size
-default < ctrl + shift - w ; window
+# default < ctrl + shift - d ; desktop
+# default < ctrl + shift - l ; launch
+# default < ctrl + shift - s ; size
+# default < ctrl + shift - w ; window
+
+# test
+# https://github.com/koekeishiya/skhd/issues/60
+# activate (0x31 is space)
+default < ctrl + cmd - 0x31 ; waiting
+# waiting < ctrl - 0x31 ; default
+waiting < d ; desktop
+waiting < l ; launch
+waiting < s ; size
+waiting < w ; window
+# waiting < m ; move
+
+# move < h : yabai -m window --focus prev
+# move < l : yabai -m window --focus next
+#
+# move < h : yabai -m window --focus west
+# move < l : yabai -m window --focus east
+# move < j : yabai -m window --focus south
+# move < k : yabai -m window --focus north
+
+#move < h : yabai -m window --focus west || yabai -m window --focus east && yabai -m window --focus mouse
+#move < l : yabai -m window --focus east || yabai -m window --focus west && yabai -m window --focus mouse
+#move < j : yabai -m window --focus south || yabai -m window --focus north && yabai -m window --focus mouse
+#move < k : yabai -m window --focus north || yabai -m window --focus south && yabai -m window --focus mouse
+
+# desktop, launch, size, window < escape ; default
+# desktop, launch, size, window < ctrl - 0x21 ; default
 
 # de-activate (0x21 is [)
-desktop, launch, size, window < escape ; default
-desktop, launch, size, window < ctrl - 0x21 ; default
+waiting, desktop, launch, size, window < ctrl + cmd - 0x31 ; default
+waiting, desktop, launch, size, window < escape ; default
+waiting, desktop, launch, size, window < ctrl - 0x21 ; default
 
 # 同じ key で default に戻れるように
-desktop < ctrl + shift - d ; default
-launch < ctrl + shift - l ; default
-size < ctrl + shift - s ; default
-window < ctrl + shift - w ; default
+# desktop < ctrl + shift - d ; default
+# launch < ctrl + shift - l ; default
+# size < ctrl + shift - s ; default
+# window < ctrl + shift - w ; default
 
 ### fast control
 # focus window (0x21 is '[', 0x1E is ']')
@@ -160,6 +183,10 @@ desktop < r : yabai -m space --rotate 90
 # balance all windows (0x18 is =)
 desktop < 0x18 : yabai -m space --balance ; skhd --key 'escape'
 
+# switch split type
+desktop < h : yabai -m config split_type horizontal ; skhd --key 'escape'
+desktop < v : yabai -m config split_type vertical ; skhd --key 'escape'
+
 ### launch mode
 # launch < return : open -a Alacritty; \
 #                   open -a "Google Chrome"; \
@@ -170,18 +197,18 @@ desktop < 0x18 : yabai -m space --balance ; skhd --key 'escape'
 #                   skhd --key 'escape'
 launch < a : open -na Alacritty ; skhd --key 'escape'
 launch < c : open -na "Google Chrome" ; skhd --key 'escape'
-launch < d : open -na "Deepl" ; skhd --key 'escape'
+# launch < d : open -na "Deepl" ; skhd --key 'escape'
 launch < f : open ~ ; skhd --key 'escape'
-launch < r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; \
-             launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; \
-             launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; \
-             osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; \
-             skhd --key 'escape'
+# launch < r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; \
+#              launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; \
+#              launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; \
+#              osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; \
+#              skhd --key 'escape'
 launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; skhd --key 'escape'
 launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; skhd --key 'escape'
-launch < y : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai" ; skhd --key 'escape'
+launch < y : yabai --restart-service ; skhd --key 'escape'
 launch < ctrl + shift - a : open -a "About This Mac" ; skhd --key 'escape'
-launch < ctrl + shift - s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.skhd" ; skhd --key 'escape'
+launch < ctrl + shift - s : skhd --restart-service ; skhd --key 'escape'
 
 ### window mode
 # swap window

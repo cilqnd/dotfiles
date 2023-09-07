@@ -17,9 +17,6 @@ brew bundle --verbose
 # install tmux plugins
 ./tmux.sh
 
-# install vim plugins
-./neovim.sh
-
 # install ranger plugins
 ./ranger.sh
 
@@ -36,6 +33,3 @@ brew services start spacebar
 
 # install yabai sa
 sudo yabai --install-sa
-
-# clone memo
-git clone https://github.com/cilqnd/memo $HOME/memo

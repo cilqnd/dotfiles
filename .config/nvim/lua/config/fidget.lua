@@ -2,13 +2,9 @@ local M = {}
 
 function M.setup()
   require('fidget').setup({
-    align = {
-      bottom = true,
-      right = true,
-    },
     window = {
-      relative = 'win',
-      blend = 5,
+      blend = 0,
+      border = 'rounded',
       zindex = nil,
     },
   })

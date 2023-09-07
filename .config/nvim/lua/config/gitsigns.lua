@@ -1,25 +1,24 @@
 local M = {}
 
 function M.setup()
-  require('gitsigns').setup({
-    signs = {
-      add          = { hl = 'GitSignsAdd'   , text = '▎', numhl='GitSignsAddNr'   , linehl='GitSignsAddLn' },
-      change       = { hl = 'GitSignsChange', text = '▎', numhl='GitSignsChangeNr', linehl='GitSignsChangeLn' },
-      delete       = { hl = 'GitSignsDelete', text = '▎', numhl='GitSignsDeleteNr', linehl='GitSignsDeleteLn' },
-      topdelete    = { hl = 'GitSignsDelete', text = '▎', numhl='GitSignsDeleteNr', linehl='GitSignsDeleteLn' },
-      changedelete = { hl = 'GitSignsChange', text = '▎', numhl='GitSignsChangeNr', linehl='GitSignsChangeLn' },
-    },
-    signcolumn = true,
-    numhl = true,
+  local gitsigns = require('gitsigns')
+
+  gitsigns.setup({
     linehl = false,
+    numhl = true,
+    signcolumn = true,
     word_diff = false,
-    keymaps = {},
+
+    on_attach = function(bufnr)
+      local bufopts = { buffer = bufnr, expr = true }
+      vim.keymap.set('n', '[g', function() if vim.wo.diff then return '[g' end vim.schedule(function() gitsigns.prev_hunk() end) return '<Ignore>' end, bufopts)
+      vim.keymap.set('n', ']g', function() if vim.wo.diff then return ']g' end vim.schedule(function() gitsigns.next_hunk() end) return '<Ignore>' end, bufopts)
+
+      vim.api.nvim_set_hl(0, 'GitSignsAddPreview', { link = 'GitGutterAdd' })
+      vim.api.nvim_set_hl(0, 'GitSignsDeletePreview', { link = 'GitGutterDelete' })
+    end,
     preview_config = {
-      border = 'none',
-      style = 'minimal',
-      relative = 'cursor',
-      row = 0,
-      col = 1
+      border = 'rounded',
     },
   })
 end
