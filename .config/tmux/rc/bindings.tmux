@@ -7,6 +7,7 @@ bind-key a set-window-option synchronize-panes
 bind-key c   new-window -c $HOME
 bind-key %   split-window -h -c '#{pane_current_path}'
 bind-key '"' split-window -v -c '#{pane_current_path}'
+bind-key ! break-pane
 
 bind-key P swap-window -t :- \; select-window -t :-
 bind-key N swap-window -t :+ \; select-window -t :+
