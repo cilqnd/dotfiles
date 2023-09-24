@@ -60,3 +60,5 @@ export PAGER="less"
 #export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH:$GOBIN:$MYSQL_PATH:$MYBIN"
 
 #export TERM="xterm-256color"
+
+#export DOCKER_HOST=unix://$HOME/.lima/docker/sock/docker.sock
