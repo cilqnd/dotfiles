@@ -61,4 +61,4 @@ export PAGER="less"
 
 #export TERM="xterm-256color"
 
-#export DOCKER_HOST=unix://$HOME/.lima/docker/sock/docker.sock
+export DOCKER_HOST=unix://$HOME/.lima/docker/sock/docker.sock
