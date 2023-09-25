@@ -7,7 +7,7 @@ set-option -g  history-limit 10000
 set-option -g  message-command-style 'fg=#81A1C1'
 set-option -g  message-style 'fg=#81A1C1'
 set-option -g  mouse on
-set-option -g  pane-active-border-style 'fg=#2e3440'
+set-option -g  pane-active-border-style 'fg=brightblack'
 set-option -g  pane-border-format ''
 set-option -g  pane-border-status bottom
 set-option -g  pane-border-style 'fg=#2e3440'
