@@ -78,6 +78,7 @@ local plugins = {
 
   {
     'jose-elias-alvarez/null-ls.nvim',
+    enabled = false,
     dependencies = { 'nvim-lua/plenary.nvim' },
     config = function()
       require('config.null-ls').setup()
