@@ -1,9 +1,0 @@
-{
-  "stackOrchestrator" : "swarm",
-  "auths" : {
-
-  },
-  "experimental" : "disabled",
-  "detachKeys" : "ctrl-[,q",
-  "credsStore" : "desktop"
-}
