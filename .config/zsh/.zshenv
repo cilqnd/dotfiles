@@ -59,6 +59,8 @@ export PAGER="less"
 #CARGO_PATH="$HOME/.cargo/bin"
 #export PATH="$COREUTILS_PATH:/usr/local/sbin:$DEFAULT_PATH:$HOME/.local/bin:$CARGO_PATH:$GOBIN:$MYSQL_PATH:$MYBIN"
 
+export PATH="$PATH:$HOME/bin"
+
 #export TERM="xterm-256color"
 
 export DOCKER_HOST=unix://$HOME/.lima/docker/sock/docker.sock
