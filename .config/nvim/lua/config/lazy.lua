@@ -84,6 +84,13 @@ local plugins = {
       require('config.null-ls').setup()
     end,
   },
+  {
+    'nvimtools/none-ls.nvim',
+    dependencies = { 'nvim-lua/plenary.nvim', 'vim-test/vim-test' },
+    config = function()
+      require('config.null-ls').setup()
+    end,
+  },
 
   -- color
   {
