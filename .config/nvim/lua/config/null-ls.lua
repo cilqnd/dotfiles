@@ -9,12 +9,12 @@ function M.setup()
       null_ls.builtins.formatting.markdownlint,
 
       -- -- prettier
-      null_ls.builtins.formatting.prettier,
+      null_ls.builtins.formatting.prettierd,
 
       -- eslint
-      null_ls.builtins.diagnostics.eslint,
-      null_ls.builtins.formatting.eslint,
-      null_ls.builtins.code_actions.eslint,
+      null_ls.builtins.diagnostics.eslint_d,
+      null_ls.builtins.formatting.eslint_d,
+      null_ls.builtins.code_actions.eslint_d,
 
       -- git
       null_ls.builtins.code_actions.gitsigns,
