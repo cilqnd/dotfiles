@@ -5,7 +5,7 @@ yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
 sudo yabai --load-sa
 
 # bar settings
-yabai -m config external_bar all:32:0
+# yabai -m config external_bar all:32:0
 
 # global settings
 # yabai -m config mouse_follows_focus          on
