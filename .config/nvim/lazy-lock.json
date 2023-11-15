@@ -32,5 +32,5 @@
   "tig-explorer.vim": { "branch": "master", "commit": "a75ee59636bc0a1659d372e3a4e8b35d167e3df5" },
   "tmux.nvim": { "branch": "main", "commit": "ea67d59721eb7e12144ce2963452e869bfd60526" },
   "vim-startuptime": { "branch": "master", "commit": "454b3de856b7bd298700de33d79774ca9b9e3875" },
-  "vim-test": { "branch": "master", "commit": "9d7cd9f4685917df18a6d49af10680c45054c524" }
+  "vim-test": { "branch": "master", "commit": "6d054a713d601291c01c42197796644cf00ca9f2" }
 }
