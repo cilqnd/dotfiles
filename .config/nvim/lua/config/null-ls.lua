@@ -31,12 +31,8 @@ function M.setup()
       null_ls.builtins.formatting.stylelint,
 
       -- sqlfluff
-      null_ls.builtins.diagnostics.sqlfluff.with({
-        extra_args = { "--dialect", "sqlite" },
-      }),
-      null_ls.builtins.formatting.sqlfluff.with({
-        extra_args = { "--dialect", "sqlite" },
-      }),
+      null_ls.builtins.diagnostics.sqlfluff,
+      null_ls.builtins.formatting.sqlfluff,
     },
   })
 end
