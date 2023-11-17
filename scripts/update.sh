@@ -36,5 +36,5 @@ echo '\n'
 # update brew packages
 echo '=== BREW start ==='
 brew update
-brew upgrade
+brew upgrade --greedy
 echo '=== BREW done ==='
