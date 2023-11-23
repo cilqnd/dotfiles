@@ -237,10 +237,9 @@ local plugins = {
 
   -- import で size 確認
   {
-    'barrett-ruth/import-cost.nvim',
-    build = 'sh install.sh npm',
-    config = true
-  },
+    'yardnsm/vim-import-cost',
+    build = 'npm install --production',
+  }
 }
 
 function M.setup()
