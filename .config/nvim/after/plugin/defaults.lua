@@ -40,7 +40,7 @@ opt.guicursor = 'i:block'
 
 -- diagnostic 設定
 vim.diagnostic.config({
-    virtual_text = false,
+    virtual_text = true,
     float = { border = 'rounded', prefix = ' ', source = 'always' }
 })
 

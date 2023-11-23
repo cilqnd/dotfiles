@@ -233,7 +233,14 @@ local plugins = {
       { "nvim-lua/plenary.nvim" },
       { "nvim-treesitter/nvim-treesitter" }
     }
-  }
+  },
+
+  -- import で size 確認
+  {
+    'barrett-ruth/import-cost.nvim',
+    build = 'sh install.sh npm',
+    config = true
+  },
 }
 
 function M.setup()
