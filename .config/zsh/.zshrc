@@ -15,3 +15,6 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
 # Ctrl-r の逆
 stty -ixon
+
+# zsh: no matches found の軽減
+# setopt nonomatch
