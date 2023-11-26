@@ -5,8 +5,8 @@ function M.setup()
   null_ls.setup({
     sources = {
       -- markdown
-      null_ls.builtins.diagnostics.markdownlint,
-      null_ls.builtins.formatting.markdownlint,
+      -- null_ls.builtins.diagnostics.markdownlint,
+      -- null_ls.builtins.formatting.markdownlint,
 
       -- prettier
       -- null_ls.builtins.formatting.prettier,
