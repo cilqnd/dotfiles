@@ -17,7 +17,8 @@ keymap('n', '[L', '<CMD>lfirst<CR>', opts)
 keymap('n', ']L', '<CMD>llast<CR>', opts)
 
 -- diagnostic
-keymap('n', '<Leader>d', vim.diagnostic.setloclist, opts)
+keymap('n', '<Leader>dq', vim.diagnostic.setqflist, opts)
+keymap('n', '<Leader>dl', vim.diagnostic.setloclist, opts)
 keymap('n', '<Leader>e', function() vim.diagnostic.open_float({ border = 'rounded', prefix = ' ', source = 'always' }) end, opts)
 keymap('n', '[d', vim.diagnostic.goto_prev, opts)
 keymap('n', ']d', vim.diagnostic.goto_next, opts)
