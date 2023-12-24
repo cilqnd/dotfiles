@@ -2,7 +2,7 @@
 
 spacebar -m config display main
 spacebar -m config position top
-spacebar -m config height 5
+spacebar -m config height 2
 spacebar -m config background_color 0xff2e3440
 spacebar -m config foreground_color 0xffd8dee9
 
