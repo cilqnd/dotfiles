@@ -1,0 +1,39 @@
+[colors]
+draw_bold_text_with_bright_colors = true
+
+[env]
+TERM = "alacritty"
+
+[font.bold]
+family = "Hasklug Nerd Font"
+style = "Bold"
+
+[font.italic]
+family = "Hasklug Nerd Font"
+style = "Italic"
+
+[font.normal]
+family = "Hasklug Nerd Font"
+style = "Regular"
+
+[[keyboard.bindings]]
+chars = "\u001Bw"
+key = "W"
+mods = "Alt"
+
+[mouse]
+hide_when_typing = true
+
+[scrolling]
+history = 100000
+
+[window]
+decorations = "buttonless"
+dynamic_padding = true
+dynamic_title = true
+startup_mode = "Windowed"
+title = "Terminal"
+
+[window.padding]
+x = 10
+y = 5
