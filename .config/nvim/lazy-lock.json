@@ -22,16 +22,16 @@
   "nvim-highlight-colors": { "branch": "main", "commit": "231547093a788b925b8fc36351ad422701c3a8c8" },
   "nvim-lspconfig": { "branch": "master", "commit": "9099871a7c7e1c16122e00d70208a2cd02078d80" },
   "nvim-surround": { "branch": "main", "commit": "633a0ab03159569a66b65671b0ffb1a6aed6cf18" },
-  "nvim-treesitter": { "branch": "master", "commit": "7d0b4756aba3b220d38ec0443c6cc10944060dd7" },
+  "nvim-treesitter": { "branch": "master", "commit": "7a2c6211d6f550988fccd8800de8426d5e480a2d" },
   "plenary.nvim": { "branch": "master", "commit": "55d9fe89e33efd26f532ef20223e5f9430c8b0c0" },
   "qf_helper.nvim": { "branch": "master", "commit": "582838f2601c6a7517b010d8acafba6a1eb4c14a" },
   "ranger-explorer.vim": { "branch": "master", "commit": "ce4dbed33ab257c69cb5dc2d28f3454f6ecdf2cd" },
   "refactoring.nvim": { "branch": "master", "commit": "156532476deb10b1b2a32cb38e1078b3f9951c42" },
-  "skkeleton": { "branch": "main", "commit": "2518fbffa5ec80b5d43de2d429cb69b67f865f25" },
+  "skkeleton": { "branch": "main", "commit": "fbc6607673c3256fd6ba02b6d8f0799f5336b913" },
   "skkeleton_indicator.nvim": { "branch": "main", "commit": "8acf07b2cde9307f04f65a0253a754de153ab7f5" },
   "tig-explorer.vim": { "branch": "master", "commit": "a75ee59636bc0a1659d372e3a4e8b35d167e3df5" },
   "tmux.nvim": { "branch": "main", "commit": "ea67d59721eb7e12144ce2963452e869bfd60526" },
   "vim-import-cost": { "branch": "master", "commit": "392ce68f4cf7f2c6aa73cef56ae1b770f985df16" },
   "vim-startuptime": { "branch": "master", "commit": "454b3de856b7bd298700de33d79774ca9b9e3875" },
-  "vim-test": { "branch": "master", "commit": "469e3bd8294a4c28ec5fc38357fdef02d25dd2ae" }
+  "vim-test": { "branch": "master", "commit": "20dbfe1c519097c19dae69e127e9f613bdbed44a" }
 }
