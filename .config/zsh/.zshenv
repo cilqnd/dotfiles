@@ -66,4 +66,4 @@ export PATH="$PATH:$HOME/bin"
 export DOCKER_HOST=unix://$HOME/.lima/docker/sock/docker.sock
 
 # eslint_d で flat config を読み込めるように。そのうち不要になる。
-export ESLINT_USE_FLAT_CONFIG=true
+# export ESLINT_USE_FLAT_CONFIG=true
