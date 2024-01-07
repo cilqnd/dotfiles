@@ -17,4 +17,5 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 stty -ixon
 
 # zsh: no matches found の軽減
+# 自動で escape
 # setopt nonomatch

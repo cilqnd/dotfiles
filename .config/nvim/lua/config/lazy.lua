@@ -239,7 +239,7 @@ local plugins = {
   {
     'yardnsm/vim-import-cost',
     build = 'npm install --production',
-  }
+  },
 }
 
 function M.setup()
