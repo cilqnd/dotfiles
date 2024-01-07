@@ -33,5 +33,5 @@
   "tmux.nvim": { "branch": "main", "commit": "ea67d59721eb7e12144ce2963452e869bfd60526" },
   "vim-import-cost": { "branch": "master", "commit": "392ce68f4cf7f2c6aa73cef56ae1b770f985df16" },
   "vim-startuptime": { "branch": "master", "commit": "454b3de856b7bd298700de33d79774ca9b9e3875" },
-  "vim-test": { "branch": "master", "commit": "5a29d812a466ec12c6adfecab9fab808c7f6730f" }
+  "vim-test": { "branch": "master", "commit": "39a442069e2c623099c99118c523811da46ac5a3" }
 }
