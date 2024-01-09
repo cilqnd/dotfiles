@@ -53,3 +53,8 @@ if vim.fn.executable('rg') == 1 then
   opt.grepprg = 'rg --vimgrep --ignore-case'
   opt.grepformat = '%f:%l:%c:%m'
 end
+
+-- netrw
+vim.g.netrw_liststyle = 3
+vim.g.netrw_preview = 1
+-- vim.g.netrw_altv = 1
