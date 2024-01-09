@@ -39,6 +39,13 @@ keymap('n', '<Leader>8', '8gt', opts)
 keymap('n', '<Leader>9', '9gt', opts)
 keymap('n', '<Leader>0', '0gt', opts)
 
+-- netrw
+-- keymap('n', '<Leader>ee', '<CMD>Explore<CR>', opts)
+-- keymap('n', '<Leader>ev', '<CMD>Vexplore<CR>', opts)
+-- keymap('n', '<Leader>es', '<CMD>Sexplore<CR>', opts)
+-- keymap('n', '<Leader>el', '<CMD>Lexplore<CR>', opts)
+-- keymap('n', '<Leader>et', '<CMD>Texplore<CR>', opts)
+
 -- カレントバッファ以外閉じる
 keymap('n', '<Leader>b', '<CMD>%bdelete | edit # | normal `"<CR>', opts)
 
