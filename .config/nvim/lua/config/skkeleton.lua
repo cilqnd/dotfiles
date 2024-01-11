@@ -10,13 +10,16 @@ function M.setup()
         \ 'acceptIllegalResult': v:false,
         \ 'completionRankFile': '~/.cache/.skkeleton-rank.json',
         \ 'eggLikeNewline': v:true,
-        \ 'globalJisyo': '~/Dev/dict/SKK-JISYO.L',
+        \ 'globalDictionaries': ['~/Dev/dict/SKK-JISYO.L', 'euc-jp'],
         \ 'immediatelyCancel': v:false,
+        \ 'immediatelyDictionaryRW': v:true,
+        \ 'immediatelyOkuriConvert': v:true,
         \ 'keepState': v:true,
+        \ 'keepMode': v:true,
         \ 'registerConvertResult': v:true,
         \ 'showCandidatesCount': 1,
         \ 'usePopup': v:true,
-        \ 'userJisyo': '~/.cache/.skk-user-jisyo',
+        \ 'userDictionary': '~/.cache/.skk-user-jisyo',
         \ })
     endfunction
 
