@@ -61,3 +61,5 @@ vim.g.netrw_preview = 1
 -- netrw で mv できるように
 -- https://vonheikemen.github.io/devlog/tools/using-netrw-vim-builtin-file-explorer/
 vim.g.netrw_keepdir = 0
+vim.g.netrw_winsize = 30
+vim.g.netrw_localcopydircmd = 'cp -r'
