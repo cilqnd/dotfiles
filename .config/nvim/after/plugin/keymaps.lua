@@ -45,7 +45,10 @@ keymap('n', '<Leader>0', '0gt', opts)
 -- keymap('n', '<Leader>es', '<CMD>Sexplore<CR>', opts)
 -- keymap('n', '<Leader>el', '<CMD>Lexplore<CR>', opts)
 -- keymap('n', '<Leader>et', '<CMD>Texplore<CR>', opts)
-keymap('n', '<Leader>dd', '<CMD>Lexplore %:p:h<CR>', opts)
+
+-- keymap('n', '<Leader>dd', '<CMD>Lexplore %:p:h<CR>', opts)
+-- keymap('n', '<Leader>dc', '<CMD>Lexplore<CR>', opts)
+keymap('n', '<Leader>dd', '<CMD>execute "Lexplore" fnameescape(expand("%:p:h"))<CR>', opts)
 keymap('n', '<Leader>dc', '<CMD>Lexplore<CR>', opts)
 
 vim.cmd[[
