@@ -56,7 +56,7 @@ end
 
 -- netrw
 vim.g.netrw_liststyle = 0
-vim.g.netrw_preview = 1
+-- vim.g.netrw_preview = 1
 -- vim.g.netrw_altv = 1
 -- netrw で mv できるように
 -- https://vonheikemen.github.io/devlog/tools/using-netrw-vim-builtin-file-explorer/

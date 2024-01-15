@@ -155,6 +155,7 @@ local plugins = {
   -- ranger
   {
     'iberianpig/ranger-explorer.vim',
+    enabled = false,
     keys = { '<Leader>r' },
     config = function()
       require('config.ranger-explorer').setup()

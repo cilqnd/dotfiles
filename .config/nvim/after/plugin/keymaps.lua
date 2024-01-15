@@ -48,8 +48,8 @@ keymap('n', '<Leader>0', '0gt', opts)
 
 -- keymap('n', '<Leader>dd', '<CMD>Lexplore %:p:h<CR>', opts)
 -- keymap('n', '<Leader>dc', '<CMD>Lexplore<CR>', opts)
-keymap('n', '<Leader>dd', '<CMD>execute "Lexplore" fnameescape(expand("%:p:h"))<CR>', opts)
-keymap('n', '<Leader>dc', '<CMD>Lexplore<CR>', opts)
+keymap('n', '<Leader>ee', '<CMD>execute "Lexplore" fnameescape(expand("%:p:h"))<CR>', opts)
+keymap('n', '<Leader>ec', '<CMD>Lexplore<CR>', opts)
 
 vim.cmd[[
   function! NetrwMapping()
@@ -60,7 +60,7 @@ vim.cmd[[
     nmap <buffer> P <C-w>z
 
     nmap <buffer> L <CR>:Lexplore<CR>
-    nmap <buffer> <Leader>dd :Lexplore<CR>
+    nmap <buffer> <Leader>ee :Lexplore<CR>
 
     nmap <buffer> <TAB> mf
     nmap <buffer> <S-TAB> mF
