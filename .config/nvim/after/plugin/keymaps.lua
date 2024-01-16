@@ -91,6 +91,11 @@ vim.cmd[[
     autocmd filetype netrw call NetrwMapping()
   augroup END
 
+  augroup AutoDeleteNetrwHiddenBuffers
+    autocmd!
+    autocmd fileType netrw setlocal bufhidden=wipe
+  augroup end
+
   function! NetrwRemoveRecursive()
     if &filetype ==# 'netrw'
       cnoremap <buffer> <CR> rm -r<CR>

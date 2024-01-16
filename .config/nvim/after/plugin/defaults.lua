@@ -55,16 +55,15 @@ if vim.fn.executable('rg') == 1 then
 end
 
 -- netrw
-vim.cmd[[
+vim.api.nvim_exec([[
   let g:netrw_liststyle = 0
   let g:netrw_banner = 0
   let g:netrw_keepdir = 0
-  let g:netrw_winsize = 30
+  let g:netrw_winsize = 20
+  " let g:netrw_browse_split = 4
+  let g:netrw_preview = 0
+  let g:netrw_alto = 0
+  let g:netrw_altv = 0
   let g:netrw_localcopydircmd = 'cp -r'
   let g:netrw_list_hide = '\(^\|\s\s\)\zs\.\S\+'
-  " vim.g.netrw_preview = 1
-  " vim.g.netrw_altv = 1
-  " let g:netrw_hide = 1
-  " netrw で mv できるように
-  " https://vonheikemen.github.io/devlog/tools/using-netrw-vim-builtin-file-explorer/
-]]
+]], false)
