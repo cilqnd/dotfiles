@@ -227,6 +227,7 @@ local plugins = {
   -- refactoring
   {
     'ThePrimeagen/refactoring.nvim',
+    enabled = false,
     config = function()
       require('config.refactoring').setup()
     end,
@@ -239,6 +240,7 @@ local plugins = {
   -- import で size 確認
   {
     'yardnsm/vim-import-cost',
+    enabled = false,
     build = 'npm install --production',
   },
 }

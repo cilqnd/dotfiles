@@ -48,11 +48,40 @@ keymap('n', '<Leader>0', '0gt', opts)
 
 -- keymap('n', '<Leader>dd', '<CMD>Lexplore %:p:h<CR>', opts)
 -- keymap('n', '<Leader>dc', '<CMD>Lexplore<CR>', opts)
-keymap('n', '<Leader>ee', '<CMD>execute "Lexplore" fnameescape(expand("%:p:h"))<CR>', opts)
+-- keymap('n', '<Leader>ee', '<CMD>execute "Lexplore" fnameescape(expand("%:p:h"))<CR>', opts)
+keymap('n', '<Leader>e', '<CMD>call ToggleNetrw()<CR>', opts)
 -- keymap('n', '<Leader>ee', '<CMD>Lexplore .<CR>', opts)
-keymap('n', '<Leader>er', '<CMD>Lexplore<CR>', opts)
+-- keymap('n', '<Leader>er', '<CMD>Lexplore<CR>', opts)
 
 vim.cmd[[
+  " let g:NetrwIsOpen=0
+  " function! ToggleNetrw()
+  "   if g:NetrwIsOpen
+  "       let i = bufnr("$")
+  "       while (i >= 1)
+  "           if (getbufvar(i, "&filetype") == "netrw")
+  "               silent exe "bwipeout " . i
+  "           endif
+  "           let i-=1
+  "       endwhile
+  "       let g:NetrwIsOpen=0
+  "   else
+  "       let g:NetrwIsOpen=1
+  "       silent Vexplore
+  "   endif
+  " endfunction
+
+  let g:NetrwIsOpen=0
+  function! ToggleNetrw()
+    if g:NetrwIsOpen
+      silent Rexplore
+      let g:NetrwIsOpen=0
+    else
+      silent Explore
+      let g:NetrwIsOpen=1
+    endif
+  endfunction
+
   function! NetrwMapping()
     nmap <buffer> H u
     nmap <buffer> h -^
@@ -60,14 +89,14 @@ vim.cmd[[
     nmap <buffer> . gh
     nmap <buffer> P <C-w>z
 
-    nmap <buffer> L <CR>:Lexplore<CR>
-    nmap <buffer> <Leader>ee :Lexplore<CR>
+    " nmap <buffer> L <CR>:Lexplore<CR>
+    " nmap <buffer> <Leader>ee :Lexplore<CR>
 
     nmap <buffer> <TAB> mf
     nmap <buffer> <S-TAB> mF
     nmap <buffer> <Leader><TAB> mu
 
-    nmap <buffer> ff %:w<CR>:buffer #<CR>
+    nmap <buffer> ff %:w<CR>:Rexplore<CR>
     nmap <buffer> fe R
     nmap <buffer> fc mc
     nmap <buffer> fC mtmc
@@ -91,10 +120,10 @@ vim.cmd[[
     autocmd filetype netrw call NetrwMapping()
   augroup END
 
-  augroup AutoDeleteNetrwHiddenBuffers
-    autocmd!
-    autocmd fileType netrw setlocal bufhidden=wipe
-  augroup end
+  " augroup AutoDeleteNetrwHiddenBuffers
+  "   autocmd!
+  "   autocmd fileType netrw setlocal bufhidden=wipe
+  " augroup end
 
   function! NetrwRemoveRecursive()
     if &filetype ==# 'netrw'
