@@ -35,7 +35,7 @@ function M.setup()
       null_ls.builtins.formatting.sqlfluff,
 
       -- biome
-      null_ls.builtins.formatting.biome,
+      -- null_ls.builtins.formatting.biome,
     },
   })
 end
