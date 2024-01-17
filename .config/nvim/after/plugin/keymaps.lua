@@ -49,38 +49,48 @@ keymap('n', '<Leader>0', '0gt', opts)
 -- keymap('n', '<Leader>dd', '<CMD>Lexplore %:p:h<CR>', opts)
 -- keymap('n', '<Leader>dc', '<CMD>Lexplore<CR>', opts)
 -- keymap('n', '<Leader>ee', '<CMD>execute "Lexplore" fnameescape(expand("%:p:h"))<CR>', opts)
-keymap('n', '<Leader>e', '<CMD>call ToggleNetrw()<CR>', opts)
 -- keymap('n', '<Leader>ee', '<CMD>Lexplore .<CR>', opts)
 -- keymap('n', '<Leader>er', '<CMD>Lexplore<CR>', opts)
+-- keymap('n', '<Leader>n', '<CMD>call ToggleNetrw()<CR>', opts)
+keymap('n', '<Leader>dd', '<CMD>Explore<CR>', opts)
 
 vim.cmd[[
+  " if &columns < 90
+  "   " If the screen is small, occupy half
+  "   let g:netrw_winsize = 50
+  " else
+  "   " else take 30%
+  "   let g:netrw_winsize = 20
+  " endif
+
   " let g:NetrwIsOpen=0
   " function! ToggleNetrw()
   "   if g:NetrwIsOpen
-  "       let i = bufnr("$")
-  "       while (i >= 1)
-  "           if (getbufvar(i, "&filetype") == "netrw")
-  "               silent exe "bwipeout " . i
-  "           endif
-  "           let i-=1
-  "       endwhile
-  "       let g:NetrwIsOpen=0
+  "     let i = bufnr("$")
+  "     while (i >= 1)
+  "       if (getbufvar(i, "&filetype") == "netrw")
+  "         silent exe "bwipeout " . i
+  "       endif
+  "       let i-=1
+  "     endwhile
+  "     let g:NetrwIsOpen=0
   "   else
-  "       let g:NetrwIsOpen=1
-  "       silent Vexplore
+  "     let g:NetrwIsOpen=1
+  "     silent Vexplore
+  "     " silent Explore
   "   endif
   " endfunction
 
-  let g:NetrwIsOpen=0
-  function! ToggleNetrw()
-    if g:NetrwIsOpen
-      silent Rexplore
-      let g:NetrwIsOpen=0
-    else
-      silent Explore
-      let g:NetrwIsOpen=1
-    endif
-  endfunction
+  " let g:NetrwIsOpen=0
+  " function! ToggleNetrw()
+  "   if g:NetrwIsOpen
+  "     silent Rexplore
+  "     let g:NetrwIsOpen=0
+  "   else
+  "     silent Explore
+  "     let g:NetrwIsOpen=1
+  "   endif
+  " endfunction
 
   function! NetrwMapping()
     nmap <buffer> H u
@@ -91,12 +101,14 @@ vim.cmd[[
 
     " nmap <buffer> L <CR>:Lexplore<CR>
     " nmap <buffer> <Leader>ee :Lexplore<CR>
+    nmap <buffer> <Leader>dd :Rexplore<CR>
 
     nmap <buffer> <TAB> mf
     nmap <buffer> <S-TAB> mF
     nmap <buffer> <Leader><TAB> mu
 
     nmap <buffer> ff %:w<CR>:Rexplore<CR>
+    " nmap <buffer> ff %:w<CR>:buffer #<CR>
     nmap <buffer> fe R
     nmap <buffer> fc mc
     nmap <buffer> fC mtmc
