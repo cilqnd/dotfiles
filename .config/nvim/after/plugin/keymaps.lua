@@ -53,6 +53,7 @@ keymap('n', '<Leader>0', '0gt', opts)
 -- keymap('n', '<Leader>er', '<CMD>Lexplore<CR>', opts)
 -- keymap('n', '<Leader>n', '<CMD>call ToggleNetrw()<CR>', opts)
 keymap('n', '<Leader>dd', '<CMD>Explore<CR>', opts)
+keymap('n', '<Leader>dr', '<CMD>Rexplore<CR>', opts)
 
 vim.cmd[[
   " if &columns < 90
