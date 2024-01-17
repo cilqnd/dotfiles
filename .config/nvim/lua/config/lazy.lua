@@ -166,6 +166,7 @@ local plugins = {
   -- tig
   {
     'iberianpig/tig-explorer.vim',
+    -- enabled = false,
     keys = { '<Leader>g' },
     config = function()
       require('config.tig-explorer').setup()
