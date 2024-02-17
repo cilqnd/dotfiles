@@ -23,12 +23,11 @@ set-option -g  status-keys vi
 # 左側に prefix 入力中か表示
 set-option -g  status-left '#{prefix_highlight} #[fg=#eceff4]Session:#S '
 set-option -g  status-left-length 0
-set-option -g  status-position bottom
 # 右端に Git 情報を表示
-set-option -g  status-right '#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.yaml "#{pane_current_path}")'
-# set-option -g  status-right ''
+set-option -g  status-right '#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.conf "#{pane_current_path}")'
 set-option -g  status-right-length 0
 set-option -g  status-style none
+set-option -g  status-position bottom
 
 # set-option -g  default-terminal 'tmux-256color'
 # set-option -ga terminal-overrides ',xterm-256color:Tc'
