@@ -7,7 +7,7 @@ set-option -g  history-limit 10000
 set-option -g  message-command-style 'fg=#81A1C1'
 set-option -g  message-style 'fg=#81A1C1'
 set-option -g  mouse on
-set-option -g  pane-active-border-style 'fg=brightblack'
+set-option -g  pane-active-border-style 'fg=#434c5e'
 set-option -g  pane-border-format ''
 set-option -g  pane-border-status bottom
 set-option -g  pane-border-style 'fg=#2e3440'
@@ -24,10 +24,11 @@ set-option -g  status-keys vi
 # set-option -g  status-left '#{prefix_highlight} #[fg=#eceff4]Session:#S '
 set-option -g  status-left '#[fg=#eceff4]Session:#S '
 # set-option -g  status-left '#{prefix_highlight}'
-# set-option -g  status-left-length 0
+# 制限無し？ Session 名を全て表示できるようになる
+set-option -g  status-left-length 0
 # 右端に Git 情報を表示
 set-option -g  status-right '#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.conf "#{pane_current_path}")'
-# set-option -g  status-right-length 0
+set-option -g  status-right-length 0
 set-option -g  status-style none
 set-option -g  status-position bottom
 
