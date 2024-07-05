@@ -10,7 +10,7 @@ function M.setup()
         \ 'acceptIllegalResult': v:false,
         \ 'completionRankFile': '~/.cache/.skkeleton-rank.json',
         \ 'eggLikeNewline': v:true,
-        \ 'globalDictionaries': ['~/Dev/dict/SKK-JISYO.L', 'euc-jp'],
+        \ 'globalDictionaries': ['~/Dev/dict/SKK-JISYO.L'],
         \ 'immediatelyCancel': v:false,
         \ 'immediatelyDictionaryRW': v:true,
         \ 'immediatelyOkuriConvert': v:true,
