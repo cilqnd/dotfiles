@@ -201,6 +201,7 @@ local plugins = {
 
   -- code action
   {
+    enabled = false,
     'weilbith/nvim-code-action-menu',
     keys = { '<Leader>a' },
     config = function()
