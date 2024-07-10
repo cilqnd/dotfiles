@@ -12,7 +12,7 @@ xcode-select --install
 brew bundle --verbose
 
 # setting asdf
-./asdf.sh
+# ./asdf.sh
 
 # install tmux plugins
 ./tmux.sh

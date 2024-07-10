@@ -1,5 +1,5 @@
 # 補完できてる？
-. /opt/homebrew/opt/asdf/libexec/asdf.sh
+# . /opt/homebrew/opt/asdf/libexec/asdf.sh
 
 PROMPT='%# '
 
@@ -19,3 +19,6 @@ stty -ixon
 # zsh: no matches found の軽減
 # 自動で escape
 # setopt nonomatch
+
+# mise を有効化
+eval "$(mise activate zsh)"
