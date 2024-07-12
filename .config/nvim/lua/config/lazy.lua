@@ -86,6 +86,7 @@ local plugins = {
   },
   {
     'nvimtools/none-ls.nvim',
+    enabled = false,
     dependencies = { 'nvim-lua/plenary.nvim', 'vim-test/vim-test' },
     config = function()
       require('config.null-ls').setup()
