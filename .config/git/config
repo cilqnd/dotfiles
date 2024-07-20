@@ -19,7 +19,7 @@
 [pull]
     rebase = true
 
-[branch "master"]
+[branch "main"]
     mergeoptions = --no-ff
 
 [commit]
