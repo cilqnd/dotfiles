@@ -39,6 +39,10 @@ keymap('n', '<Leader>8', '8gt', opts)
 keymap('n', '<Leader>9', '9gt', opts)
 keymap('n', '<Leader>0', '0gt', opts)
 
+-- コメントトグル
+-- keymap('n', 'gc', ':normal gcc<CR>', opts)
+-- keymap('x', 'gc', ':normal gcc<CR>', opts)
+
 -- netrw
 -- keymap('n', '<Leader>ee', '<CMD>Explore<CR>', opts)
 -- keymap('n', '<Leader>ev', '<CMD>Vexplore<CR>', opts)
