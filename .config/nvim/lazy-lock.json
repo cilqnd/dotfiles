@@ -26,6 +26,6 @@
   "qf_helper.nvim": { "branch": "master", "commit": "fa3c2f3f2706e2c9984409c9c14b5993302ddfa7" },
   "skkeleton": { "branch": "main", "commit": "37e375dd06ed4ad4ee93545e29280113ed3eaf8b" },
   "skkeleton_indicator.nvim": { "branch": "main", "commit": "6d567debfedaad79e72f9088a2711351ec8770ec" },
-  "tmux.nvim": { "branch": "main", "commit": "da618e075f42793400c3ee1e59ef3ebada2cb23c" },
+  "tmux.nvim": { "branch": "main", "commit": "65ee9d6e6308afcd7d602e1320f727c5be63a947" },
   "vim-startuptime": { "branch": "master", "commit": "ac2cccb5be617672add1f4f3c0a55ce99ba34e01" }
 }
