@@ -91,6 +91,7 @@ ln -fnsv ./Dev/dotfiles/.zshenv ~/.zshenv
 
 brew install ubersicht
 git clone <https://github.com/Jean-Tinland/simple-bar> $HOME/Library/Application\ Support/Übersicht/widgets/simple-bar
+ln -s ./.config/simplebar/.simplebarrc $HOME/.simplebarrc
 
 # ubersicht を手動で起動
 
@@ -132,3 +133,5 @@ git clone https://github.com/tmux-plugins/tpm $XDG_DATA_HOME/tmux/plugins/tpm
 
 # gitmux
 brew install arl/arl/gitmux
+
+
