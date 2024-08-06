@@ -14,3 +14,5 @@ set -g @tmux-nvim-resize-keybinding-left 'M-h'
 set -g @tmux-nvim-resize-keybinding-down 'M-j' 
 set -g @tmux-nvim-resize-keybinding-up 'M-k' 
 set -g @tmux-nvim-resize-keybinding-right 'M-l'
+
+# vim: set filetype=tmux :
