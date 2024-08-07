@@ -1,12 +1,12 @@
 set-environment -g TMUX_PLUGIN_MANAGER_PATH $XDG_DATA_HOME/tmux/plugins
 
 set-option -g @tpm_plugins ' \
-  tmux-plugins/tmux-prefix-highlight \
   tmux-plugins/tmux-resurrect \
   tmux-plugins/tmux-fpp \
   tmux-plugins/tpm \
   Morantron/tmux-fingers \
 '
+# tmux-plugins/tmux-prefix-highlight \
 
 run-shell $XDG_DATA_HOME/tmux/plugins/tpm/tpm
 

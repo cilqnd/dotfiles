@@ -25,10 +25,10 @@ set-option -g  status-keys vi
 set-option -g  status-left '#[fg=#eceff4]Session:#S '
 # set-option -g  status-left '#{prefix_highlight}'
 # 制限無し？ Session 名を全て表示できるようになる
-# set-option -g  status-left-length 0
+set-option -g  status-left-length 0
 # 右端に Git 情報を表示
 set-option -g  status-right '#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.conf "#{pane_current_path}")'
-# set-option -g  status-right-length 0
+set-option -g  status-right-length 0
 set-option -g  status-style none
 set-option -g  status-position bottom
 
