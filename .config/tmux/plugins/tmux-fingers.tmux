@@ -1,1 +1,1 @@
-set -g @fingers-key F
+set -g @fingers-key f
