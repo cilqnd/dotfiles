@@ -7,4 +7,5 @@ if [ "$(tmux display-message -p -F "#{session_name}")" = "POPUP" ];then
   tmux detach-client
 else
   tmux display-popup -d '#{pane_current_path}' -xC -yC -w$width -h$height -E "tmux new-session -A -s POPUP"
+  # tmux new-window -t 'POPUP' -n '#W'
 fi
