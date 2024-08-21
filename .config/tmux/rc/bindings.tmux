@@ -1,6 +1,6 @@
 unbind-key C-b
 
-bind-key r source-file $XDG_CONFIG_HOME/tmux/tmux.conf
+bind-key r source-file $XDG_CONFIG_HOME/tmux/tmux.conf \; display-message "Reload Config"
 
 bind-key a set-window-option synchronize-panes
 
