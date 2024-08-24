@@ -58,17 +58,21 @@ end
 
 -- netrw
 vim.api.nvim_exec([[
-  let g:netrw_liststyle = 0
-  let g:netrw_banner = 1
-  let g:netrw_keepdir = 0
   " let g:netrw_winsize = 20
   " let g:netrw_browse_split = 4
   " let g:netrw_preview = 1
   " let g:netrw_alto = 0
   " let g:netrw_altv = 0
-  let g:netrw_localcopydircmd = 'cp -r'
-  let g:netrw_list_hide = '\(^\|\s\s\)\zs\.\S\+'
-  let g:netrw_sizestyle="H"
-  let g:netrw_timefmt="%Y/%m/%d(%a) %H:%M:%S"
-  let g:netrw_localmovecmd = 'mv'
+  let g:netrw_liststyle= 1
+  let g:netrw_sort_options= 'i'
+  let g:netrw_sizestyle= 'H'
+  let g:netrw_banner= 1
+  let g:netrw_keepdir= 0
+  let g:netrw_list_hide= '\(^\|\s\s\)\zs\.\S\+'
+  let g:netrw_timefmt= '%Y/%m/%d(%a) %H:%M:%S'
+  " let g:netrw_sort_by= 'time'
+  " let g:netrw_sort_by= 'exten'
+  " let g:netrw_sort_direction= 'reverse'
+  " let g:netrw_localcopydircmd= 'cp -r'
+  " let g:netrw_localmovecmd= 'mv'
 ]], false)
