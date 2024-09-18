@@ -1,10 +1,15 @@
 #!/usr/bin/env sh
 
-# 初めに配置
+# for this to work you must configure sudo such that
+# it will be able to run the command without password
+#
+# see this wiki page for information:
+#  - https://github.com/koekeishiya/yabai/wiki/Installing-yabai-(latest-release)#configure-scripting-addition
+
 yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
 sudo yabai --load-sa
 
-# bar settings
+# bar setting
 yabai -m config external_bar all:32:0
 
 # global settings
@@ -24,12 +29,17 @@ yabai -m config insert_feedback_color        0xaad75f5f
 yabai -m config active_window_opacity        1.00
 yabai -m config normal_window_opacity        0.90
 yabai -m config split_ratio                  0.50
-# yabai -m config split_type                   horizontal
+yabai -m config split_type                   auto
 yabai -m config auto_balance                 on
 yabai -m config mouse_modifier               fn
 yabai -m config mouse_action1                move
 yabai -m config mouse_action2                resize
 yabai -m config mouse_drop_action            swap
+yabai -m config menubar_opacity              1.0
+yabai -m config display_arrangement_order    default
+yabai -m config window_zoom_persist          on
+yabai -m config window_animation_duration    0.0
+yabai -m config window_animation_easing      ease_out_circ
 
 # general space settings
 yabai -m config layout                       bsp
