@@ -22,3 +22,11 @@ stty -ixon
 
 # mise を有効化
 eval "$(mise activate zsh)"
+
+# brew の sqlite の設定
+export LDFLAGS="-L/opt/homebrew/opt/sqlite/lib"
+export CPPFLAGS="-I/opt/homebrew/opt/sqlite/include"
+export PKG_CONFIG_PATH="/opt/homebrew/opt/sqlite/lib/pkgconfig"
+# brew の sqlite が既存の sqlite より優先するように
+# .zshenv で設定すると mise により上書きされて最後の方に来てしまうためここで設定
+export PATH="/opt/homebrew/opt/sqlite/bin:$PATH"
