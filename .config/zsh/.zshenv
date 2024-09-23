@@ -63,7 +63,9 @@ export PATH="$PATH:$HOME/bin"
 
 #export TERM="xterm-256color"
 
-export DOCKER_HOST=unix://$HOME/.lima/docker/sock/docker.sock
+# lima 用
+# export DOCKER_HOST=unix://$HOME/.lima/docker/sock/docker.sock
+export DOCKER_HOST=
 
 # eslint_d で flat config を読み込めるように。そのうち不要になる。
 # export ESLINT_USE_FLAT_CONFIG=true
