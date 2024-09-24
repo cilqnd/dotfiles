@@ -72,4 +72,5 @@ yabai -m rule --add app="^Google Chrome$" space=^2
 # yabai -m rule --add app="^Asana$" space=^4
 # yabai -m rule --add app="^Figma$" space=^5
 # yabai -m rule --add app="^Deepl$" space=^9
+# yabai -m rule --add app="^xterm$" space=^8
 yabai -m rule --add app="^Finder$" space=^9
