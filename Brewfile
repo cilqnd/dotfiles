@@ -26,6 +26,7 @@ brew "neovim"
 brew "ranger"
 brew "ripgrep"
 brew "sqlfluff"
+brew "terraformer", args: ["HEAD"]
 brew "tig"
 brew "tmux"
 brew "ariga/tap/atlas"
