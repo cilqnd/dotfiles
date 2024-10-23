@@ -5,6 +5,7 @@ function M.setup()
   require('mason-lspconfig').setup_handlers({
       function(server)
         local opts = {
+            offset_encoding = "utf-8",
             capabilities = require('cmp_nvim_lsp').default_capabilities(),
             on_attach = function(_, bufnr)
               local keymap = vim.keymap.set
