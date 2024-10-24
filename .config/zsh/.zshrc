@@ -1,6 +1,3 @@
-# 補完できてる？
-# . /opt/homebrew/opt/asdf/libexec/asdf.sh
-
 PROMPT='%# '
 
 # emacs like な移動を可能に
