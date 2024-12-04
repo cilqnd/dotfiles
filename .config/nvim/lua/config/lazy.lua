@@ -200,6 +200,14 @@ local plugins = {
     dependencies = { 'shaunsingh/nord.nvim' },
   },
 
+  -- git blame
+  {
+    'rhysd/git-messenger.vim',
+    config = function()
+      require('config.git-messenger').setup()
+    end,
+  },
+
   -- code action
   {
     enabled = false,
