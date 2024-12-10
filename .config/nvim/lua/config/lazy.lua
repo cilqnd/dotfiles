@@ -203,6 +203,8 @@ local plugins = {
   -- git blame
   {
     'rhysd/git-messenger.vim',
+    cmd = 'GitMessenger',
+    keys = { '<Leader>gm' },
     config = function()
       require('config.git-messenger').setup()
     end,
