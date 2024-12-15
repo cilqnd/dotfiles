@@ -39,10 +39,12 @@ brew "tursodatabase/tap/turso"
 cask "alacritty"
 cask "aquaskk"
 cask "calibre"
+cask "chatwork"
 cask "cloudflare-warp"
 cask "docker"
 cask "font-hasklug-nerd-font"
 cask "google-chrome"
+cask "slack"
 cask "ubersicht"
 mas "GarageBand", id: 682658836
 mas "iMovie", id: 408981434
