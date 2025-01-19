@@ -17,18 +17,17 @@ local plugins = {
 
   -- skk
   {
-    'vim-skk/skkeleton',
-    -- enabled = false,
-    event = { 'InsertEnter' },
+    'delphinus/skkeleton_indicator.nvim',
+    -- event = { 'InsertEnter' },
     config = function()
-      require('config.skkeleton').setup()
+      require('config.skkeleton_indicator').setup()
     end,
     dependencies = {
       {
-        'delphinus/skkeleton_indicator.nvim',
+        'vim-skk/skkeleton',
         event = { 'InsertEnter' },
         config = function()
-          require('config.skkeleton_indicator').setup()
+          require('config.skkeleton').setup()
         end,
         dependencies = {
           {
