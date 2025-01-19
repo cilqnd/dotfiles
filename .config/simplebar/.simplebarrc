@@ -5,8 +5,10 @@
     "noBarBg": true,
     "noColorInData": true,
     "bottomBar": false,
+    "sideDecoration": false,
     "inlineSpacesOptions": false,
     "disableNotifications": false,
+    "enableMissives": false,
     "compactMode": true,
     "widgetMaxWidth": "160px",
     "spacesBackgroundColorAsForeground": false,
@@ -14,13 +16,16 @@
     "font": "JetBrains Mono, Monaco, Menlo, monospace",
     "fontSize": "11px",
     "yabaiPath": "/opt/homebrew/bin/yabai",
+    "aerospacePath": "/opt/homebrew/bin/aerospace",
+    "windowManager": "yabai",
     "shell": "sh",
     "terminal": "Terminal",
     "slidingAnimationPace": 4,
-    "externalConfigFile": true,
     "enableServer": false,
     "serverSocketPort": 7777,
-    "yabaiServerRefresh": false
+    "yabaiServerRefresh": false,
+    "aerospaceServerRefresh": false,
+    "externalConfigFile": true
   },
   "themes": {
     "lightTheme": "NightShiftLight",
@@ -54,9 +59,10 @@
   },
   "widgets": {
     "processWidget": false,
-    "weatherWidget": true,
+    "weatherWidget": false,
     "netstatsWidget": true,
     "cpuWidget": false,
+    "memoryWidget": false,
     "batteryWidget": true,
     "wifiWidget": true,
     "vpnWidget": false,
@@ -69,6 +75,7 @@
     "spotifyWidget": false,
     "cryptoWidget": false,
     "stockWidget": false,
+    "youtubeMusicWidget": false,
     "musicWidget": false,
     "mpdWidget": false,
     "browserTrackWidget": false
@@ -91,6 +98,11 @@
     "showOnDisplay": "",
     "displayAsGraph": false,
     "cpuMonitorApp": "Top"
+  },
+  "memoryWidgetOptions": {
+    "refreshFrequency": 4000,
+    "showOnDisplay": "",
+    "memoryMonitorApp": "Activity Monitor"
   },
   "batteryWidgetOptions": {
     "refreshFrequency": 10000,
@@ -168,6 +180,12 @@
     "showOnDisplay": "",
     "showSpecter": true
   },
+  "youtubeMusicWidgetOptions": {
+    "refreshFrequency": 10000,
+    "showOnDisplay": "",
+    "showSpecter": true,
+    "youtubeMusicPort": 26538
+  },
   "musicWidgetOptions": {
     "refreshFrequency": 10000,
     "showOnDisplay": "",
@@ -177,6 +195,7 @@
     "refreshFrequency": 10000,
     "showOnDisplay": "",
     "showSpecter": true,
+    "mpdBinaryPath": "/opt/homebrew/bin/mpc",
     "mpdPort": "6600",
     "mpdHost": "127.0.0.1",
     "mpdFormatString": "%title%[ - %artist%]|[%file%]"
