@@ -22,11 +22,11 @@ function M.setup()
         \ })
     endfunction
 
-    augroup skkeleton-cursor
-      autocmd!
-      autocmd User skkeleton-enable-pre highlight Cursor gui=NONE guibg=#80403f guifg=fg
-      autocmd User skkeleton-disable-pre highlight Cursor gui=NONE guibg=#606060 guifg=fg
-    augroup END
+    " augroup skkeleton-cursor
+    "   autocmd!
+    "   autocmd User skkeleton-enable-pre highlight Cursor gui=NONE guibg=#80403f guifg=fg
+    "   autocmd User skkeleton-disable-pre highlight Cursor gui=NONE guibg=#606060 guifg=fg
+    " augroup END
 
     augroup skkeleton-initialize-pre
       autocmd!
