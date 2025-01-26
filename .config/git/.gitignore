@@ -30,3 +30,5 @@ TODO.md
 MEMO.md
 
 .null-ls-root
+
+*.dump
