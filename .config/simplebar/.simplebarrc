@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/Jean-Tinland/simple-bar/refs/heads/master/lib/schemas/config.json",
   "global": {
     "theme": "dark",
     "floatingBar": true,
@@ -62,6 +63,7 @@
     "weatherWidget": false,
     "netstatsWidget": true,
     "cpuWidget": false,
+    "gpuWidget": false,
     "memoryWidget": false,
     "batteryWidget": true,
     "wifiWidget": true,
@@ -98,6 +100,12 @@
     "showOnDisplay": "",
     "displayAsGraph": false,
     "cpuMonitorApp": "Top"
+  },
+  "gpuWidgetOptions": {
+    "refreshFrequency": 3000,
+    "showOnDisplay": "",
+    "displayAsGraph": false,
+    "gpuMacmonBinaryPath": "/opt/homebrew/bin/macmon"
   },
   "memoryWidgetOptions": {
     "refreshFrequency": 4000,
