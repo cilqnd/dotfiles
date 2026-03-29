@@ -17,7 +17,7 @@ opt.smartindent = true
 -- 同じファイルを別で開いている時に自動で読み込まないように
 opt.autoread = false
 -- クリップボードを OS と共有できるように
-opt.clipboard:append('unnamed')
+opt.clipboard = 'unnamedplus'
 -- 保存しないで閉じる時に確認するように
 opt.confirm = true
 -- undo できるように

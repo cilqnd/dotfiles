@@ -31,8 +31,8 @@
 [interactive]
     diffFilter = delta --color-only
 
-[credential]
-    helper = osxkeychain
+# [credential]
+#     helper = osxkeychain
 
 [include]
     path = ~/.config/git/user.gitconfig

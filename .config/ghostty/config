@@ -1,0 +1,41 @@
+# Font
+font-family = "Hasklug Nerd Font"
+font-family = "Noto Sans Mono CJK JP"
+font-family = "Hiragino Sans"
+font-size = 14
+
+# Alacritty の draw_bold_text_with_bright_colors 相当
+# Ghostty では bold-is-bright は deprecated で、bold-color = bright を使います
+bold-color = bright
+
+# TERM
+term = "xterm-256color"
+
+# Scrolling
+scrollback-limit = 100000
+
+# Mouse
+mouse-hide-while-typing = true
+
+# Cursor
+cursor-style = block
+
+# Window
+window-padding-x = 10
+window-padding-y = 5
+macos-titlebar-style = transparent
+
+# Input
+macos-option-as-alt = right
+
+# Alacritty の Alt+w => ESC w 相当
+keybind = alt+w=text:\x1bw
+
+# Performance
+window-vsync = true
+
+# Misc
+confirm-close-surface = false
+
+macos-titlebar-style = hidden
+macos-window-buttons = hidden

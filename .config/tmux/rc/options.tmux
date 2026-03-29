@@ -38,6 +38,9 @@ set-option -g  status-position bottom
 # set-option -g default-terminal 'tmux-256color'
 # set-option -ga terminal-overrides ",$TERM:Tc"
 set-option -g default-terminal "screen-256color"
-set-option -ga terminal-overrides ",$TERM:Tc"
+# set-option -ga terminal-overrides ",$TERM:Tc"
+set-option -ga terminal-overrides ",xterm-256color:RGB"
+
+set-option -g set-clipboard on
 
 # vim: set filetype=tmux :
