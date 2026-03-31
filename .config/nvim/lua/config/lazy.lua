@@ -16,28 +16,28 @@ local plugins = {
   },
 
   -- skk
-  {
-    'delphinus/skkeleton_indicator.nvim',
-    -- event = { 'InsertEnter' },
-    config = function()
-      require('config.skkeleton_indicator').setup()
-    end,
-    dependencies = {
-      {
-        'vim-skk/skkeleton',
-        event = { 'InsertEnter' },
-        config = function()
-          require('config.skkeleton').setup()
-        end,
-        dependencies = {
-          {
-            'vim-denops/denops.vim',
-            event = { 'InsertEnter' },
-          },
-        }
-      }
-    },
-  },
+  -- {
+  --   'delphinus/skkeleton_indicator.nvim',
+  --   -- event = { 'InsertEnter' },
+  --   config = function()
+  --     require('config.skkeleton_indicator').setup()
+  --   end,
+  --   dependencies = {
+  --     {
+  --       'vim-skk/skkeleton',
+  --       event = { 'InsertEnter' },
+  --       config = function()
+  --         require('config.skkeleton').setup()
+  --       end,
+  --       dependencies = {
+  --         {
+  --           'vim-denops/denops.vim',
+  --           event = { 'InsertEnter' },
+  --         },
+  --       }
+  --     }
+  --   },
+  -- },
 
   -- lsp
   {
@@ -153,26 +153,26 @@ local plugins = {
   },
 
   -- ranger
-  {
-    'iberianpig/ranger-explorer.vim',
-    enabled = false,
-    keys = { '<Leader>r' },
-    config = function()
-      require('config.ranger-explorer').setup()
-    end,
-    dependencies = { 'rbgrouleff/bclose.vim' },
-  },
+  -- {
+  --   'iberianpig/ranger-explorer.vim',
+  --   enabled = false,
+  --   keys = { '<Leader>r' },
+  --   config = function()
+  --     require('config.ranger-explorer').setup()
+  --   end,
+  --   dependencies = { 'rbgrouleff/bclose.vim' },
+  -- },
 
   -- tig
-  {
-    'iberianpig/tig-explorer.vim',
-    enabled = false,
-    keys = { '<Leader>g' },
-    config = function()
-      require('config.tig-explorer').setup()
-    end,
-    dependencies = { 'rbgrouleff/bclose.vim' },
-  },
+  -- {
+  --   'iberianpig/tig-explorer.vim',
+  --   enabled = false,
+  --   keys = { '<Leader>g' },
+  --   config = function()
+  --     require('config.tig-explorer').setup()
+  --   end,
+  --   dependencies = { 'rbgrouleff/bclose.vim' },
+  -- },
 
   -- tmux
   {
@@ -237,24 +237,24 @@ local plugins = {
   },
 
   -- refactoring
-  {
-    'ThePrimeagen/refactoring.nvim',
-    enabled = false,
-    config = function()
-      require('config.refactoring').setup()
-    end,
-    dependencies = {
-      { "nvim-lua/plenary.nvim" },
-      { "nvim-treesitter/nvim-treesitter" }
-    }
-  },
+  -- {
+  --   'ThePrimeagen/refactoring.nvim',
+  --   enabled = false,
+  --   config = function()
+  --     require('config.refactoring').setup()
+  --   end,
+  --   dependencies = {
+  --     { "nvim-lua/plenary.nvim" },
+  --     { "nvim-treesitter/nvim-treesitter" }
+  --   }
+  -- },
 
   -- import で size 確認
-  {
-    'yardnsm/vim-import-cost',
-    enabled = false,
-    build = 'npm install --production',
-  },
+  -- {
+  --   'yardnsm/vim-import-cost',
+  --   enabled = false,
+  --   build = 'npm install --production',
+  -- },
 }
 
 function M.setup()
