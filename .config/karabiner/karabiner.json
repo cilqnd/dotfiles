@@ -19,12 +19,12 @@
             "complex_modifications": {
                 "rules": [
                     {
-                        "description": "Ctrl+; で IME 切り替え",
+                        "description": "Ctrl+j で IME 切り替え",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "from": {
-                                    "key_code": "semicolon",
+                                    "key_code": "j",
                                     "modifiers": { "mandatory": ["control"] }
                                 },
                                 "to": [{ "key_code": "japanese_kana" }],
@@ -38,7 +38,7 @@
                             {
                                 "type": "basic",
                                 "from": {
-                                    "key_code": "semicolon",
+                                    "key_code": "j",
                                     "modifiers": { "mandatory": ["control"] }
                                 },
                                 "to": [{ "key_code": "japanese_eisuu" }]
