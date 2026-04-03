@@ -1,4 +1,5 @@
 -- NOTE: キー指定での遅延読み込みで対応できるように、lazy が認識できるように事前に設定しておく必要がある。
+
 vim.g.mapleader = ' '
 
 local M = {}
@@ -255,6 +256,20 @@ local plugins = {
   --   enabled = false,
   --   build = 'npm install --production',
   -- },
+  --
+  -- InsertLeaveでIME OFF
+  {
+    "keaising/im-select.nvim",
+    config = function()
+      require("im_select").setup({
+        default_im_select = "com.google.inputmethod.Japanese.Roman",
+        default_command = "macism", -- default
+        set_previous_events = { "InsertEnter" },
+        set_default_events = { "InsertLeave", "CmdlineLeave" },
+        async_switch_im = true
+      })
+    end
+  },
 }
 
 function M.setup()
