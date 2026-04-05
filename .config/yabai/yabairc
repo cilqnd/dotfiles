@@ -10,11 +10,11 @@ yabai -m signal --add event=dock_did_restart action="sudo yabai --load-sa"
 sudo yabai --load-sa
 
 # bar setting
-yabai -m config external_bar all:32:0
+# yabai -m config external_bar all:32:0
 
 # global settings
-yabai -m config mouse_follows_focus          on
-yabai -m config focus_follows_mouse          autoraise
+yabai -m config mouse_follows_focus          off
+yabai -m config focus_follows_mouse          autofocus
 yabai -m config window_origin_display        default
 yabai -m config window_placement             second_child
 yabai -m config window_topmost               off
@@ -30,7 +30,7 @@ yabai -m config active_window_opacity        1.00
 yabai -m config normal_window_opacity        0.90
 yabai -m config split_ratio                  0.50
 yabai -m config split_type                   auto
-yabai -m config auto_balance                 on
+yabai -m config auto_balance                 off
 yabai -m config mouse_modifier               fn
 yabai -m config mouse_action1                move
 yabai -m config mouse_action2                resize
@@ -50,24 +50,35 @@ yabai -m config right_padding                04
 yabai -m config window_gap                   04
 
 # specific space settings
-yabai -m space 1 --label "DEV"
-yabai -m space 2 --label "WEB"
-yabai -m space 3 --label "MISC"
-yabai -m space 4 --label ""
-yabai -m space 5 --label ""
-yabai -m space 6 --label ""
-yabai -m space 7 --label ""
-yabai -m space 8 --label ""
-yabai -m space 9 --label ""
-yabai -m space 10 --label ""
+# yabai -m space 1 --label "DEV"
+# yabai -m space 2 --label "WEB"
+# yabai -m space 3 --label "MISC"
+# yabai -m space 4 --label ""
+# yabai -m space 5 --label ""
+# yabai -m space 6 --label ""
+# yabai -m space 7 --label ""
+# yabai -m space 8 --label ""
+# yabai -m space 9 --label ""
+# yabai -m space 10 --label ""
 
 # signals
-yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
-yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+# yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+# yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
 
 # window rules
-yabai -m rule --add app="^Alacritty$" space=^1
-yabai -m rule --add app="^Google Chrome$" space=^2
+yabai -m rule --remove '*'
+
+yabai -m rule --add app="^System Settings$" manage=off
+yabai -m rule --add app="^Activity Monitor$" manage=off
+yabai -m rule --add app="^Calculator$" manage=off
+yabai -m rule --add app="^Photo Booth$" manage=off
+yabai -m rule --add app="^Archive Utility$" manage=off
+yabai -m rule --add app="^Preview$" manage=off
+
+yabai -m rule --add app="^Ghostty$" space=1
+yabai -m rule --add app="^Google Chrome$" space=2
+yabai -m rule --add app="^ChatGPT$" space=3
+yabai -m rule --add app="^Claude$" space=4
 # yabai -m rule --add app="^Slack$" space=^3
 # yabai -m rule --add app="^Chatwork$" space=^4
 # yabai -m rule --add app="^Claude$" space=^5
@@ -75,4 +86,5 @@ yabai -m rule --add app="^Google Chrome$" space=^2
 # yabai -m rule --add app="^Figma$" space=^5
 # yabai -m rule --add app="^Deepl$" space=^9
 # yabai -m rule --add app="^xterm$" space=^8
-yabai -m rule --add app="^Finder$" space=^9
+yabai -m rule --add app="^Finder$" space=9
+yabai -m rule --add app="^Finder$" title="^(Copy|Move|Info)$" manage=off

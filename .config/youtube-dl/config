@@ -1,2 +1,0 @@
---format bestvideo+bestaudio
---output ~/Movies/youtube-dl/%(title)s.%(ext)s
