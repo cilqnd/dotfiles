@@ -63,8 +63,10 @@ waiting, launch, size, window < ctrl - 0x21 ; default
 # focus window (0x21 is '[', 0x1E is ']')
 alt - r : yabai -m window --focus recent
 # ctrl + shift - r : yabai -m window --focus recent
-alt - 0x21 : yabai -m window --focus prev
-alt - 0x1E : yabai -m window --focus next
+# alt - 0x21 : yabai -m window --focus prev
+# alt - 0x1E : yabai -m window --focus next
+alt - p : yabai -m window --focus prev
+alt - n : yabai -m window --focus next
 alt - m : yabai -m window --focus mouse
 alt - h : yabai -m window --focus west
 alt - j : yabai -m window --focus south
@@ -215,9 +217,10 @@ alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re
 # launch < s : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.spacebar" ; skhd --key 'escape'
 # launch < ctrl + shift - a : open -a "About This Mac" ; skhd --key 'escape'
 # launch < u : osascript -e 'tell application id "tracesOf.Uebersicht" to refresh' ; skhd --key 'escape'
-launch < y : yabai --restart-service ; skhd --key 'escape'
-launch < s : skhd --restart-service ; skhd --key 'escape'
-launch < r : skhd --restart-service ; skhd --key 'escape'
+# launch < y : yabai --restart-service ; skhd --key 'escape'
+# launch < s : skhd --restart-service ; skhd --key 'escape'
+# reload
+launch < r : skhd --reload; yabai --restart-service
 
 ### window mode
 # swap window
@@ -228,13 +231,13 @@ window < k : yabai -m window --swap north || yabai -m window --swap south ; skhd
 window < l : yabai -m window --swap east || yabai -m window --swap west ; skhd --key 'escape'
 
 # toggle sticky (show on all spaces)
-window < s : yabai -m window --toggle sticky ; skhd --key 'escape'
+# window < s : yabai -m window --toggle sticky ; skhd --key 'escape'
 
 # toggle topmost (keep above other windows)
-window < t : yabai -m window --toggle topmost ; skhd --key 'escape'
+# window < t : yabai -m window --toggle topmost ; skhd --key 'escape'
 
 # toggle border
-window < b : yabai -m window --toggle border ; skhd --key 'escape'
+# window < b : yabai -m window --toggle border ; skhd --key 'escape'
 
 ### size mode
 # increase and decrease window size
