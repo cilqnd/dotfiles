@@ -40,6 +40,7 @@ ctrl + cmd - k : yabai -m window --focus north
 ctrl + cmd - l : yabai -m window --focus east
 ctrl + cmd - 9 : ~/.config/yabai/all-tile.sh
 ctrl + cmd - 0 : ~/.config/yabai/all-float.sh
+ctrl + cmd - b : yabai -m space --balance
 # ctrl + cmd - b : ~/.config/yabai/stack-floats-bottom-right.sh
 # toggle window fullscreen zoom
 ctrl + cmd - f : yabai -m window --toggle zoom-fullscreen
@@ -47,6 +48,7 @@ ctrl + shift + cmd - f : ~/.config/yabai/toggle-float.sh
 # float / unfloat window and restore position
 ctrl + cmd - t : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:6:6
 ctrl + cmd - v : ~/.config/yabai/peek-float.sh
+ctrl + cmd - s : yabai -m window --toggle split
 # layout mode
 ctrl + cmd - return : ~/.config/yabai/layout-toggle.sh; ~/.config/yabai/stack-floats-bottom-right.sh
 

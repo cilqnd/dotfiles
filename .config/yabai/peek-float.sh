@@ -54,6 +54,7 @@ if near "$wx" "$peek_x" "$tol_pos" \
   && near "$ww" "$peek_w" "$tol_size" \
   && near "$wh" "$peek_h" "$tol_size"; then
   ~/.config/yabai/stack-floats-bottom-right.sh
+  # yabai -m window "$current" --opacity 0.5 >/dev/null 2>&1 || true
   yabai -m window --focus "$current" >/dev/null 2>&1 || true
   exit 0
 fi
@@ -61,4 +62,5 @@ fi
 # まだ通常floatなら中央に一発で出す
 # grid rows:cols:start-x:start-y:width:height
 yabai -m window "$current" --grid 8:8:1:1:6:6 >/dev/null 2>&1 || true
+# yabai -m window "$current" --opacity 1.0 >/dev/null 2>&1 || true
 yabai -m window "$current" --focus >/dev/null 2>&1 || true
