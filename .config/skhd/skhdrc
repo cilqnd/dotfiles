@@ -61,31 +61,41 @@ waiting, launch, size, window < ctrl - 0x21 ; default
 
 ### fast control
 # focus window (0x21 is '[', 0x1E is ']')
-alt - r : yabai -m window --focus recent
+ctrl + cmd - r : yabai -m window --focus recent
 # ctrl + shift - r : yabai -m window --focus recent
 # alt - 0x21 : yabai -m window --focus prev
 # alt - 0x1E : yabai -m window --focus next
-alt - p : yabai -m window --focus prev
-alt - n : yabai -m window --focus next
-alt - m : yabai -m window --focus mouse
-alt - h : yabai -m window --focus west
-alt - j : yabai -m window --focus south
-alt - k : yabai -m window --focus north
-alt - l : yabai -m window --focus east
+# ctrl + cmd - p : yabai -m window --focus prev; ~/.config/yabai/update_borders.sh
+# ctrl + cmd - n : yabai -m window --focus next; ~/.config/yabai/update_borders.sh
+ctrl + cmd - p : ~/.config/yabai/focus-prev.sh; ~/.config/yabai/update-borders.sh
+ctrl + cmd - n : ~/.config/yabai/focus-next.sh; ~/.config/yabai/update-borders.sh
+# float だけ cycle
+ctrl + shift + cmd - n : ~/.config/yabai/focus-next-float.sh; ~/.config/yabai/update-borders.sh
+ctrl + shift + cmd - p : ~/.config/yabai/focus-prev-float.sh; ~/.config/yabai/update-borders.sh
+# tile だけ cycle
+ctrl + alt - n : ~/.config/yabai/focus-next-tile.sh; ~/.config/yabai/update-borders.sh
+ctrl + alt - p : ~/.config/yabai/focus-prev-tile.sh; ~/.config/yabai/update-borders.sh
+ctrl + cmd - m : yabai -m window --focus mouse
+ctrl + cmd - h : yabai -m window --focus west
+ctrl + cmd - j : yabai -m window --focus south
+ctrl + cmd - k : yabai -m window --focus north
+ctrl + cmd - l : yabai -m window --focus east
 
 # toggle window split type
-alt - s : yabai -m window --toggle split ; skhd --key 'escape'
+# alt - s : yabai -m window --toggle split ; skhd --key 'escape'
 
 # toggle picture-in-picture
 # alt - p : yabai -m window --toggle pip
 
 # toggle window fullscreen zoom
-alt - f : yabai -m window --toggle zoom-fullscreen
+ctrl + cmd - f : yabai -m window --toggle zoom-fullscreen
 
 # float / unfloat window and restore position
-alt - t : yabai -m window --toggle float ; \
-          yabai -m window --grid 8:8:1:1:6:6
+ctrl + cmd - t : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:6:6
 # alt - t : yabai -m window --toggle float
+
+ctrl + cmd - return : ~/.config/yabai/layout-toggle-stateless-simple.sh
+alt - f : yabai -m window --toggle float
 
 # can focus float window
 alt - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re "sort_by(.display, .space, .frame.x, .frame.y, .id) | map(select(.\"is-visible\" == true and .role != \"AXUnknown\")) | reverse | nth(index(map(select(.\"has-focus\" == true))) - 1).id")"
@@ -220,7 +230,7 @@ alt + shift - tab : yabai -m window --focus "$(yabai -m query --windows | jq -re
 # launch < y : yabai --restart-service ; skhd --key 'escape'
 # launch < s : skhd --restart-service ; skhd --key 'escape'
 # reload
-launch < r : skhd --reload; yabai --restart-service
+launch < r : skhd --reload; yabai --restart-service; brew services restart borders
 
 ### window mode
 # swap window
@@ -248,5 +258,3 @@ size < k : yabai -m window --resize top:0:-20 || yabai -m window --resize bottom
 
 # syntax highlight がずれるため最後に配置
 # launch < alt - s : open "x-apple.systempreferences:" ; skhd --key 'escape'
-
-alt - 9 : ~/.config/yabai/layout-two-tile.sh

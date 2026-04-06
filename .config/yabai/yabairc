@@ -64,6 +64,9 @@ yabai -m config window_gap                   04
 # signals
 # yabai -m signal --add event=window_destroyed action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
 # yabai -m signal --add event=application_terminated action="yabai -m query --windows --window &> /dev/null || yabai -m window --focus mouse"
+yabai -m signal --add event=window_focused action="~/.config/yabai/update_borders.sh"
+yabai -m signal --add event=window_created action="~/.config/yabai/update_borders.sh"
+yabai -m signal --add event=window_destroyed action="~/.config/yabai/update_borders.sh"
 
 # window rules
 yabai -m rule --remove '*'
@@ -75,10 +78,10 @@ yabai -m rule --add app="^Photo Booth$" manage=off
 yabai -m rule --add app="^Archive Utility$" manage=off
 yabai -m rule --add app="^Preview$" manage=off
 
-yabai -m rule --add app="^Ghostty$" space=1
-yabai -m rule --add app="^Google Chrome$" space=2
-yabai -m rule --add app="^ChatGPT$" space=3
-yabai -m rule --add app="^Claude$" space=4
+# yabai -m rule --add app="^Ghostty$" space=1
+# yabai -m rule --add app="^Google Chrome$" space=2
+# yabai -m rule --add app="^ChatGPT$" space=3
+# yabai -m rule --add app="^Claude$" space=4
 # yabai -m rule --add app="^Slack$" space=^3
 # yabai -m rule --add app="^Chatwork$" space=^4
 # yabai -m rule --add app="^Claude$" space=^5
@@ -86,5 +89,5 @@ yabai -m rule --add app="^Claude$" space=4
 # yabai -m rule --add app="^Figma$" space=^5
 # yabai -m rule --add app="^Deepl$" space=^9
 # yabai -m rule --add app="^xterm$" space=^8
-yabai -m rule --add app="^Finder$" space=9
+# yabai -m rule --add app="^Finder$" space=9
 yabai -m rule --add app="^Finder$" title="^(Copy|Move|Info)$" manage=off
