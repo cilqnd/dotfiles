@@ -1,24 +1,18 @@
 #!/usr/bin/env sh
 set -euo pipefail
 
-windows="$(yabai -m query --windows --space)"
-current="$(yabai -m query --windows --window | jq -r '.id')"
+id="$(
+  yabai -m query --windows | jq -re '
+    sort_by(.display, .space, .frame.x, .frame.y, .id)
+    | map(select(."is-visible" == true and .role != "AXUnknown"))
+    | . as $wins
+    | ($wins | map(."has-focus") | index(true)) as $i
+    | if $i == null then
+        empty
+      else
+        $wins[($i + 1) % ($wins | length)].id
+      end
+  '
+)"
 
-if [ -z "${current:-}" ] || [ "$current" = "null" ]; then
-  exit 1
-fi
-
-ids=($(echo "$windows" | jq -r '.[].id'))
-
-count="${#ids[@]}"
-if [ "$count" -le 1 ]; then
-  exit 0
-fi
-
-for i in "${!ids[@]}"; do
-  if [ "${ids[$i]}" = "$current" ]; then
-    next_index=$(( (i + 1) % count ))
-    yabai -m window --focus "${ids[$next_index]}"
-    exit 0
-  fi
-done
+[ -n "${id:-}" ] && yabai -m window --focus "$id"

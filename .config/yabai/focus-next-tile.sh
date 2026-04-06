@@ -1,35 +1,22 @@
 #!/usr/bin/env sh
 set -euo pipefail
 
-windows="$(yabai -m query --windows --space)"
-current="$(yabai -m query --windows --window | jq -r '.id')"
+id="$(
+  yabai -m query --windows | jq -re '
+    sort_by(.display, .space, .frame.x, .frame.y, .id)
+    | map(select(."is-visible" == true and .role != "AXUnknown" and (."is-floating" // false) == false))
+    | . as $wins
+    | if ($wins | length) == 0 then
+        empty
+      else
+        ($wins | map(."has-focus") | index(true)) as $i
+        | if $i == null then
+            $wins[0].id
+          else
+            $wins[($i + 1) % ($wins | length)].id
+          end
+      end
+  '
+)"
 
-if [ -z "${current:-}" ] || [ "$current" = "null" ]; then
-  exit 1
-fi
-
-ids="$(echo "$windows" | jq -r '.[] | select((."is-floating" // false) == false) | .id')"
-
-if [ -z "${ids:-}" ]; then
-  exit 0
-fi
-
-next_id="$(echo "$ids" | awk -v current="$current" '
-  BEGIN { first=""; found=0 }
-  {
-    if (first == "") first = $0
-    if (found == 1) { print $0; exit }
-    if ($0 == current) found = 1
-  }
-  END {
-    if (found == 1) print first
-  }
-')"
-
-if [ -z "${next_id:-}" ]; then
-  next_id="$(echo "$ids" | head -n1)"
-fi
-
-if [ -n "${next_id:-}" ] && [ "$next_id" != "$current" ]; then
-  yabai -m window --focus "$next_id"
-fi
+[ -n "${id:-}" ] && yabai -m window --focus "$id"
