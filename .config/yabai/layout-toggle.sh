@@ -77,3 +77,7 @@ yabai -m window "$current" --focus
 yabai -m window --warp east >/dev/null 2>&1 || true
 
 yabai -m space --balance
+
+# main を少し広くする
+yabai -m window "$main" --focus
+yabai -m window --resize right:200:0 || true

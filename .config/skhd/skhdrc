@@ -26,24 +26,27 @@ waiting, launch, size, window < escape ; default
 waiting, launch, size, window < ctrl - 0x21 ; default
 
 ### fast control
-# focus window (0x21 is '[', 0x1E is ']')
 ctrl + cmd - r : yabai -m window --focus recent
 ctrl + cmd - p : ~/.config/yabai/focus-prev.sh
 ctrl + cmd - n : ~/.config/yabai/focus-next.sh
-ctrl + shift + cmd - n : ~/.config/yabai/focus-next-float.sh
-ctrl + shift + cmd - p : ~/.config/yabai/focus-prev-float.sh
-ctrl + alt - n : ~/.config/yabai/focus-next-tile.sh
-ctrl + alt - p : ~/.config/yabai/focus-prev-tile.sh
+ctrl + cmd + shift - n : ~/.config/yabai/focus-next-tile.sh
+ctrl + cmd + shift - p : ~/.config/yabai/focus-prev-tile.sh
+ctrl + alt - n : ~/.config/yabai/focus-next-float.sh
+ctrl + alt - p : ~/.config/yabai/focus-prev-float.sh
 ctrl + cmd - m : yabai -m window --focus mouse
 ctrl + cmd - h : yabai -m window --focus west
 ctrl + cmd - j : yabai -m window --focus south
 ctrl + cmd - k : yabai -m window --focus north
 ctrl + cmd - l : yabai -m window --focus east
-ctrl + cmd - 0 : ~/.config/yabai/all-tile.sh
+ctrl + cmd - 9 : ~/.config/yabai/all-tile.sh
+ctrl + cmd - 0 : ~/.config/yabai/all-float.sh
+# ctrl + cmd - b : ~/.config/yabai/stack-floats-bottom-right.sh
 # toggle window fullscreen zoom
 ctrl + cmd - f : yabai -m window --toggle zoom-fullscreen
+ctrl + shift + cmd - f : ~/.config/yabai/toggle-float.sh
 # float / unfloat window and restore position
 ctrl + cmd - t : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:6:6
+ctrl + cmd - v : ~/.config/yabai/peek-float.sh
 # layout mode
 ctrl + cmd - return : ~/.config/yabai/layout-toggle.sh; ~/.config/yabai/stack-floats-bottom-right.sh
 
