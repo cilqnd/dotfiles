@@ -51,4 +51,5 @@ yabai -m rule --add app="^Calculator$" manage=off
 yabai -m rule --add app="^Photo Booth$" manage=off
 yabai -m rule --add app="^Archive Utility$" manage=off
 yabai -m rule --add app="^Preview$" manage=off
-yabai -m rule --add app="^Finder$" title="^(Copy|Move|Info)$" manage=off
+yabai -m rule --add app="^Finder$" manage=off
+yabai -m rule --add app="^LINE$" manage=off
