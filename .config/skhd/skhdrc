@@ -1,17 +1,15 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
-# default color
-:: default : spacebar -m config background_color 0xff2e3440
-# green
-# :: desktop @ : spacebar -m config background_color 0xffa3be8c
-# yellow
-:: launch @ : spacebar -m config background_color 0xffebcb8b
-# red
-:: size @ : spacebar -m config background_color 0xffbf616a
-# blue
-:: window @ : spacebar -m config background_color 0xff81a1c1
-# purple
-:: waiting @ : spacebar -m config background_color 0xff9a9ac2
+# default
+:: default : borders active_color=0xff9a9ac2 width=6.0
+# waiting (green)
+:: waiting @ : borders active_color=0xffa3be8c width=8.0
+# launch (yellow)
+:: launch @ : borders active_color=0xffebcb8b
+# size (red)
+:: size @ : borders active_color=0xffbf616a
+# window (blue)
+:: window @ : borders active_color=0xff81a1c1
 
 # https://github.com/koekeishiya/skhd/issues/60
 # activate (0x31 is space)
@@ -40,8 +38,9 @@ ctrl + cmd - k : yabai -m window --focus north
 ctrl + cmd - l : yabai -m window --focus east
 ctrl + cmd - 9 : ~/.config/yabai/all-tile.sh
 ctrl + cmd - 0 : ~/.config/yabai/all-float.sh
-ctrl + cmd - b : yabai -m space --balance
-# ctrl + cmd - b : ~/.config/yabai/stack-floats-bottom-right.sh
+ctrl + cmd - b : ~/.config/yabai/stack-floats-bottom-right.sh
+# 0x18 is =
+ctrl + cmd - 0x18 : yabai -m space --balance
 # toggle window fullscreen zoom
 ctrl + cmd - f : yabai -m window --toggle zoom-fullscreen
 ctrl + shift + cmd - f : ~/.config/yabai/toggle-float.sh
@@ -50,7 +49,7 @@ ctrl + cmd - t : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:
 ctrl + cmd - v : ~/.config/yabai/peek-float.sh
 ctrl + cmd - s : yabai -m window --toggle split
 # layout mode
-ctrl + cmd - return : ~/.config/yabai/layout-toggle.sh; ~/.config/yabai/stack-floats-bottom-right.sh
+ctrl + cmd - return : ~/.config/yabai/layout-toggle.sh
 
 ### launch mode
 # reload

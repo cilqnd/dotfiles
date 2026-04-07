@@ -1,4 +1,4 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
 
 # global settings
 yabai -m config mouse_follows_focus          off
