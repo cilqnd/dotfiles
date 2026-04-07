@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# default
+# default (purple)
 :: default : borders active_color=0xff9a9ac2 width=6.0
 # waiting (green)
 :: waiting @ : borders active_color=0xffa3be8c width=8.0
@@ -10,6 +10,8 @@
 :: size @ : borders active_color=0xffbf616a
 # window (blue)
 :: window @ : borders active_color=0xff81a1c1
+# move (orange)
+:: move @ : borders active_color=0xffd08770
 
 # https://github.com/koekeishiya/skhd/issues/60
 # activate (0x31 is space)
@@ -17,39 +19,45 @@ default < ctrl + cmd - 0x31 ; waiting
 waiting < l ; launch
 waiting < s ; size
 waiting < w ; window
+waiting < m ; move
 
 # de-activate (0x21 is [)
-waiting, launch, size, window < ctrl + cmd - 0x31 ; default
-waiting, launch, size, window < escape ; default
-waiting, launch, size, window < ctrl - 0x21 ; default
+waiting, launch, size, window, move < ctrl + cmd - 0x31 ; default
+waiting, launch, size, window, move < escape ; default
+waiting, launch, size, window, move < ctrl - 0x21 ; default
+launch < l ; default
+size < s ; default
+window < w ; default
+move < m ; default
 
 ### fast control
 ctrl + cmd - r : yabai -m window --focus recent
-ctrl + cmd - p : ~/.config/yabai/focus-prev.sh
-ctrl + cmd - n : ~/.config/yabai/focus-next.sh
-ctrl + cmd + shift - n : ~/.config/yabai/focus-next-tile.sh
-ctrl + cmd + shift - p : ~/.config/yabai/focus-prev-tile.sh
-ctrl + alt - n : ~/.config/yabai/focus-next-float.sh
+ctrl + cmd - p : ~/.config/yabai/focus-prev-tile.sh
+ctrl + cmd - n : ~/.config/yabai/focus-next-tile.sh
 ctrl + alt - p : ~/.config/yabai/focus-prev-float.sh
+ctrl + alt - n : ~/.config/yabai/focus-next-float.sh
+ctrl + cmd + shift - p : ~/.config/yabai/focus-prev.sh
+ctrl + cmd + shift - n : ~/.config/yabai/focus-next.sh
+
 ctrl + cmd - m : yabai -m window --focus mouse
 ctrl + cmd - h : yabai -m window --focus west
 ctrl + cmd - j : yabai -m window --focus south
 ctrl + cmd - k : yabai -m window --focus north
 ctrl + cmd - l : yabai -m window --focus east
-ctrl + cmd - 9 : ~/.config/yabai/all-tile.sh
-ctrl + cmd - 0 : ~/.config/yabai/all-float.sh
+
 ctrl + cmd - b : ~/.config/yabai/stack-floats-bottom-right.sh
+ctrl + cmd - 0 : ~/.config/yabai/all-float.sh
+ctrl + cmd - 9 : ~/.config/yabai/all-tile.sh
+ctrl + cmd - return : ~/.config/yabai/layout-main-only.sh
+
 # 0x18 is =
 ctrl + cmd - 0x18 : yabai -m space --balance
-# toggle window fullscreen zoom
+
 ctrl + cmd - f : yabai -m window --toggle zoom-fullscreen
-ctrl + shift + cmd - f : ~/.config/yabai/toggle-float.sh
-# float / unfloat window and restore position
 ctrl + cmd - t : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:6:6
-ctrl + cmd - v : ~/.config/yabai/peek-float.sh
 ctrl + cmd - s : yabai -m window --toggle split
-# layout mode
-ctrl + cmd - return : ~/.config/yabai/layout-toggle.sh
+ctrl + alt - f : ~/.config/yabai/toggle-float.sh
+ctrl + alt - v : ~/.config/yabai/peek-float.sh
 
 ### launch mode
 # reload
@@ -69,3 +77,22 @@ size < h : yabai -m window --resize left:-50:0 || yabai -m window --resize right
 size < l : yabai -m window --resize right:50:0 || yabai -m window --resize left:50:0
 size < j : yabai -m window --resize bottom:0:20 || yabai -m window --resize top:0:20
 size < k : yabai -m window --resize top:0:-20 || yabai -m window --resize bottom:0:-20
+
+### move mode
+# tile内の移動
+move < h : yabai -m window --swap west
+move < j : yabai -m window --swap south
+move < k : yabai -m window --swap north
+move < l : yabai -m window --swap east
+# 必要な時だけ差し込み
+move < shift - h : yabai -m window --warp west
+move < shift - j : yabai -m window --warp south
+move < shift - k : yabai -m window --warp north
+move < shift - l : yabai -m window --warp east
+# 補助
+move < r : yabai -m space --rotate 90
+move < x : yabai -m space --mirror x-axis
+move < y : yabai -m space --mirror y-axis
+move < v : yabai -m config split_type vertical
+move < s : yabai -m config split_type horizontal
+move < t : yabai -m config split_type "$( [ "$(yabai -m config split_type)" = "vertical" ] && echo horizontal || echo vertical )"
