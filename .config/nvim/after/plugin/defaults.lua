@@ -42,8 +42,20 @@ opt.autochdir = false
 
 -- diagnostic 設定
 vim.diagnostic.config({
-    virtual_text = true,
-    float = { border = 'rounded', prefix = ' ', source = 'always' }
+  virtual_text = true,
+  underline = true,
+  signs = false,
+  severity_sort = true,
+  update_in_insert = false,
+  -- float = { border = 'rounded', prefix = ' ', source = 'always' }
+  float = {
+    border = "rounded",
+    spacing = 2,
+    source = "if_many",
+    focusable = true,
+    header = "",
+    prefix = "",
+  },
 })
 
 -- lsp のホバースタイル

@@ -1,7 +1,3 @@
--- NOTE: キー指定での遅延読み込みで対応できるように、lazy が認識できるように事前に設定しておく必要がある。
-
-vim.g.mapleader = ' '
-
 local lazypath = vim.fn.stdpath('data') .. '/lazy/lazy.nvim'
 if not vim.loop.fs_stat(lazypath) then
   vim.fn.system({
@@ -32,8 +28,9 @@ require('lazy').setup({
     { import = "plugins.nvim-treesitter" },
     { import = "plugins.oil" },
     -- { 'nvim-lua/plenary.nvim', lazy = true },
-    -- { import = "plugins.qf_helper" },
-    -- { import = "plugins.tmux" },
+    { import = "plugins.qf_helper" },
+    { import = "plugins.telescope" },
+    { import = "plugins.tmux" },
   },
   change_detection = {
     enabled = false,
