@@ -24,9 +24,9 @@ function M.setup()
   keymap('t', '<M-w>l', '<CMD>lua require("tmux").resize_right()<CR>', opts)
 
   require('tmux').setup({
-     copy_sync = {
-       -- OS から渡せなくなったため無効に
-       enable = false,
+    copy_sync = {
+      -- OS から渡せなくなったため無効に
+      enable = false,
     },
     navigation = {
       enable_default_keybindings = false,

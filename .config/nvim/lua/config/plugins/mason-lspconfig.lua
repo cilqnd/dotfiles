@@ -6,7 +6,7 @@ function M.setup()
     function(server)
       local opts = {
         offset_encoding = "utf-8",
-        capabilities = require('cmp_nvim_lsp').default_capabilities(),
+        -- capabilities = require('cmp_nvim_lsp').default_capabilities(),
         on_attach = function(_, bufnr)
           local keymap = vim.keymap.set
           local bufopts = { noremap = true, silent = true, buffer = bufnr }

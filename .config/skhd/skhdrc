@@ -34,10 +34,10 @@ move < m ; default
 ctrl + cmd - r : yabai -m window --focus recent
 ctrl + cmd - p : ~/.config/yabai/focus-prev-tile.sh
 ctrl + cmd - n : ~/.config/yabai/focus-next-tile.sh
-ctrl + alt - p : ~/.config/yabai/focus-prev-float.sh
-ctrl + alt - n : ~/.config/yabai/focus-next-float.sh
-ctrl + cmd + shift - p : ~/.config/yabai/focus-prev.sh
-ctrl + cmd + shift - n : ~/.config/yabai/focus-next.sh
+ctrl + cmd + shift - p : ~/.config/yabai/focus-prev-float.sh
+ctrl + cmd + shift - n : ~/.config/yabai/focus-next-float.sh
+ctrl + alt - p : ~/.config/yabai/focus-prev.sh
+ctrl + alt - n : ~/.config/yabai/focus-next.sh
 
 ctrl + cmd - m : yabai -m window --focus mouse
 ctrl + cmd - h : yabai -m window --focus west
@@ -56,8 +56,8 @@ ctrl + cmd - 0x18 : yabai -m space --balance
 ctrl + cmd - f : yabai -m window --toggle zoom-fullscreen
 ctrl + cmd - t : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:6:6
 ctrl + cmd - s : yabai -m window --toggle split
-ctrl + alt - f : ~/.config/yabai/toggle-float.sh
-ctrl + alt - v : ~/.config/yabai/peek-float.sh
+ctrl + cmd + shift - f : ~/.config/yabai/toggle-float.sh
+ctrl + cmd + shift - v : ~/.config/yabai/peek-float.sh
 
 ### launch mode
 # reload

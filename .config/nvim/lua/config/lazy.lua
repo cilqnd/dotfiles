@@ -16,30 +16,6 @@ local plugins = {
     cmd = 'StartupTime',
   },
 
-  -- skk
-  -- {
-  --   'delphinus/skkeleton_indicator.nvim',
-  --   -- event = { 'InsertEnter' },
-  --   config = function()
-  --     require('config.skkeleton_indicator').setup()
-  --   end,
-  --   dependencies = {
-  --     {
-  --       'vim-skk/skkeleton',
-  --       event = { 'InsertEnter' },
-  --       config = function()
-  --         require('config.skkeleton').setup()
-  --       end,
-  --       dependencies = {
-  --         {
-  --           'vim-denops/denops.vim',
-  --           event = { 'InsertEnter' },
-  --         },
-  --       }
-  --     }
-  --   },
-  -- },
-
   -- lsp
   {
     'neovim/nvim-lspconfig',
@@ -47,13 +23,13 @@ local plugins = {
       {
         'williamboman/mason.nvim',
         config = function()
-          require('config.mason').setup()
+          require('config.plugins.mason').setup()
         end,
         dependencies = {
           {
             'RubixDev/mason-update-all',
             config = function()
-              require('config.mason-update-all').setup()
+              require('config.plugins.mason-update-all').setup()
             end,
             cmd = 'MasonUpdateAll',
           },
@@ -62,7 +38,7 @@ local plugins = {
       {
         'williamboman/mason-lspconfig.nvim',
         config = function()
-          require('config.mason-lspconfig').setup()
+          require('config.plugins.mason-lspconfig').setup()
         end,
       },
       {
@@ -70,34 +46,17 @@ local plugins = {
         tag = 'legacy',
         event = 'LspAttach',
         config = function()
-          require('config.fidget').setup()
+          require('config.plugins.fidget').setup()
         end,
       },
     },
-  },
-
-  {
-    'jose-elias-alvarez/null-ls.nvim',
-    enabled = false,
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    config = function()
-      require('config.null-ls').setup()
-    end,
-  },
-  {
-    'nvimtools/none-ls.nvim',
-    enabled = false,
-    dependencies = { 'nvim-lua/plenary.nvim', 'vim-test/vim-test' },
-    config = function()
-      require('config.null-ls').setup()
-    end,
   },
 
   -- color
   {
     'shaunsingh/nord.nvim',
     config = function()
-      require('config.nord').setup()
+      require('config.plugins.nord').setup()
     end,
   },
 
@@ -105,81 +64,15 @@ local plugins = {
   {
     'nvim-treesitter/nvim-treesitter',
     config = function()
-      require('config.treesitter').setup()
+      require('config.plugins.treesitter').setup()
     end,
   },
-
-  -- completion
-  {
-    'hrsh7th/nvim-cmp',
-    lazy = true,
-    dependencies = {
-      {
-        'hrsh7th/cmp-nvim-lsp',
-        event = { 'InsertEnter' },
-      },
-      {
-        -- 引数の情報を表示
-        'hrsh7th/cmp-nvim-lsp-signature-help',
-        event = { 'InsertEnter' },
-      },
-      {
-        'hrsh7th/cmp-buffer',
-        event = { 'CmdlineEnter', 'InsertEnter' },
-      },
-      {
-        'hrsh7th/cmp-cmdline',
-        event = { 'CmdlineEnter' },
-      },
-      {
-        'hrsh7th/cmp-path',
-        event = { 'CmdlineEnter' },
-      },
-      {
-        'saadparwaiz1/cmp_luasnip',
-        event = { 'InsertEnter' },
-        dependencies = {
-          'L3MON4D3/LuaSnip',
-          event = { 'InsertEnter' },
-          config = function()
-            require('config.Luasnip').setup()
-          end,
-          dependencies = { 'rafamadriz/friendly-snippets' },
-        },
-      },
-    },
-    config = function()
-      require('config.nvim-cmp').setup()
-    end
-  },
-
-  -- ranger
-  -- {
-  --   'iberianpig/ranger-explorer.vim',
-  --   enabled = false,
-  --   keys = { '<Leader>r' },
-  --   config = function()
-  --     require('config.ranger-explorer').setup()
-  --   end,
-  --   dependencies = { 'rbgrouleff/bclose.vim' },
-  -- },
-
-  -- tig
-  -- {
-  --   'iberianpig/tig-explorer.vim',
-  --   enabled = false,
-  --   keys = { '<Leader>g' },
-  --   config = function()
-  --     require('config.tig-explorer').setup()
-  --   end,
-  --   dependencies = { 'rbgrouleff/bclose.vim' },
-  -- },
 
   -- tmux
   {
     'aserowy/tmux.nvim',
     config = function()
-      require('config.tmux').setup()
+      require('config.plugins.tmux').setup()
     end
   },
 
@@ -187,7 +80,7 @@ local plugins = {
   {
     'kylechui/nvim-surround',
     config = function()
-      require('config.nvim-surround').setup()
+      require('config.plugins.nvim-surround').setup()
     end
   },
 
@@ -195,7 +88,7 @@ local plugins = {
   {
     'lewis6991/gitsigns.nvim',
     config = function()
-      require('config.gitsigns').setup()
+      require('config.plugins.gitsigns').setup()
     end,
     dependencies = { 'shaunsingh/nord.nvim' },
   },
@@ -206,25 +99,15 @@ local plugins = {
     cmd = 'GitMessenger',
     keys = { '<Leader>gm' },
     config = function()
-      require('config.git-messenger').setup()
+      require('config.plugins.git-messenger').setup()
     end,
-  },
-
-  -- code action
-  {
-    enabled = false,
-    'weilbith/nvim-code-action-menu',
-    keys = { '<Leader>a' },
-    config = function()
-      require('config.nvim-code-action-menu').setup()
-    end
   },
 
   -- show color
   {
     'brenoprata10/nvim-highlight-colors',
     config = function()
-      require('config.nvim-highlight-colors').setup()
+      require('config.plugins.nvim-highlight-colors').setup()
     end
   },
 
@@ -233,30 +116,10 @@ local plugins = {
     'stevearc/qf_helper.nvim',
     ft = { 'qf' },
     config = function()
-      require('config.qf_helper').setup()
+      require('config.plugins.qf_helper').setup()
     end
   },
 
-  -- refactoring
-  -- {
-  --   'ThePrimeagen/refactoring.nvim',
-  --   enabled = false,
-  --   config = function()
-  --     require('config.refactoring').setup()
-  --   end,
-  --   dependencies = {
-  --     { "nvim-lua/plenary.nvim" },
-  --     { "nvim-treesitter/nvim-treesitter" }
-  --   }
-  -- },
-
-  -- import で size 確認
-  -- {
-  --   'yardnsm/vim-import-cost',
-  --   enabled = false,
-  --   build = 'npm install --production',
-  -- },
-  --
   -- InsertLeaveでIME OFF
   {
     "keaising/im-select.nvim",
@@ -270,6 +133,15 @@ local plugins = {
       })
     end
   },
+
+  -- file explorer
+  {
+    "stevearc/oil.nvim",
+    opts = {},
+    config = function()
+      require('config.plugins.oil').setup()
+    end,
+  }
 }
 
 function M.setup()
