@@ -24,6 +24,28 @@ keymap('n', '[d', vim.diagnostic.goto_prev, opts)
 keymap('n', ']d', vim.diagnostic.goto_next, opts)
 -- lsp
 keymap('n', '<Leader>f', function() vim.lsp.buf.format({ async = true }) end, opts)
+--     require('mason-lspconfig').setup_handlers({
+--       function(server)
+--         local opts = {
+--           offset_encoding = "utf-8",
+--           on_attach = function(_, bufnr)
+--             local keymap = vim.keymap.set
+--             local bufopts = { noremap = true, silent = true, buffer = bufnr }
+-- 
+--             keymap('n', 'gd', vim.lsp.buf.definition, bufopts)
+--             keymap('n', 'K', function() vim.lsp.buf.hover({ wrap = false }) end, bufopts)
+--             keymap('n', 'gi', vim.lsp.buf.implementation, bufopts)
+--             keymap('n', 'gr', vim.lsp.buf.references, bufopts)
+--             keymap('n', '<Leader>a', vim.lsp.buf.code_action, bufopts)
+--             keymap('n', '<Leader>rn', vim.lsp.buf.rename, bufopts)
+--             keymap('n', '<C-k>', vim.lsp.buf.signature_help, bufopts)
+--             keymap('i', '<C-k>', vim.lsp.buf.signature_help, bufopts)
+--           end
+--         }
+-- 
+--         require('lspconfig')[server].setup(opts)
+--       end
+--     })
 
 -- tab 移動
 keymap('n', '[t', '<CMD>tabprevious<CR>', opts)
