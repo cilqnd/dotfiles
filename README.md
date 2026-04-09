@@ -62,7 +62,9 @@ git clone <git@github.com>:cilqnd/dotfiles.git
 
 # シンボリックリンク作成
 
-ln -fns ./Dev/dotfiles/.config .config
+ln -fns ~/Dev/dotfiles/.config ~/.config
+ln -fns ~/Dev/dotfiles/.config/hammerspoon ~/.hammerspoon
+ln -fns ~/Dev/dotfiles/.zshenv ~/.zshenv
 
 # skk 辞書用意
 
