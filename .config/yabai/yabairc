@@ -38,9 +38,6 @@ yabai -m config right_padding                04
 yabai -m config window_gap                   04
 
 # signal
-yabai -m signal --add event=window_focused action="~/.config/yabai/update-borders.sh"
-yabai -m signal --add event=window_created action="~/.config/yabai/update-borders.sh"
-yabai -m signal --add event=window_destroyed action="~/.config/yabai/update-borders.sh"
 
 # window rules
 yabai -m rule --remove '*'
