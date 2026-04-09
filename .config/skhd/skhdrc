@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 
 # default (purple)
-:: default : borders active_color=0xff9a9ac2 width=6.0
+:: default : borders active_color=0xff9a9ac2
 # waiting (green)
-:: waiting @ : borders active_color=0xffa3be8c width=8.0
+:: waiting @ : borders active_color=0xffa3be8c
 # launch (yellow)
 :: launch @ : borders active_color=0xffebcb8b
 # size (red)
