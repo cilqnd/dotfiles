@@ -27,7 +27,9 @@
                                     "key_code": "j",
                                     "modifiers": { "mandatory": ["control"] }
                                 },
-                                "to": [{ "key_code": "japanese_kana" }],
+                                "to": [
+                                  { "key_code": "japanese_kana" }
+                                ],
                                 "conditions": [
                                     {
                                         "type": "input_source_if",
@@ -41,9 +43,54 @@
                                     "key_code": "j",
                                     "modifiers": { "mandatory": ["control"] }
                                 },
-                                "to": [{ "key_code": "japanese_eisuu" }]
+                                "to": [
+                                  { "key_code": "japanese_eisuu" }
+                                ]
                             }
                         ]
+                    },
+                    {
+                      "description": "ESCで英数に戻す",
+                      "manipulators": [
+                           {
+                            "type": "basic",
+                            "from": {
+                              "key_code": "escape",
+                              "modifiers": { "optional": ["any"] }
+                             },
+                            "to": [
+                              { "key_code": "escape" },
+                              {
+                                "select_input_source": {
+                                  "input_source_id": "com.apple.keylayout.ABC"
+                                }
+                              }
+                            ]
+                          }
+                      ]
+                    },
+                    {
+                      "description": "Ctrl+[ で英数に戻す（Neovim ESC対策）",
+                      "manipulators": [
+                        {
+                          "type": "basic",
+                          "from": {
+                            "key_code": "open_bracket",
+                            "modifiers": {
+                              "mandatory": ["control"],
+                              "optional": ["any"]
+                            }
+                          },
+                          "to": [
+                            { "key_code": "escape" },
+                            {
+                              "select_input_source": {
+                                "input_source_id": "com.apple.keylayout.ABC"
+                              }
+                            }
+                          ]
+                        }
+                      ]
                     }
                 ]
             },
