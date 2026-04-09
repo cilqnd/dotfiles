@@ -30,7 +30,7 @@
                                 "to": [
                                   { "key_code": "japanese_kana" },
                                   {
-                                    "shell_command": "/opt/homebrew/bin/borders active_color=0x00000000"
+                                    "shell_command": "/opt/homebrew/bin/borders active_color=0xffffb3c1"
                                   }
                                 ],
                                 "conditions": [

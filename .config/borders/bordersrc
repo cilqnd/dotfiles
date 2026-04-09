@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 options=(
+  ax_focus=true
 	style=round
 	width=6.0
 	hidpi=on

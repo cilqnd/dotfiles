@@ -1,7 +1,7 @@
 local IME_SOURCE_JA = "com.google.inputmethod.Japanese.base"
 
 local COLORS = {
-  ja = "0x00000000",  -- 日本語（無色）
+  ja = "0xffffb3c1",  -- 日本語（無色）
   en = "0xff9a9ac2",  -- 英数（紫）
 }
 
