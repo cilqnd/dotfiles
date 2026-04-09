@@ -2,7 +2,7 @@
     aliases        = config --get-regexp alias
     amend          = ci --amend -C HEAD
     br             = branch -vv
-    branch-root    = merge-base master HEAD
+    branch-root    = merge-base main HEAD
     ci             = commit -v
     co             = checkout
     current-branch = symbolic-ref --quiet --short HEAD
