@@ -15,6 +15,7 @@ set-option -g  popup-border-lines rounded
 set-option -g  popup-border-style 'fg=#2e3440'
 set-option -g  prefix C-Space
 set-option -g  renumber-windows on
+set-option -g  set-clipboard external
 set-option -g  status-bg default
 set-option -g  status-fg white
 set-option -g  status-interval 1
@@ -40,7 +41,5 @@ set-option -g  status-position bottom
 set-option -g default-terminal "screen-256color"
 # set-option -ga terminal-overrides ",$TERM:Tc"
 set-option -ga terminal-overrides ",xterm-256color:RGB"
-
-set-option -g set-clipboard on
 
 # vim: set filetype=tmux :
