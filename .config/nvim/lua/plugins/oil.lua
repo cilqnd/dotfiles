@@ -62,14 +62,14 @@ return {
       -- See :help oil-actions for a list of all available actions
       keymaps = {
         ["g?"] = { "actions.show_help", mode = "n" },
-        ["l"] = "actions.select",
+        ["<CR>"] = "actions.select",
         ["<C-s>"] = { "actions.select", opts = { vertical = true } },
         ["<C-h>"] = { "actions.select", opts = { horizontal = true } },
         ["<C-t>"] = { "actions.select", opts = { tab = true } },
         ["<C-p>"] = "actions.preview",
         ["<Leader>dd"] = { "actions.close", mode = "n" },
         ["<C-l>"] = "actions.refresh",
-        ["h"] = { "actions.parent", mode = "n" },
+        ["-"] = { "actions.parent", mode = "n" },
         ["_"] = { "actions.open_cwd", mode = "n" },
         ["`"] = { "actions.cd", mode = "n" },
         ["g~"] = { "actions.cd", opts = { scope = "tab" }, mode = "n" },
@@ -79,7 +79,7 @@ return {
         ["g\\"] = { "actions.toggle_trash", mode = "n" },
       },
       -- Set to false to disable all of the above keymaps
-      use_default_keymaps = true,
+      use_default_keymaps = false,
       view_options = {
         -- Show files and directories that start with "."
         show_hidden = true,
