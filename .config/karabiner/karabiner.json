@@ -1,114 +1,178 @@
 {
-    "profiles": [
+  "profiles": [
+    {
+      "name": "Default profile",
+      "selected": true,
+      "virtual_hid_keyboard": {
+        "keyboard_type_v2": "ansi"
+      },
+      "devices": [
         {
-            "devices": [
-                {
-                    "identifiers": { "is_keyboard": true },
-                    "simple_modifications": [
-                        {
-                            "from": { "key_code": "caps_lock" },
-                            "to": [{ "key_code": "left_control" }]
-                        },
-                        {
-                            "from": { "key_code": "left_control" },
-                            "to": [{ "key_code": "caps_lock" }]
-                        }
-                    ]
-                }
-            ],
-            "complex_modifications": {
-                "rules": [
-                    {
-                        "description": "Ctrl+j で IME 切り替え",
-                        "manipulators": [
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "key_code": "j",
-                                    "modifiers": { "mandatory": ["control"] }
-                                },
-                                "to": [
-                                  { "key_code": "japanese_kana" },
-                                  {
-                                    "shell_command": "~/.config/borders/set-mode.sh japanese_input"
-                                  }
-                                ],
-                                "conditions": [
-                                    {
-                                        "type": "input_source_if",
-                                        "input_sources": [{ "language": "en" }]
-                                    }
-                                ]
-                            },
-                            {
-                                "type": "basic",
-                                "from": {
-                                    "key_code": "j",
-                                    "modifiers": { "mandatory": ["control"] }
-                                },
-                                "to": [
-                                  { "key_code": "japanese_eisuu" },
-                                  {
-                                    "shell_command": "~/.config/borders/set-mode.sh english_input"
-                                  }
-                                ]
-                            }
-                        ]
-                    },
-                    {
-                      "description": "ESCで英数に戻す",
-                      "manipulators": [
-                           {
-                            "type": "basic",
-                            "from": {
-                              "key_code": "escape",
-                              "modifiers": { "optional": ["any"] }
-                             },
-                            "to": [
-                              { "key_code": "escape" },
-                              {
-                                "select_input_source": {
-                                  "input_source_id": "com.apple.keylayout.ABC"
-                                }
-                              },
-                              {
-                              "shell_command": "~/.config/borders/set-mode.sh english_input"
-                              }
-                            ]
-                          }
-                      ]
-                    },
-                    {
-                      "description": "Ctrl+[ で英数に戻す（Neovim ESC対策）",
-                      "manipulators": [
-                        {
-                          "type": "basic",
-                          "from": {
-                            "key_code": "open_bracket",
-                            "modifiers": {
-                              "mandatory": ["control"],
-                              "optional": ["any"]
-                            }
-                          },
-                          "to": [
-                            { "key_code": "escape" },
-                            {
-                              "select_input_source": {
-                                "input_source_id": "com.apple.keylayout.ABC"
-                              }
-                            },
-                            {
-                              "shell_command": "~/.config/borders/set-mode.sh english_input"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                ]
+          "identifiers": {
+            "is_keyboard": true
+          },
+          "simple_modifications": [
+            {
+              "from": { "key_code": "caps_lock" },
+              "to": [{ "key_code": "left_control" }]
             },
-            "name": "Default profile",
-            "selected": true,
-            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+            {
+              "from": { "key_code": "left_control" },
+              "to": [{ "key_code": "caps_lock" }]
+            }
+          ]
         }
-    ]
+      ],
+      "complex_modifications": {
+        "rules": [
+          {
+            "description": "Ctrl+j で Google日本語入力をトグル（ABC→base, base→Roman, Roman→base）",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": ["control"],
+                    "optional": ["any"]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "input_source_if",
+                    "input_sources": [
+                      {
+                        "input_source_id": "com.apple.keylayout.ABC"
+                      }
+                    ]
+                  }
+                ],
+                "to": [
+                  {
+                    "select_input_source": {
+                      "input_source_id": "com.google.inputmethod.Japanese.base"
+                    }
+                  },
+                  {
+                    "shell_command": "~/.config/borders/set-mode.sh japanese_input"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": ["control"],
+                    "optional": ["any"]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "input_source_if",
+                    "input_sources": [
+                      {
+                        "input_source_id": "com.google.inputmethod.Japanese.base"
+                      }
+                    ]
+                  }
+                ],
+                "to": [
+                  {
+                    "select_input_source": {
+                      "input_source_id": "com.google.inputmethod.Japanese.Roman"
+                    }
+                  },
+                  {
+                    "shell_command": "~/.config/borders/set-mode.sh english_input"
+                  }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": ["control"],
+                    "optional": ["any"]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "input_source_if",
+                    "input_sources": [
+                      {
+                        "input_source_id": "com.google.inputmethod.Japanese.Roman"
+                      }
+                    ]
+                  }
+                ],
+                "to": [
+                  {
+                    "select_input_source": {
+                      "input_source_id": "com.google.inputmethod.Japanese.base"
+                    }
+                  },
+                  {
+                    "shell_command": "~/.config/borders/set-mode.sh japanese_input"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "ESCで mac標準の英数に戻す",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "escape",
+                  "modifiers": {
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  { "key_code": "escape" },
+                  {
+                    "select_input_source": {
+                      "input_source_id": "com.apple.keylayout.ABC"
+                    }
+                  },
+                  {
+                    "shell_command": "~/.config/borders/set-mode.sh english_input"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "Ctrl+[ で mac標準の英数に戻す（Neovim ESC対策）",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "open_bracket",
+                  "modifiers": {
+                    "mandatory": ["control"],
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  { "key_code": "escape" },
+                  {
+                    "select_input_source": {
+                      "input_source_id": "com.apple.keylayout.ABC"
+                    }
+                  },
+                  {
+                    "shell_command": "~/.config/borders/set-mode.sh english_input"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

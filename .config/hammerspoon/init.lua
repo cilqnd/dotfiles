@@ -43,5 +43,30 @@ hs.window.filter.default:subscribe(
   end
 )
 
+
+local IME_SOURCE_EN = "com.apple.keylayout.ABC"
+
+local function forceEnglish()
+  hs.keycodes.currentSourceID(IME_SOURCE_EN)
+end
+
+local function forceEnglishSafely()
+  hs.timer.doAfter(1, forceEnglish)
+  hs.timer.doAfter(3, forceEnglish)
+end
+
+-- Hammerspoon起動/reload直後
+forceEnglishSafely()
+
+-- 復帰・ロック解除・ログイン時
+hs.caffeinate.watcher.new(function(event)
+  if event == hs.caffeinate.watcher.systemDidWake
+    or event == hs.caffeinate.watcher.screensDidUnlock
+    or event == hs.caffeinate.watcher.sessionDidBecomeActive
+  then
+    forceEnglishSafely()
+  end
+end):start()
+
 -- 起動時
 applyBorderMode(true)
