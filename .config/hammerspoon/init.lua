@@ -1,11 +1,12 @@
 local IME_SOURCE_JA = "com.google.inputmethod.Japanese.base"
 
-local COLORS = {
-  ja = "0xffffb3c1",  -- 日本語（無色）
-  en = "0xff9a9ac2",  -- 英数（紫）
+-- mode名に変更（色はset-mode.sh側で管理）
+local MODES = {
+  ja = "japanese_input",  -- 日本語
+  en = "english_input",  -- 英数
 }
 
-local BORDERS_PATH = "/opt/homebrew/bin/borders"
+local SET_MODE_PATH = os.getenv("HOME") .. "/.config/borders/set-mode.sh"
 
 local lastState = nil
 
@@ -13,37 +14,34 @@ local function isJapanese()
   return hs.keycodes.currentSourceID() == IME_SOURCE_JA
 end
 
-local function applyBorderColor(force)
+local function applyBorderMode(force)
   local state = isJapanese() and "ja" or "en"
 
-  -- 同じ状態なら何もしない（超重要）
+  -- 同じ状態なら何もしない（重要）
   if not force and state == lastState then
     return
   end
 
   lastState = state
 
-  local active = COLORS[state]
+  local mode = MODES[state]
 
-  hs.task.new(BORDERS_PATH, nil, {
-    "active_color=" .. active,
-  }):start()
+  -- set-mode.sh を呼ぶ
+  hs.task.new(SET_MODE_PATH, nil, { mode }):start()
 end
 
--- IME変更時（保険）
+-- IME変更時
 hs.keycodes.inputSourceChanged(function()
-  applyBorderColor(false)
+  applyBorderMode(false)
 end)
 
--- ウィンドウ切替時にも補正（これが効く）
+-- ウィンドウフォーカス時（補正）
 hs.window.filter.default:subscribe(
   hs.window.filter.windowFocused,
   function()
-    applyBorderColor(false)
+    applyBorderMode(false)
   end
 )
 
 -- 起動時
-applyBorderColor(true)
-
--- hs.alert.show("IME × borders ready")
+applyBorderMode(true)

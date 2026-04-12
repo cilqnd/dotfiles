@@ -30,7 +30,7 @@
                                 "to": [
                                   { "key_code": "japanese_kana" },
                                   {
-                                    "shell_command": "/opt/homebrew/bin/borders active_color=0xffffb3c1"
+                                    "shell_command": "~/.config/borders/set-mode.sh japanese_input"
                                   }
                                 ],
                                 "conditions": [
@@ -49,7 +49,7 @@
                                 "to": [
                                   { "key_code": "japanese_eisuu" },
                                   {
-                                    "shell_command": "/opt/homebrew/bin/borders active_color=0xff9a9ac2"
+                                    "shell_command": "~/.config/borders/set-mode.sh english_input"
                                   }
                                 ]
                             }
@@ -72,7 +72,7 @@
                                 }
                               },
                               {
-                              "shell_command": "/opt/homebrew/bin/borders active_color=0xff9a9ac2"
+                              "shell_command": "~/.config/borders/set-mode.sh english_input"
                               }
                             ]
                           }
@@ -98,7 +98,7 @@
                               }
                             },
                             {
-                              "shell_command": "/opt/homebrew/bin/borders active_color=0xff9a9ac2"
+                              "shell_command": "~/.config/borders/set-mode.sh english_input"
                             }
                           ]
                         }

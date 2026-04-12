@@ -1,17 +1,11 @@
 #!/usr/bin/env bash
 
-# default (purple)
-:: default : borders active_color=0xff9a9ac2
-# waiting (green)
-:: waiting @ : borders active_color=0xffa3be8c
-# launch (yellow)
-:: launch @ : borders active_color=0xffebcb8b
-# size (red)
-:: size @ : borders active_color=0xffbf616a
-# window (blue)
-:: window @ : borders active_color=0xff81a1c1
-# move (orange)
-:: move @ : borders active_color=0xffd08770
+:: default : ~/.config/borders/set-mode.sh default
+:: waiting @ : ~/.config/borders/set-mode.sh waiting
+:: launch @ : ~/.config/borders/set-mode.sh launch
+:: size @ : ~/.config/borders/set-mode.sh size
+:: window @ : ~/.config/borders/set-mode.sh window
+:: move @ : ~/.config/borders/set-mode.sh move
 
 # https://github.com/koekeishiya/skhd/issues/60
 # activate (0x31 is space)
