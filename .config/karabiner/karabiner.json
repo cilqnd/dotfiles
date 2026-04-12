@@ -49,12 +49,10 @@
                 ],
                 "to": [
                   {
-                    "select_input_source": {
-                      "input_source_id": "com.google.inputmethod.Japanese.base"
-                    }
+                    "shell_command": "~/.config/borders/set-mode.sh japanese_input"
                   },
                   {
-                    "shell_command": "~/.config/borders/set-mode.sh japanese_input"
+                    "shell_command": "$HOME/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.base"
                   }
                 ]
               },
@@ -79,12 +77,10 @@
                 ],
                 "to": [
                   {
-                    "select_input_source": {
-                      "input_source_id": "com.google.inputmethod.Japanese.Roman"
-                    }
+                    "shell_command": "~/.config/borders/set-mode.sh english_input"
                   },
                   {
-                    "shell_command": "~/.config/borders/set-mode.sh english_input"
+                    "shell_command": "~/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.Roman"
                   }
                 ]
               },
@@ -109,37 +105,10 @@
                 ],
                 "to": [
                   {
-                    "select_input_source": {
-                      "input_source_id": "com.google.inputmethod.Japanese.base"
-                    }
-                  },
-                  {
                     "shell_command": "~/.config/borders/set-mode.sh japanese_input"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "description": "ESCで mac標準の英数に戻す",
-            "manipulators": [
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "escape",
-                  "modifiers": {
-                    "optional": ["any"]
-                  }
-                },
-                "to": [
-                  { "key_code": "escape" },
-                  {
-                    "select_input_source": {
-                      "input_source_id": "com.apple.keylayout.ABC"
-                    }
                   },
                   {
-                    "shell_command": "~/.config/borders/set-mode.sh english_input"
+                    "shell_command": "~/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.base"
                   }
                 ]
               }
@@ -160,12 +129,10 @@
                 "to": [
                   { "key_code": "escape" },
                   {
-                    "select_input_source": {
-                      "input_source_id": "com.apple.keylayout.ABC"
-                    }
+                    "shell_command": "~/.config/borders/set-mode.sh english_input"
                   },
                   {
-                    "shell_command": "~/.config/borders/set-mode.sh english_input"
+                    "shell_command": "~/.config/karabiner/ime-switch.sh com.apple.keylayout.ABC"
                   }
                 ]
               }
