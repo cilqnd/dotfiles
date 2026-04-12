@@ -26,34 +26,8 @@
       "complex_modifications": {
         "rules": [
           {
-            "description": "Ctrl+j で Google日本語入力をトグル（ABC→base, base→Roman, Roman→base）",
+            "description": "Ctrl+j で Google日本語入力をトグル",
             "manipulators": [
-              {
-                "type": "basic",
-                "from": {
-                  "key_code": "j",
-                  "modifiers": {
-                    "mandatory": ["control"],
-                    "optional": ["any"]
-                  }
-                },
-                "conditions": [
-                  {
-                    "type": "input_source_if",
-                    "input_sources": [
-                      {
-                        "input_source_id": "com.apple.keylayout.ABC"
-                      }
-                    ]
-                  }
-                ],
-                "to": [
-                  { "key_code": "escape" },
-                  {
-                    "shell_command": "$HOME/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.base"
-                  }
-                ]
-              },
               {
                 "type": "basic",
                 "from": {
@@ -74,9 +48,10 @@
                   }
                 ],
                 "to": [
-                  { "key_code": "escape" },
                   {
-                    "shell_command": "~/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.Roman"
+                    "select_input_source": {
+                      "input_source_id": "com.google.inputmethod.Japanese.Roman"
+                    }
                   }
                 ]
               },
@@ -100,16 +75,17 @@
                   }
                 ],
                 "to": [
-                  { "key_code": "escape" },
                   {
-                    "shell_command": "~/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.base"
+                    "select_input_source": {
+                      "input_source_id": "com.google.inputmethod.Japanese.base"
+                    }
                   }
                 ]
               }
             ]
           },
           {
-            "description": "Ctrl+[ で mac標準の英数に戻す（Neovim ESC対策）",
+            "description": "Ctrl+[ で英数",
             "manipulators": [
               {
                 "type": "basic",
@@ -123,7 +99,9 @@
                 "to": [
                   { "key_code": "escape" },
                   {
-                    "shell_command": "~/.config/karabiner/ime-switch.sh com.apple.keylayout.ABC"
+                    "select_input_source": {
+                      "input_source_id": "com.google.inputmethod.Japanese.Roman"
+                    }
                   }
                 ]
               }

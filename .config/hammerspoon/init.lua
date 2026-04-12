@@ -1,4 +1,5 @@
 local IME_SOURCE_JA = "com.google.inputmethod.Japanese.base"
+local IME_SOURCE_EN = "com.google.inputmethod.Japanese.Roman"
 
 -- mode名に変更（色はset-mode.sh側で管理）
 local MODES = {
@@ -43,20 +44,21 @@ hs.window.filter.default:subscribe(
   end
 )
 
-
-local IME_SOURCE_EN = "com.apple.keylayout.ABC"
-
 local function forceEnglish()
   hs.keycodes.currentSourceID(IME_SOURCE_EN)
 end
 
 local function forceEnglishSafely()
-  hs.timer.doAfter(1, forceEnglish)
-  hs.timer.doAfter(3, forceEnglish)
-end
+  hs.timer.doAfter(1, function()
+    forceEnglish()
+    applyBorderMode(true)
+  end)
 
--- Hammerspoon起動/reload直後
-forceEnglishSafely()
+  hs.timer.doAfter(3, function()
+    forceEnglish()
+    applyBorderMode(true)
+  end)
+end
 
 -- 復帰・ロック解除・ログイン時
 hs.caffeinate.watcher.new(function(event)
@@ -67,6 +69,3 @@ hs.caffeinate.watcher.new(function(event)
     forceEnglishSafely()
   end
 end):start()
-
--- 起動時
-applyBorderMode(true)
