@@ -48,9 +48,7 @@
                   }
                 ],
                 "to": [
-                  {
-                    "shell_command": "~/.config/borders/set-mode.sh japanese_input"
-                  },
+                  { "key_code": "escape" },
                   {
                     "shell_command": "$HOME/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.base"
                   }
@@ -76,9 +74,7 @@
                   }
                 ],
                 "to": [
-                  {
-                    "shell_command": "~/.config/borders/set-mode.sh english_input"
-                  },
+                  { "key_code": "escape" },
                   {
                     "shell_command": "~/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.Roman"
                   }
@@ -104,9 +100,7 @@
                   }
                 ],
                 "to": [
-                  {
-                    "shell_command": "~/.config/borders/set-mode.sh japanese_input"
-                  },
+                  { "key_code": "escape" },
                   {
                     "shell_command": "~/.config/karabiner/ime-switch.sh com.google.inputmethod.Japanese.base"
                   }
@@ -128,9 +122,6 @@
                 },
                 "to": [
                   { "key_code": "escape" },
-                  {
-                    "shell_command": "~/.config/borders/set-mode.sh english_input"
-                  },
                   {
                     "shell_command": "~/.config/karabiner/ime-switch.sh com.apple.keylayout.ABC"
                   }
