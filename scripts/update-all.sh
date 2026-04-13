@@ -28,6 +28,9 @@ done
 echo "==> brew cleanup"
 brew cleanup
 
+echo "==> update Brewfile"
+./update-brewfile.sh
+
 echo "✅ Done"
 
 # # update nvim plugins, LSPs and parsers
