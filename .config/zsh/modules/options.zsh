@@ -22,3 +22,6 @@ setopt EXTENDED_HISTORY
 setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_FIND_NO_DUPS
+
+# プロンプトで環境変数を使用できるように
+setopt PROMPT_SUBST

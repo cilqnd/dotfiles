@@ -17,6 +17,6 @@ export EDITOR="nvim"
 export PAGER="less"
 export PROMPT_DIRTRIM=2
 
-PROMPT='%# '
+PROMPT='${TMUX:+ t }%# '
 
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"

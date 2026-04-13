@@ -37,7 +37,7 @@ keymap('n', '<Leader>8', '8gt', opts)
 keymap('n', '<Leader>9', '9gt', opts)
 keymap('n', '<Leader>0', '0gt', opts)
 
-keymap('n', '<Leader>dd', '<CMD>Oil --float<CR>', opts)
+keymap('n', '<Leader>dd', '<CMD>Oil<CR>', opts)
 
 -- カレントバッファ以外閉じる
 keymap('n', '<Leader>b', '<CMD>%bdelete | edit # | normal `"<CR>', opts)

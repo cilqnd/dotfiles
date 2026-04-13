@@ -4,6 +4,8 @@ bind-key r source-file $XDG_CONFIG_HOME/tmux/tmux.conf \; display-message "Reloa
 
 bind-key a set-window-option synchronize-panes
 
+bind-key i display-message "Session: #S | Window: #W"
+
 bind-key c   new-window -c $HOME
 bind-key %   split-window -h -c '#{pane_current_path}'
 bind-key '"' split-window -v -c '#{pane_current_path}'
