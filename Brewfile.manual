@@ -1,0 +1,34 @@
+# Taps
+tap "asmvik/formulae"
+tap "felixkratz/formulae"
+tap "jackielii/tap"
+
+# Formulae
+brew "asmvik/formulae/yabai"
+brew "fd"
+brew "felixkratz/formulae/borders"
+brew "git"
+brew "git-delta"
+brew "jackielii/tap/skhd-zig"
+brew "jq"
+brew "mas"
+brew "mise"
+brew "neovim"
+brew "ripgrep"
+brew "tig"
+brew "tmux"
+brew "tree-sitter-cli"
+
+# Casks
+cask "claude"
+cask "claude-code"
+cask "codex"
+cask "docker-desktop"
+cask "ghostty"
+cask "google-chrome"
+cask "google-japanese-ime"
+cask "hammerspoon"
+cask "karabiner-elements"
+
+# Mac App Store
+mas "LINE", id: 539883307
