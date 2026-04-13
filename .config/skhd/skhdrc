@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 :: default : ~/.config/borders/set-mode.sh default
 :: waiting @ : ~/.config/borders/set-mode.sh waiting
@@ -55,7 +56,7 @@ ctrl + cmd + shift - v : ~/.config/yabai/peek-float.sh
 
 ### launch mode
 # reload
-launch < r : skhd --reload; yabai --restart-service; brew services restart borders
+launch < r : ~/Dev/dotfiles/scripts/reload-all.sh
 
 ### window mode
 # swap window
