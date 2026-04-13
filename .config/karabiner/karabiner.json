@@ -1,90 +1,106 @@
 {
-    "global": {
-        "show_additional_menu_items": true,
-        "show_in_menu_bar": false
-    },
-    "profiles": [
+  "global": {
+    "show_additional_menu_items": true,
+    "show_in_menu_bar": false
+  },
+  "profiles": [
+    {
+      "name": "Default profile",
+      "selected": true,
+      "virtual_hid_keyboard": {
+        "keyboard_type_v2": "ansi"
+      },
+      "devices": [
         {
-            "complex_modifications": {
-                "rules": [
-                    {
-                        "description": "Ctrl+j で Google日本語入力をトグル",
-                        "manipulators": [
-                            {
-                                "conditions": [
-                                    {
-                                        "input_sources": [{ "input_source_id": "com.google.inputmethod.Japanese.base" }],
-                                        "type": "input_source_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "j",
-                                    "modifiers": {
-                                        "mandatory": ["control"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [{ "select_input_source": { "input_source_id": "com.google.inputmethod.Japanese.Roman" } }],
-                                "type": "basic"
-                            },
-                            {
-                                "conditions": [
-                                    {
-                                        "input_sources": [{ "input_source_id": "com.google.inputmethod.Japanese.Roman" }],
-                                        "type": "input_source_if"
-                                    }
-                                ],
-                                "from": {
-                                    "key_code": "j",
-                                    "modifiers": {
-                                        "mandatory": ["control"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [{ "select_input_source": { "input_source_id": "com.google.inputmethod.Japanese.base" } }],
-                                "type": "basic"
-                            }
-                        ]
-                    },
-                    {
-                        "description": "Ctrl+[ で英数",
-                        "manipulators": [
-                            {
-                                "from": {
-                                    "key_code": "open_bracket",
-                                    "modifiers": {
-                                        "mandatory": ["control"],
-                                        "optional": ["any"]
-                                    }
-                                },
-                                "to": [
-                                    { "key_code": "escape" },
-                                    { "select_input_source": { "input_source_id": "com.google.inputmethod.Japanese.Roman" } }
-                                ],
-                                "type": "basic"
-                            }
-                        ]
-                    }
-                ]
+          "identifiers": {
+            "is_keyboard": true
+          },
+          "simple_modifications": [
+            {
+              "from": { "key_code": "caps_lock" },
+              "to": [{ "key_code": "left_control" }]
             },
-            "devices": [
-                {
-                    "identifiers": { "is_keyboard": true },
-                    "simple_modifications": [
-                        {
-                            "from": { "key_code": "caps_lock" },
-                            "to": [{ "key_code": "left_control" }]
-                        },
-                        {
-                            "from": { "key_code": "left_control" },
-                            "to": [{ "key_code": "caps_lock" }]
-                        }
-                    ]
-                }
-            ],
-            "name": "Default profile",
-            "selected": true,
-            "virtual_hid_keyboard": { "keyboard_type_v2": "ansi" }
+            {
+              "from": { "key_code": "left_control" },
+              "to": [{ "key_code": "caps_lock" }]
+            }
+          ]
         }
-    ]
+      ],
+      "complex_modifications": {
+        "rules": [
+          {
+            "description": "Ctrl+j で Google日本語入力をトグル",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": ["control"],
+                    "optional": ["any"]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "input_source_if",
+                    "input_sources": [
+                      {
+                        "input_source_id": "com.google.inputmethod.Japanese.Roman"
+                      }
+                    ]
+                  }
+                ],
+                "to": [
+                  { "key_code": "japanese_kana" }
+                ]
+              },
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": ["control"],
+                    "optional": ["any"]
+                  }
+                },
+                "conditions": [
+                  {
+                    "type": "input_source_if",
+                    "input_sources": [
+                      {
+                        "input_source_id": "com.google.inputmethod.Japanese.base"
+                      }
+                    ]
+                  }
+                ],
+                "to": [
+                  { "key_code": "japanese_eisuu" }
+                ]
+              }
+            ]
+          },
+          {
+            "description": "Ctrl+[ で Google日本語入力の英数に戻す",
+            "manipulators": [
+              {
+                "type": "basic",
+                "from": {
+                  "key_code": "open_bracket",
+                  "modifiers": {
+                    "mandatory": ["control"],
+                    "optional": ["any"]
+                  }
+                },
+                "to": [
+                  { "key_code": "escape" },
+                  { "key_code": "japanese_eisuu" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }
