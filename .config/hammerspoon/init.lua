@@ -69,3 +69,6 @@ hs.caffeinate.watcher.new(function(event)
     forceEnglishSafely()
   end
 end):start()
+
+-- 起動時（Hammerspoon初回ロード時）
+forceEnglishSafely()
