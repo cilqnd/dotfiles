@@ -1,6 +1,6 @@
 # Taps
-echo '# Taps' > Brewfile
-brew tap | xargs -I{} echo 'tap "{}"' >> Brewfile
+# echo '# Taps' > Brewfile
+# brew tap | xargs -I{} echo 'tap "{}"' >> Brewfile
 
 # Formulae（手動インストールのみ）
 echo '' >> Brewfile
