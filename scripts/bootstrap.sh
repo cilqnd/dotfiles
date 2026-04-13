@@ -1,4 +1,5 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
+set -euo pipefail
 
 mkdir $HOME/bin
 
@@ -11,25 +12,8 @@ xcode-select --install
 # install brew packages
 brew bundle --verbose
 
-# setting asdf
-# ./asdf.sh
-
 # install tmux plugins
 ./tmux.sh
 
-# install ranger plugins
-./ranger.sh
-
-# install skk
-./skk.sh
-
 # setting MacOS
 ./macintosh.sh
-
-# start services
-brew services start yabai
-brew services start skhd
-brew services start spacebar
-
-# install yabai sa
-sudo yabai --install-sa
