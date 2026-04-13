@@ -17,7 +17,7 @@ require('lazy').setup({
     -- { import = "plugins.fidget" },
     { import = "plugins.gitsigns" },
     -- { import = "plugins.git-messenger" },
-    { import = "plugins.im-select" },
+    -- { import = "plugins.im-select" },
     { import = "plugins.mason" },
     { import = "plugins.mason-lspconfig" },
     { import = "plugins.nord" },
