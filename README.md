@@ -29,8 +29,8 @@ git clone <git@github.com>:cilqnd/dotfiles.git
 ## シンボリックリンク作成
 
 ln -fnsv ~/Dev/dotfiles/.config ~/.config
+ln -fnsv ~/Dev/dotfiles/.config/zsh/.zshenv ~/.zshenv
 ln -fnsv ~/Dev/dotfiles/.config/hammerspoon ~/.hammerspoon
-ln -fnsv ~/Dev/dotfiles/.zshenv ~/.zshenv
 
 ## true color 対応できてるか確認
 
