@@ -14,6 +14,7 @@ vim.opt.rtp:prepend(lazypath)
 require('lazy').setup({
   spec = {
     { import = "plugins.blink" },
+    { import = "plugins.conform" },
     { import = "plugins.gitsigns" },
     { import = "plugins.mason" },
     { import = "plugins.mason-lspconfig" },

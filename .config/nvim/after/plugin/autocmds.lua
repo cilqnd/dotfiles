@@ -16,7 +16,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     local opts = { noremap = true, silent = true, buffer = args.buf }
     local keymap = vim.keymap.set
 
-    keymap('n', '<Leader>f', function() vim.lsp.buf.format({ async = true }) end, opts)
+    -- keymap('n', '<Leader>f', function() vim.lsp.buf.format({ async = true }) end, opts)
     keymap('n', 'gd', vim.lsp.buf.definition, opts)
 
     keymap('n', 'K', function()
