@@ -57,10 +57,6 @@ vim.diagnostic.config({
 	},
 })
 
--- lsp のホバースタイル
-vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
-vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
-
 -- grep のコマンド設定
 if vim.fn.executable("rg") == 1 then
 	opt.grepprg = "rg --vimgrep --ignore-case"
