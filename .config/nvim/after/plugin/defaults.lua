@@ -17,7 +17,7 @@ opt.smartindent = true
 -- 同じファイルを別で開いている時に自動で読み込まないように
 opt.autoread = false
 -- クリップボードを OS と共有できるように
-opt.clipboard = 'unnamedplus'
+opt.clipboard = "unnamedplus"
 -- 保存しないで閉じる時に確認するように
 opt.confirm = true
 -- undo できるように
@@ -26,7 +26,7 @@ opt.undofile = true
 -- ルーラー設定
 opt.number = true
 opt.numberwidth = 1
-opt.signcolumn = 'yes:1'
+opt.signcolumn = "yes:1"
 
 opt.splitbelow = true
 opt.splitright = true
@@ -42,28 +42,27 @@ opt.autochdir = false
 
 -- diagnostic 設定
 vim.diagnostic.config({
-  virtual_text = false,
-  underline = true,
-  signs = false,
-  severity_sort = true,
-  update_in_insert = false,
-  -- float = { border = 'rounded', prefix = ' ', source = 'always' }
-  float = {
-    border = "rounded",
-    spacing = 2,
-    source = "if_many",
-    focusable = true,
-    header = "",
-    prefix = "",
-  },
+	virtual_text = false,
+	underline = true,
+	signs = false,
+	severity_sort = true,
+	update_in_insert = false,
+	float = {
+		border = "rounded",
+		spacing = 2,
+		source = "if_many",
+		focusable = true,
+		header = "",
+		prefix = "",
+	},
 })
 
 -- lsp のホバースタイル
-vim.lsp.handlers['textDocument/hover'] = vim.lsp.with(vim.lsp.handlers.hover, { border = 'rounded' })
-vim.lsp.handlers['textDocument/signatureHelp'] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = 'rounded' })
+vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" })
+vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, { border = "rounded" })
 
 -- grep のコマンド設定
-if vim.fn.executable('rg') == 1 then
-  opt.grepprg = 'rg --vimgrep --ignore-case'
-  opt.grepformat = '%f:%l:%c:%m'
+if vim.fn.executable("rg") == 1 then
+	opt.grepprg = "rg --vimgrep --ignore-case"
+	opt.grepformat = "%f:%l:%c:%m"
 end
