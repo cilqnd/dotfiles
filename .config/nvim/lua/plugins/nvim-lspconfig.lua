@@ -20,7 +20,6 @@ return {
 						library = {
 							vim.env.VIMRUNTIME,
 							vim.fn.stdpath("data") .. "/lazy",
-							"/Applications/Hammerspoon.app/Contents/Resources/extensions",
 						},
 					},
 				},
