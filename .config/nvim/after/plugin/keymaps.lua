@@ -49,18 +49,4 @@ vim.cmd[[
 cnoremap <C-A> <Home>
 cnoremap <C-F> <Right>
 cnoremap <C-B> <Left>
-" cnoremap <C-N> <Down>
-" cnoremap <C-P> <Up>
-" cnoremap <Esc>b <S-Left>
-" cnoremap <Esc>f <S-Right>
 ]]
--- command line mode で emacs like keybinding
--- 何故か適用されなかった。
--- keymap('c', '<C-A>', '<Home>', opts)
--- keymap('c', '<C-B>', '<Left>', opts)
--- keymap('c', '<C-F>', '<Right>', opts)
--- keymap('c', '<C-E>', '<End>', opts)
--- keymap('c', '<C-N>', '<Down>', opts)
--- keymap('c', '<C-P>', '<Up>', opts)
--- keymap('c', '<Esc><C-B>', '<S-Left>', opts)
--- keymap('c', '<Esc><C-F>', '<S-Right>', opts)

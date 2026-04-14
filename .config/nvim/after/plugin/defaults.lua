@@ -42,7 +42,7 @@ opt.autochdir = false
 
 -- diagnostic 設定
 vim.diagnostic.config({
-  virtual_text = true,
+  virtual_text = false,
   underline = true,
   signs = false,
   severity_sort = true,
