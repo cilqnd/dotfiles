@@ -4,18 +4,8 @@ return {
 	version = "*",
 	opts = {
 		keymap = {
-			preset = "default",
-			-- fixme: タブ移動になってしまう。
-			["<C-d>"] = {
-				function(cmp)
-					if cmp.is_documentation_visible() then
-						cmp.hide_documentation()
-					else
-						cmp.show_documentation()
-					end
-				end,
-				"fallback",
-			},
+			["<C-s>"] = { "show_signature", "hide_signature" },
+			["<C-k>"] = { "show_documentation", "hide_documentation" },
 			["<C-f>"] = { "scroll_documentation_down", "fallback" },
 			["<C-b>"] = { "scroll_documentation_up", "fallback" },
 			["<C-n>"] = { "show_and_insert", "select_next" },
@@ -27,6 +17,7 @@ return {
 						return cmp.select_next()
 					end
 				end,
+				"snippet_forward",
 				"fallback",
 			},
 			["<S-Tab>"] = {
@@ -35,6 +26,7 @@ return {
 						return cmp.select_prev()
 					end
 				end,
+				"snippet_backward",
 				"fallback",
 			},
 			["<C-e>"] = { "cancel", "fallback" },
@@ -61,6 +53,8 @@ return {
 			},
 			documentation = {
 				auto_show = false,
+				auto_show_delay_ms = 250,
+				treesitter_highlighting = true,
 				window = {
 					border = "rounded",
 				},
