@@ -64,6 +64,9 @@ return {
           border = "rounded",
         },
       },
+      keyword = {
+        range = 'full'
+      }
     },
     signature = {
       enabled = true,

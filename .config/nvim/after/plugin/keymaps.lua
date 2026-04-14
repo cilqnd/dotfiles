@@ -19,7 +19,8 @@ keymap('n', ']L', '<CMD>llast<CR>', opts)
 -- diagnostic
 keymap('n', '<Leader>dq', vim.diagnostic.setqflist, opts)
 keymap('n', '<Leader>dl', vim.diagnostic.setloclist, opts)
-keymap('n', '<Leader>e', function() vim.diagnostic.open_float({ border = 'rounded', prefix = ' ', source = 'always' }) end, opts)
+keymap('n', '<Leader>e',
+  function() vim.diagnostic.open_float({ border = 'rounded', prefix = ' ', source = 'always' }) end, opts)
 keymap('n', '[d', vim.diagnostic.goto_prev, opts)
 keymap('n', ']d', vim.diagnostic.goto_next, opts)
 
@@ -45,7 +46,7 @@ keymap('n', '<Leader>b', '<CMD>%bdelete | edit # | normal `"<CR>', opts)
 -- visual mode でもリピートできるように
 keymap('v', '.', ':normal.<CR>', opts)
 
-vim.cmd[[
+vim.cmd [[
 cnoremap <C-A> <Home>
 cnoremap <C-F> <Right>
 cnoremap <C-B> <Left>
