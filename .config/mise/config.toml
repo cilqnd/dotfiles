@@ -1,6 +1,4 @@
 [tools]
-node = "20.18.3"
-go = '1.22'
-deno = "2.1.5"
-python = "3.11.0"
-uv = "0.6.0"
+node = "latest"
+go = "latest"
+python = "latest"
