@@ -10,6 +10,7 @@ return {
 		local registry = require("mason-registry")
 		local ensure_installed = {
 			-- linter
+			"yamllint",
 			-- "luacheck",
 			"shellcheck",
 
@@ -17,6 +18,7 @@ return {
 			"stylua",
 			"biome",
 			"shfmt",
+			"yamlfmt",
 		}
 		local function install_pkg(name)
 			local ok, pkg = pcall(registry.get_package, name)

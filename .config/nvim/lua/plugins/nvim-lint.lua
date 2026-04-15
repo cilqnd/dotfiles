@@ -14,6 +14,7 @@ return {
 			jsonc = { "biomejs" },
 			sh = { "shellcheck" },
 			-- lua = { "luacheck" },
+			yaml = { "yamllint" },
 		}
 
 		lint.linters.biomejs.parser = function(output)
