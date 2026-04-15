@@ -10,6 +10,7 @@ windows:
     panes:
       - shell_command:
           - ./scripts/update.sh
+          - git status
         focus: true
       - codex
       - claude
