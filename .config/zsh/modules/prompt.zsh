@@ -8,7 +8,7 @@ tmux_indicator() {
 }
 
 # PROMPT='${TMUX:+t }%# '
-# PROMPT='${TMUX:+• }%# '
+PROMPT='${TMUX:+• }%# '
 # PROMPT='$( [[ -n "$TMUX" ]] && printf "%%{$fg[cyan]%%}●%%{$reset_color%%} " )%# '
 # PROMPT='$( [[ -n "$TMUX" ]] && printf "%%{$fg[cyan]%%}•%%{$reset_color%%} " )%# '
-PROMPT='$(tmux_indicator)%# '
+# PROMPT='$(tmux_indicator)%# '
