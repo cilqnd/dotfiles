@@ -1,12 +1,25 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
-width=${2:-80%}
-height=${2:-80%}
+width="${1:-80%}"
+height="${2:-80%}"
 
-if [[ "$(tmux display-message -p -F '#{session_name}')" = "POPUP_"* ]]; then
-  tmux detach-client
-else
-  pane_current_path=`tmux display-message -p '#{pane_current_path}'`
-  # pane_current_path=`tmux display-message -p '#{window_name}'`
-  tmux display-popup -d '#{pane_current_path}' -xC -yC -w$width -h$height -E "tmux new-session -A -s POPUP_${pane_current_path}"
+pane_path="$(tmux display-message -p '#{pane_current_path}')"
+current_session="$(tmux display-message -p '#{session_name}')"
+
+# pathごとに安定したsession名を作る
+hash="$(printf '%s' "$pane_path" | shasum | awk '{print $1}')"
+popup_session="POPUP_${hash}"
+
+# いまそのpath用popupの中にいるなら閉じる
+if [[ "$current_session" == "$popup_session" ]]; then
+  exec tmux detach-client
 fi
+
+# そのpath用popupを開く
+exec tmux display-popup \
+  -d "$pane_path" \
+  -x C \
+  -y C \
+  -w "$width" \
+  -h "$height" \
+  -E "tmux attach-session -t '$popup_session' 2>/dev/null || tmux new-session -s '$popup_session' -c '$pane_path'"
