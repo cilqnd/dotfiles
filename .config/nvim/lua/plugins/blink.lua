@@ -39,7 +39,7 @@ return {
 				enabled = true,
 			},
 			menu = {
-				auto_show = false,
+				auto_show = true,
 			},
 			list = {
 				selection = {
