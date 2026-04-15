@@ -32,6 +32,10 @@ macos-option-as-alt = right
 # Alacritty の Alt+w => ESC w 相当
 keybind = alt+w=text:\x1bw
 
+# multiline newline
+# Ctrl - j を入力ソース切り替えにバインドしているため。
+keybind = shift+enter=text:\x0a
+
 # Performance
 window-vsync = true
 
