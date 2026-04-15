@@ -1,0 +1,280 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+log() {
+  printf '==> %s\n' "$*"
+}
+
+warn() {
+  printf 'Warning: %s\n' "$*" >&2
+}
+
+die() {
+  printf 'Error: %s\n' "$*" >&2
+  exit 1
+}
+
+has_cmd() {
+  command -v "$1" >/dev/null 2>&1
+}
+
+require_cmd() {
+  local cmd="$1"
+  has_cmd "$cmd" || die "'$cmd' is not installed or not in PATH"
+}
+
+DRY_RUN=false
+
+run() {
+  if [[ "$DRY_RUN" == "true" ]]; then
+    printf '[dry-run] '
+    printf '%q ' "$@"
+    printf '\n'
+  else
+    "$@"
+  fi
+}
+
+run_quiet() {
+  if [[ "$DRY_RUN" == "true" ]]; then
+    run "$@"
+  else
+    "$@" >/dev/null 2>&1
+  fi
+}
+
+BREWFILE="${BREWFILE:-Brewfile}"
+
+brewfile_update() {
+  require_cmd brew
+
+  log "Brewfile update"
+
+  local -a brewfile_excluded_mas_apps=(
+    "Pages"
+    "Numbers"
+    "Keynote"
+    "GarageBand"
+    "iMovie"
+    "Freeform"
+    "TestFlight"
+    "Xcode"
+    "Final Cut Pro"
+    "Logic Pro"
+    "Motion"
+    "Compressor"
+    "MainStage"
+    "FaceTime"
+  )
+
+  local exclude_regex
+  exclude_regex="$(
+    IFS='|'
+    printf '%s' "${brewfile_excluded_mas_apps[*]}"
+  )"
+
+  local tmp
+  if [[ "$DRY_RUN" == "true" ]]; then
+    printf '[dry-run] brew bundle dump --force --no-go --file=<tmp>\n'
+    printf '[dry-run] filter mas apps and write to %s\n' "$BREWFILE"
+    return 0
+  fi
+
+  tmp="$(mktemp)"
+
+  brew bundle dump --force --no-vscode --no-go --file="$tmp"
+
+  awk -v exclude="$exclude_regex" '
+    /^mas "/ {
+      line = $0
+      name = line
+      sub(/^mas "/, "", name)
+      sub(/", id: .*/, "", name)
+
+      if (name ~ ("^(" exclude ")$")) {
+        next
+      }
+    }
+    { print }
+  ' "$tmp" >"$BREWFILE"
+
+  rm -f "$tmp"
+
+  printf 'Updated %s\n' "$BREWFILE"
+}
+
+brew_update() {
+  require_cmd brew
+
+  log "brew update"
+  run brew update
+
+  log "brew upgrade (formula)"
+  run brew upgrade
+
+  log "brew upgrade (cask)"
+  run brew upgrade --cask
+
+  log "brew cleanup"
+  run brew cleanup
+
+  brewfile_update
+}
+
+array_contains() {
+  local needle="$1"
+  shift
+  local item
+  for item in "$@"; do
+    [[ "$item" == "$needle" ]] && return 0
+  done
+  return 1
+}
+
+mac_app_update() {
+  require_cmd mas
+
+  log "mas upgrade (filtered by app name)"
+
+  local -a mas_excluded_apps=(
+    "Pages"
+    "Keynote"
+    "Numbers"
+    "GarageBand"
+    "iMovie"
+  )
+
+  local line id name
+  while IFS= read -r line; do
+    [[ -z "$line" ]] && continue
+
+    id="$(printf '%s\n' "$line" | awk '{print $1}')"
+    name="$(printf '%s\n' "$line" | sed -E 's/^[0-9]+[[:space:]]+//' | sed -E 's/[[:space:]]+\(.+$//')"
+
+    if array_contains "$name" "${mas_excluded_apps[@]}"; then
+      printf 'Skipping: %s\n' "$name"
+      continue
+    fi
+
+    printf 'Upgrading: %s (%s)\n' "$name" "$id"
+    run mas upgrade "$id"
+  done < <(mas outdated)
+}
+
+runtime_update() {
+  require_cmd mise
+
+  log "mise upgrade (runtime)"
+  run mise upgrade
+
+  log "mise cleanup"
+  run mise prune -y
+}
+
+nvim_update() {
+  require_cmd nvim
+
+  log "nvim update (lazy / mason)"
+
+  local -a cmd=(
+    nvim --headless
+    -c "Lazy! sync"
+    -c "MasonUpdate"
+    -c "autocmd User MasonUpdateAllComplete quitall"
+    -c "MasonUpdateAll"
+  )
+
+  if run_quiet "${cmd[@]}"; then
+    printf 'Neovim update complete\n'
+  else
+    warn 'nvim update failed. Run this to see details:'
+    warn 'nvim --headless -c "Lazy! sync" -c "MasonUpdate" -c "autocmd User MasonUpdateAllComplete quitall" -c "MasonUpdateAll"'
+    return 1
+  fi
+}
+
+all_update() {
+  brew_update
+  mac_app_update
+  runtime_update
+  nvim_update
+}
+
+check_environment() {
+  log "environment check"
+
+  local missing=()
+
+  has_cmd brew || missing+=("brew")
+  has_cmd mas || missing+=("mas")
+  has_cmd mise || missing+=("mise")
+  has_cmd nvim || missing+=("nvim")
+
+  if [[ ${#missing[@]} -eq 0 ]]; then
+    printf 'OK: all required commands are available\n'
+  else
+    warn "missing commands: ${missing[*]}"
+    return 1
+  fi
+}
+
+usage() {
+  cat <<'EOF'
+Usage:
+  ./update.sh [target] [--dry-run]
+
+Targets:
+  all      Run all updates (default)
+  brew     Update Homebrew
+  brewfile  Update Brewfile only
+  mas      Update Mac App Store apps (filtered)
+  runtime  Update mise runtimes
+  nvim     Update Neovim (lazy / Mason / tree-sitter)
+  check    Check required commands only
+
+Options:
+  --dry-run   Show commands without executing them
+  -h, --help  Show this help
+EOF
+}
+
+main() {
+  local target="all"
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    all | brew | brewfile | mas | runtime | nvim | check)
+      target="$1"
+      shift
+      ;;
+    --dry-run)
+      DRY_RUN=true
+      shift
+      ;;
+    -h | --help)
+      usage
+      return 0
+      ;;
+    *)
+      echo "Unknown argument: $1" >&2
+      echo >&2
+      usage >&2
+      return 1
+      ;;
+    esac
+  done
+
+  case "$target" in
+  all) all_update ;;
+  brew) brew_update ;;
+  brewfile) brewfile_update ;;
+  mas) mac_app_update ;;
+  runtime) runtime_update ;;
+  nvim) nvim_update ;;
+  check) check_environment ;;
+  esac
+
+  printf '✅ Done\n'
+}
+
+main "$@"

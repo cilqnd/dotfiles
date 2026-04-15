@@ -18,6 +18,7 @@ require("lazy").setup({
 		{ import = "plugins.gitsigns" },
 		{ import = "plugins.mason" },
 		{ import = "plugins.mason-lspconfig" },
+		{ import = "plugins.mason-update-all" },
 		{ import = "plugins.nord" },
 		-- { import = "plugins.nvim-lint" },
 		{ import = "plugins.nvim-lspconfig" },
