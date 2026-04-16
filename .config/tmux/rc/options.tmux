@@ -17,20 +17,16 @@ set-option -g  popup-border-style 'fg=#2e3440'
 set-option -g  prefix C-Space
 set-option -g  renumber-windows on
 set-option -g  set-clipboard external
-set-option -g  status off
+set-option -g  status on
 set-option -g  status-bg default
 set-option -g  status-fg white
 set-option -g  status-interval 1
 set-option -g  status-justify left
 set-option -g  status-keys vi
-# 左側に prefix 入力中か表示
-# set-option -g  status-left '#{prefix_highlight} #[fg=#eceff4]Session:#S '
 set-option -g  status-left '#[fg=#eceff4]Session:#S '
 # set-option -g  status-left '#{prefix_highlight}'
 # 制限無し？ Session 名を全て表示できるようになる
 set-option -g  status-left-length 0
-# 右端に Git 情報を表示
-# set-option -g  status-right '#(gitmux -cfg $XDG_CONFIG_HOME/tmux/plugins/gitmux.conf "#{pane_current_path}")'
 set-option -g  status-right ''
 set-option -g  status-right-length 0
 set-option -g  status-style none

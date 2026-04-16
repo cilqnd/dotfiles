@@ -21,9 +21,10 @@ require("lazy").setup({
 		{ import = "plugins.lsp" },
 		{ import = "plugins.quickfix" },
 		{ import = "plugins.search" },
-		{ import = "plugins.theme" },
 		{ import = "plugins.tmux" },
 		{ import = "plugins.treesitter" },
+		-- NOTE: highlightを適用するため、最後でimport
+		{ import = "plugins.theme" },
 	},
 	change_detection = {
 		enabled = false,
