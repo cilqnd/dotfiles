@@ -9,7 +9,8 @@ windows:
     focus: true
     panes:
       - shell_command:
-          - ./scripts/update.sh; git diff
+          - ./scripts/update.sh
+          - git diff
         focus: true
       - codex
       - claude
