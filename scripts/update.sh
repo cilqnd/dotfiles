@@ -210,6 +210,11 @@ check_environment() {
   has_cmd mise || missing+=("mise")
   has_cmd nvim || missing+=("nvim")
 
+  if ! xcode-select -p >/dev/null 2>&1; then
+    warn "Xcode Command Line Tools not installed. Run: xcode-select --install"
+    return 1
+  fi
+
   if [[ ${#missing[@]} -eq 0 ]]; then
     printf 'OK: all required commands are available\n'
   else
