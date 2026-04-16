@@ -39,26 +39,6 @@ opt.smartcase = true
 
 opt.autochdir = false
 
--- カーソル設定
--- opt.guicursor = 'i:block'
-
--- diagnostic 設定
-vim.diagnostic.config({
-	virtual_text = false,
-	underline = true,
-	signs = false,
-	severity_sort = true,
-	update_in_insert = false,
-	float = {
-		border = "rounded",
-		spacing = 2,
-		source = "if_many",
-		focusable = true,
-		header = "",
-		prefix = "",
-	},
-})
-
 -- grep のコマンド設定
 if vim.fn.executable("rg") == 1 then
 	opt.grepprg = "rg --vimgrep --ignore-case"

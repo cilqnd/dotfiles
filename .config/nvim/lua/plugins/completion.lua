@@ -1,5 +1,6 @@
 return {
 	"saghen/blink.cmp",
+	event = { "InsertEnter", "CmdlineEnter" },
 	dependencies = { "rafamadriz/friendly-snippets" },
 	version = "*",
 	opts = {
@@ -82,5 +83,11 @@ return {
 			},
 		},
 	},
+	config = function(_, opts)
+		require("blink.cmp").setup(opts)
+		vim.api.nvim_set_hl(0, "BlinkCmpDocBorder", { fg = "#575c66" })
+		vim.api.nvim_set_hl(0, "BlinkCmpSignatureHelpBorder", { fg = "#575c66" })
+		vim.api.nvim_set_hl(0, "BlinkCmpLabelMatch", { fg = "#88c0d0", bold = true })
+	end,
 	opts_extend = { "sources.default" },
 }

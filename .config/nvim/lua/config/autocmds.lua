@@ -1,34 +1,12 @@
 -- ヤンクした時にハイライト
-vim.cmd([[
-  augroup highlight_yank
-    autocmd!
-    au TextYankPost * silent! lua vim.highlight.on_yank{higroup='IncSearch', timeout=500}
-  augroup END
-
-  augroup quickfix
-    autocmd!
-    autocmd QuickFixCmdPost *grep* cwindow
-  augroup END
-]])
-
-vim.api.nvim_create_autocmd("LspAttach", {
-	callback = function(args)
-		local opts = { noremap = true, silent = true, buffer = args.buf }
-		local keymap = vim.keymap.set
-
-		keymap("n", "gd", vim.lsp.buf.definition, opts)
-
-		keymap("n", "K", function()
-			vim.lsp.buf.hover({ border = "rounded" })
-		end, opts)
-
-		keymap("n", "gi", vim.lsp.buf.implementation, opts)
-		keymap("n", "gr", vim.lsp.buf.references, opts)
-
-		keymap("n", "<leader>a", vim.lsp.buf.code_action, opts)
-		keymap("n", "<leader>rn", vim.lsp.buf.rename, opts)
-
-		keymap("n", "<C-k>", vim.lsp.buf.signature_help, opts)
-		keymap("i", "<C-k>", vim.lsp.buf.signature_help, opts)
+vim.api.nvim_create_autocmd("TextYankPost", {
+	callback = function()
+		vim.hl.on_yank({ higroup = "IncSearch", timeout = 500 })
 	end,
+})
+
+-- grep 後に quickfix を開く
+vim.api.nvim_create_autocmd("QuickFixCmdPost", {
+	pattern = "*grep*",
+	command = "cwindow",
 })
