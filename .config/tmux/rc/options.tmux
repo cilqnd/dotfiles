@@ -1,6 +1,7 @@
 set-option -g  automatic-rename on
 set-option -g  automatic-rename-format '#{b:pane_current_path}'
 set-option -g  base-index 1
+set-option -g  cursor-style blinking-bar
 set-option -g  display-time 3000
 set-option -gs escape-time 0
 set-option -g  focus-events on
@@ -40,5 +41,6 @@ set-option -g  status-position bottom
 set-option -g default-terminal "screen-256color"
 # set-option -ga terminal-overrides ",$TERM:Tc"
 set-option -ga terminal-overrides ",xterm-256color:RGB"
+set-option -ga terminal-overrides ',*:Ss=\E[%p1%d q:Se=\E[5 q'
 
 # vim: set filetype=tmux :

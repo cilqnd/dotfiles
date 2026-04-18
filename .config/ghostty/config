@@ -18,7 +18,8 @@ scrollback-limit = 100000
 mouse-hide-while-typing = true
 
 # Cursor
-cursor-style = block
+cursor-style = bar
+cursor-style-blink = true
 
 # Window
 window-padding-x = 10

@@ -5,6 +5,9 @@ vim.g.mapleader = " "
 -- 色設定
 opt.termguicolors = true
 
+-- カーソル設定（ターミナルモードでも bar にする）
+opt.guicursor:append("t:ver25-blinkon500-blinkoff500")
+
 -- タブ設定
 opt.expandtab = true
 opt.shiftwidth = 2
