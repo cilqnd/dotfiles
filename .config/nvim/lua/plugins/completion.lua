@@ -1,7 +1,7 @@
 return {
 	"saghen/blink.cmp",
 	event = { "InsertEnter", "CmdlineEnter" },
-	dependencies = { "rafamadriz/friendly-snippets" },
+	dependencies = { "rafamadriz/friendly-snippets", "fang2hou/blink-copilot" },
 	version = "*",
 	opts = {
 		keymap = {
@@ -74,7 +74,14 @@ return {
 			},
 		},
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer" },
+			default = { "lsp", "path", "snippets", "buffer", "copilot" },
+			providers = {
+				copilot = {
+					name = "copilot",
+					module = "blink-copilot",
+					async = true,
+				},
+			},
 		},
 		fuzzy = {
 			implementation = "prefer_rust",
