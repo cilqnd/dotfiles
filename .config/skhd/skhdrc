@@ -51,7 +51,7 @@ ctrl + cmd - f : yabai -m window --toggle zoom-fullscreen
 ctrl + cmd - t : yabai -m window --toggle float; yabai -m window --grid 8:8:1:1:6:6
 ctrl + cmd - s : yabai -m window --toggle split
 ctrl + cmd + shift - f : ~/.config/yabai/toggle-float.sh
-ctrl + cmd + shift - v : ~/.config/yabai/peek-float.sh
+ctrl + cmd + shift - t : ~/.config/yabai/peek-float.sh
 
 ### launch mode
 # reload
