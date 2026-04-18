@@ -1,5 +1,5 @@
 autoload -Uz compinit
-compinit
+compinit -d "$XDG_CACHE_HOME/zcompdump"
 
 autoload bashcompinit && bashcompinit
 

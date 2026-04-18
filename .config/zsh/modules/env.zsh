@@ -11,10 +11,7 @@ export LESSHISTFILE="$XDG_CACHE_HOME/.less_history"
 export PSQLRC="$XDG_CONFIG_HOME/pg/psqlrc"
 export PSQL_HISTORY="$XDG_CACHE_HOME/pg_history"
 
-export HISTFILE="$XDG_CACHE_HOME/zsh_history"
-
 export EDITOR="nvim"
 export PAGER="less"
-export PROMPT_DIRTRIM=2
 
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
