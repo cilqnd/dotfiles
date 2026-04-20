@@ -3,7 +3,7 @@ bindkey -d
 bindkey -e
 
 # Ctrl-s / Ctrl-q 対策
-stty -ixon
+[[ -t 0 ]] && stty -ixon
 
 # cd 周り
 setopt AUTO_CD
