@@ -47,3 +47,6 @@ if vim.fn.executable("rg") == 1 then
 	opt.grepprg = "rg --vimgrep --ignore-case"
 	opt.grepformat = "%f:%l:%c:%m"
 end
+
+-- バインドのtimeout設定
+opt.timeoutlen = 300

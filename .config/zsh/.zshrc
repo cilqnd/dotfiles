@@ -6,3 +6,4 @@ source $HOME/.config/zsh/modules/completion.zsh
 source $HOME/.config/zsh/modules/alias.zsh
 source $HOME/.config/zsh/modules/prompt.zsh
 source $HOME/.config/zsh/modules/tools.zsh
+source $HOME/.config/zsh/modules/functions.zsh

@@ -56,3 +56,19 @@ cnoremap <C-A> <Home>
 cnoremap <C-F> <Right>
 cnoremap <C-B> <Left>
 ]])
+
+-- restart nvim (cquit returns exit code 1, detected by shell wrapper)
+keymap("n", "<Leader>r", function()
+	local modified = vim.tbl_filter(function(buf)
+		return vim.bo[buf].modified
+	end, vim.api.nvim_list_bufs())
+	if #modified > 0 then
+		local choice = vim.fn.confirm("Unsaved changes exist. Save all before restart?", "&Yes\n&No\n&Cancel")
+		if choice == 1 then
+			vim.cmd("wall")
+		elseif choice == 3 or choice == 0 then
+			return
+		end
+	end
+	vim.cmd("cquit")
+end, { desc = "Restart Neovim" })
