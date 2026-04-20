@@ -28,16 +28,8 @@ bind-key C command-prompt -p 'save history to filename:' -I '$XDG_DATA_HOME/tmux
 
 bind-key C-t run-shell "$XDG_CONFIG_HOME/tmux/bin/tmux-popup"
 
-# bind C-p popup -xC -yC -w80% -h80% -E -d "#{pane_current_path}" '\
-#   if [ popup = $(tmux display -p -F "#{session_name}") ]; then \
-#     tmux detach-client ; \
-#   else \
-#     tmux attach -c $(tmux display -p -F "#{pane_current_path}") -t popup || tmux new -s popup ; \
-#   fi \
-# '
-
 # tmux と nvim の連携
-is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|n?vim?x?)(diff)?$'"
+is_vim="ps -o state= -o comm= -t '#{pane_tty}' | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?\.?(view|n?vim?x?)(-wrapped)?(diff)?$'"
 
 bind-key -n C-w if-shell "$is_vim" "send-keys C-w" "switch-client -T NAVIGATOR"
 bind-key -T copy-mode-vi C-w "switch-client -T NAVIGATOR"

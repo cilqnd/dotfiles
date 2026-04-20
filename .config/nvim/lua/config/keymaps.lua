@@ -72,3 +72,75 @@ keymap("n", "<Leader>r", function()
 	end
 	vim.cmd("cquit")
 end, { desc = "Restart Neovim" })
+
+local function tmux_move(vim_dir, tmux_dir)
+	local win = vim.api.nvim_get_current_win()
+	vim.cmd("wincmd " .. vim_dir)
+	if vim.api.nvim_get_current_win() == win then
+		vim.fn.system("tmux select-pane " .. tmux_dir)
+	end
+end
+
+local function tmux_resize(dir, amount)
+	if #vim.api.nvim_tabpage_list_wins(0) <= 1 then
+		local tmux_flag = ({ h = "-L", j = "-D", k = "-U", l = "-R" })[dir]
+		vim.fn.system("tmux resize-pane " .. tmux_flag .. " " .. amount)
+		return
+	end
+
+	local vertical = dir == "h" or dir == "l"
+	local pos = vim.api.nvim_win_get_position(0)
+
+	if vertical then
+		local at_right = pos[2] + vim.api.nvim_win_get_width(0) + 1 >= vim.o.columns
+		local sign = ((dir == "l") ~= at_right) and "+" or "-"
+		vim.cmd("vertical resize " .. sign .. amount)
+	else
+		local at_bottom = pos[1] + vim.api.nvim_win_get_height(0) + 1 >= vim.o.lines - vim.o.cmdheight
+		local sign = ((dir == "j") ~= at_bottom) and "+" or "-"
+		vim.cmd("resize " .. sign .. amount)
+	end
+end
+
+keymap({ "n", "t" }, "<C-W>h", function()
+	tmux_move("h", "-L")
+end, opts)
+keymap({ "n", "t" }, "<C-W>j", function()
+	tmux_move("j", "-D")
+end, opts)
+keymap({ "n", "t" }, "<C-W>k", function()
+	tmux_move("k", "-U")
+end, opts)
+keymap({ "n", "t" }, "<C-W>l", function()
+	tmux_move("l", "-R")
+end, opts)
+
+local function tmux_resize_echo()
+	vim.cmd("redraw")
+	vim.api.nvim_echo({ { "-- RESIZE --", "ModeMsg" } }, false, {})
+end
+
+local function tmux_resize_mode(initial_dir)
+	tmux_resize(initial_dir, 1)
+	tmux_resize_echo()
+	while true do
+		local ok, char = pcall(vim.fn.getcharstr)
+		if not ok then break end
+		if char == "h" or char == "j" or char == "k" or char == "l" then
+			tmux_resize(char, 1)
+			tmux_resize_echo()
+		else
+			if char ~= "\27" then
+				vim.api.nvim_feedkeys(char, "n", false)
+			end
+			break
+		end
+	end
+	vim.api.nvim_echo({ { "", "" } }, false, {})
+	vim.cmd("redraw")
+end
+
+keymap({ "n", "t" }, "<M-w>h", function() tmux_resize_mode("h") end, opts)
+keymap({ "n", "t" }, "<M-w>j", function() tmux_resize_mode("j") end, opts)
+keymap({ "n", "t" }, "<M-w>k", function() tmux_resize_mode("k") end, opts)
+keymap({ "n", "t" }, "<M-w>l", function() tmux_resize_mode("l") end, opts)
