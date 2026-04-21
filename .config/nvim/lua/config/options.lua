@@ -29,7 +29,7 @@ opt.confirm = true
 opt.undofile = true
 
 -- ルーラー設定
-opt.number = true
+opt.number = false
 opt.numberwidth = 1
 opt.signcolumn = "yes:1"
 
@@ -50,3 +50,13 @@ end
 
 -- バインドのtimeout設定
 opt.timeoutlen = 300
+
+-- statusline 非表示
+opt.laststatus = 0
+opt.showmode = false
+opt.ruler = false
+-- cmdline 非表示
+opt.cmdheight = 0
+opt.showcmd = false
+-- タブ非表示
+opt.showtabline = 0

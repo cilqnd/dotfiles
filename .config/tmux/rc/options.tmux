@@ -18,7 +18,7 @@ set-option -g  popup-border-style 'fg=#2e3440'
 set-option -g  prefix C-Space
 set-option -g  renumber-windows on
 set-option -g  set-clipboard external
-set-option -g  status on
+set-option -g  status off
 set-option -g  status-bg default
 set-option -g  status-fg white
 set-option -g  status-interval 1
