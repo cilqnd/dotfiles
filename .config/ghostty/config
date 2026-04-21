@@ -28,7 +28,7 @@ macos-titlebar-style = hidden
 macos-window-buttons = hidden
 
 # Input
-macos-option-as-alt = right
+macos-option-as-alt = true
 
 # Alacritty の Alt+w => ESC w 相当
 keybind = alt+w=text:\x1bw
