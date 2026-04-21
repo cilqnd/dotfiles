@@ -171,6 +171,18 @@ runtime_update() {
   run mise prune -y
 }
 
+tpm_update() {
+  local tpm_prefix
+  tpm_prefix="$(brew --prefix tpm)"
+  require_cmd "$tpm_prefix/share/tpm/bin/update_plugins"
+
+  log "tpm install (tmux plugins)"
+  run "$tpm_prefix/share/tpm/bin/install_plugins"
+
+  log "tpm update (tmux plugins)"
+  run "$tpm_prefix/share/tpm/bin/update_plugins" all
+}
+
 nvim_update() {
   require_cmd nvim
 
@@ -198,6 +210,7 @@ all_update() {
   mac_app_update
   runtime_update
   nvim_update
+  tpm_update
 }
 
 check_environment() {
@@ -209,6 +222,7 @@ check_environment() {
   has_cmd mas || missing+=("mas")
   has_cmd mise || missing+=("mise")
   has_cmd nvim || missing+=("nvim")
+  has_cmd "$(brew --prefix tpm)/share/tpm/bin/update_plugins" || missing+=("tpm")
 
   if ! xcode-select -p >/dev/null 2>&1; then
     warn "Xcode Command Line Tools not installed. Run: xcode-select --install"
@@ -235,6 +249,7 @@ Targets:
   mas      Update Mac App Store apps (filtered)
   runtime  Update mise runtimes
   nvim     Update Neovim (lazy / Mason / tree-sitter)
+  tpm      Update tmux plugins via tpm
   check    Check required commands only
 
 Options:
@@ -248,7 +263,7 @@ main() {
 
   while [[ $# -gt 0 ]]; do
     case "$1" in
-    all | brew | brewfile | mas | runtime | nvim | check)
+    all | brew | brewfile | mas | runtime | nvim | tpm | check)
       target="$1"
       shift
       ;;
@@ -276,6 +291,7 @@ main() {
   mas) mac_app_update ;;
   runtime) runtime_update ;;
   nvim) nvim_update ;;
+  tpm) tpm_update ;;
   check) check_environment ;;
   esac
 
