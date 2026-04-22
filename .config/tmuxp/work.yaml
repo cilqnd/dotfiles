@@ -1,0 +1,15 @@
+session_name: work
+start_directory: ~/Dev/work
+windows:
+  - window_name: work
+    panes:
+      - nvim .
+  - window_name: ai
+    layout: main-vertical
+    options:
+      main-pane-width: 70%
+    panes:
+      - shell_command:
+          - claude
+        focus: true
+      - codex

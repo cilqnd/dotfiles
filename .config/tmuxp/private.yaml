@@ -1,0 +1,15 @@
+session_name: private
+start_directory: ~/Dev/private/project-a
+windows:
+  - window_name: project-a
+    panes:
+      - nvim .
+  - window_name: ai
+    layout: main-vertical
+    options:
+      main-pane-width: 70%
+    panes:
+      - shell_command:
+          - claude
+        focus: true
+      - codex
