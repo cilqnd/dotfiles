@@ -177,10 +177,10 @@ tpm_update() {
   require_cmd "$tpm_prefix/share/tpm/bin/update_plugins"
 
   log "tpm install (tmux plugins)"
-  run "$tpm_prefix/share/tpm/bin/install_plugins"
+  run_quiet "$tpm_prefix/share/tpm/bin/install_plugins"
 
   log "tpm update (tmux plugins)"
-  run "$tpm_prefix/share/tpm/bin/update_plugins" all
+  run_quiet "$tpm_prefix/share/tpm/bin/update_plugins" all
 }
 
 nvim_update() {
