@@ -40,7 +40,7 @@ run_borders() {
 
   for sock in "${TMPDIR}nvim.${USER}"/*/nvim.*; do
     "$NVIM_BIN" --server "$sock" --remote-expr \
-      "v:lua.vim.api.nvim_set_hl(0, 'WinSeparator', { fg = '${hex}', bg = 'NONE' })" 2>/dev/null
+      "execute('hi WinSeparator guifg=${hex} guibg=NONE')" 2>/dev/null
   done
 
 }
