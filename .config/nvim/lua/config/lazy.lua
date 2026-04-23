@@ -22,8 +22,6 @@ require("lazy").setup({
 		{ import = "plugins.quickfix" },
 		{ import = "plugins.search" },
 		{ import = "plugins.treesitter" },
-		-- NOTE: highlightを適用するため、最後でimport
-		{ import = "plugins.theme" },
 	},
 	change_detection = {
 		enabled = false,

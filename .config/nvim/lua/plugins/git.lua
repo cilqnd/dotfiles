@@ -1,6 +1,5 @@
 return {
 	"lewis6991/gitsigns.nvim",
-	dependencies = { "shaunsingh/nord.nvim" },
 	config = function()
 		local gitsigns = require("gitsigns")
 
