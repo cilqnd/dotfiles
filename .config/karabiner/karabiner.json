@@ -51,9 +51,7 @@
                     ]
                   }
                 ],
-                "to": [
-                  { "key_code": "japanese_kana" }
-                ]
+                "to": [{ "key_code": "japanese_kana" }]
               },
               {
                 "type": "basic",
@@ -74,9 +72,7 @@
                     ]
                   }
                 ],
-                "to": [
-                  { "key_code": "japanese_eisuu" }
-                ]
+                "to": [{ "key_code": "japanese_eisuu" }]
               }
             ]
           },
