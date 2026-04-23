@@ -39,8 +39,8 @@ run_borders() {
   "$TMUX_BIN" set-option -g popup-border-style "fg=${hex}"
 
   for sock in "${TMPDIR}nvim.${USER}"/*/nvim.*; do
-    "$NVIM_BIN" --server "$sock" --remote-send \
-      ":lua vim.api.nvim_set_hl(0, 'WinSeparator', { fg = '${hex}', bg = 'NONE' })<CR>" 2>/dev/null
+    "$NVIM_BIN" --server "$sock" --remote-expr \
+      "v:lua.vim.api.nvim_set_hl(0, 'WinSeparator', { fg = '${hex}', bg = 'NONE' })" 2>/dev/null
   done
 
 }
