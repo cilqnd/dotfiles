@@ -3,11 +3,11 @@ start_directory: ~/Dev/work
 windows:
   - window_name: work
     panes:
-      - nvim .
+      - nvim
   - window_name: ai
     layout: main-vertical
     options:
-      main-pane-width: 70%
+      main-pane-width: 60%
     panes:
       - shell_command:
           - claude

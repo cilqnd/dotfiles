@@ -4,11 +4,11 @@ windows:
   - window_name: dotfiles
     layout: main-vertical
     options:
-      main-pane-width: 70%
+      main-pane-width: 60%
     focus: true
     panes:
       - shell_command:
-          - nvim .
+          - nvim
         focus: true
       - shell_command:
           - ./scripts/update.sh
@@ -16,7 +16,7 @@ windows:
   - window_name: ai
     layout: main-vertical
     options:
-      main-pane-width: 70%
+      main-pane-width: 60%
     panes:
       - shell_command:
           - claude
