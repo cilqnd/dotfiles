@@ -9,12 +9,13 @@ set-option -g  history-limit 10000
 set-option -g  message-command-style 'fg=#81A1C1'
 set-option -g  message-style 'fg=#81A1C1'
 set-option -g  mouse on
-set-option -g  pane-active-border-style 'fg=#434c5e'
+set-option -g  pane-active-border-style 'fg=#9a9ac2'
+set-option -g  pane-border-style 'fg=#2e3440'
+set-option -g  pane-border-indicators arrows
 set-option -g  pane-border-format ''
 set-option -g  pane-border-status off
-set-option -g  pane-border-style 'fg=#2e3440'
+set-option -g  popup-border-style 'fg=#9a9ac2'
 set-option -g  popup-border-lines rounded
-set-option -g  popup-border-style 'fg=#2e3440'
 set-option -g  prefix C-Space
 set-option -g  renumber-windows on
 set-option -g  set-clipboard external

@@ -31,9 +31,11 @@ local function applyBorderMode(force)
 	hs.task.new(SET_MODE_PATH, nil, { mode }):start()
 end
 
--- IME変更時
+-- IME変更時（遅延で切り替え完了後の状態を取得）
 hs.keycodes.inputSourceChanged(function()
-	applyBorderMode(false)
+	hs.timer.doAfter(0.05, function()
+		applyBorderMode(false)
+	end)
 end)
 
 -- ウィンドウフォーカス時（補正）
