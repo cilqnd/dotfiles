@@ -22,6 +22,7 @@ require("lazy").setup({
 		{ import = "plugins.quickfix" },
 		{ import = "plugins.search" },
 		{ import = "plugins.treesitter" },
+		{ import = "plugins.theme" },
 	},
 	change_detection = {
 		enabled = false,

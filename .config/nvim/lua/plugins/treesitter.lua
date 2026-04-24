@@ -4,8 +4,18 @@ return {
 	branch = "main",
 	build = ":TSUpdate", -- プラグイン更新時にパーサーも更新する
 	config = function()
-		local langs =
-			{ "typescript", "tsx", "javascript", "python", "lua", "vim", "vimdoc", "rust", "markdown", "markdown_inline" }
+		local langs = {
+			"typescript",
+			"tsx",
+			"javascript",
+			"python",
+			"lua",
+			"vim",
+			"vimdoc",
+			"rust",
+			"markdown",
+			"markdown_inline",
+		}
 		require("nvim-treesitter").install(langs)
 
 		-- autocmdでファイルタイプごとにTreesitterの機能を起動する
