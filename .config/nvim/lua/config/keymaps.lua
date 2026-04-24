@@ -46,7 +46,7 @@ keymap("n", "<Leader>0", "0gt", opts)
 keymap("n", "<Leader>dd", "<CMD>Oil<CR>", opts)
 
 -- カレントバッファ以外閉じる
-keymap("n", "<Leader>b", '<CMD>%bdelete | edit # | normal `"<CR>', opts)
+-- keymap("n", "<Leader>b", '<CMD>%bdelete | edit # | normal `"<CR>', opts)
 
 -- visual mode でもリピートできるように
 keymap("v", ".", ":normal.<CR>", opts)
@@ -125,7 +125,9 @@ local function tmux_resize_mode(initial_dir)
 	tmux_resize_echo()
 	while true do
 		local ok, char = pcall(vim.fn.getcharstr)
-		if not ok then break end
+		if not ok then
+			break
+		end
 		if char == "h" or char == "j" or char == "k" or char == "l" then
 			tmux_resize(char, 1)
 			tmux_resize_echo()
@@ -140,7 +142,15 @@ local function tmux_resize_mode(initial_dir)
 	vim.cmd("redraw")
 end
 
-keymap({ "n", "t" }, "<M-w>h", function() tmux_resize_mode("h") end, opts)
-keymap({ "n", "t" }, "<M-w>j", function() tmux_resize_mode("j") end, opts)
-keymap({ "n", "t" }, "<M-w>k", function() tmux_resize_mode("k") end, opts)
-keymap({ "n", "t" }, "<M-w>l", function() tmux_resize_mode("l") end, opts)
+keymap({ "n", "t" }, "<M-w>h", function()
+	tmux_resize_mode("h")
+end, opts)
+keymap({ "n", "t" }, "<M-w>j", function()
+	tmux_resize_mode("j")
+end, opts)
+keymap({ "n", "t" }, "<M-w>k", function()
+	tmux_resize_mode("k")
+end, opts)
+keymap({ "n", "t" }, "<M-w>l", function()
+	tmux_resize_mode("l")
+end, opts)
