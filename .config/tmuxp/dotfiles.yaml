@@ -2,9 +2,9 @@ session_name: dotfiles
 start_directory: ~/Dev/dotfiles
 windows:
   - window_name: dotfiles
-    layout: main-vertical
+    layout: main-horizontal
     options:
-      main-pane-width: 60%
+      main-pane-height: 60%
     focus: true
     panes:
       - shell_command:
