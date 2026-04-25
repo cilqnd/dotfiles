@@ -1,4 +1,4 @@
 [tools]
-node = "latest"
-go = "latest"
-python = "latest"
+node = "24"
+go = "1.26"
+python = "3.14"

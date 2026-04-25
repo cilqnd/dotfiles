@@ -121,23 +121,6 @@ return {
 				local opts = { noremap = true, silent = true, buffer = args.buf }
 				local keymap = vim.keymap.set
 
-				-- local client = vim.lsp.get_client_by_id(args.data.client_id)
-				-- if client and client.name == "copilot" then
-				-- 	vim.lsp.inline_completion.enable(true, { bufnr = args.buf })
-				-- 	keymap("i", "<C-l>", function()
-				-- 		vim.lsp.inline_completion.get()
-				-- 	end, { silent = true, buffer = args.buf })
-
-				-- 	-- <c-f>/<c-b>で補完候補を選択
-				-- 	vim.keymap.set("i", "<c-f>", function()
-				-- 		vim.lsp.inline_completion.select()
-				-- 	end, { silent = true, buffer = args.buf })
-				-- 	vim.keymap.set("i", "<c-b>", function()
-				-- 		vim.lsp.inline_completion.select({ count = -1 * vim.v.count1 })
-				-- 	end, { silent = true, buffer = args.buf })
-				-- 	return
-				-- end
-
 				keymap("n", "gd", vim.lsp.buf.definition, opts)
 
 				keymap("n", "K", function()
@@ -156,5 +139,3 @@ return {
 		})
 	end,
 }
-
--- フィボナッチ数列を生成する関数を用意してください。
