@@ -92,8 +92,8 @@ return {
 	},
 	config = function(_, opts)
 		require("blink.cmp").setup(opts)
-		vim.api.nvim_set_hl(0, "BlinkCmpDocBorder", { fg = "#9a9ac2" })
-		vim.api.nvim_set_hl(0, "BlinkCmpSignatureHelpBorder", { fg = "#9a9ac2" })
+		-- vim.api.nvim_set_hl(0, "BlinkCmpDocBorder", { fg = "#9a9ac2" })
+		-- vim.api.nvim_set_hl(0, "BlinkCmpSignatureHelpBorder", { fg = "#9a9ac2" })
 		-- vim.api.nvim_set_hl(0, "BlinkCmpLabelMatch", { fg = "#88c0d0", bold = true })
 	end,
 	opts_extend = { "sources.default" },

@@ -30,8 +30,8 @@ return {
 					return "<Ignore>"
 				end, bufopts)
 
-				vim.api.nvim_set_hl(0, "GitSignsAddPreview", { link = "GitGutterAdd" })
-				vim.api.nvim_set_hl(0, "GitSignsDeletePreview", { link = "GitGutterDelete" })
+				-- vim.api.nvim_set_hl(0, "GitSignsAddPreview", { link = "GitGutterAdd" })
+				-- vim.api.nvim_set_hl(0, "GitSignsDeletePreview", { link = "GitGutterDelete" })
 			end,
 			preview_config = {
 				border = "rounded",
