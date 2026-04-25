@@ -17,9 +17,9 @@ return {
 			yaml = { "yamllint" },
 		}
 
-		local augroup = vim.api.nvim_create_augroup("nvim-lint", { clear = true })
+		local augroup = vim.api.nvim_create_augroup("UserLint", { clear = true })
 
-		vim.api.nvim_create_autocmd({ "BufReadPost", "InsertLeave" }, {
+		vim.api.nvim_create_autocmd({ "BufWritePost" }, {
 			group = augroup,
 			callback = function()
 				local ft = vim.bo.filetype

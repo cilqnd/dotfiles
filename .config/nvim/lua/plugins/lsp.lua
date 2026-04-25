@@ -89,6 +89,7 @@ return {
 			capabilities = require("blink.cmp").get_lsp_capabilities(),
 		})
 
+		-- vim.lsp.enable("biome")
 		vim.lsp.enable("bashls")
 		vim.lsp.enable("copilot")
 		vim.lsp.enable("lua_ls")
