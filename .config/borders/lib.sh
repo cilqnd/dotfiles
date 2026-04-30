@@ -35,7 +35,7 @@ run_borders() {
 
   "$BORDERS_BIN" "${BORDERS_BASE[@]}" "active_color=${active_color}"
 
-  "$TMUX_BIN" set-option -g pane-active-border-style "fg=${hex}"
+  "$TMUX_BIN" set-option -g pane-active-border-style "fg=${hex},bold"
   "$TMUX_BIN" set-option -g popup-border-style "fg=${hex}"
 
   for sock in "${TMPDIR}nvim.${USER}"/*/nvim.*; do
