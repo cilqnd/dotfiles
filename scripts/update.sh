@@ -82,7 +82,7 @@ brewfile_update() {
 
   tmp="$(mktemp)"
 
-  brew bundle dump --force --no-vscode --no-go --file="$tmp"
+  brew bundle dump --force --no-vscode --no-go --no-npm --file="$tmp"
 
   awk -v exclude="$exclude_regex" '
     /^mas "/ {
