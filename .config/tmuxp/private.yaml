@@ -1,7 +1,7 @@
 session_name: private
-start_directory: ~/Dev/private/project-a
+start_directory: ~/Dev/private/project-b
 windows:
-  - window_name: project-a
+  - window_name: project-b
     panes:
       - nvim
   - window_name: ai
