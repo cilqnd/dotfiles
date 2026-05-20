@@ -12,6 +12,7 @@ export PSQLRC="$XDG_CONFIG_HOME/pg/psqlrc"
 export PSQL_HISTORY="$XDG_CACHE_HOME/pg_history"
 
 export EDITOR="nvim"
+export VISUAL="nvim"
 export PAGER="less"
 
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
