@@ -11,6 +11,7 @@ return {
 			typescriptreact = { "biomejs" },
 			json = { "biomejs" },
 			jsonc = { "biomejs" },
+			rust = { "clippy" },
 			sh = { "shellcheck" },
 			bash = { "shellcheck" },
 			-- lua = { "luacheck" },

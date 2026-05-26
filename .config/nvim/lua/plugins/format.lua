@@ -12,6 +12,7 @@ return {
 			javascript = { "biome" },
 			typescript = { "biome" },
 			json = { "biome" },
+			rust = { "rustfmt" },
 			sh = { "shfmt" },
 			yaml = { "yamlfmt" },
 		},

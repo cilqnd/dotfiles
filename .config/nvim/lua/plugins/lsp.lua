@@ -57,6 +57,7 @@ return {
 				"copilot",
 				"lua_ls",
 				"pyright",
+				"rust_analyzer",
 				"ts_ls",
 				"yamlls",
 			},
@@ -94,6 +95,7 @@ return {
 		vim.lsp.enable("copilot")
 		vim.lsp.enable("lua_ls")
 		vim.lsp.enable("pyright")
+		vim.lsp.enable("rust_analyzer")
 		vim.lsp.enable("ts_ls")
 		vim.lsp.enable("yamlls")
 
