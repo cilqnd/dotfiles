@@ -30,7 +30,7 @@ opt.confirm = true
 opt.undofile = true
 
 -- ルーラー設定
-opt.number = false
+opt.number = true
 opt.numberwidth = 1
 opt.signcolumn = "yes:1"
 
@@ -53,11 +53,11 @@ end
 opt.timeoutlen = 300
 
 -- statusline 非表示
-opt.laststatus = 0
-opt.showmode = false
-opt.ruler = false
+-- opt.laststatus = 0
+-- opt.showmode = false
+-- opt.ruler = false
 -- cmdline 非表示
-opt.cmdheight = 0
-opt.showcmd = false
+-- opt.cmdheight = 0
+-- opt.showcmd = false
 -- タブ非表示
-opt.showtabline = 0
+-- opt.showtabline = 0
