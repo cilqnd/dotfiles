@@ -110,10 +110,10 @@ brew_update() {
   run brew update
 
   log "brew upgrade (formula)"
-  run brew upgrade --formula
+  run brew upgrade --yes --formula
 
   log "brew upgrade (cask)"
-  run brew upgrade --cask
+  run brew upgrade --yes --cask
 
   log "brew cleanup"
   run brew cleanup
