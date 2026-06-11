@@ -1,6 +1,6 @@
 return {
 	"mason-org/mason.nvim",
-	event = { "BufReadPre", "BufNewFile" },
+	event = "VeryLazy",
 	cmd = { "Mason", "MasonInstall", "MasonUpdate", "MasonUpdateAll", "LspInstall", "LspUninstall" },
 	dependencies = {
 		"mason-org/mason-lspconfig.nvim",
