@@ -3,7 +3,7 @@ start_directory: ~/Dev/private/project-b
 windows:
   - window_name: project-b
     panes:
-      - nvim
+      -
   - window_name: ai
     layout: main-vertical
     options:

@@ -7,9 +7,7 @@ windows:
       main-pane-height: 60%
     focus: true
     panes:
-      - shell_command:
-          - nvim
-        focus: true
+      - focus: true
       - shell_command:
           - ./scripts/update.sh
           - git diff
