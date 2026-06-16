@@ -19,6 +19,8 @@ brew "fzf"
 brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Render markdown on the CLI
+brew "glow"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Mac App Store command-line interface
