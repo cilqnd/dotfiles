@@ -1,5 +1,5 @@
 tap "asmvik/formulae", trusted: true
-tap "felixkratz/formulae", trusted: true
+tap "felixkratz/formulae", "https://github.com/FelixKratz/homebrew-formulae", trusted: true
 tap "jackielii/tap", trusted: true
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin"
