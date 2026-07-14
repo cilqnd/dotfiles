@@ -19,6 +19,8 @@ brew "fzf"
 brew "git"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Audit git repos for secrets
+brew "gitleaks"
 # Render markdown on the CLI
 brew "glow"
 # Lightweight and flexible command-line JSON processor
@@ -29,8 +31,12 @@ brew "mas"
 brew "mise"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
+# Vulnerability scanner which uses the OSV database
+brew "osv-scanner"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# Easily detect and prevent bugs and anti-patterns in your codebase
+brew "semgrep"
 # Very fast implementation of tldr in Rust
 brew "tealdeer"
 # Terminal multiplexer
