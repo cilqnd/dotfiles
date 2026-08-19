@@ -7,7 +7,6 @@ windows:
       main-pane-height: 60%
     focus: true
     panes:
-      - focus: true
       - shell_command:
           - ./scripts/update.sh
           - git diff
