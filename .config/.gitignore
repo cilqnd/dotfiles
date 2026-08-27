@@ -5,3 +5,4 @@ grv/
 gcloud/
 grammarly-languageserver/
 github-copilot/
+.semgrep/
