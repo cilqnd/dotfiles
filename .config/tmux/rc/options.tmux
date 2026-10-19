@@ -34,6 +34,9 @@ set-option -g  status-right-length 0
 set-option -g  status-style none
 set-option -g  status-position bottom
 
+# tmux 3.8+: use the terminal palette instead of the built-in theme.
+set-option -s theme terminal
+
 # set-option -g  default-terminal 'tmux-256color'
 # set-option -ga terminal-overrides ',xterm-256color:Tc'
 
