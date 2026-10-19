@@ -39,6 +39,10 @@ yabai -m config window_gap                   04
 
 # signal
 
+# Retry Chrome discovery after the startup profile picker creates a browser window.
+# Bounded to startup; output goes to yabai's service log.
+/bin/bash "$HOME/.config/yabai/recover-chrome-startup.sh" &
+
 # window rules
 yabai -m rule --remove '*'
 
