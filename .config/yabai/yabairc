@@ -5,14 +5,9 @@ yabai -m config mouse_follows_focus          off
 yabai -m config focus_follows_mouse          off
 yabai -m config window_origin_display        default
 yabai -m config window_placement             second_child
-yabai -m config window_topmost               off
 yabai -m config window_opacity               on
 yabai -m config window_shadow                off
-yabai -m config window_border                off
-yabai -m config window_border_width          2
 yabai -m config window_opacity_duration      0.0
-yabai -m config active_window_border_color   0xff5f5faf
-yabai -m config normal_window_border_color   0xff444444
 yabai -m config insert_feedback_color        0xaad75f5f
 yabai -m config active_window_opacity        1.00
 yabai -m config normal_window_opacity        0.50
@@ -44,7 +39,10 @@ yabai -m config window_gap                   04
 /bin/bash "$HOME/.config/yabai/recover-chrome-startup.sh" &
 
 # window rules
-yabai -m rule --remove '*'
+# Rule removal accepts an index or label, not a wildcard. Remove in reverse order.
+while read -r rule_index; do
+    yabai -m rule --remove "$rule_index"
+done < <(yabai -m rule --list | jq -r 'reverse | .[].index')
 
 yabai -m rule --add app="^System Settings$" manage=off
 yabai -m rule --add app="^Activity Monitor$" manage=off
