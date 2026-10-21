@@ -1,83 +1,98 @@
 #!/usr/bin/env bash
-# Watch the first three minutes after yabai starts for unresolved Chrome windows.
-# Re-activate Chrome, then restart yabai once if discovery remains broken.
-# Chrome itself is never restarted. Rate-limit yabai restarts across invocations.
+# Continuously recover Chrome windows that WindowServer sees but yabai cannot control.
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
-
-lock="${TMPDIR:-/tmp}/yabai-chrome-startup-${UID}.lock"
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+lock="${TMPDIR:-/tmp}/yabai-chrome-watch-${UID}.pid"
 restart_stamp="${TMPDIR:-/tmp}/yabai-chrome-restart-${UID}.stamp"
-mkdir "$lock" 2>/dev/null || exit 0
-trap 'rmdir "$lock"' EXIT
+log() { printf '[chrome-watch] %s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
 
-log() { printf '[chrome-startup] %s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*"; }
-deadline=$((SECONDS + 180))
-attempts=0
-missing_count=0
+# shlock atomically acquires the lock and replaces locks owned by dead processes.
+for lock_attempt in 1 2 3 4 5; do
+    if /usr/bin/shlock -f "$lock" -p "$$"; then break; fi
+    # During a manual service restart the previous watcher may still be exiting.
+    (( lock_attempt < 5 )) || exit 0
+    sleep 1
+done
+cleanup() { rm -f "$lock"; }
+trap cleanup EXIT
+trap 'log "stopped by signal"; exit 0' TERM INT HUP
+log "started pid=$$ interval=5s threshold=3 cooldown=600s"
+previous=''
+count=0
+failures=0
+suppressed=''
 
-while (( SECONDS < deadline && attempts < 3 )); do
-    sleep 3
-    windows="$(yabai -m query --windows)" || continue
-    space="$(yabai -m query --spaces --space | jq -er '.index')" || continue
-    # Ignore windows on other Spaces, where an absent AX reference can be normal.
-    missing="$(jq -r --argjson space "$space" '
+sample() {
+    local windows space onscreen
+    windows="$(yabai -m query --windows)" || return 1
+    space="$(yabai -m query --spaces --space | jq -er '.index')" || return 1
+    # Visibility/minimized/hidden are placeholders when AX is missing in yabai
+    # 7.1.25. Do not filter on them; ask WindowServer for on-screen IDs instead.
+    onscreen="$(/usr/bin/osascript -l JavaScript "$script_dir/chrome-onscreen-windows.js")" || return 1
+    jq -cer --argjson space "$space" --argjson onscreen "$onscreen" '
         [.[] | select(.app == "Google Chrome" and .space == $space
             and .["root-window"] == true and .level == 0
-            and .["has-ax-reference"] == false) | .id] | join(",")
-    ' <<< "$windows")"
-    if [[ -z "$missing" ]]; then
-        missing_count=0
+            and .["has-ax-reference"] == false
+            and .["is-native-fullscreen"] == false)
+            | select(.id as $id | $onscreen | index($id))
+            | {id, pid, space}] | sort_by(.id)
+    ' <<< "$windows"
+}
+
+while true; do
+    sleep 5
+    if ! missing="$(sample)"; then
+        previous=''; count=0
+        failures=$((failures + 1))
+        # Stop orphaned watchers when the service is stopped or unavailable.
+        if (( failures >= 3 )); then
+            log "stopped: three consecutive query failures"
+            exit 1
+        fi
+        log "query failed count=$failures"
         continue
     fi
-    missing_count=$((missing_count + 1))
-    # Give newly created windows time to become accessible before intervening.
-    (( missing_count >= 2 )) || continue
-    previous="$(jq -r '[.[] | select(.["has-focus"] == true) | .id][0] // empty' <<< "$windows")"
-    other="$(jq -r --argjson space "$space" '
-        [.[] | select(.app != "Google Chrome" and .space == $space
-            and .["has-ax-reference"] == true and .["is-visible"] == true)
-        | .id][0] // empty
-    ' <<< "$windows")"
-    # Without another accessible window we cannot guarantee an activation change.
-    [[ -n "$other" ]] || continue
-    attempts=$((attempts + 1))
-    log "attempt=$attempts unresolved_window_ids=$missing"
-    yabai -m window --focus "$other" || continue
-    sleep 0.3
-    /usr/bin/open -a 'Google Chrome' || continue
-    sleep 1
-    remaining="$(yabai -m query --windows | jq -r --arg ids "$missing" '
-        [.[] | select((.id | tostring) as $id | ($ids | split(",") | index($id)) != null)
-        | select(.["has-ax-reference"] == false) | .id] | join(",")
-    ')" || remaining=unknown
-    log "remaining_unresolved_window_ids=${remaining:-none}"
-    # Restore focus only if Chrome still has it; do not override a user's switch.
-    current_app="$(yabai -m query --windows --window | jq -r '.app')" || current_app=''
-    if [[ "$current_app" == 'Google Chrome' && -n "$previous" ]]; then
-        yabai -m window --focus "$previous" || true
+    failures=0
+    if [[ "$missing" == '[]' ]]; then
+        [[ -z "$previous" ]] || log "resolved or no longer on-screen windows=$previous"
+        previous=''; count=0; suppressed=''
+        continue
     fi
-    if (( attempts == 3 )) && [[ -n "$remaining" && "$remaining" != unknown ]]; then
-        # Recheck the current Space: changing Spaces can legitimately drop AX references.
-        current_space="$(yabai -m query --spaces --space | jq -er '.index')" || continue
-        [[ "$current_space" == "$space" ]] || continue
-        now="$(date +%s)"
-        last_restart=0
-        if [[ -f "$restart_stamp" ]]; then
-            read -r last_restart < "$restart_stamp" || last_restart=0
+    if [[ "$missing" != "$previous" ]]; then
+        log "AX references missing windows=$missing"
+        previous="$missing"; count=1; suppressed=''
+        continue
+    fi
+    count=$((count + 1))
+    (( count >= 3 )) || continue
+
+    now="$(date +%s)"
+    last_restart=0
+    if [[ -f "$restart_stamp" ]]; then
+        read -r last_restart < "$restart_stamp" || last_restart=0
+    fi
+    [[ "$last_restart" =~ ^[0-9]+$ ]] || last_restart=0
+    if (( now - last_restart < 600 )); then
+        if [[ "$suppressed" != "$missing" ]]; then
+            log "restart suppressed: cooldown windows=$missing"
+            suppressed="$missing"
         fi
-        [[ "$last_restart" =~ ^[0-9]+$ ]] || last_restart=0
-        if (( now - last_restart < 600 )); then
-            log "restart suppressed: 10-minute cooldown; unresolved_window_ids=$remaining"
-            exit 0
-        fi
-        printf '%s\n' "$now" > "$restart_stamp"
-        log "activation retries exhausted; restarting yabai; unresolved_window_ids=$remaining"
-        # Allow the new service's startup watcher to run and verify recovery.
-        rmdir "$lock"
-        trap - EXIT
-        yabai --restart-service
+        continue
+    fi
+    # Revalidate immediately before restarting; a Space switch or closed window
+    # between samples must not trigger recovery.
+    confirmed="$(sample)" || { previous=''; count=0; continue; }
+    [[ "$confirmed" == "$missing" ]] || { previous=''; count=0; continue; }
+    printf '%s\n' "$now" > "$restart_stamp"
+    log "persistent AX failure; restarting yabai windows=$missing"
+    cleanup
+    trap - EXIT
+    # Release the lock before the new service starts its watcher.
+    if yabai --restart-service; then
         exit 0
     fi
-    missing_count=0
-    sleep 10
+    log "restart failed; reacquiring watcher lock (cooldown retained)"
+    /usr/bin/shlock -f "$lock" -p "$$" || exit 1
+    trap cleanup EXIT
 done
