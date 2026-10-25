@@ -20,7 +20,7 @@ ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 
 ### github の ssh 設定して疎通確認
 
-ssh -T github.com
+ssh -T git@github.com
 
 ### clone
 
