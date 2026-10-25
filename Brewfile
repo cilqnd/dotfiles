@@ -50,9 +50,9 @@ brew "tree-sitter-cli"
 # Shell extension to navigate your filesystem faster
 brew "zoxide"
 # A tiling window manager for macOS based on binary space partitioning.
-brew "asmvik/formulae/yabai"
+brew "asmvik/formulae/yabai", trusted: true
 # A window border system for macOS
-brew "felixkratz/formulae/borders"
+brew "felixkratz/formulae/borders", trusted: true
 # Desktop password and login vault
 cask "bitwarden"
 # Virtual Audio Driver
@@ -81,5 +81,5 @@ cask "hammerspoon"
 # Keyboard customiser
 cask "karabiner-elements"
 # Simple hotkey daemon written in Zig
-cask "jackielii/tap/skhd-zig"
+cask "jackielii/tap/skhd-zig", trusted: true
 mas "LINE", id: 539883307

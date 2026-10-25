@@ -34,13 +34,13 @@ return {
 				return
 			end
 			if not pkg:is_installed() then
-				pkg:install():on("closed", function()
+				pkg:install():on("closed", vim.schedule_wrap(function()
 					if pkg:is_installed() then
 						vim.notify("mason: installed " .. name, vim.log.levels.INFO)
 					else
 						vim.notify("mason: failed to install " .. name, vim.log.levels.ERROR)
 					end
-				end)
+				end))
 			end
 		end
 

@@ -6,6 +6,7 @@ font-family = "Hasklug Nerd Font"
 font-family = "Noto Sans Mono CJK JP"
 font-family = "Hiragino Sans"
 font-size = 14
+adjust-cell-width = 0
 
 # Alacritty の draw_bold_text_with_bright_colors 相当
 # Ghostty では bold-is-bright は deprecated で、bold-color = bright を使います

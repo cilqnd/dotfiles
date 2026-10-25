@@ -3,5 +3,12 @@
     "asmvik/formulae",
     "felixkratz/formulae",
     "jackielii/tap"
+  ],
+  "trustedformulae": [
+    "asmvik/formulae/yabai",
+    "felixkratz/formulae/borders"
+  ],
+  "trustedcasks": [
+    "jackielii/tap/skhd-zig"
   ]
 }
