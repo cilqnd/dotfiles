@@ -8,6 +8,7 @@ windows:
     focus: true
     panes:
       - shell_command:
+          - git pull
           - ./scripts/update.sh
           - git diff
   - window_name: ai
