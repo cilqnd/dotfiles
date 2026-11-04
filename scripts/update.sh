@@ -103,20 +103,84 @@ brewfile_update() {
   printf 'Updated %s\n' "$BREWFILE"
 }
 
+service_version() {
+  local version
+  if version="$("$1" -v 2>&1)"; then
+    printf '%s\n' "$version"
+  fi
+}
+
+restart_updated_service() {
+  local service="$1" before="$2" after attempt status
+  [[ -n "$before" ]] || return 0
+
+  if [[ "$DRY_RUN" == "true" ]]; then
+    printf '[dry-run] restart and verify %s only if its version changes\n' "$service"
+    return 0
+  fi
+
+  after="$(service_version "$service")"
+  if [[ -z "$after" ]]; then
+    warn "$service is unavailable after updating; check the Homebrew installation."
+    return 1
+  fi
+  [[ "$before" != "$after" ]] || return 0
+
+  log "$service updated: $before -> $after"
+  if ! "$service" --restart-service; then
+    "$service" --start-service || warn "$service could not be started."
+  fi
+
+  # Service startup is asynchronous. Check readiness, not just command success.
+  for attempt in 1 2 3 4 5; do
+    if [[ "$service" == "skhd" ]]; then
+      status="$(skhd --status 2>&1)" || status=""
+      if [[ "$status" =~ Hotkeys[[:space:]]functional:[[:space:]]+Yes ]]; then
+        log 'skhd hotkeys are active'
+        return 0
+      fi
+      # An upgrade can remove the LaunchAgent despite a successful restart.
+      if [[ "$attempt" == 1 ]]; then
+        skhd --start-service || warn 'skhd service registration failed.'
+      fi
+    elif yabai -m query --spaces >/dev/null 2>&1; then
+      log 'yabai is responding'
+      return 0
+    fi
+    sleep 1
+  done
+
+  warn "$service did not become ready. Check Accessibility/Input Monitoring permissions in System Settings."
+  if [[ "$service" == "skhd" ]]; then
+    printf '%s\n' "$status" >&2
+  fi
+  return 1
+}
+
 brew_update() {
   require_cmd brew
+
+  local yabai_before skhd_before update_status=0 service_status=0
+  yabai_before="$(service_version yabai)"
+  skhd_before="$(service_version skhd)"
 
   log "brew update"
   run brew update
 
   log "brew upgrade (formula)"
-  run brew upgrade --yes --formula
+  run brew upgrade --yes --formula || update_status=$?
 
   log "brew upgrade (cask)"
-  run brew upgrade --yes --cask
+  run brew upgrade --yes --cask || update_status=$?
 
   log "brew cleanup"
-  run brew cleanup
+  run brew cleanup || update_status=$?
+
+  # Recover updated services even if another package or cleanup failed.
+  restart_updated_service yabai "$yabai_before" || service_status=1
+  restart_updated_service skhd "$skhd_before" || service_status=1
+  [[ "$update_status" == 0 ]] || return "$update_status"
+  [[ "$service_status" == 0 ]] || return "$service_status"
 
   brewfile_update
 }
