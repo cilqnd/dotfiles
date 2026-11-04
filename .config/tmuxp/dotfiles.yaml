@@ -8,10 +8,8 @@ windows:
     focus: true
     panes:
       - shell_command:
-          - git pull
-          - ./scripts/update.sh
-          - git diff
-          - git add . && git commit -m 'update from mbp' && git push
+          - >-
+            git pull && ./scripts/update.sh && git --no-pager diff && git add . && (git diff --cached --quiet || (git commit -m 'update from mbp' && git push))
   - window_name: ai
     layout: main-vertical
     options:
