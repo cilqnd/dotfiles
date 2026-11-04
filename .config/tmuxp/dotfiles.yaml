@@ -11,6 +11,7 @@ windows:
           - git pull
           - ./scripts/update.sh
           - git diff
+          - git add . && git commit -m 'update from mbp' && git push
   - window_name: ai
     layout: main-vertical
     options:
