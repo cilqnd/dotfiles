@@ -57,14 +57,14 @@ brew "felixkratz/formulae/borders", trusted: true
 cask "bitwarden"
 # Virtual Audio Driver
 cask "blackhole-2ch"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
-# OpenAI's Codex desktop app for managing coding agents
-cask "codex-app"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
 # App to build and share containerised applications and microservices
