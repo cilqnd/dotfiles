@@ -1,7 +1,9 @@
 session_name: work
-start_directory: ~/Dev/work
+start_directory: '~'
+before_script: 'mkdir -p "${HOME}/Dev/work"'
 windows:
   - window_name: work
+    start_directory: ~/Dev/work
     panes:
       -
 # - window_name: ai

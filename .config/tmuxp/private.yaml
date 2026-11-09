@@ -1,7 +1,9 @@
 session_name: private
-start_directory: ~/Dev/private
+start_directory: '~'
+before_script: 'mkdir -p "${HOME}/Dev/private"'
 windows:
   - window_name: private
+    start_directory: ~/Dev/private
     panes:
       -
 # - window_name: ai
