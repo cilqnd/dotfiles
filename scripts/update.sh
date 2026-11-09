@@ -43,7 +43,8 @@ run_quiet() {
   fi
 }
 
-BREWFILE="${BREWFILE:-Brewfile}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+BREWFILE="${BREWFILE:-$SCRIPT_DIR/../Brewfile}"
 
 brewfile_update() {
   require_cmd brew
@@ -75,7 +76,7 @@ brewfile_update() {
 
   local tmp
   if [[ "$DRY_RUN" == "true" ]]; then
-    printf '[dry-run] brew bundle dump --force --no-go --file=<tmp>\n'
+    printf '[dry-run] brew bundle dump --force --no-vscode --no-go --no-npm --file=<tmp>\n'
     printf '[dry-run] filter mas apps and write to %s\n' "$BREWFILE"
     return 0
   fi
@@ -159,6 +160,7 @@ restart_updated_service() {
 
 brew_update() {
   require_cmd brew
+  [[ -f "$BREWFILE" ]] || die "Brewfile not found: $BREWFILE"
 
   local yabai_before skhd_before update_status=0 service_status=0
   yabai_before="$(service_version yabai)"
@@ -167,11 +169,22 @@ brew_update() {
   log "brew update"
   run brew update
 
+  # Apply the shared manifest before removing anything; never dump local state here.
+  log "brew bundle install"
+  run brew bundle install --no-upgrade --file="$BREWFILE"
+
   log "brew upgrade (formula)"
   run brew upgrade --yes --formula || update_status=$?
 
   log "brew upgrade (cask)"
   run brew upgrade --yes --cask || update_status=$?
+
+  # Keep MAS apps and other package managers outside this sync operation.
+  # Skip removals if installation or either upgrade failed.
+  if [[ "$update_status" == 0 ]]; then
+    log "brew bundle cleanup (formula/cask)"
+    run brew bundle cleanup --force --formula --cask --file="$BREWFILE" || update_status=$?
+  fi
 
   log "brew cleanup"
   run brew cleanup || update_status=$?
@@ -181,8 +194,6 @@ brew_update() {
   restart_updated_service skhd "$skhd_before" || service_status=1
   [[ "$update_status" == 0 ]] || return "$update_status"
   [[ "$service_status" == 0 ]] || return "$service_status"
-
-  brewfile_update
 }
 
 array_contains() {
@@ -308,8 +319,8 @@ Usage:
 
 Targets:
   all      Run all updates (default)
-  brew     Update Homebrew
-  brewfile  Update Brewfile only
+  brew     Install, update and sync Homebrew formulae/casks using Brewfile
+  brewfile  Record this Mac's installed packages in Brewfile (review before committing)
   mas      Update Mac App Store apps (filtered)
   runtime  Update mise runtimes
   nvim     Update Neovim (lazy / Mason / tree-sitter)
