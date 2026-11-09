@@ -1,93 +1,88 @@
 #!/usr/bin/env sh
+set -eu
 
-# キー入力速度変更
+if [ "$(uname -s)" != "Darwin" ]; then
+  printf 'Error: macOS 専用のスクリプトです。\n' >&2
+  exit 1
+fi
+
+# キーリピートの開始待ち時間と繰り返し速度
 defaults write -g InitialKeyRepeat -int 12
 defaults write -g KeyRepeat -int 1
 
-# スクリーンショットの保存先を変更
-defaults write com.apple.screencapture location ~/Pictures/
+# 内蔵・外付けトラックパッドのジェスチャー
+for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+  # タップでクリック
+  defaults write "$domain" Clicking -bool true
+  # 3 本指でドラッグ
+  defaults write "$domain" TrackpadThreeFingerDrag -bool true
+  # 3 本指のタップで「調べる」とデータ検出
+  defaults write "$domain" TrackpadThreeFingerTapGesture -int 2
+done
+defaults -currentHost write -g com.apple.mouse.tapBehavior -int 1
 
-# メニューバーを自動的に隠す
-defaults write -globalDomain _HIHideMenuBar -bool true
+# yabai 用にディスプレイごとに個別の操作スペースを有効にする
+# false は、単一の操作スペースが複数ディスプレイにまたがらないことを表す
+defaults write com.apple.spaces spans-displays -bool false
 
-# Dockを自動的に隠す
+# スクリーンショットの保存先
+mkdir -p "$HOME/Pictures"
+defaults write com.apple.screencapture location -string "$HOME/Pictures"
+
+# メニューバーと Dock を自動的に隠す
+defaults write -g _HIHideMenuBar -bool true
 defaults write com.apple.dock autohide -bool true
 
+# メニューバーの時計をデジタル表示にし、秒数を表示する
+defaults write com.apple.menuextra.clock IsAnalog -bool false
+defaults write com.apple.menuextra.clock ShowSeconds -bool true
+
+# メニューバーに天気を表示する（対応する macOS でのみ有効）
+# OS によって反映されない場合は、システム設定の「メニューバー」で設定する
+defaults write com.apple.weather.menu "NSStatusItem Visible Item-0" -bool true
+
+# Spaces を使用状況に応じて自動的に並べ替えない
+defaults write com.apple.dock mru-spaces -bool false
+
 # 隠しファイルを表示する
-defaults write com.apple.finder AppleShowAllFiles -boolean true
+defaults write com.apple.finder AppleShowAllFiles -bool true
 
-# 通知センター無効
-# launchctl unload -w /System/Library/LaunchAgents/com.apple.notificationcenterui.plist
-# 通知センター有効
-# launchctl load -w /System/Library/LaunchAgents/com.apple.notificationcenterui.plist
+# ファイルの拡張子を常に表示する
+defaults write -g AppleShowAllExtensions -bool true
 
-# Dock に標準で入っている全てのアプリを消す
+# Finder のパスバーを表示する
+defaults write com.apple.finder ShowPathbar -bool true
+
+# Finder の検索を現在のフォルダから開始する
+defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
+
+# Dock の固定アプリをすべて外す（アプリ自体は削除しない）
 defaults write com.apple.dock persistent-apps -array
 
-# スクリーンセーバーを開始しない
-defaults -currentHost write com.apple.screensaver idleTime -int 0
+# Dock に最近使ったアプリを表示しない
+defaults write com.apple.dock show-recents -bool false
 
-# デスクトップのアイコンを非表示
-defaults write com.apple.finder CreateDesktop -boolean false
-
-# 壁紙変更
-osascript -e 'tell application "Finder" to set desktop picture to POSIX file "/Library/Desktop Pictures/Solid Colors/Black.png"'
-
-# スクリーンセイバー無効
+# スクリーンセーバーを自動開始しない
 defaults write com.apple.screensaver idleTime -int 0
 defaults -currentHost write com.apple.screensaver idleTime -int 0
 
-# network上に.DS_Store作らない
+# デスクトップのアイコンを非表示にする
+defaults write com.apple.finder CreateDesktop -bool false
+
+# ネットワーク上に .DS_Store を作成しない
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 
-# 通知5秒間表示
-defaults write com.apple.notificationcenterui bannerTime -int 5
+# Hammerspoon をログイン時に起動する（既存の登録は変更しない）
+if [ -d /Applications/Hammerspoon.app ]; then
+  osascript <<'APPLESCRIPT'
+tell application "System Events"
+  if not (exists login item "Hammerspoon") then
+    make login item at end with properties {name:"Hammerspoon", path:"/Applications/Hammerspoon.app", hidden:false}
+  end if
+end tell
+APPLESCRIPT
+else
+  printf 'Hammerspoon が未インストールのため、ログイン項目への登録をスキップしました。\n'
+fi
 
-############## Disable animations when switching spaces #########################
-## defaults write com.apple.dock expose-animation-duration -int 0; killall Dock
-## defaults delete com.apple.dock expose-animation-duration; killall Dock
-
-##################################################################################
-
-## Don't reorder Spaces based on most recent use
-#defaults write com.apple.dock "mru-spaces" -bool "false" && killall Dock
-
-## Autohide the Dock when the mouse is out
-#defaults write com.apple.dock "autohide" -bool "true" && killall Dock
-
-## Disable Bouncing dock icons
-#defaults write com.apple.dock no-bouncing -bool True
-
-## Disable the “Are you sure you want to open this application?” dialog
-#defaults write com.apple.LaunchServices LSQuarantine -bool false
-
-## Set a blazingly fast keyboard repeat rate
-#defaults write NSGlobalDomain KeyRepeat -int 1
-#defaults write NSGlobalDomain InitialKeyRepeat -int 10
-
-## Finder: show path bar
-#defaults write com.apple.finder ShowPathbar -bool true
-
-
-## When performing a search, search the current folder by default
-#defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
-
-## Keep folders on top when sorting by name
-#defaults write com.apple.finder _FXSortFoldersFirst -bool true
-
-## Speed up Mission Control animations
-#defaults write com.apple.dock expose-animation-duration -float 0.1
-
-## Don’t automatically rearrange Spaces based on most recent use
-#defaults write com.apple.dock mru-spaces -bool false
-
-## Automatically hide and show the Dock
-#defaults write com.apple.dock autohide -bool true
-
-## Privacy: don’t send search queries to Apple
-#defaults write com.apple.Safari UniversalSearchEnabled -bool false
-#defaults write com.apple.Safari SuppressSearchSuggestions -bool true
-
-killall SystemUIServer
-killall NotificationCenter
-killall Finder
+printf '設定を書き込みました。反映のためログアウトまたは再起動してください。\n'

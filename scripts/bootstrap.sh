@@ -33,3 +33,8 @@ brew bundle --verbose --file="$SCRIPT_DIR/../Brewfile"
   mise trust
   mise install
 )
+
+# register and start login services
+yabai --start-service
+skhd --start-service
+brew services start borders
