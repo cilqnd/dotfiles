@@ -1,15 +1,15 @@
 session_name: private
-start_directory: ~/Dev/private/project-b
+start_directory: ~/Dev/private
 windows:
-  - window_name: project-b
+  - window_name: private
     panes:
       -
-  - window_name: ai
-    layout: main-vertical
-    options:
-      main-pane-width: 60%
-    panes:
-      - shell_command:
-          - claude
-        focus: true
-      - codex
+# - window_name: ai
+#   layout: main-vertical
+#   options:
+#     main-pane-width: 60%
+#   panes:
+#     - shell_command:
+#         - claude
+#       focus: true
+#     - codex

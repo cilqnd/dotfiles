@@ -4,12 +4,12 @@ windows:
   - window_name: work
     panes:
       -
-  - window_name: ai
-    layout: main-vertical
-    options:
-      main-pane-width: 60%
-    panes:
-      - shell_command:
-          - claude
-        focus: true
-      - codex
+# - window_name: ai
+#   layout: main-vertical
+#   options:
+#     main-pane-width: 60%
+#   panes:
+#     - shell_command:
+#         - claude
+#       focus: true
+#     - codex
