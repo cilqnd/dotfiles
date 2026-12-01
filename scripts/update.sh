@@ -177,7 +177,7 @@ brew_update() {
   run brew upgrade --yes --formula || update_status=$?
 
   log "brew upgrade (cask)"
-  run brew upgrade --yes --cask || update_status=$?
+  run brew upgrade --yes --cask --greedy-auto-updates || update_status=$?
 
   # Keep MAS apps and other package managers outside this sync operation.
   # Skip removals if installation or either upgrade failed.

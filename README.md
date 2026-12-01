@@ -89,6 +89,7 @@ bash scripts/update.sh
 ```
 
 `update.sh` は Homebrew、App Store アプリ、mise ランタイム、Neovim、tmux プラグインを更新する。
+Homebrew の cask 更新には `--greedy-auto-updates` を指定し、アプリ自身に更新機能があるものも更新対象に含める。
 ランタイムは `mise upgrade` により更新されるため、bootstrap で導入したバージョンから変わる場合がある。
 **Homebrew の更新では、Brewfile にない formula / cask を削除する**。追加で導入したものは、先に Brewfile へ反映する。
 `update.sh brewfile` は現在の Mac のインストール状況で Brewfile を上書きする操作なので、初期復元には使わない。
