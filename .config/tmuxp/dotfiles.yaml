@@ -9,7 +9,10 @@ windows:
     panes:
       - shell_command:
           - >-
-            git pull && ./scripts/update.sh && git --no-pager diff && git add . && ( git diff --cached --quiet || ( model_name=$(LC_ALL=C /usr/sbin/system_profiler SPHardwareDataType | awk -F ': ' '/Model Name:/ { print $2; exit }'); case "$model_name" in 'MacBook Air') commit_message='update by mba' ;; 'MacBook Pro') commit_message='update by mbp' ;; *) commit_message='commit after update.sh' ;; esac; git commit -m "$commit_message" && git push))
+            git pull --ff-only &&
+            ./scripts/update.sh &&
+            git status --short --branch &&
+            git --no-pager diff HEAD
 # - window_name: ai
 #   layout: main-vertical
 #   options:

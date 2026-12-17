@@ -1,3 +1,42 @@
+# Local tool state
+.DS_Store
 .claude/
+.codex/
+.ssh/
+.aws/
+.gnupg/
+.docker/
+.kube/
 
-nvim.log
+# Local overrides and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+.netrc
+.npmrc
+.pypirc
+.pgpass
+.git-credentials
+credentials.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Logs, databases and backups
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*-wal
+*.sqlite*-shm
+*.dump
+*.bundle
+*.bak

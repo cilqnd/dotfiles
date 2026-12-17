@@ -1,8 +1,5 @@
-.wrangler/
-firebase/
-configstore/
-grv/
-gcloud/
-grammarly-languageserver/
-github-copilot/
-.semgrep/
+# ~/.config links here. Only track new files after reviewing them.
+# Existing tracked files still receive updates with git add .
+# To add one reviewed file: git add -f -- .config/tool/config.toml
+/*
+!/.gitignore
